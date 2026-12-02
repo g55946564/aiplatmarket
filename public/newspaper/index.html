@@ -125,6 +125,9 @@ button{ font-family:inherit; }
 .ham-btn span{ display:block; width:22px; height:2.4px; background:var(--acc-deep); border-radius:2px; }
 .brand-center{ flex:1; text-align:center; cursor:pointer; }
 .brand-inner{ display:inline-block; text-align:left; }
+.brand-center{ display:flex; align-items:center; justify-content:center; gap:14px; }
+.brand-logo{ height:60px; width:auto; flex:none; }
+@media(max-width:700px){ .brand-center{ gap:8px; } .brand-logo{ height:40px; } }
 .eco-pre{ font-size:11px; letter-spacing:.2em; color:var(--ink-soft); margin-bottom:4px; }
 .eco-main{
   font-family:'Noto Sans KR', sans-serif; font-weight:900; font-size:40px;
@@ -650,6 +653,7 @@ body{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
   <div class="brand-row">
     <button class="ham-btn" id="btnLeftNav" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
     <div class="brand-center" onclick="goHome()" title="메인으로">
+      <img class="brand-logo" src="/newspaper/paper/assets/news22-logo.png" alt="뉴스22 로고" onerror="this.remove()">
       <div class="brand-inner">
         <div class="eco-pre">사람+AI 성장 언론</div>
         <div class="eco-main">국민경제<span class="plus-red">㊉</span></div>
