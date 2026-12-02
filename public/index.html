@@ -1,4 +1,4 @@
-<!-- 최종 수정: 2026.12.02 10:30 (KST) -->
+<!-- 최종 수정: 2026.12.02 21:18 (KST) -->
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -3753,7 +3753,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-s
         <a href="#" onclick="showPage('about');return false">서비스 소개</a>
         <a href="#" onclick="if(typeof PopupManager!=='undefined'){PopupManager.show('intro',{force:true});}return false">🚀 프리뷰 보기</a>
         <a href="#" onclick="showPage('terms');return false">이용약관</a>
-        <a href="#" onclick="showPage('privacy');return false">개인정보처리방침</a>
+        <a href="/privacy">개인정보처리방침</a>
         <a href="#" onclick="showPage('adcontact');return false">광고문의</a>
         <a href="#" onclick="showPage('register');return false">입점문의</a>
         <a href="#" onclick="showPage('community');return false">커뮤니티</a>
@@ -5210,6 +5210,7 @@ function izFallback(n) {
 }
 
 function showPage(id) {
+  if (id === 'privacy') { location.href = '/privacy'; return; }   // 개인정보처리방침은 독립 페이지(/privacy)로
   // 업그레이드 중 모듈 처리
   if (_UPGRADE_MAP[id]) {
     const [name, icon, desc] = _UPGRADE_MAP[id];
