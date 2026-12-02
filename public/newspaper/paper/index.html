@@ -121,7 +121,8 @@ footer{background:#111417;color:#aab6ad;font-size:12px;padding:20px 0}
 .tbar{padding:12px 0 10px}
 .logo{font-weight:900;letter-spacing:.12em;color:#fff}
 .logo i{font-style:normal;color:#e53935;font-size:1em;vertical-align:baseline;margin-left:.04em}
-.tbar .wrap{display:flex;align-items:baseline;justify-content:center;gap:10px;text-align:center}
+.tbar .wrap{display:flex;align-items:center;justify-content:center;gap:12px;text-align:center}
+.ttl{display:flex;align-items:center;gap:12px}.ttl .lg{height:44px;width:auto;flex:none}
 .ttl .logo{font-size:26px}.ttl:hover .logo{text-decoration:underline;text-underline-offset:5px}
 .ttl2{font-size:22px;font-weight:700;color:#fff;letter-spacing:.04em}
 .mbar{background:var(--deep);border-top:1px solid rgba(255,255,255,.12)}
@@ -129,14 +130,14 @@ footer{background:#111417;color:#aab6ad;font-size:12px;padding:20px 0}
 .mbar .wrap::-webkit-scrollbar{display:none}
 .mbar a{flex:0 0 auto;padding:11px 18px;font-size:14px;font-weight:700;color:#d6e6da;border-bottom:3px solid transparent}
 .mbar a:hover{color:#fff}.mbar a.on{color:#fff;border-bottom-color:#66bb6a}
-@media(max-width:700px){.ttl .logo{font-size:21px}.ttl2{font-size:17px}.mbar a{padding:10px 13px;font-size:13px}}
+@media(max-width:700px){.ttl .lg{height:32px}.ttl{gap:8px}.ttl .logo{font-size:21px}.ttl2{font-size:17px}.mbar a{padding:10px 13px;font-size:13px}}
 .toc{list-style:none;margin:0 0 3cqw;padding:0;font-size:2.2cqw}.toc li{display:flex;gap:2.4cqw;padding:1cqw 0;border-bottom:1px solid var(--line)}.toc b{flex:none;width:7cqw;color:var(--acc)}.toc span{color:var(--soft);font-size:1.8cqw}
 .nt{background:var(--cream);padding:3cqw 3.4cqw;margin-bottom:3cqw}.nt h4{margin:0 0 1.4cqw;font-size:3.2cqw;color:var(--deep)}.nt p{margin:0;font-size:2.4cqw;line-height:1.7}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="tbar"><div class="wrap"><a class="ttl" href="/newspaper"><span class="logo">국민경제<i>㊉</i></span></a><span class="ttl2">지면보기</span></div></div>
+  <div class="tbar"><div class="wrap"><a class="ttl" href="/newspaper"><img class="lg" src="/newspaper/paper/assets/news22-logo.png" alt="뉴스22 로고" onerror="this.remove()"><span class="logo">국민경제<i>㊉</i></span></a><span class="ttl2">지면보기</span></div></div>
   <nav class="mbar" aria-label="디지털신문 메뉴"><div class="wrap"><a href="/newspaper">디지털신문</a><a class="on" href="/paper">지면보기</a><a href="#past">지난신문</a><a href="/">AI플랫마켓</a></div></nav>
 </header>
 
@@ -147,7 +148,7 @@ footer{background:#111417;color:#aab6ad;font-size:12px;padding:20px 0}
     <div class="grid" id="grid"></div><p class="empty" id="empty" hidden>조건에 맞는 신문이 없습니다.</p>
   </section>
 </main>
-<footer><div class="wrap">© 국민경제㊉신문사 · AI플랫마켓 디지털신문 · <a href="/paper?edit=1" style="opacity:.7">편집자</a></div></footer>
+<footer><div class="wrap">© 국민경제㊉신문사 · AI플랫마켓 디지털신문</div></footer>
 
 <div id="vw" hidden role="dialog" aria-label="지면보기 뷰어">
   <div class="vh">
@@ -180,7 +181,15 @@ const LATEST={paper:'kmk',date:'2026.11',volumes:[
   {label:'월간 PDF',pdf:'assets/202611_국민경제㊉월간편집본A4(16p).pdf',pages:16}   /* 매월 이 한 줄의 파일명·pages만 교체 (썸네일은 같은 이름의 .jpg 자동 연결) */
   /* 정식 종이신문 1부·2부: {label:'1부',pdf:'assets/…pdf',pages:16} 추가 */ ]};
 let E=null,E0='';
-const CAN=/[?&]edit/.test(location.search);   /* /paper?edit=1 — 편집 버튼 노출(임시 보호, 실제 권한은 관리자 로그인 연동 필요) */
+/* 편집 권한 방식:  'url'    = 주소에 ?edit=1 이 있으면 편집 메뉴 표시(임시, 누구나 열 수 있음 — 편집 내용은 그 브라우저에만 저장되고 사이트에는 반영되지 않음)
+                   'server' = 서버 로그인(GET /api/paper/auth → {editor:true})을 통과한 편집자에게만 표시. 서버 인증 API가 준비되면 이 값만 'server'로 바꾸세요. */
+const EDIT_AUTH='url';
+let CAN=EDIT_AUTH==='url'&&/[?&]edit/.test(location.search);
+async function checkEditor(){
+  if(EDIT_AUTH!=='server')return;
+  try{const r=await fetch('/api/paper/auth',{credentials:'same-origin',cache:'no-store'});CAN=r.ok&&(await r.json()).editor===true}
+  catch(e){CAN=false;console.error('[지면보기] 편집 권한 확인 실패',e)}
+}
 
 const one=(id,title,date,pages,pdf)=>({paper:'kmk',id,title,date,region:'인천',volumes:[{label:'',pdf,thumb:T,pages}]});
 const ISSUES=[
@@ -228,6 +237,7 @@ async function loadEdition(){
 }
 async function renderLatest(){
   const box=$('#latest'),n=PAPERS[LATEST.paper].name;
+  await checkEditor();
   E=await loadEdition();
   if(E&&E.pages&&E.pages.length)box.appendChild(card({title:`${E.title} ${mLabel(E.month)}`,date:'월간 편집본',region:'',pdf:'ed',edition:1,pages:E.pages.length,thumb:LATEST.volumes[0]?th(LATEST.volumes[0].pdf):''},true));
   LATEST.volumes.forEach(v=>box.appendChild(card({...v,title:`${n} 최신호 ${v.label}`,date:LATEST.date,thumb:v.thumb||th(v.pdf)},true)));
