@@ -1,4 +1,4 @@
-<!-- 최종 수정: 2026.11.16 13:57 (KST) -->
+<!-- 최종 수정: 2026.12.02 10:30 (KST) -->
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -540,6 +540,46 @@ nav.gnb{background:#fff;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px r
 .gl-retry{color:var(--navy);font-weight:700;text-decoration:underline;cursor:pointer}
 .gl-foot{margin-top:14px;font-size:.68rem;color:var(--g4);line-height:1.7}
 @media(max-width:700px){ .gl-list{grid-template-columns:1fr} .gl-card{padding:12px} }
+/* ── 공통 로그인 창: 카카오 · 네이버 · Google · 휴대폰 (메인·독립 프로젝트가 같은 모양을 씁니다) ── */
+.apm-modal{display:none;position:fixed;inset:0;background:rgba(13,31,53,.55);z-index:9000;align-items:center;justify-content:center;padding:20px}
+.apm-modal-box{position:relative;background:#fff;border-radius:14px;max-width:380px;width:100%;padding:20px 20px 12px;text-align:center;font-family:var(--fs,inherit);max-height:92vh;overflow:auto}
+.apm-modal [hidden]{display:none !important}
+.apm-x{position:absolute;top:10px;right:14px;cursor:pointer;color:var(--g4,#8a8f98);font-size:1rem}
+.apm-m-logo{font-weight:900;font-size:1.05rem;color:var(--navy,#0d1f35)}
+.apm-m-logo em{color:var(--gold,#c9a84c);font-style:normal}
+.apm-m-sub{font-size:.76rem;color:var(--g4,#8a8f98);line-height:1.5;margin:2px 0 8px}
+.apm-lm{display:grid;gap:6px}
+.apm-lm button{width:100%;border:0;padding:10px;border-radius:6px;font-size:.88rem;font-weight:800;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px}
+.apm-modal .apm-kakao{background:#FAE100;color:rgba(0,0,0,.85)}
+.apm-modal .apm-kakao:hover{background:#F2D800}
+.apm-naver{background:#03C75A;color:#fff}
+.apm-naver b{font-family:Arial,sans-serif;font-size:1.05rem}
+.apm-google{background:#fff;color:#3c4043;border:1px solid #dadce0 !important}
+.apm-google b{font-family:Arial,sans-serif;font-size:1.05rem;color:#4285F4}
+.apm-lm button.off{opacity:.45;cursor:not-allowed}
+.apm-lm button small{font-size:.66rem;font-weight:700}
+.apm-div{display:flex;align-items:center;gap:10px;margin:10px 0 8px;color:var(--g4,#8a8f98);font-size:.72rem}
+.apm-div::before,.apm-div::after{content:"";flex:1;height:1px;background:#dfe4ea}
+.apm-lf{text-align:left}
+.apm-lf label{display:block;font-size:.72rem;font-weight:700;color:var(--navy,#0d1f35);margin:6px 0 3px}
+.apm-lf input{box-sizing:border-box;width:100%;min-width:0;border:1px solid #cfd6dd;border-radius:6px;padding:9px 10px;font-size:.9rem;font-family:inherit}
+.apm-lf .apm-pri{width:100%;margin-top:8px;border:0;border-radius:6px;padding:10px;background:var(--navy,#0d1f35);color:#fff;font-size:.9rem;font-weight:800;cursor:pointer;font-family:inherit}
+.apm-inrow{display:flex;gap:6px}
+.apm-pwrow{position:relative}
+.apm-pwrow input{padding-right:44px}
+.apm-eye{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:none;color:#6b7785;cursor:pointer;display:grid;place-items:center;border-radius:6px}
+.apm-eye:hover{color:var(--navy,#0d1f35)}
+.apm-eye svg{width:20px;height:20px}
+.apm-eye .ev{display:none}.apm-eye.on .ev{display:block}.apm-eye.on .eh{display:none}
+.apm-sm{flex:none;border:0;border-radius:6px;padding:0 12px;background:var(--navy,#0d1f35);color:#fff;font-size:.78rem;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
+.apm-sm:disabled{opacity:.5;cursor:not-allowed}
+.apm-lf .apm-hint{font-size:.68rem;color:var(--g4,#8a8f98);margin:5px 0 0;line-height:1.4}
+.apm-sec.off{opacity:.55}
+.apm-lf .apm-pri.off{opacity:.55}
+.apm-lm button:focus-visible,.apm-lf button:focus-visible,.apm-lf input:focus-visible{outline:3px solid #c9a84c;outline-offset:2px}
+.apm-err{min-height:1em;margin-top:6px;font-size:.74rem;color:var(--red,#c0392b);line-height:1.5;text-align:left}
+.apm-m-links{margin-top:8px;padding-top:8px;border-top:1px solid #eef0f3;display:flex;justify-content:center;gap:16px;font-size:.74rem}
+.apm-m-links a{color:var(--navy,#0d1f35);font-weight:700;cursor:pointer;text-decoration:none}
 .sp-page{padding:22px var(--pad)}
 
 /* ══════════ AI플랫마켓 챗도우미 (내부 대화) — 뷰포트 고정 3단 레이아웃 ══════════ */
@@ -935,32 +975,10 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-s
     </span>
   </div>
   <div class="ts-r">
-<a href="#" onclick="openLoginModal();return false" class="hl" id="loginBtn">로그인</a>
+<a href="#" onclick="apmOpenLogin();return false" class="hl" id="loginBtn" data-apm-login>로그인</a>
   </div>
 </div>
 
-<!-- 로그인 모달 -->
-<div id="loginModal" style="display:none;position:fixed;inset:0;background:rgba(13,31,53,.6);z-index:2000;align-items:center;justify-content:center;padding:20px">
-  <div style="background:#fff;border-radius:8px;padding:28px;width:320px;box-shadow:0 20px 60px rgba(0,0,0,.25)">
-    <div style="text-align:center;margin-bottom:18px">
-      <div style="font-family:var(--fs);font-size:1.2rem;font-weight:900;color:var(--navy)">AI<em style="color:var(--red);font-style:normal">PLAT</em>MARKET</div>
-      <div style="font-size:.72rem;color:var(--g4);margin-top:2px">로그인</div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:10px">
-      <input type="text" id="lgId" placeholder="아이디" style="border:1px solid #dde2ea;padding:10px 12px;border-radius:6px;font-size:.88rem;outline:none;font-family:inherit" onkeydown="if(event.key==='Enter')doLogin()">
-      <input type="password" id="lgPw" placeholder="비밀번호" style="border:1px solid #dde2ea;padding:10px 12px;border-radius:6px;font-size:.88rem;outline:none;font-family:inherit" onkeydown="if(event.key==='Enter')doLogin()">
-      <div id="lgErr" style="color:var(--red);font-size:.76rem;text-align:center;min-height:16px"></div>
-      <button onclick="doLogin()" style="background:var(--navy);color:#fff;border:none;padding:11px;border-radius:6px;font-size:.9rem;font-weight:800;cursor:pointer;font-family:inherit">로그인</button>
-      <div style="display:flex;align-items:center;gap:8px;margin:4px 0"><div style="flex:1;height:1px;background:var(--g2)"></div><span style="font-size:.72rem;color:var(--g4)">또는</span><div style="flex:1;height:1px;background:var(--g2)"></div></div>
-      <button onclick="kakaoLogin()" style="background:#FEE500;color:#3C1E1E;border:none;padding:11px;border-radius:6px;font-size:.9rem;font-weight:800;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px"><img src="https://developers.kakao.com/assets/img/about/logos/kakaolink/kakaolink_btn_small.png" style="width:20px;height:20px" onerror="this.style.display='none'">카카오 로그인</button>
-      <div style="height:1px;background:var(--g2);margin:6px 0"></div>
-      <button onclick="closeLoginModal();showPage('register')" style="background:var(--grn);color:#fff;border:none;padding:11px;border-radius:6px;font-size:.9rem;font-weight:800;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px">🏪 무료 입점 신청하기 →</button>
-      <div style="font-size:.7rem;color:var(--g4);text-align:center;margin-top:4px">등록비 0원 · AI 홍보문구 자동 생성</div>
-      <button onclick="closeLoginModal()" style="background:var(--g1);color:var(--g4);border:none;padding:9px;border-radius:6px;font-size:.84rem;cursor:pointer;font-family:inherit">취소</button>
-    </div>
-    <div style="margin-top:12px;font-size:.7rem;color:var(--g4);text-align:center">이용자: 비번 주기적 변경</div>
-  </div>
-</div>
 
 <!-- HEADER -->
 <header>
@@ -1083,12 +1101,10 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-s
             <a class="gcdi platform" href="/lifemap" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🔮</span><span class="gcdi-txt"><b>AI인생·진로 탐색존 <span class="gcdi-badge" style="background:var(--red);color:#fff">인기</span></b><span class="gcdi-desc">독립 Platform</span></span></a>
             <a class="gcdi platform" href="/metazone" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🌐</span><span class="gcdi-txt"><b>AI메타플랫존</b><span class="gcdi-desc">독립 Platform</span></span></a>
             <a class="gcdi platform" href="/growth" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🌱</span><span class="gcdi-txt"><b>AI성장플랫존</b><span class="gcdi-desc">독립 Platform</span></span></a>
-            <a class="gcdi platform" href="/academy" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎓</span><span class="gcdi-txt"><b>AI인생성장사관학교</b><span class="gcdi-desc">독립 Platform</span></span></a>
+            <a class="gcdi platform" href="/academy" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎓</span><span class="gcdi-txt"><b>AI인생성장사관학교</b><span class="gcdi-desc">AI교육존 편입 · 독립 Platform</span></span></a>
             <a class="gcdi platform" href="/itemzone" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">📦</span><span class="gcdi-txt"><b>AI아이템존</b><span class="gcdi-desc">사업 코파일럿</span></span></a>
-            <a class="gcdi platform" href="https://chatdoumi.com/aird" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🔬</span><span class="gcdi-txt"><b>AIR&amp;D</b><span class="gcdi-desc">연구·개발 Platform</span></span></a>
-            <a class="gcdi platform" href="https://chatdoumi.com/simul" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🧪</span><span class="gcdi-txt"><b>AI시뮬레이션</b><span class="gcdi-desc">독립 Platform</span></span></a>
+            <a class="gcdi platform" href="https://chatdoumi.com/rd-simul" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🔬</span><span class="gcdi-txt"><b>AI R&amp;D + SIMUL</b><span class="gcdi-desc">연구·개발·시뮬레이션 Platform</span></span></a>
             <a class="gcdi platform" href="https://chatdoumi.com/trading" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">📈</span><span class="gcdi-txt"><b>AI매매추천·검증시스템</b><span class="gcdi-desc">추천 검증 · 투자 참고용</span></span></a>
-            <a class="gcdi platform" href="/eduzone" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">📚</span><span class="gcdi-txt"><b>AI교육존</b><span class="gcdi-desc">독립 Platform</span></span></a>
             <a class="gcdi platform" href="/culture" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎨</span><span class="gcdi-txt"><b>AI문화예술</b><span class="gcdi-desc">독립 Platform</span></span></a>
             <a class="gcdi platform" href="/gamezone" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎮</span><span class="gcdi-txt"><b>AI게임존</b><span class="gcdi-desc">독립 Platform</span></span></a>            
             <a class="gcdi platform" href="/promo" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎯</span><span class="gcdi-txt"><b>AI통합홍보센터</b><span class="gcdi-desc">독립 Platform</span></span></a>
@@ -3947,14 +3963,14 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-s
       <!-- 포털 검색 (가로 스크롤) -->
       <div class="srch-sec-ttl">🔎 국내 포털</div>
       <div class="srch-portal-row" style="display:flex;gap:7px;overflow-x:auto;padding-bottom:8px">
-        <a class="srch-portal" href="#" id="naverLink" onclick="portalSearch('naver')" target="_blank"><span class="ico">🟢</span>네이버</a>
-        <a class="srch-portal" href="#" id="googleLink" onclick="portalSearch('google')" target="_blank"><span class="ico">🔵</span>구글</a>
-        <a class="srch-portal" href="https://www.daum.net/" id="daumLink" target="_blank" onclick="portalSearch('daum')"><span class="ico">🟠</span>다음</a>
-        <a class="srch-portal" href="https://map.naver.com/v5/search/" id="mapLink" onclick="portalSearch('navermap')" target="_blank"><span class="ico">🗺</span>지도</a>
-        <a class="srch-portal" href="https://blog.naver.com/search/search.naver?query=" id="blogLink" target="_blank" onclick="portalSearch('blog')"><span class="ico">📝</span>블로그</a>
-        <a class="srch-portal" href="https://shopping.naver.com/search/all?query=" id="shopLink" target="_blank" onclick="portalSearch('shop')"><span class="ico">🛒</span>쇼핑</a>
-        <a class="srch-portal" href="https://www.youtube.com/results?search_query=" id="youtubeLink" target="_blank" onclick="portalSearch('youtube')"><span class="ico">▶</span>유튜브</a>
-        <a class="srch-portal" href="https://www.newswire.co.kr/newsSearch/?q=" id="newswireLink" target="_blank" onclick="portalSearch('newswire')"><span class="ico">📰</span>뉴스와이어</a>
+        <a class="srch-portal" href="#" id="naverLink" onclick="portalSearch('naver');return false" target="_blank"><span class="ico">🟢</span>네이버</a>
+        <a class="srch-portal" href="#" id="googleLink" onclick="portalSearch('google');return false" target="_blank"><span class="ico">🔵</span>구글</a>
+        <a class="srch-portal" href="https://www.daum.net/" id="daumLink" target="_blank" onclick="portalSearch('daum');return false"><span class="ico">🟠</span>다음</a>
+        <a class="srch-portal" href="https://map.naver.com/v5/search/" id="mapLink" onclick="portalSearch('navermap');return false" target="_blank"><span class="ico">🗺</span>지도</a>
+        <a class="srch-portal" href="https://blog.naver.com/search/search.naver?query=" id="blogLink" target="_blank" onclick="portalSearch('blog');return false"><span class="ico">📝</span>블로그</a>
+        <a class="srch-portal" href="https://shopping.naver.com/search/all?query=" id="shopLink" target="_blank" onclick="portalSearch('shop');return false"><span class="ico">🛒</span>쇼핑</a>
+        <a class="srch-portal" href="https://www.youtube.com/results?search_query=" id="youtubeLink" target="_blank" onclick="portalSearch('youtube');return false"><span class="ico">▶</span>유튜브</a>
+        <a class="srch-portal" href="https://www.newswire.co.kr/newsSearch/?q=" id="newswireLink" target="_blank" onclick="portalSearch('newswire');return false"><span class="ico">📰</span>뉴스와이어</a>
       </div>
 
       <!-- AI 챗 포털 → 카테고리별 확장 -->
@@ -4037,12 +4053,12 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-s
       <!-- 글로벌 포털 (가로 스크롤) -->
       <div class="srch-sec-ttl">🌍 글로벌 포털</div>
       <div class="srch-portal-row" style="display:flex;gap:7px;overflow-x:auto;padding-bottom:8px">
-        <a class="srch-portal" href="#" id="bingLink" onclick="portalSearch('bing')" target="_blank"><span class="ico">⚪</span>빙</a>
-        <a class="srch-portal" href="#" id="yahooLink" onclick="portalSearch('yahoo')" target="_blank"><span class="ico">🟣</span>야후</a>
-        <a class="srch-portal" href="#" id="baiduLink" onclick="portalSearch('baidu')" target="_blank"><span class="ico">🔴</span>바이두</a>
-        <a class="srch-portal" href="#" id="ddgLink" onclick="portalSearch('ddg')" target="_blank"><span class="ico">🦆</span>덕덕고</a>
-        <a class="srch-portal" href="https://www.ecosia.org/search?q=" id="ecosiaLink" onclick="portalSearch('ecosia')" target="_blank"><span class="ico">🌿</span>에코시아</a>
-        <a class="srch-portal" href="https://yandex.com/search/?text=" id="yandexLink" target="_blank" onclick="portalSearch('yandex')"><span class="ico">🌐</span>얀덱스</a>
+        <a class="srch-portal" href="#" id="bingLink" onclick="portalSearch('bing');return false" target="_blank"><span class="ico">⚪</span>빙</a>
+        <a class="srch-portal" href="#" id="yahooLink" onclick="portalSearch('yahoo');return false" target="_blank"><span class="ico">🟣</span>야후</a>
+        <a class="srch-portal" href="#" id="baiduLink" onclick="portalSearch('baidu');return false" target="_blank"><span class="ico">🔴</span>바이두</a>
+        <a class="srch-portal" href="#" id="ddgLink" onclick="portalSearch('ddg');return false" target="_blank"><span class="ico">🦆</span>덕덕고</a>
+        <a class="srch-portal" href="https://www.ecosia.org/search?q=" id="ecosiaLink" onclick="portalSearch('ecosia');return false" target="_blank"><span class="ico">🌿</span>에코시아</a>
+        <a class="srch-portal" href="https://yandex.com/search/?text=" id="yandexLink" target="_blank" onclick="portalSearch('yandex');return false"><span class="ico">🌐</span>얀덱스</a>
         <a class="srch-portal" href="https://www.ask.com/web?q=" id="askLink" target="_blank"><span class="ico">❓</span>Ask</a>
         <a class="srch-portal" href="https://www.index.hu" target="_blank"><span class="ico">📰</span>인덱스</a>
       </div>
@@ -5075,9 +5091,6 @@ document.addEventListener('click', function(e) {
 
 /* ══ 업그레이드 중 페이지 폴백 ══ */
 const _UPGRADE_MAP = {
-  aird:     ['🔬 AIR&D', '🔬', 'AI 연구·개발 플랫폼<br>시장성 분석·특허 검색·논문 리뷰 자동화'],
-  simul:    ['🧪 AI시뮬레이션', '🧪', '사업·투자·마케팅 시뮬레이션을 AI가 실행합니다'],
-  eduzone:  ['📚 AI교육존', '📚', 'AI 맞춤 교육 커리큘럼 및 역량 강화 프로그램'],
   culture:  ['🎨 AI문화예술', '🎨', 'AI와 함께하는 문화·예술 창작 플랫폼'],
   gamezone: ['🎮 AI게임존', '🎮', '소상공인·소비자가 함께하는 AI 게임 플랫폼'],
   good:     ['💚 더착한가게', '💚', '착한 소비를 위한 지역 착한가게 정보'],
@@ -5325,43 +5338,398 @@ async function doRegister() {
 const ADMIN_PW_KEY = 'apm_pw';
 let adminPw = localStorage.getItem(ADMIN_PW_KEY) || '비밀번호 변경';
 
-function openLoginModal() {
-  const _u = _apmLoggedUser();
-  if (_u) {                                   // 이미 로그인한 상태에서 누르면 로그아웃 확인
-    if (confirm((_u.name || '회원') + '님, 로그아웃 하시겠습니까?')) apmMainLogout();
-    return;
-  }
-  const m = document.getElementById('loginModal');
-  m.style.display = 'flex';
-  document.getElementById('lgId').value = '';
-  document.getElementById('lgPw').value = '';
-  document.getElementById('lgErr').textContent = '';
-}
-function closeLoginModal() {
-  document.getElementById('loginModal').style.display = 'none';
-}
+/* ══ 공통 로그인 — 독립 프로젝트의 표준 헤더/Footer 와 같은 코드입니다 ══ */
+var APM_BASE = '';                                   // 메인은 같은 주소의 서버를 쓴다
+window.APM_PROJECT = { id: 'main', showRegister: true, adminLink: true, onRegister: function () { showPage('register'); } };
+function apmToast(msg) { toast(msg); }
+function apmGo(id) { showPage(id); }
+/* ══ AI플랫마켓 공통 로그인 ══
+   메인과 모든 독립 프로젝트가 같은 코드를 씁니다. 프로젝트별 차이는 window.APM_PROJECT / APM_LOGIN_METHODS / APM_AUTH 로만 둡니다.
+   방법: 카카오 · 네이버 · 구글 (서버가 처리하는 팝업, 비밀키는 서버에만 있음) / 휴대폰 번호 (Firebase 인증번호 → 서버가 확인)
+   각 방법은 서버(/api/config)가 "설정됨"이라고 알려 줄 때만 켜지고, 아니면 "준비 중"으로 표시됩니다.
+   · APM_LOGIN_METHODS = { kakao, naver, google, phone, idpw }   값이 false 이면 그 방법을 화면에서 숨김
+   · APM_AUTH = { kakao, naver, google, idpw(id,pw), phoneSend(phone), phoneVerify(phone,code) }
+       프로젝트가 직접 인증을 연결하고 싶을 때 채우는 함수들. Promise 로 {id, name, email} 을 돌려주면 됩니다.
+       자체 아이디(이메일)/비밀번호(idpw)는 화면에 보이지만, APM_AUTH.idpw 를 연결하기 전까지는 '준비 중'(입력 불가)으로 표시됩니다.
+   로그인 상태: 카카오 → kakao_user, 그 외 → apm_user (메인과 같은 키). 로그아웃은 둘 다 지웁니다.
+   ※ 화면 표시용 로그인입니다. 포인트·유료 기능은 서버가 검증한 로그인 확인 후에만 처리해야 합니다. */
+window.APM_AUTH = window.APM_AUTH || {};
+window.APM_LOGIN_METHODS = window.APM_LOGIN_METHODS || {};
+var APM_AUTH_BASE = (typeof APM_BASE === 'string') ? APM_BASE : '';
+function apmAuthOrigin() { try { return APM_AUTH_BASE ? new URL(APM_AUTH_BASE).origin : location.origin; } catch (e) { return location.origin; } }
+function apmHook(n) { return typeof (window.APM_AUTH || {})[n] === 'function'; }
+var APM_NAMES = { kakao: '카카오', naver: '네이버', google: 'Google', idpw: '아이디', phone: '휴대폰' };
 
-/* ── 로그인 상태 표시·로그아웃 ──
-   각 독립 프로젝트의 표준 헤더와 같은 저장 키(kakao_user / apm_user)를 쓰므로,
-   같은 주소(aiplatmarket.com) 아래 프로젝트에서 로그인하면 메인에도 로그인 상태로 보인다. */
-function _apmLoggedUser() {
+/* ── 로그인 상태 ── */
+function apmUser() {
   try { return JSON.parse(localStorage.getItem('kakao_user') || localStorage.getItem('apm_user') || 'null'); } catch (e) { return null; }
 }
-function apmMainRenderLogin() {
-  const b = document.getElementById('loginBtn');
-  if (!b) return;
-  const u = _apmLoggedUser();
-  b.textContent = u ? '👤 ' + (u.name || '회원') : '로그인';   // textContent: 이름에 포함된 태그가 실행되지 않음
+function apmRenderLogin() {
+  var u = apmUser(), list = document.querySelectorAll('[data-apm-login]');
+  for (var i = 0; i < list.length; i++) list[i].textContent = u ? '👤 ' + (u.name || '회원') + ' · 로그아웃' : '로그인';   // textContent: 이름의 태그가 실행되지 않음
 }
-function apmMainLogout() {
-  localStorage.removeItem('kakao_user');
-  localStorage.removeItem('apm_user');
+function apmCleanUser(u, provider) {
+  function s(v, n) { return String(v == null ? '' : v).slice(0, n); }
+  u = u || {};
+  var id = s(u.id, 100) || (s(u.email, 120) || s(u.name, 60) ? provider + ':' + (s(u.email, 120) || s(u.name, 60)) : '');   // 직접 연결한 함수가 id 를 안 주면 보조 식별값을 만든다
+  if (!id) return null;
+  return { id: id, name: s(u.name, 60) || '회원', email: s(u.email, 120), provider: provider || s(u.provider, 20) };
+}
+function apmSaveUser(user, provider) {
+  var u = apmCleanUser(user, provider);
+  if (!u) { apmLoginError('로그인 정보를 확인하지 못했습니다.'); return; }
+  try {
+    localStorage.removeItem('kakao_user'); localStorage.removeItem('apm_user');
+    localStorage.setItem(provider === 'kakao' ? 'kakao_user' : 'apm_user', JSON.stringify(u));
+  } catch (e) { apmLoginError('브라우저 저장소를 사용할 수 없습니다.'); return; }
+  apmRenderLogin(); apmCloseLogin(); apmToast('✅ ' + u.name + '님 로그인 완료!');
+}
+function apmLogout() {
+  try { localStorage.removeItem('kakao_user'); localStorage.removeItem('apm_user'); } catch (e) {}
   try { if (window.Kakao && Kakao.Auth && Kakao.Auth.getAccessToken && Kakao.Auth.getAccessToken()) Kakao.Auth.logout(function () {}); } catch (e) {}
-  apmMainRenderLogin();
-  toast('로그아웃되었습니다');
+  apmRenderLogin(); apmToast('로그아웃되었습니다');
 }
-window.addEventListener('storage', function (e) { if (e.key === 'kakao_user' || e.key === 'apm_user') apmMainRenderLogin(); });
-apmMainRenderLogin();                           // 새로고침 후에도 로그인 상태 복원
+
+/* ── 서버 설정 (어떤 로그인이 켜져 있는지) ── */
+/* 네트워크 요청 (응답이 없을 때 무한 대기하지 않도록 시간 제한) */
+function apmFetchJson(url, opts, ms) {
+  var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null, timer = null;
+  opts = opts || {};
+  if (ctl) { opts.signal = ctl.signal; timer = setTimeout(function () { ctl.abort(); }, ms || 8000); }
+  return fetch(url, opts).then(function (r) { clearTimeout(timer); return r.json(); }, function (e) { clearTimeout(timer); throw e; });
+}
+var _apmCfg = null, _apmCfgVal = null;                              // _apmCfgVal: 설정을 받은 뒤의 값 (버튼을 누르는 즉시 팝업을 열 수 있게 보관)
+function apmAuthConfig() {
+  if (!_apmCfg) {
+    _apmCfg = apmFetchJson(APM_AUTH_BASE + '/api/config', {}, 8000).then(function (d) {
+      var c = d.config || d, L = c.login || {};
+      _apmCfgVal = { kakaoKey: c.kakao_js_key || '', kakao: !!L.kakao, naver: !!L.naver, google: !!L.google, phone: !!(L.phone && c.firebase_web), firebase: c.firebase_web || null };
+      return _apmCfgVal;
+    }).catch(function () { _apmCfg = null; _apmCfgVal = null; return null; });
+  }
+  return _apmCfg;
+}
+
+/* ── 로그인 창 ── */
+function apmBuildModal() {
+  if (document.getElementById('apmLoginModal')) return;
+  var cfg = window.APM_PROJECT || {};
+  var m = document.createElement('div');
+  m.id = 'apmLoginModal'; m.className = 'apm-modal';
+  m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', '로그인');
+  m.innerHTML =
+    '<div class="apm-modal-box">' +
+      '<span class="apm-x" data-act="close" aria-label="닫기">✕</span>' +
+      '<div class="apm-m-logo">AI<em>PLAT</em>MARKET</div>' +
+      '<div class="apm-m-sub">로그인 방법을 선택하세요</div>' +
+      '<div class="apm-sec" data-m="idpw" id="apmIdPwSec">' +
+        '<form class="apm-lf" id="apmIdPwForm" autocomplete="on">' +
+          '<label for="apmIdIn">아이디(이메일)</label>' +
+          '<input id="apmIdIn" name="username" type="text" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="이메일 주소">' +
+          '<label for="apmPwIn">비밀번호</label>' +
+          '<div class="apm-pwrow"><input id="apmPwIn" name="password" type="password" autocomplete="current-password" maxlength="64" placeholder="비밀번호">' +
+          '<button type="button" class="apm-eye" id="apmPwEye" data-act="pweye" aria-label="비밀번호 보기" aria-pressed="false"><svg class="eh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg><svg class="ev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div>' +
+          '<button type="submit" class="apm-pri" id="apmIdPwBtn">로그인</button>' +
+          '<p class="apm-hint" id="apmIdHint"></p>' +
+        '</form>' +
+      '</div>' +
+      '<div class="apm-div"><span>간편 로그인</span></div>' +
+      '<div class="apm-lm" id="apmLoginMain">' +
+        '<button type="button" class="apm-kakao" data-m="kakao" data-prov="kakao"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" fill-opacity=".9" d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.69 6.75l-.95 3.46c-.08.3.26.54.52.37l4.08-2.7c.55.07 1.09.12 1.66.12 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg> 카카오로 시작하기</button>' +
+        '<button type="button" class="apm-naver" data-m="naver" data-prov="naver"><b>N</b> 네이버로 시작하기</button>' +
+        '<button type="button" class="apm-google" data-m="google" data-prov="google"><b>G</b> Google로 시작하기</button>' +
+      '</div>' +
+      '<div class="apm-sec" data-m="phone" id="apmPhoneSec">' +
+        '<div class="apm-div"><span>휴대폰 번호로 로그인</span></div>' +
+        '<div class="apm-lf" id="apmLoginPhone">' +
+          '<label for="apmPhoneIn">휴대폰 번호</label>' +
+          '<div class="apm-inrow"><input id="apmPhoneIn" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000"><button type="button" class="apm-sm" id="apmPhoneSend" data-act="phsend">인증번호 받기</button></div>' +
+          '<div id="apmCodeBox" hidden><label for="apmCodeIn">인증번호</label>' +
+          '<div class="apm-inrow"><input id="apmCodeIn" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6자리 숫자"><button type="button" class="apm-sm" id="apmCodeOk" data-act="phverify">확인</button></div></div>' +
+          '<p class="apm-hint" id="apmPhoneHint">입력하신 번호는 본인 확인 용도로만 사용합니다.</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="apm-err" id="apmLoginErr" role="alert"></div>' +
+      '<div class="apm-m-links" id="apmLoginLinks"></div>' +
+      '<div id="apmRecaptcha"></div>' +
+    '</div>';
+  document.body.appendChild(m);
+  var box = m.querySelector('#apmLoginLinks'), n = 0;          // 프로젝트 설정에 따라 보이는 링크 (입점 신청은 메인 전용이라 기본은 없음)
+  if (cfg.showRegister) { var a = document.createElement('a'); a.textContent = '무료 입점 신청하기'; a.setAttribute('data-act', 'register'); box.appendChild(a); n++; }
+  if (cfg.adminLink)    { var b = document.createElement('a'); b.textContent = '관리자'; b.setAttribute('data-act', 'admin'); box.appendChild(b); n++; }
+  if (!n) box.style.display = 'none';
+  m.addEventListener('click', function (e) {
+    if (e.target === m) return apmCloseLogin();
+    var t = e.target.closest ? e.target.closest('[data-prov],[data-act]') : null;
+    if (!t) return;
+    if (t.getAttribute('data-prov')) return apmProviderClick(t.getAttribute('data-prov'), t);
+    var act = t.getAttribute('data-act');
+    if (act === 'close') apmCloseLogin();
+    else if (act === 'phsend') apmPhoneSend();
+    else if (act === 'phverify') apmPhoneVerify();
+    else if (act === 'pweye') apmTogglePw();
+    else if (act === 'register') { apmCloseLogin(); if (typeof cfg.onRegister === 'function') cfg.onRegister(); else apmGo('register'); }
+    else if (act === 'admin') window.open('/admin', '_blank');
+  });
+  m.addEventListener('submit', function (e) { if (e.target && e.target.id === 'apmIdPwForm') apmIdPwLogin(e); });
+  m.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    if (e.target.id === 'apmPhoneIn') { e.preventDefault(); apmPhoneSend(); } else if (e.target.id === 'apmCodeIn') { e.preventDefault(); apmPhoneVerify(); }
+  });
+  var ph = m.querySelector('#apmPhoneIn');
+  ph.addEventListener('input', function () {                    // 010-1234-5678 모양으로 자동 정리
+    var d = ph.value.replace(/\D/g, '').slice(0, 11);
+    ph.value = d.length > 7 ? d.replace(/(\d{3})(\d{3,4})(\d{0,4})/, '$1-$2-$3') : d.length > 3 ? d.replace(/(\d{3})(\d+)/, '$1-$2') : d;
+  });
+}
+function apmLoginError(msg) {
+  var e = document.getElementById('apmLoginErr'); if (!e) return;
+  e.textContent = msg || '';
+  var cfg = window.APM_PROJECT || {};
+  if (msg && cfg.id !== 'main') {                                    // 프로젝트에서 실패하면 메인에서 로그인하는 길을 안내
+    var a = document.createElement('a');
+    a.textContent = 'AI플랫마켓에서 로그인'; a.style.cssText = 'color:var(--navy,#0d1f35);font-weight:700;text-decoration:underline;cursor:pointer;margin-left:4px';
+    a.onclick = function () { apmGo('login'); };
+    e.appendChild(a);
+  }
+}
+function apmLoginShow() {                                            // 열 때마다 처음 상태로 + 방법별 표시 설정
+  var m = document.getElementById('apmLoginModal'); if (!m) return;
+  var M = window.APM_LOGIN_METHODS || {};
+  apmLoginError('');
+  Array.prototype.forEach.call(m.querySelectorAll('[data-m]'), function (el) {
+    var k = el.getAttribute('data-m');
+    el.hidden = (M[k] === false);
+  });
+  var c = document.getElementById('apmCodeBox'); if (c) c.hidden = true;
+  var pw = document.getElementById('apmPwIn'); if (pw) { pw.value = ''; pw.type = 'password'; }
+  var eb = document.getElementById('apmPwEye'); if (eb) { eb.classList.remove('on'); eb.setAttribute('aria-pressed', 'false'); eb.setAttribute('aria-label', '비밀번호 보기'); }
+}
+function apmApplyAvailability() {                                    // 설정이 없는 로그인 방법은 "준비 중"으로 표시
+  apmAuthConfig().then(function (c) {
+    var m = document.getElementById('apmLoginModal'); if (!m) return;
+    var on = {
+      kakao:  apmHook('kakao')  || !!(c && (c.kakao || c.kakaoKey)),
+      naver:  apmHook('naver')  || !!(c && c.naver),
+      google: apmHook('google') || !!(c && c.google),
+      phone:  (apmHook('phoneSend') && apmHook('phoneVerify')) || !!(c && c.phone),
+      idpw:   apmHook('idpw')                                   // 자체 회원 로그인은 서버 연동(APM_AUTH.idpw) 후에만 켜진다
+    };
+    ['kakao', 'naver', 'google'].forEach(function (p) {
+      var b = m.querySelector('[data-prov="' + p + '"]'); if (!b) return;
+      var sm = b.querySelector('small');
+      b.classList.toggle('off', !on[p]);
+      if (!on[p]) { if (!sm) { sm = document.createElement('small'); b.appendChild(sm); } sm.textContent = c ? '(준비 중)' : '(확인 실패)'; }
+      else if (sm) sm.remove();
+    });
+    var isec = document.getElementById('apmIdPwSec'), ihint = document.getElementById('apmIdHint');
+    if (isec) {
+      var ib = document.getElementById('apmIdPwBtn'); if (ib) ib.classList.toggle('off', !on.idpw);     // 버튼은 눌러서 안내를 볼 수 있게 두고, 모양만 흐리게
+      if (ihint) ihint.textContent = on.idpw ? '' : '아이디(이메일) 로그인은 준비 중입니다. 아래 간편 로그인을 이용해 주세요.';
+    }
+    var sec = document.getElementById('apmPhoneSec'), hint = document.getElementById('apmPhoneHint');
+    if (sec) {
+      sec.classList.toggle('off', !on.phone);
+      Array.prototype.forEach.call(sec.querySelectorAll('input,button'), function (el) { el.disabled = !on.phone; });
+      if (hint) hint.textContent = on.phone ? '입력하신 번호는 본인 확인 용도로만 사용합니다.' : (c ? '휴대폰 로그인은 준비 중입니다.' : '휴대폰 로그인 설정을 확인하지 못했습니다.');
+    }
+    if (!c) apmLoginError('로그인 설정을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
+  });
+}
+function apmOpenLogin() {
+  var u = apmUser();
+  if (u) { if (confirm((u.name || '회원') + '님, 로그아웃 하시겠습니까?')) apmLogout(); return; }
+  apmBuildModal(); apmLoginShow();
+  document.getElementById('apmLoginModal').style.display = 'flex';
+  apmApplyAvailability();
+}
+function apmCloseLogin() { var m = document.getElementById('apmLoginModal'); if (m) m.style.display = 'none'; }
+
+/* ── 공통 실행: 직접 연결한 함수 호출 ── */
+function apmRun(fn, args, provider) {
+  var r;
+  try { r = fn.apply(window.APM_AUTH, args); } catch (e) { apmLoginError(APM_NAMES[provider] + ' 로그인을 시작하지 못했습니다. 잠시 후 다시 시도해 주세요.'); return; }
+  Promise.resolve(r).then(function (u) { if (u) apmSaveUser(u, provider); }, function () { apmLoginError(APM_NAMES[provider] + ' 로그인에 실패했습니다. 정보를 확인하고 다시 시도해 주세요.'); });
+}
+function apmProviderClick(p, btn) {
+  if (btn && btn.classList.contains('off')) { apmToast('준비 중입니다. 곧 이용하실 수 있습니다.'); return; }
+  apmSocialLogin(p);
+}
+function apmSocialLogin(p) {
+  apmLoginError('');
+  if (p === 'kakao') return apmKakaoLogin();
+  if (apmHook(p)) return apmRun(window.APM_AUTH[p], [], p);
+  var go = function (c) { if (c && c[p]) apmOAuthLogin(p); else apmLoginError(APM_NAMES[p] + ' 로그인은 준비 중입니다. 다른 방법으로 로그인해 주세요.'); };
+  if (_apmCfgVal) go(_apmCfgVal); else apmAuthConfig().then(go);      // 설정을 이미 받았다면 클릭 즉시 팝업을 열어 팝업 차단을 피한다
+}
+
+/* ── 카카오 ── */
+function apmLoadKakao(cb) {                                          // (서버 방식을 쓸 수 없을 때만) 카카오 JS SDK
+  apmAuthConfig().then(function (c) {
+    var key = c && c.kakaoKey; if (!key) return cb(false);
+    window.__KAKAO_JS_KEY = key;
+    var init = function () { try { if (!Kakao.isInitialized()) Kakao.init(key); cb(true); } catch (e) { cb(false); } };
+    if (window.Kakao) return init();
+    if (document.getElementById('kakaoSdk')) {
+      var n = 0, t = setInterval(function () { if (window.Kakao) { clearInterval(t); init(); } else if (++n > 30) { clearInterval(t); cb(false); } }, 200);
+      return;
+    }
+    var s = document.createElement('script');
+    s.id = 'kakaoSdk'; s.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js'; s.crossOrigin = 'anonymous';
+    s.onload = init; s.onerror = function () { cb(false); };
+    document.head.appendChild(s);
+  });
+}
+function apmKakaoSdkLogin() {
+  var run = function () {
+    if (!(window.Kakao && Kakao.Auth && typeof Kakao.Auth.login === 'function')) { apmLoginError('카카오 로그인을 시작할 수 없습니다. 다른 방법으로 로그인해 주세요.'); return; }
+    Kakao.Auth.login({
+      success: function () {
+        Kakao.API.request({ url: '/v2/user/me',
+          success: function (res) { var p = res.properties || {}, a = res.kakao_account || {}; apmSaveUser({ id: res.id, name: p.nickname || '사용자', email: a.email || '' }, 'kakao'); },
+          fail: function () { apmLoginError('사용자 정보를 불러오지 못했습니다.'); } });
+      },
+      fail: function (err) { apmLoginError('카카오 로그인에 실패했습니다.' + ((err && (err.error_description || err.error)) ? ' (' + (err.error_description || err.error) + ')' : '')); }
+    });
+  };
+  if (window.Kakao && Kakao.isInitialized && Kakao.isInitialized()) return run();
+  apmToast('⏳ 카카오 로그인 준비 중...');
+  apmLoadKakao(function (ok) { if (ok) run(); else apmLoginError('카카오 로그인을 준비하지 못했습니다. 잠시 후 다시 시도해 주세요.'); });
+}
+function apmKakaoLogin() {
+  apmLoginError('');
+  if (apmHook('kakao')) return apmRun(window.APM_AUTH.kakao, [], 'kakao');
+  var go = function (c) {
+    if (c && c.kakao) apmOAuthLogin('kakao');                        // 서버가 처리하는 방식 (권장)
+    else apmKakaoSdkLogin();                                         // 서버 설정이 없으면 카카오 JS SDK 방식 (SDK 버전에 따라 지원되지 않을 수 있음)
+  };
+  if (_apmCfgVal) go(_apmCfgVal); else apmAuthConfig().then(go);
+}
+
+/* ── 서버가 처리하는 팝업 (카카오·네이버·구글. 비밀키는 서버에만 있음) ── */
+var _apmPopup = null;
+function apmOAuthLogin(provider) {
+  apmLoginError('');
+  if (_apmPopup && !_apmPopup.closed) { try { _apmPopup.focus(); } catch (e) {} return; }   // 이미 열려 있으면 그 창을 앞으로
+  var w = window.open(APM_AUTH_BASE + '/api/auth/' + provider + '/start?origin=' + encodeURIComponent(location.origin), 'apmAuth', 'width=480,height=680');
+  if (!w) { apmLoginError('팝업이 차단되었습니다. 팝업을 허용한 뒤 다시 눌러 주세요.'); return; }
+  _apmPopup = w;
+  var done = false, timer = null, killer = setTimeout(function () { if (!done) { cleanup(); apmLoginError('로그인이 오래 걸리고 있습니다. 다시 시도해 주세요.'); try { w.close(); } catch (e) {} } }, 300000);
+  function cleanup() { clearInterval(timer); clearTimeout(killer); _apmPopup = null; window.removeEventListener('message', onMsg); }
+  function onMsg(ev) {
+    if (ev.origin !== apmAuthOrigin()) return;                       // 우리 서버가 보낸 메시지만 받는다
+    var d = ev.data;
+    if (!d || d.type !== 'apm-auth') return;
+    done = true; cleanup();
+    if (d.ok && d.user) apmSaveUser(d.user, provider); else apmLoginError(d.message || '로그인에 실패했습니다.');
+  }
+  window.addEventListener('message', onMsg);
+  timer = setInterval(function () { if (w.closed && !done) { cleanup(); apmLoginError('로그인 창이 닫혔습니다.'); } }, 600);
+}
+
+/* ── 자체 아이디/비밀번호 (APM_AUTH.idpw 를 연결한 프로젝트에서만 보임) ── */
+function apmIdPwLogin(ev) {
+  if (ev) ev.preventDefault();
+  apmLoginError('');
+  var id = (document.getElementById('apmIdIn').value || '').trim(), pw = document.getElementById('apmPwIn').value || '';
+  if (!id || !pw) { apmLoginError('아이디(이메일)와 비밀번호를 입력해 주세요.'); return false; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(id)) { apmLoginError('아이디는 이메일 주소 형식으로 입력해 주세요. (예: name@email.com)'); return false; }
+  if (!apmHook('idpw')) { apmLoginError('아이디(이메일) 로그인은 준비 중입니다. 아래 간편 로그인을 이용해 주세요.'); document.getElementById('apmPwIn').value = ''; return false; }
+  apmRun(window.APM_AUTH.idpw, [id, pw], 'idpw');
+  document.getElementById('apmPwIn').value = '';                     // 비밀번호는 전송 직후 입력칸을 비운다
+  return false;
+}
+function apmTogglePw() {
+  var p = document.getElementById('apmPwIn'), b = document.getElementById('apmPwEye'), show = p.type === 'password';
+  p.type = show ? 'text' : 'password';
+  b.classList.toggle('on', show); b.setAttribute('aria-pressed', show ? 'true' : 'false'); b.setAttribute('aria-label', show ? '비밀번호 숨기기' : '비밀번호 보기'); p.focus();
+}
+
+/* ── 휴대폰 번호 (직접 연결한 함수가 있으면 그것, 없으면 Firebase 인증번호 → 서버가 확인) ── */
+var _apmFb = { auth: null, app: null, verifier: null, confirm: null, sentAt: 0 };
+function apmPhoneDigits() { return (document.getElementById('apmPhoneIn').value || '').replace(/\D/g, ''); }
+function apmPhoneE164(v) { return /^01[016789]\d{7,8}$/.test(v) ? '+82' + v.slice(1) : ''; }
+function apmLoadScript(src, cb) { var s = document.createElement('script'); s.src = src; s.onload = function () { cb(true); }; s.onerror = function () { cb(false); }; document.head.appendChild(s); }
+function apmFirebaseReady(cb) {
+  if (_apmFb.auth) return cb(true);
+  apmAuthConfig().then(function (c) {
+    if (!c || !c.firebase) return cb(false);
+    var go = function () {
+      try {
+        var found = null, apps = firebase.apps || [];
+        for (var i = 0; i < apps.length; i++) if (apps[i].name === 'apm-login') found = apps[i];
+        _apmFb.app = found || firebase.initializeApp(c.firebase, 'apm-login');   // 프로젝트가 쓰는 다른 Firebase 앱과 섞이지 않도록 별도 이름
+        _apmFb.auth = firebase.auth(_apmFb.app); _apmFb.auth.languageCode = 'ko';
+        cb(true);
+      } catch (e) { cb(false); }
+    };
+    if (window.firebase && firebase.auth) return go();
+    var base = 'https://www.gstatic.com/firebasejs/10.12.2/';
+    apmLoadScript(base + 'firebase-app-compat.js', function (a) { if (!a) return cb(false); apmLoadScript(base + 'firebase-auth-compat.js', function (b) { if (!b) return cb(false); go(); }); });
+  });
+}
+function apmPhoneErr(err) {
+  var c = (err && err.code) || '';
+  if (/too-many-requests/.test(c)) return '요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.';
+  if (/invalid-phone-number/.test(c)) return '휴대폰 번호 형식이 올바르지 않습니다.';
+  if (/quota/.test(c)) return '오늘은 인증번호 발송 한도를 넘었습니다. 다른 방법으로 로그인해 주세요.';
+  return '인증번호를 보내지 못했습니다. 잠시 후 다시 시도해 주세요.';
+}
+function apmShowCodeBox() { document.getElementById('apmCodeBox').hidden = false; document.getElementById('apmCodeIn').focus(); apmToast('인증번호를 보냈습니다'); }
+function apmPhoneSend() {
+  apmLoginError('');
+  var v = apmPhoneDigits();
+  if (!/^01[016789]\d{7,8}$/.test(v)) { apmLoginError('휴대폰 번호를 정확히 입력해 주세요. (예: 010-1234-5678)'); return; }
+  var btn = document.getElementById('apmPhoneSend');
+  if (apmHook('phoneSend') && apmHook('phoneVerify')) {              // 직접 연결한 인증 사용
+    Promise.resolve().then(function () { return window.APM_AUTH.phoneSend(v); }).then(apmShowCodeBox, function () { apmLoginError('인증번호를 보내지 못했습니다. 잠시 후 다시 시도해 주세요.'); });
+    return;
+  }
+  if (Date.now() - _apmFb.sentAt < 30000) { apmLoginError('인증번호는 30초 뒤에 다시 받을 수 있습니다.'); return; }
+  btn.disabled = true;
+  apmFirebaseReady(function (ok) {
+    if (!ok) { btn.disabled = false; apmLoginError('휴대폰 인증을 준비하지 못했습니다. 잠시 후 다시 시도해 주세요.'); return; }
+    try {
+      if (!_apmFb.verifier) _apmFb.verifier = new firebase.auth.RecaptchaVerifier('apmRecaptcha', { size: 'invisible' }, _apmFb.app);
+      _apmFb.auth.signInWithPhoneNumber(apmPhoneE164(v), _apmFb.verifier).then(function (cr) {
+        _apmFb.confirm = cr; _apmFb.sentAt = Date.now(); btn.disabled = false; apmShowCodeBox();
+      }).catch(function (err) {
+        btn.disabled = false;
+        try { _apmFb.verifier.clear(); } catch (e) {} _apmFb.verifier = null;
+        apmLoginError(apmPhoneErr(err));
+      });
+    } catch (e) { btn.disabled = false; apmLoginError('휴대폰 인증을 시작하지 못했습니다.'); }
+  });
+}
+function apmPhoneVerify() {
+  apmLoginError('');
+  var v = apmPhoneDigits(), code = (document.getElementById('apmCodeIn').value || '').replace(/\D/g, '');
+  if (code.length < 4) { apmLoginError('인증번호를 입력해 주세요.'); return; }
+  if (apmHook('phoneSend') && apmHook('phoneVerify')) { apmRun(window.APM_AUTH.phoneVerify, [v, code], 'phone'); return; }
+  if (!_apmFb.confirm) { apmLoginError('먼저 인증번호를 받아 주세요.'); return; }
+  if (code.length !== 6) { apmLoginError('인증번호 6자리를 입력해 주세요.'); return; }
+  var okBtn = document.getElementById('apmCodeOk'); okBtn.disabled = true;
+  _apmFb.confirm.confirm(code).then(function (cred) { return cred.user.getIdToken(); }).then(function (idToken) {
+    return apmFetchJson(APM_AUTH_BASE + '/api/auth/firebase', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken: idToken }) }, 12000);
+  }).then(function (d) {
+    okBtn.disabled = false;
+    try { _apmFb.auth.signOut(); } catch (e) {}                      // 로그인 확인이 끝나면 Firebase 쪽 세션은 남기지 않는다
+    _apmFb.confirm = null;
+    if (d && d.ok && d.user) apmSaveUser(d.user, 'phone'); else apmLoginError((d && d.error) || '인증을 확인하지 못했습니다.');
+  }).catch(function (err) {
+    okBtn.disabled = false;
+    apmLoginError(/invalid-verification-code/.test((err && err.code) || '') ? '인증번호가 올바르지 않습니다.' : (err && err.name === 'AbortError') ? '응답이 늦어지고 있습니다. 잠시 후 다시 시도해 주세요.' : '인증을 확인하지 못했습니다. 다시 시도해 주세요.');
+  });
+}
+window.addEventListener('storage', function (e) { if (e.key === 'kakao_user' || e.key === 'apm_user') apmRenderLogin(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') apmCloseLogin(); });
+
+/* 기존 호출 호환 (다른 곳에서 부르던 이름) */
+function openLoginModal() { apmOpenLogin(); }
+function closeLoginModal() { apmCloseLogin(); }
+function kakaoLogin() { apmKakaoLogin(); }
+function _apmLoggedUser() { return apmUser(); }
+apmRenderLogin();                                    // 새로고침 후에도 로그인 상태 복원
 
 /* ── 주소의 # 로 화면 열기 ──
    독립 프로젝트의 표준 헤더/Footer 링크(예: aiplatmarket.com/#about)가 메인 첫 화면이 아니라
@@ -5390,28 +5758,17 @@ function applyHashRoute() {
   return done;
 }
 window.addEventListener('hashchange', applyHashRoute);
-window.addEventListener('load', function () { setTimeout(applyHashRoute, 600); });
-function doLogin() {
-  const id = document.getElementById('lgId').value.trim();
-  const pw = document.getElementById('lgPw').value;
-  if (id === 'admin' && pw === adminPw) {
-    closeLoginModal();
-    // 관리자 → admin 페이지로 이동
-    window.open('/admin', '_blank');
-    toast('✅ 관리자 대시보드가 열렸습니다.', 'success');
-  } else if (id && pw) {
-    // 일반 사용자 로그인 (추후 Firebase Auth 연동)
-    toast('⚠️ 일반 회원 로그인은 준비 중입니다.');
-    document.getElementById('lgErr').textContent = '현재 관리자 로그인만 지원됩니다.';
-  } else {
-    document.getElementById('lgErr').textContent = '아이디와 비밀번호를 입력하세요.';
-  }
+/* 주소의 ?q=검색어 로 통합 검색 실행 (독립 프로젝트의 공통 헤더 검색 팝업이 메인에서 결과를 보여 줄 때 쓴다) */
+function applyQueryRoute() {
+  var q = '';
+  try { q = new URLSearchParams(location.search).get('q') || ''; } catch (e) { return; }
+  q = q.replace(/[\u0000-\u001f\u007f<>]/g, ' ').trim().slice(0, 40);
+  if (!q) return;
+  var inp = document.getElementById('srchPopInp');
+  if (inp && typeof doPopSearch === 'function') { inp.value = q; doPopSearch(); }
+  if (window.history && history.replaceState) history.replaceState(null, '', location.pathname + location.hash);
 }
-// 로그인 모달 외부 클릭 닫기
-document.getElementById('loginModal').addEventListener('click', function(e) {
-  if (e.target === this) closeLoginModal();
-});
-
+window.addEventListener('load', function () { setTimeout(function () { applyHashRoute(); applyQueryRoute(); }, 600); });
 /* ── 검색 팝업 ── */
 function openSearchPop() {
   document.getElementById('srchPop').classList.add('op');
@@ -6498,30 +6855,6 @@ document.addEventListener('click', e => {
 });
 
 /* ── Kakao 로그인 (JS SDK) ── */
-function kakaoLogin() {
-  if (!window.Kakao || !Kakao.isInitialized()) {
-    toast('⏳ 카카오 로그인 준비 중... 3초 후 다시 눌러주세요.');
-    const k = window.__KAKAO_JS_KEY;
-    loadKakaoSDK(k);
-    return;
-  }
-  Kakao.Auth.login({
-    success(authObj) {
-      Kakao.API.request({ url: '/v2/user/me',
-        success(res) {
-          const { id, properties, kakao_account } = res;
-          const name  = properties?.nickname || '사용자';
-          const email = kakao_account?.email || '';
-          toast('✅ ' + name + '님 카카오 로그인 완료!');
-          document.getElementById('loginBtn').textContent = '👤 ' + name;
-          localStorage.setItem('kakao_user', JSON.stringify({ id, name, email }));
-          closeLoginModal();
-        }
-      });
-    },
-    fail(err) { toast('카카오 로그인 실패: ' + (err.error_description || err.error)); }
-  });
-}
 function loadKakaoSDK(key) {
   if (document.getElementById('kakaoSdk')) {
     // 이미 로드됨 - 초기화만
