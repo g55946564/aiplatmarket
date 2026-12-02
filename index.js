@@ -1,4 +1,4 @@
-// 최종 수정: 2026.11.16 13:57 (KST)
+// 최종 수정: 2026.12.02 10:30 (KST)
 /** 2026-09-22
  * ============================================================
  * AI PLATMARKET index.js — 통합 완전판 v4
@@ -122,12 +122,163 @@ const PORT = process.env.PORT || 10000;
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+/* ═══════════════════════════════════════════════════════
+   📰 국민경제㊉ 지면보기 편집자 인증 (서버 세션)
+   · 아이디·비밀번호는 화면(정적 파일)에 두지 않고 서버 환경변수에만 둔다.
+   · 로그인에 성공하면 서버가 무작위 세션 토큰을 만들어 HttpOnly 쿠키로 준다. 로그아웃하면 서버에서 즉시 무효화된다.
+   · 환경변수 (Render)
+       PAPER_EDITOR_ID         편집자 아이디
+       PAPER_EDITOR_PW_HASH    비밀번호 해시 (권장).  paper-hash.js 로 만든 scrypt$... 값
+       PAPER_EDITOR_PW         (해시 대신 쓰는 방법) 비밀번호 그대로. 둘 다 있으면 해시를 쓴다
+       PAPER_SESSION_HOURS     (선택) 로그인 유지 시간, 기본 8
+   · 주소
+       POST /api/paper/admin/login   { "id": "...", "password": "..." }  → 성공 시 쿠키 발급 {ok:true, editor:true}
+       GET  /api/paper/auth          항상 200 → {"editor":true|false}
+       POST /api/paper/logout        세션 종료
+       GET  /paper/editor            편집자 로그인 화면 (성공하면 /newspaper/admin.html 로 이동)
+       GET  /newspaper/admin.html    로그인한 편집자에게만 제공 (없으면 로그인 화면으로 보냄)
+   · 후속 발행 API 는 requirePaperEditor 를 앞에 붙이면 같은 세션 검증이 적용된다:
+       app.post('/api/paper/edition', requirePaperEditor, handler)
+   ※ 세션은 서버 메모리에 있어 서버가 다시 시작되면 모두 로그아웃된다 (편집자는 다시 로그인).
+══════════════════════════════════════════════════════ */
+const _pcrypto = require('crypto');
+const _pfs = require('fs');
+const PAPER_COOKIE = 'apm_paper_sess';
+const PAPER_ADMIN_FILE = path.join(__dirname, 'public', 'newspaper', 'admin.html');
+const _paperSessions = new Map();                 // 세션 토큰 → 만료 시각(ms)
+const _paperFails = new Map();                    // 접속자 → 최근 실패 시각들
+let _paperGlobalFails = [];
+const paperHours = () => Math.max(1, parseInt(process.env.PAPER_SESSION_HOURS, 10) || 8);
+const paperConfigured = () => !!process.env.PAPER_EDITOR_ID && !!(process.env.PAPER_EDITOR_PW_HASH || process.env.PAPER_EDITOR_PW);
+/* 길이가 달라도 걸리는 시간이 같도록 해시한 뒤 비교 */
+function _paperTeq(a, b) {
+  return _pcrypto.timingSafeEqual(_pcrypto.createHash('sha256').update(String(a)).digest(), _pcrypto.createHash('sha256').update(String(b)).digest());
+}
+function paperPasswordOk(pw) {
+  const h = process.env.PAPER_EDITOR_PW_HASH || '';
+  if (h) {                                         // 해시가 설정되어 있으면 해시로만 검사 (형식이 틀리면 거부)
+    const p = h.split('$');
+    if (p.length !== 6 || p[0] !== 'scrypt') return false;
+    try {
+      const want = Buffer.from(p[5], 'base64');
+      const got = _pcrypto.scryptSync(String(pw), Buffer.from(p[4], 'base64'), want.length, { N: +p[1], r: +p[2], p: +p[3], maxmem: 128 * 1024 * 1024 });
+      return got.length === want.length && _pcrypto.timingSafeEqual(got, want);
+    } catch (e) { return false; }
+  }
+  return !!process.env.PAPER_EDITOR_PW && _paperTeq(pw, process.env.PAPER_EDITOR_PW);
+}
+const paperIp = (req) => String(req.headers['x-forwarded-for'] || req.ip || 'x').split(',').pop().trim();
+function paperLocked(ip) {                        // 접속자별 15분에 5번, 전체 1시간에 100번 실패하면 잠시 막는다
+  const now = Date.now(), a = (_paperFails.get(ip) || []).filter((t) => now - t < 900000);
+  _paperFails.set(ip, a); _paperGlobalFails = _paperGlobalFails.filter((t) => now - t < 3600000);
+  return a.length >= 5 || _paperGlobalFails.length >= 100;
+}
+function paperFail(ip) { const now = Date.now(), a = _paperFails.get(ip) || []; a.push(now); _paperFails.set(ip, a); _paperGlobalFails.push(now); }
+setInterval(() => {
+  const now = Date.now();
+  for (const [k, v] of _paperSessions) if (v < now) _paperSessions.delete(k);
+  for (const [k, v] of _paperFails) if (!v.some((t) => now - t < 900000)) _paperFails.delete(k);
+}, 600000).unref();
+const paperHttps = (req) => !!req.secure || String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim() === 'https';
+function paperSetCookie(req, res, value, maxAgeSec) {
+  res.append('Set-Cookie', PAPER_COOKIE + '=' + value + '; Path=/; HttpOnly; SameSite=Lax; Max-Age=' + maxAgeSec + (paperHttps(req) ? '; Secure' : ''));
+}
+function paperSid(req) { const m = new RegExp('(?:^|;\\s*)' + PAPER_COOKIE + '=([A-Za-z0-9_-]{20,64})').exec(req.headers.cookie || ''); return m ? m[1] : ''; }
+function paperIsEditor(req) {
+  const sid = paperSid(req); if (!sid) return false;
+  const exp = _paperSessions.get(sid);
+  if (!exp || exp < Date.now()) { _paperSessions.delete(sid); return false; }
+  return true;
+}
+/* 다른 사이트에서 보낸 요청(CSRF)을 막는다. Origin 이 있으면 우리 주소여야 한다 */
+function paperOriginOk(req) {
+  const o = req.get('origin'); if (!o) return true;
+  try { const h = new URL(o).hostname; return h === req.hostname || h === 'aiplatmarket.com' || h.endsWith('.aiplatmarket.com'); } catch (e) { return false; }
+}
+function requirePaperEditor(req, res, next) {
+  if (paperIsEditor(req)) return next();
+  res.set('Cache-Control', 'no-store'); res.status(401).json({ ok: false, reason: 'UNAUTHORIZED' });
+}
+
+app.post('/api/paper/admin/login', async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  if (!paperOriginOk(req)) return res.status(403).json({ ok: false, reason: 'FORBIDDEN_ORIGIN' });
+  if (!paperConfigured()) return res.status(503).json({ ok: false, reason: 'NOT_CONFIGURED' });
+  const ip = paperIp(req);
+  if (paperLocked(ip)) { res.set('Retry-After', '900'); return res.status(429).json({ ok: false, reason: 'TOO_MANY_ATTEMPTS' }); }
+  const b = req.body || {};
+  const id = String(b.id != null ? b.id : (b.username != null ? b.username : '')), pw = String(b.password != null ? b.password : (b.pw != null ? b.pw : ''));
+  if (!id || !pw || id.length > 64 || pw.length > 128) { paperFail(ip); return res.status(400).json({ ok: false, reason: 'BAD_REQUEST' }); }
+  const okId = _paperTeq(id, process.env.PAPER_EDITOR_ID), okPw = paperPasswordOk(pw);   // 둘 다 계산해서 어느 쪽이 틀렸는지 드러나지 않게
+  if (!(okId && okPw)) { paperFail(ip); await new Promise((r) => setTimeout(r, 400)); return res.status(401).json({ ok: false, reason: 'INVALID_CREDENTIALS' }); }
+  const old = paperSid(req); if (old) _paperSessions.delete(old);
+  const sid = _pcrypto.randomBytes(32).toString('base64url');
+  _paperSessions.set(sid, Date.now() + paperHours() * 3600000);
+  paperSetCookie(req, res, sid, paperHours() * 3600);
+  res.json({ ok: true, editor: true });
+});
+app.get('/api/paper/auth', (req, res) => { res.set('Cache-Control', 'no-store'); res.json({ editor: paperIsEditor(req) }); });   // 항상 200
+app.post('/api/paper/logout', (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  if (!paperOriginOk(req)) return res.status(403).json({ ok: false, reason: 'FORBIDDEN_ORIGIN' });
+  const sid = paperSid(req); if (sid) _paperSessions.delete(sid);
+  paperSetCookie(req, res, '', 0); res.json({ ok: true });
+});
+
+/* 편집자 로그인 화면 (비밀번호는 화면에 없고, 입력값은 위 로그인 API 로만 보낸다) */
+const PAPER_LOGIN_HTML = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>지면보기 편집자 로그인</title>' +
+  '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f6f8;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:#0d1f35}form{background:#fff;border-radius:14px;padding:28px 24px;width:min(340px,90vw);box-shadow:0 8px 30px rgba(13,31,53,.1)}h1{font-size:1.05rem;margin:0 0 4px}p{font-size:.78rem;color:#69707a;margin:0 0 16px}label{display:block;font-size:.76rem;font-weight:700;margin:10px 0 4px}input{box-sizing:border-box;width:100%;padding:10px;border:1px solid #cfd6dd;border-radius:8px;font-size:.95rem;font-family:inherit}button{width:100%;margin-top:16px;padding:11px;border:0;border-radius:8px;background:#0d1f35;color:#fff;font-weight:800;font-size:.92rem;cursor:pointer;font-family:inherit}button:disabled{opacity:.5}#e{min-height:1.3em;margin-top:10px;font-size:.78rem;color:#c0392b}</style></head><body>' +
+  '<form id="f" autocomplete="on"><h1>🗞️ 지면보기 편집자 로그인</h1><p>편집자만 사용할 수 있습니다.</p><label for="i">아이디</label><input id="i" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="64" required><label for="p">비밀번호</label><input id="p" name="password" type="password" autocomplete="current-password" maxlength="128" required><button id="b" type="submit">로그인</button><div id="e" role="alert"></div></form>' +
+  '<script>(function(){var f=document.getElementById("f"),e=document.getElementById("e"),b=document.getElementById("b");' +
+  'var n=new URLSearchParams(location.search).get("next")||"";if(!/^\\/(newspaper|paper)([\\/?#][^\\s]*)?$/.test(n)||n.indexOf("//")===0)n="/newspaper/admin.html";' +
+  'fetch("/api/paper/auth",{credentials:"same-origin"}).then(function(r){return r.json()}).then(function(d){if(d&&d.editor)location.replace(n)}).catch(function(){});' +
+  'f.addEventListener("submit",function(ev){ev.preventDefault();e.textContent="";b.disabled=true;' +
+  'fetch("/api/paper/admin/login",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:document.getElementById("i").value,password:document.getElementById("p").value})})' +
+  '.then(function(r){return r.json().then(function(d){return{s:r.status,d:d}})}).then(function(x){document.getElementById("p").value="";' +
+  'if(x.d&&x.d.ok){location.replace(n);return}b.disabled=false;' +
+  'e.textContent=x.s===429?"시도가 너무 많습니다. 잠시 후 다시 시도해 주세요.":x.s===503?"편집자 로그인이 아직 설정되지 않았습니다.":"아이디 또는 비밀번호를 확인해 주세요."})' +
+  '.catch(function(){b.disabled=false;e.textContent="연결할 수 없습니다. 잠시 후 다시 시도해 주세요."})});})();</script></body></html>';
+app.get('/paper/editor', (req, res) => { res.set({ 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' }); res.type('html').send(PAPER_LOGIN_HTML); });
+/* 편집 화면은 정적 파일로 두지 않고, 로그인한 편집자에게만 내려준다 (정적 폴더보다 먼저 등록해야 한다).
+   주소를 글자 그대로 비교하면 %61dmin.html, //admin.html, ./admin.html 같은 표기로 우회되므로,
+   정적 파일 서비스와 똑같이 주소를 해석·정리(디코딩·정규화)한 결과로 판단한다. */
+app.use((req, res, next) => {
+  let p;
+  try { p = decodeURIComponent(req.path); } catch (e) { return res.status(400).end(); }
+  if (p.indexOf('\0') >= 0) return res.status(400).end();
+  p = path.posix.normalize(p.replace(/\\/g, '/')).toLowerCase().replace(/\/+$/, '');
+  if (p !== '/newspaper/admin.html' && p !== '/newspaper/admin') return next();
+  if (!_pfs.existsSync(PAPER_ADMIN_FILE)) return next();
+  res.set({ 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' });
+  if (req.method !== 'GET' && req.method !== 'HEAD') return res.status(405).end();
+  if (!paperIsEditor(req)) return res.redirect(302, '/paper/editor?next=' + encodeURIComponent('/newspaper/admin.html'));
+  res.sendFile(PAPER_ADMIN_FILE);
+});
+
+/* 통합·개편된 프로젝트의 예전 주소 → 새 주소 (정적 폴더보다 먼저 있어야 효과가 있다) */
+app.get(['/aird', '/aird/'], (req, res) => res.redirect(302, 'https://chatdoumi.com/rd-simul#aird'));     // AIR&D → AI R&D + SIMUL
+app.get(['/simul', '/simul/'], (req, res) => res.redirect(302, 'https://chatdoumi.com/rd-simul#simul'));  // AI시뮬레이션 → AI R&D + SIMUL
+app.get(['/eduzone', '/eduzone/', '/platform/eduzone', '/platform/eduzone/'], (req, res) => res.redirect(302, '/academy/#eduzone'));   // AI교육존 → AI인생성장사관학교 안으로 편입
+app.get(['/platform/academy', '/platform/academy/'], (req, res) => res.redirect(302, '/academy/'));                                    // 대표 공개 주소는 /academy
+app.use('/academy', express.static(path.join(__dirname, 'public', 'platform', 'academy'), { index: false, redirect: false }));                         // /academy/assets/… 등 (index.html 은 아래 모듈 라우트가 제공)
+
+
+/* 디지털신문 하위 도메인(paper.aiplatmarket.com, newspaper.aiplatmarket.com): 정적 폴더의 메인 index.html 보다 먼저 처리해야 한다 */
+app.get('/', (req, res, next) => {
+  const sub = (req.hostname || '').split('.');
+  if (sub.length >= 3 && (sub[0] === 'paper' || sub[0] === 'newspaper') && typeof MODULE_MAP !== 'undefined' && MODULE_MAP[sub[0]]) {
+    const m = MODULE_MAP[sub[0]], f = path.join(__dirname, 'public', m.group, m.dir, 'index.html');
+    if (_pfs.existsSync(f)) return res.sendFile(f);
+  }
+  next();
+});
+app.use('/paper', express.static(path.join(__dirname, 'public', 'newspaper', 'paper'), { index: false, redirect: false }));   // /paper/edition.json 등 상대 경로로 부르는 경우 대비 (/paper 가 /paper/ 로 자동 이동하지 않게 redirect 끔) (index.html 은 /paper 모듈 라우트가 제공)
+
 app.use(express.static(path.join(__dirname, 'public')));
+/* 신문 폴더의 파일 요청(.pdf .jpg .json 등)이 없을 때 메인 화면(HTML)을 돌려주지 않고 404 로 알린다 */
+app.use(['/newspaper', '/paper'], (req, res, next) => { if (/\.[a-z0-9]{2,5}$/i.test(req.path)) return res.status(404).type('text/plain').send('Not found'); next(); });
+
 app.use('/framework', express.static(path.join(__dirname, 'framework')));
-// paper 신문 폴더 (public 안 루트에 위치)
-app.use('/paper', express.static(path.join(__dirname, 'public', 'paper')));
-app.get('/paper', (req,res) => res.sendFile(path.join(__dirname, 'public', 'paper', 'index.html')));
-app.get('/paper/', (req,res) => res.sendFile(path.join(__dirname, 'public', 'paper', 'index.html')));
 
 app.get('/api/health', (req, res) => {
   res.json({
@@ -256,13 +407,15 @@ app.get('/api/config', async (req, res) => {
   try {
     const cfg = db ? (await db.collection('config').doc('site').get()).data() || {} : {};
     res.json({ ok:true, config: {
+      login: authLoginConfig(),
+      firebase_web: firebaseWebConfig(),
       kakao_js_key: KAKAO_JS_KEY || cfg.kakao_js_key || '',
       site_notice:  cfg.site_notice || '',
       auto_approve: cfg.auto_approve || false,
       founder_max:  cfg.founder_max  || 500,
       founder_current: cfg.founder_current || 0,
     }});
-  } catch(e) { res.json({ ok:false, config:{} }); }
+  } catch(e) { res.json({ ok:false, config:{ login: authLoginConfig(), firebase_web: firebaseWebConfig(), kakao_js_key: KAKAO_JS_KEY || '' } }); }   // Firestore 가 불안정해도 서버 설정값(로그인·카카오 키)은 계속 알려 준다
 });
 
 /* ─────── Founder 멤버십 ─────── */
@@ -829,6 +982,11 @@ app.get('/robots.txt', (req, res) => {
     // 개인정보·회원·결제·관리자·AI 내부 데이터가 오가는 API만 명시적으로 차단한다.
     'Disallow: /admin',
     'Disallow: /api/admin/',
+    'Disallow: /api/auth/',
+    'Disallow: /newspaper/admin',
+    'Disallow: /paper/editor',
+    'Disallow: /api/paper/',
+    'Disallow: /auth/',
     'Disallow: /api/feedback',
     'Disallow: /api/pricing/point-balance',
     'Disallow: /api/pricing/charge',
@@ -957,11 +1115,8 @@ app.get('/api/sports', async (req, res) => {
 // 그룹별 모듈 매핑 (public/{group}/{module}/)
 const MODULE_MAP = {
   // platform/
-  aird:        { group: 'platform', dir: 'aird' },
-  simul:       { group: 'platform', dir: 'simul' },
   academy: { group: 'platform', dir: 'academy' },
   itemzone:    { group: 'platform', dir: 'itemzone' },
-  eduzone:     { group: 'platform', dir: 'eduzone' },
   culture:     { group: 'platform', dir: 'culture' },
   gamezone:    { group: 'platform', dir: 'gamezone' },
   metazone:    { group: 'platform', dir: 'metazone' },
@@ -983,7 +1138,8 @@ const MODULE_MAP = {
   live:        { group: 'media', dir: 'live' },
   tv:          { group: 'media', dir: 'tv' },
   music:       { group: 'media', dir: 'music' },
-  newspaper:   { group: 'media', dir: 'newspaper' },       // 국민경제㊉ 신문
+  newspaper:   { group: '', dir: 'newspaper' },            // 국민경제㊉ 신문 (public/newspaper/)
+  paper:       { group: '', dir: 'newspaper/paper' },      // 지면보기 (public/newspaper/paper/) → /paper , paper.aiplatmarket.com
   // community/
   community:   { group: 'community', dir: '' },
   // lifestyle/
@@ -1006,6 +1162,210 @@ app.use((req, res, next) => {
 ['platform','commerce','business','media','community','lifestyle'].forEach(group => {
   app.use('/' + group, express.static(path.join(__dirname, 'public', group)));
 });
+
+
+// AI LifeMap 중계 (lifemap-relay.js 를 index.js 와 같은 폴더에 두면 연결됨. 없으면 건너뜀)
+try { require('./lifemap-relay')(app); } catch (e) { console.warn('⚠️ lifemap-relay 를 불러오지 못했습니다:', e.message); }
+
+/* ═══════════════════════════════════════════════════════
+   🔐 공통 로그인 서버 (카카오·네이버·구글: 서버가 처리하는 OAuth 팝업 / 휴대폰: Firebase 인증 확인)
+   · 비밀키(client secret)는 서버 환경변수에만 둔다. 화면에는 "설정됨 여부"만 /api/config 로 알려 준다.
+   · 환경변수 (먼저 나온 이름을 우선 사용. 이 서버의 Render 에만 등록하면 된다)
+       카카오  KAKAO_REST_API_KEY (또는 KAKAO_REST_KEY)   + 선택: KAKAO_CLIENT_SECRET
+       네이버  NAVER_CLIENT_ID / NAVER_CLIENT_SECRET (또는 NAVER_LOGIN_CLIENT_ID / NAVER_LOGIN_CLIENT_SECRET)
+               ※ 값이 있으면 자동으로 켜짐. 끄려면 NAVER_LOGIN_ENABLED=false
+       구글    GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET (또는 GOOGLE_OAUTH_CLIENT_ID / GOOGLE_OAUTH_CLIENT_SECRET)
+       휴대폰  FIREBASE_WEB_CONFIG (Firebase 웹 앱 설정 JSON: apiKey, authDomain, projectId, appId)
+       공통    PUBLIC_BASE_URL (기본 https://aiplatmarket.com), AUTH_STATE_SECRET (선택, 없으면 ADMIN_TOKEN 사용)
+   · 각 콘솔에 Redirect URI 등록 (기본): {PUBLIC_BASE_URL}/api/auth/kakao/callback , /naver/callback , /google/callback
+     다른 주소를 등록했다면 같은 값을 환경변수 KAKAO_REDIRECT_URI / NAVER_REDIRECT_URI / GOOGLE_REDIRECT_URI 로 지정 (예: https://aiplatmarket.com/auth/kakao/callback)
+   · 켜졌는지 확인: https://aiplatmarket.com/api/config 의 login 항목 (true 이면 켜짐)
+   · 로그인 결과는 팝업을 연 페이지(허용된 주소)로만 postMessage 로 전달한다.
+   ※ 로그인 확인은 로그인하는 순간에만 서버가 합니다. 이후 유료 기능은 서버 세션 검증이 추가로 필요합니다. */
+const _crypto = require('crypto');
+const PUBLIC_BASE_URL = (process.env.PUBLIC_BASE_URL || 'https://aiplatmarket.com').replace(/\/+$/, '');
+const AUTH_SECRET = process.env.AUTH_STATE_SECRET || (typeof ADMIN_TOKEN !== 'undefined' ? ADMIN_TOKEN : '') || 'change-me';
+if (AUTH_SECRET === 'dev-token-change-me' || AUTH_SECRET === 'change-me') console.warn('⚠️ 로그인 state 서명키가 기본값입니다. Render 환경변수 AUTH_STATE_SECRET 또는 ADMIN_TOKEN 을 설정하세요.');
+const _hasOwn = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+
+const _envFirst = (...names) => { for (const n of names) { const v = process.env[n]; if (v) return v; } return ''; };
+const OAUTH = {
+  kakao: {
+    auth: 'https://kauth.kakao.com/oauth/authorize', token: 'https://kauth.kakao.com/oauth/token', me: 'https://kapi.kakao.com/v2/user/me',
+    tokenVia: 'post', scope: '', secretOptional: true,
+    id: () => _envFirst('KAKAO_REST_API_KEY', 'KAKAO_REST_KEY'), secret: () => _envFirst('KAKAO_CLIENT_SECRET'),
+    enabled: () => true,
+    profile: (r) => { const p = (r && r.properties) || {}, a = (r && r.kakao_account) || {}; return { id: r && r.id ? String(r.id) : '', name: p.nickname || (a.profile && a.profile.nickname) || '사용자', email: a.email || '' }; },   // id 는 카카오 SDK 방식과 같은 형식(번호만)
+  },
+  naver: {
+    auth: 'https://nid.naver.com/oauth2.0/authorize', token: 'https://nid.naver.com/oauth2.0/token', me: 'https://openapi.naver.com/v1/nid/me',
+    tokenVia: 'get', scope: '',
+    id: () => _envFirst('NAVER_LOGIN_CLIENT_ID', 'NAVER_CLIENT_ID'), secret: () => _envFirst('NAVER_LOGIN_CLIENT_SECRET', 'NAVER_CLIENT_SECRET'),
+    enabled: () => process.env.NAVER_LOGIN_ENABLED !== 'false',
+    profile: (r) => { const p = (r && r.response) || {}; return { id: p.id ? 'naver:' + p.id : '', name: p.nickname || p.name || '사용자', email: p.email || '' }; },
+  },
+  google: {
+    auth: 'https://accounts.google.com/o/oauth2/v2/auth', token: 'https://oauth2.googleapis.com/token', me: 'https://openidconnect.googleapis.com/v1/userinfo',
+    tokenVia: 'post', scope: 'openid email profile',
+    id: () => _envFirst('GOOGLE_CLIENT_ID', 'GOOGLE_OAUTH_CLIENT_ID'), secret: () => _envFirst('GOOGLE_CLIENT_SECRET', 'GOOGLE_OAUTH_CLIENT_SECRET'),
+    enabled: () => true,
+    profile: (r) => ({ id: r && r.sub ? 'google:' + r.sub : '', name: (r && (r.name || String(r.email || '').split('@')[0])) || '사용자', email: (r && r.email) || '' }),
+  },
+};
+/* 운영자가 원인을 찾을 수 있도록 실패 이유를 서버 로그에 남긴다 (비밀키·토큰·사용자 정보는 남기지 않는다) */
+const _authLog = (name, what, e) => console.warn('[로그인] ' + name + ' ' + what + ':', String((e && e.message) || e || '').replace(/(client_secret|access_token|code|state)=[^&\s]+/gi, '$1=…').slice(0, 200));
+/* 콜백 주소: 각 콘솔에 등록한 값과 글자 그대로 같아야 한다. 환경변수(KAKAO_REDIRECT_URI 등)가 있으면 그 값, 없으면 기본값 */
+const authRedirectUri = (name) => (process.env[name.toUpperCase() + '_REDIRECT_URI'] || '').trim() || (PUBLIC_BASE_URL + '/api/auth/' + name + '/callback');
+const oauthReady = (n) => _hasOwn(OAUTH, n) && OAUTH[n].enabled() && !!OAUTH[n].id() && (!!OAUTH[n].secretOptional || !!OAUTH[n].secret());
+
+/* Firebase 웹 설정은 공개 값만 골라서 화면에 알려 준다 */
+function firebaseWebConfig() {
+  try {
+    const c = JSON.parse(process.env.FIREBASE_WEB_CONFIG || 'null');
+    return (c && c.apiKey && c.projectId) ? { apiKey: c.apiKey, authDomain: c.authDomain || (c.projectId + '.firebaseapp.com'), projectId: c.projectId, appId: c.appId || '' } : null;
+  } catch (e) { return null; }
+}
+function phoneLoginReady() { try { return !!firebaseWebConfig() && !!admin && !!admin.apps && admin.apps.length > 0; } catch (e) { return false; } }
+/* /api/config 가 화면에 알려 주는 로그인 설정 */
+function authLoginConfig() { return { kakao: oauthReady('kakao'), naver: oauthReady('naver'), google: oauthReady('google'), phone: phoneLoginReady() }; }
+
+/* 서명된 state (위조·재사용 방지, 10분 유효) */
+function signAuthState(obj) {
+  const b = Buffer.from(JSON.stringify(obj)).toString('base64url');
+  return b + '.' + _crypto.createHmac('sha256', AUTH_SECRET).update(b).digest('base64url');
+}
+function readAuthState(s) {
+  try {
+    const parts = String(s || '').split('.'); if (parts.length !== 2) return null;
+    const good = _crypto.createHmac('sha256', AUTH_SECRET).update(parts[0]).digest('base64url');
+    if (parts[1].length !== good.length || !_crypto.timingSafeEqual(Buffer.from(parts[1]), Buffer.from(good))) return null;
+    const o = JSON.parse(Buffer.from(parts[0], 'base64url').toString());
+    return (o && typeof o.t === 'number' && Date.now() - o.t < 10 * 60 * 1000) ? o : null;
+  } catch (e) { return null; }
+}
+/* 결과를 돌려줄 수 있는 주소 (우리 서비스 도메인만) */
+function authOriginAllowed(o) {
+  try {
+    const u = new URL(o);
+    if (u.origin !== o) return false;
+    if (u.protocol === 'https:' && /^(?:[a-z0-9-]+\.)*(?:aiplatmarket\.com|chatdoumi\.com)$/i.test(u.hostname)) return true;
+    if (process.env.AUTH_ALLOW_LOCALHOST === 'true' && /^(localhost|127\.0\.0\.1)$/.test(u.hostname)) return true;
+  } catch (e) {}
+  return false;
+}
+function authPostForm(url, params) {
+  return new Promise((resolve, reject) => {
+    const u = new URL(url), body = new URLSearchParams(params).toString();
+    const req = https.request({ method: 'POST', hostname: u.hostname, path: u.pathname + u.search, timeout: 8000,
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Content-Length': Buffer.byteLength(body), 'Accept': 'application/json' } }, (r) => {
+      let d = '';
+      r.on('data', (c) => { d += c; if (d.length > 200000) req.destroy(new Error('응답이 너무 큼')); });
+      r.on('end', () => { try { resolve(JSON.parse(d)); } catch (e) { reject(new Error('응답 형식 오류')); } });
+    });
+    req.on('timeout', () => req.destroy(new Error('시간 초과')));
+    req.on('error', reject);
+    req.write(body); req.end();
+  });
+}
+const _authEsc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function authCleanUser(u, provider) {
+  const s = (v, n) => String(v == null ? '' : v).slice(0, n);
+  return { id: s(u.id, 100), name: s(u.name, 60) || '회원', email: s(u.email, 120), provider };
+}
+/* 팝업이 열어 보는 결과 페이지: 허용된 주소로만 결과를 전달하고 창을 닫는다 */
+function authResultPage(payload, origin) {
+  const json = JSON.stringify(Object.assign({ type: 'apm-auth' }, payload))
+    .replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+  const target = origin ? JSON.stringify(origin) : 'null';
+  const msg = payload.ok ? '로그인 처리 중입니다...' : _authEsc(payload.message || '로그인에 실패했습니다.');
+  return '<!doctype html><meta charset="utf-8"><title>AI플랫마켓 로그인</title><body style="font-family:sans-serif;text-align:center;padding:44px 20px;color:#333;line-height:1.7">' + msg +
+    '<script>(function(){var d=' + json + ',t=' + target + ';try{if(window.opener&&t)window.opener.postMessage(d,t)}catch(e){}if(d.ok)setTimeout(function(){window.close()},300)})()</script>';
+}
+/* 남용 방지: 같은 접속자가 10분에 40번을 넘기면 잠시 막는다 */
+const _authHits = new Map();
+function authLimiter(req, res, next) {
+  const ip = String(req.headers['x-forwarded-for'] || req.ip || 'x').split(',')[0].trim();
+  const now = Date.now(), arr = (_authHits.get(ip) || []).filter((t) => now - t < 600000);
+  if (arr.length >= 40) return res.status(429).json({ ok: false, error: '요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.' });
+  arr.push(now); _authHits.set(ip, arr); next();
+}
+setInterval(() => { const now = Date.now(); for (const [k, v] of _authHits) if (!v.some((t) => now - t < 600000)) _authHits.delete(k); }, 600000).unref();
+
+app.get('/api/auth/:provider/start', authLimiter, (req, res) => {
+  res.set({ 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' });
+  const name = req.params.provider;
+  if (!_hasOwn(OAUTH, name)) return res.status(404).send('지원하지 않는 로그인입니다.');
+  if (!oauthReady(name)) return res.status(503).send(authResultPage({ ok: false, message: '이 로그인은 아직 준비 중입니다.' }, null));
+  const origin = String(req.query.origin || '');
+  if (!authOriginAllowed(origin)) return res.status(400).send('허용되지 않은 주소입니다.');
+  const p = OAUTH[name];
+  const state = signAuthState({ p: name, o: origin, n: _crypto.randomBytes(8).toString('hex'), t: Date.now() });
+  const q = new URLSearchParams({ response_type: 'code', client_id: p.id(), redirect_uri: authRedirectUri(name), state });
+  if (p.scope) q.set('scope', p.scope);
+  res.redirect(p.auth + '?' + q.toString());
+});
+
+async function authCallback(name, req, res) {
+  res.set({ 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' });
+  if (!_hasOwn(OAUTH, name)) return res.status(404).send('지원하지 않는 로그인입니다.');
+  const st = readAuthState(req.query.state);
+  if (!st || st.p !== name || !authOriginAllowed(st.o)) return res.status(400).send(authResultPage({ ok: false, message: '잘못되었거나 만료된 요청입니다. 다시 시도해 주세요.' }, null));
+  if (req.query.error || !req.query.code) {
+    if (req.query.error && req.query.error !== 'access_denied') _authLog(name, '공급자 오류', new Error(String(req.query.error) + ' ' + String(req.query.error_description || '').slice(0, 100)));
+    return res.send(authResultPage({ ok: false, message: '로그인이 취소되었습니다.' }, st.o));
+  }
+  const p = OAUTH[name];
+  try {
+    const params = { grant_type: 'authorization_code', client_id: p.id(), ...(p.secret() ? { client_secret: p.secret() } : {}), code: String(req.query.code), redirect_uri: authRedirectUri(name), state: String(req.query.state) };
+    const tok = p.tokenVia === 'get' ? JSON.parse(await fetchUrl(p.token + '?' + new URLSearchParams(params).toString(), {})) : await authPostForm(p.token, params);
+    if (!tok || !tok.access_token) throw new Error('토큰을 받지 못함 ' + String((tok && (tok.error || tok.error_code)) || '') + ' ' + String((tok && tok.error_description) || '').slice(0, 100));
+    const prof = p.profile(JSON.parse(await fetchUrl(p.me, { Authorization: 'Bearer ' + tok.access_token })));
+    if (!prof.id) throw new Error('프로필 없음');
+    res.send(authResultPage({ ok: true, user: authCleanUser(prof, name) }, st.o));
+  } catch (e) {
+    _authLog(name, '처리 실패', e);
+    res.send(authResultPage({ ok: false, message: '로그인 처리 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.' }, st.o));
+  }
+}
+app.get('/api/auth/:provider/callback', authLimiter, (req, res) => authCallback(req.params.provider, req, res));
+/* 콘솔에 다른 경로(예: /auth/kakao/callback)를 등록해 쓰는 경우: KAKAO_REDIRECT_URI 등에 적힌 주소의 경로에서도 콜백을 받는다 */
+for (const _n of Object.keys(OAUTH)) {
+  const _u = (process.env[_n.toUpperCase() + '_REDIRECT_URI'] || '').trim();
+  if (!_u) continue;
+  try {
+    const _p = new URL(_u).pathname;
+    if (_p !== '/api/auth/' + _n + '/callback') app.get(_p, authLimiter, (req, res) => authCallback(_n, req, res));
+  } catch (e) { console.warn('⚠️ [로그인] ' + _n.toUpperCase() + '_REDIRECT_URI 형식이 올바르지 않습니다.'); }
+}
+
+/* 휴대폰: 화면이 Firebase 로 인증번호를 확인한 뒤 받은 idToken 을 서버가 Firebase 로 검증한다 */
+function maskPhone(e164) {
+  const d = String(e164 || '').replace(/\D/g, '');
+  const local = d.startsWith('82') ? '0' + d.slice(2) : d;
+  return local.length >= 10 ? local.slice(0, 3) + '-****-' + local.slice(-4) : '휴대폰 회원';
+}
+app.post('/api/auth/firebase', authLimiter, async (req, res) => {
+  const idToken = String((req.body && req.body.idToken) || '');
+  if (!idToken || idToken.length > 4000) return res.status(400).json({ ok: false, error: '잘못된 요청입니다.' });
+  if (!phoneLoginReady()) return res.status(503).json({ ok: false, error: '휴대폰 로그인은 아직 준비 중입니다.' });
+  try {
+    const d = await admin.auth().verifyIdToken(idToken);
+    if (!d.phone_number) return res.status(400).json({ ok: false, error: '휴대폰 인증 정보가 없습니다.' });
+    res.json({ ok: true, user: { id: 'phone:' + d.uid, name: maskPhone(d.phone_number), email: '', provider: 'phone' } });
+  } catch (e) { _authLog('phone', '토큰 확인 실패', new Error((e && e.code) || (e && e.message))); res.status(401).json({ ok: false, error: '인증을 확인하지 못했습니다.' }); }
+});
+
+/* 기동 시 로그인 설정 요약 (켜졌는지 / 반쪽만 설정되었는지). 값 자체는 출력하지 않는다 */
+try {
+  console.log('🔐 로그인 설정:', JSON.stringify(authLoginConfig()));
+  console.log('🔐 콜백 주소(각 콘솔에 등록한 값과 같아야 함):', JSON.stringify({ kakao: authRedirectUri('kakao'), naver: authRedirectUri('naver'), google: authRedirectUri('google') }));
+  for (const n of Object.keys(OAUTH)) {
+    const o = OAUTH[n], hasId = !!o.id(), hasSecret = !!o.secret();
+    if (hasId && !hasSecret && !o.secretOptional) console.warn('⚠️ [로그인] ' + n + ': 클라이언트 ID 만 있고 비밀키가 없어 꺼져 있습니다.');
+    if (!hasId && hasSecret) console.warn('⚠️ [로그인] ' + n + ': 비밀키만 있고 클라이언트 ID 가 없어 꺼져 있습니다.');
+  }
+  if (process.env.FIREBASE_WEB_CONFIG && !firebaseWebConfig()) console.warn('⚠️ [로그인] FIREBASE_WEB_CONFIG 형식이 올바르지 않아 휴대폰 로그인이 꺼져 있습니다 (apiKey, projectId 필요).');
+} catch (e) {}
 
 // 모듈 단축 경로 (/aird → public/platform/aird/index.html) + module.json 상태 확인
 app.get('/:moduleId', (req, res, next) => {
@@ -1122,8 +1482,11 @@ const DEFAULT_POPUP_CONFIG = {
     body:
 `AI플랫마켓에 오신 것을 환영합니다.
 
-AI를 활용해 소비자 맞춤 추천을 제공하고,
-국내 생산자의 판로를 확대하는 생활경제 플랫폼입니다.
+사람을 중심에 두고 AI를 적극 활용해
+개인과 기업의 성장 경로를 맞춤으로 추천하고,
+국내외 경제·문화·사회 활동이 더 윤택해지도록
+유·무형 사업의 성장과 생산자의 판로 확대를 지원하는
+미래 생활경제 플랫폼입니다.
 
 사람이 중심이고,
 AI는 사람의 발전을 돕습니다.
