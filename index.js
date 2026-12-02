@@ -1,4 +1,4 @@
-// 최종 수정: 2026.12.02 10:30 (KST)
+// 최종 수정: 2026.12.02 21:18 (KST)
 /** 2026-09-22
  * ============================================================
  * AI PLATMARKET index.js — 통합 완전판 v4
@@ -273,6 +273,14 @@ app.get('/', (req, res, next) => {
   next();
 });
 app.use('/paper', express.static(path.join(__dirname, 'public', 'newspaper', 'paper'), { index: false, redirect: false }));   // /paper/edition.json 등 상대 경로로 부르는 경우 대비 (/paper 가 /paper/ 로 자동 이동하지 않게 redirect 끔) (index.html 은 /paper 모듈 라우트가 제공)
+
+/* 개인정보처리방침 독립 페이지: public/privacy.html 을 /privacy 로 제공 (구글 로그인 심사 등 외부에서 읽을 수 있게 화면 전환이 아닌 독립 주소로 둔다).
+   파일이 없으면 메인 화면 대신 안내를 돌려줘서 설치 누락을 바로 알 수 있게 한다 */
+const PRIVACY_FILE = path.join(__dirname, 'public', 'privacy.html');
+app.get(['/privacy', '/privacy/'], (req, res) => {
+  if (!_pfs.existsSync(PRIVACY_FILE)) return res.status(503).type('text/plain; charset=utf-8').send('개인정보처리방침 페이지(public/privacy.html)가 설치되지 않았습니다.');
+  res.sendFile(PRIVACY_FILE);
+});
 
 app.use(express.static(path.join(__dirname, 'public')));
 /* 신문 폴더의 파일 요청(.pdf .jpg .json 등)이 없을 때 메인 화면(HTML)을 돌려주지 않고 404 로 알린다 */
@@ -1008,6 +1016,7 @@ app.get('/sitemap.xml', async (req, res) => {
   const staticPages = [
     { loc:'/',          priority:'1.0', freq:'daily'   },
     { loc:'/register',  priority:'0.9', freq:'monthly' },
+    { loc:'/privacy',   priority:'0.3', freq:'yearly'  },
     { loc:'/region/인천-남동구', priority:'0.7', freq:'weekly' },
     { loc:'/region/서울-강남구', priority:'0.7', freq:'weekly' },
     { loc:'/region/경기-성남시', priority:'0.7', freq:'weekly' },
