@@ -1,4 +1,4 @@
-<!-- 최종 수정: 2026.12.02 21:18 (KST) -->
+<!-- 최종 수정: 2026.12.04 08:27 (KST) -->
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -958,6 +958,14 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-s
             console.log("AI플랫마켓 최적화 완료");
         });
     </script>
+<style>
+/* 타이틀 좌측 로고 (이미지는 CSS 한 곳에만 있어 PC·모바일이 같이 쓴다) */
+.emblem{background:url("data:image/png;base64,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") center/contain no-repeat;aspect-ratio:120/102;flex:none;display:inline-block}
+.hd-title-row{display:inline-flex;align-items:center;justify-content:center;gap:12px}
+.hd-emblem{height:52px;cursor:pointer}
+.mob-emblem{height:34px;margin:0 2px 0 4px;cursor:pointer}
+@media(max-width:360px){.mob-emblem{height:30px;margin-left:2px}}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -985,7 +993,8 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-s
   <!-- 모바일 전용 헤더 -->
   <div class="mob-hd" id="mobHd">
     <button class="mob-ham" onclick="openSide('left')" aria-label="메뉴열기"><span></span><span></span><span></span></button>
-    <div class="mob-title" onclick="showPage('home')">
+    <span class="emblem mob-emblem" role="img" aria-label="챗도우미 · AI플랫마켓 로고" onclick="showPage('home')"></span>
+<div class="mob-title" onclick="showPage('home')">
       <span class="eco-pre">사람+AI 성장 플랫폼</span>
       <span class="eco-main">국 민 경 제 <span class="plus-red">㊉</span></span>
     </div>
@@ -1006,10 +1015,10 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-s
     </div>
     <div class="hd-center-wrap">
       <div class="hd-center" onclick="showPage('home')">
-        <span class="hd-center-box">
+        <span class="hd-title-row"><span class="emblem hd-emblem" role="img" aria-label="챗도우미 · AI플랫마켓 로고" onclick="showPage('home')"></span><span class="hd-center-box">
         <span class="eco-pre">사람+AI 성장 플랫폼</span>
         <span class="eco-main">국 민 경 제<span class="plus-red">㊉</span></span>
-        </span>
+        </span></span>
       </div>
       <!-- 검색바: 국민경제 바로 아래 -->
       <div class="hd-searchbar" onclick="event.stopPropagation()" style="margin-top: 6px !important;">
@@ -1107,6 +1116,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-s
             <a class="gcdi platform" href="https://chatdoumi.com/trading" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">📈</span><span class="gcdi-txt"><b>AI매매추천·검증시스템</b><span class="gcdi-desc">추천 검증 · 투자 참고용</span></span></a>
             <a class="gcdi platform" href="/culture" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎨</span><span class="gcdi-txt"><b>AI문화예술</b><span class="gcdi-desc">독립 Platform</span></span></a>
             <a class="gcdi platform" href="/gamezone" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎮</span><span class="gcdi-txt"><b>AI게임존</b><span class="gcdi-desc">독립 Platform</span></span></a>            
+            <a class="gcdi platform" href="https://chatdoumi.com/lukey" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🍀</span><span class="gcdi-txt"><b>AI럭키존</b><span class="gcdi-desc">종합 경품 이벤트 플랫폼</span><span class="gcdi-desc">추첨식 · 민간복권(준비중)</span></span></a>
             <a class="gcdi platform" href="/promo" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎯</span><span class="gcdi-txt"><b>AI통합홍보센터</b><span class="gcdi-desc">독립 Platform</span></span></a>
             <a class="gcdi platform" href="/video" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎬</span><span class="gcdi-txt"><b>AI영상생성</b><span class="gcdi-desc">독립 Platform</span></span></a>
           </div>
@@ -3752,7 +3762,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-s
       <div class="ft-links">
         <a href="#" onclick="showPage('about');return false">서비스 소개</a>
         <a href="#" onclick="if(typeof PopupManager!=='undefined'){PopupManager.show('intro',{force:true});}return false">🚀 프리뷰 보기</a>
-        <a href="#" onclick="showPage('terms');return false">이용약관</a>
+        <a href="/terms">이용약관</a>
         <a href="/privacy">개인정보처리방침</a>
         <a href="#" onclick="showPage('adcontact');return false">광고문의</a>
         <a href="#" onclick="showPage('register');return false">입점문의</a>
@@ -5210,7 +5220,8 @@ function izFallback(n) {
 }
 
 function showPage(id) {
-  if (id === 'privacy') { location.href = '/privacy'; return; }   // 개인정보처리방침은 독립 페이지(/privacy)로
+  if (id === 'privacy') { location.href = '/privacy'; return; }   // 개인정보처리방침은 독립 페이지(/privacy)로
+  if (id === 'terms') { location.href = '/terms'; return; }          // 이용약관도 독립 페이지(/terms)로
   // 업그레이드 중 모듈 처리
   if (_UPGRADE_MAP[id]) {
     const [name, icon, desc] = _UPGRADE_MAP[id];
