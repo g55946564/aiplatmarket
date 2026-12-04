@@ -5,6 +5,149 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
 <title>국민경제㊉ 지면보기</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style id="apm-shared">
+:root{
+  --navy:#0d1f35; --navy2:#1a3556; --red:#c0392b; --gold:#c9a84c;
+  --grn:#1a7a4a; --grn2:#0d5c36; --gnb-grn:#15603e; --gnb-grn2:#0e4a30;
+  --g1:#f5f6f8; --g2:#e8eaed; --g3:#c4c8cd; --g4:#8a8f98;
+  --bd:1px solid var(--g2); --r:10px; --fs:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;
+}
+
+nav.gnb{background:#fff;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(13,31,53,.06)}
+.gnb-top{display:flex;align-items:stretch;border-bottom:2px solid var(--g2);padding:0;position:relative;overflow:visible}
+.gnb-top-scroll{padding-left:0px}
+.gnb-top-scroll::-webkit-scrollbar{display:none}
+.gnb-top-fixed{padding:4px 0 4px 2px}
+.gnb-sub{padding:0;scrollbar-width:none}
+.gnb-sub::-webkit-scrollbar{display:none}
+.gnb-sub::-webkit-scrollbar-thumb{background:var(--g3);border-radius:4px}
+.gnb-sub::-webkit-scrollbar-thumb:hover{background:var(--navy)}
+.gnb-cat-bar-wrap{position:relative}
+.gnb-cat-bar{display:flex;align-items:center;background:linear-gradient(135deg,var(--gnb-grn),var(--gnb-grn2));min-height:38px;position:relative;z-index:250;overflow-x:auto;overflow-y:visible;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent;-webkit-overflow-scrolling:touch}
+.gnb-cat-bar::-webkit-scrollbar{height:5px}
+.gnb-scroll-hint{display:none;position:absolute;right:0;top:0;bottom:0;width:30px;background:linear-gradient(to right,rgba(14,74,48,0),rgba(14,74,48,.95) 55%);pointer-events:none;align-items:center;justify-content:flex-end;color:var(--gold);font-size:.95rem;font-weight:900;padding-right:4px;animation:gnbHintPulse 1.6s ease-in-out infinite}
+.gnb-scroll-hint.left{right:auto;left:0;background:linear-gradient(to left,rgba(14,74,48,0),rgba(14,74,48,.95) 55%);justify-content:flex-start;padding-left:4px;padding-right:0}
+.gcat{position:relative;flex-shrink:0}
+.gcbtn{display:flex;align-items:center;gap:4px;padding:9px 13px;background:transparent;border:none;color:rgba(255,255,255,.82);font-size:.75rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s;font-family:inherit}
+.gcbtn:hover,.gcat.open .gcbtn{background:rgba(255,255,255,.13);color:#fff}
+.caret{font-size:.6rem;transition:transform .2s;opacity:.7}
+.gcat.open .caret{transform:rotate(180deg)}
+.gcdrop{display:none;position:fixed;background:var(--color-background-primary,#fff);border:0.5px solid #d0d5dd;border-radius:10px;box-shadow:0 12px 32px rgba(13,31,53,.14);z-index:9999;min-width:260px;max-width:92vw;padding:8px}
+.gcat.open .gcdrop{display:block}
+.gcdrop-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.gcdrop-list{display:flex;flex-direction:column;gap:2px}
+.gcdi{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border-radius:7px;cursor:pointer;font-size:.76rem;color:var(--navy);text-decoration:none;transition:background .12s;line-height:1.4}
+.gcdi:hover{background:#f0f4ff}
+.gcdi-ico{flex-shrink:0;font-size:1rem;line-height:1.35;margin-top:1px}
+.gcdi-txt{display:flex;flex-direction:column;min-width:0}
+.gcdi.platform b{display:block;font-size:.76rem;font-weight:700;color:var(--navy);line-height:1.35;white-space:normal}
+.gcdi-desc{display:block;font-size:.62rem;color:var(--g4);margin-top:1px;line-height:1.3;white-space:normal}
+.gcdi-badge{font-size:.58rem;padding:1px 5px;border-radius:3px;font-weight:700;background:#e8f0fe;color:#1a56a0;margin-left:4px;flex-shrink:0;white-space:nowrap;display:inline-block;vertical-align:middle}
+.gcdi-badge.ext{background:#fce8e6;color:var(--red)}
+.gcdi-sep{padding:7px 10px 3px;font-size:.63rem;font-weight:700;color:var(--g4);text-transform:uppercase;letter-spacing:.06em;border-top:0.5px solid var(--g2);margin-top:4px;cursor:default}
+.gcat-div{width:1px;height:14px;background:rgba(255,255,255,.18);align-self:center;flex-shrink:0}
+.gcbtn-reg{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;padding:5px 11px;border-radius:5px;font-size:.7rem;font-weight:700;cursor:pointer;transition:all .15s;font-family:inherit;white-space:nowrap}
+.gcbtn-reg:hover{background:rgba(46,204,113,.3)}
+.gcbtn-chat{background:rgba(201,168,76,.18);border:1px solid rgba(201,168,76,.45);color:var(--gold);padding:5px 11px;border-radius:5px;font-size:.7rem;font-weight:700;cursor:pointer;transition:all .15s;font-family:inherit;white-space:nowrap}
+.gcbtn-chat:hover{background:rgba(201,168,76,.3)}
+.gcbtn-fb{background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.3);color:rgba(255,255,255,.85);padding:5px 11px;border-radius:5px;font-size:.7rem;font-weight:700;cursor:pointer;transition:all .15s;font-family:inherit;white-space:nowrap}
+.gcbtn-fb:hover{background:rgba(201,168,76,.25);color:#fff}
+footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-shrink:0}
+.ft-outer{max-width:1200px;margin:0 auto;padding:28px 24px;box-sizing:border-box}
+.ft{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.ft-logo{font-family:var(--fs);font-size:1.1rem;font-weight:900;color:#fff;margin-bottom:3px}
+.ft-copy{font-size:.7rem}
+.ft-links{display:flex;gap:12px;flex-wrap:wrap}
+.ft-links a{font-size:.73rem;transition:color .2s}
+.ft-links a:hover{color:var(--gold)}
+
+/* ── 링크 기본 모양 정리: 프로젝트에 링크 스타일이 있어도 헤더·푸터는 메인과 같게 보이도록 ── */
+nav.gnb a,footer a,.apm-top a{text-decoration:none}
+footer a{color:inherit}
+/* ── 프로젝트 공통 상단 줄(로고 · 프로젝트 이름 · 검색 · 로그인) ── */
+.apm-top{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--navy);color:#fff;padding:7px 16px;font-size:.74rem}
+.apm-top a{color:inherit}
+.apm-brand{font-weight:900;font-size:.95rem;white-space:nowrap}
+.apm-brand em{color:var(--gold);font-style:normal}
+.apm-tag{flex:1;min-width:0;color:rgba(255,255,255,.65);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apm-login{color:var(--gold) !important;font-weight:800;white-space:nowrap;cursor:pointer}
+.apm-search{display:flex;align-items:center;gap:8px;flex:0 1 330px;min-width:0;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:rgba(255,255,255,.85);border-radius:20px;padding:5px 12px;font-size:.74rem;cursor:text;font-family:inherit;white-space:nowrap;overflow:hidden}
+.apm-search:hover{background:rgba(255,255,255,.2)}
+.apm-search-tx{overflow:hidden;text-overflow:ellipsis}
+@media(max-width:700px){.apm-search{flex:none;width:34px;height:30px;padding:0;justify-content:center;border-radius:50%}.apm-search-tx{display:none}}
+@media(max-width:520px){.apm-tag{display:none}.apm-brand{margin-right:auto}}
+/* PC 80% 폭 모드 (선택: APM_PROJECT.layout80 = true) — 띠는 전체 폭, 내용만 80% */
+@media(min-width:1001px){
+  body.apm-w80{--acd-pad:max(14px,calc((100vw - min(80vw,1900px))/2))}
+  body.apm-w80 .apm-top,body.apm-w80 .gnb-cat-bar{padding-left:var(--acd-pad);padding-right:var(--acd-pad)}
+}
+.apm-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:10px;font-size:.78rem;z-index:9500;max-width:90vw}
+/* ── 통합 검색 팝업 (메인과 같은 모양) ── */
+.srch-pop{display:none;position:fixed;inset:0;background:rgba(13,31,53,.7);z-index:5000;align-items:flex-start;justify-content:center;padding-top:60px}
+.srch-pop.op{display:flex}
+.srch-pop-box{background:#fff;border-radius:12px;width:min(700px,96vw);max-height:85vh;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3);display:flex;flex-direction:column}
+.srch-pop-hd{background:var(--navy);padding:10px 12px;display:flex;align-items:center;gap:7px;flex-wrap:nowrap;min-width:0}
+.srch-pop-inp{flex:1;min-width:0;border:none;background:rgba(255,255,255,.15);color:#fff;padding:8px 10px;border-radius:6px;font-size:.88rem;outline:none;font-family:inherit}
+.srch-pop-inp::placeholder{color:rgba(255,255,255,.5)}
+.srch-pop-btn{background:var(--gold);color:var(--navy);border:none;padding:8px 12px;border-radius:6px;font-size:.8rem;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.srch-pop-close{background:none;border:none;color:rgba(255,255,255,.6);font-size:1.1rem;cursor:pointer;flex-shrink:0;padding:2px 4px}
+.srch-pop-body{flex:1;overflow-y:auto;padding:12px 14px}
+.srch-sec-ttl{font-size:.7rem;font-weight:800;color:var(--g4);letter-spacing:1px;text-transform:uppercase;margin:12px 0 7px}
+.srch-tags{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:var(--g3) transparent}
+.srch-tags::-webkit-scrollbar{height:4px}
+.srch-tags::-webkit-scrollbar-thumb{background:var(--g3);border-radius:4px}
+.srch-tags::-webkit-scrollbar-thumb:hover{background:var(--navy)}
+.srch-tag{background:var(--g1);border:var(--bd);color:var(--text);padding:4px 11px;border-radius:20px;font-size:.76rem;cursor:pointer;white-space:nowrap;transition:all .15s;flex-shrink:0}
+.srch-tag:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.srch-portal-row{display:flex;gap:7px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:var(--g3) transparent}
+.srch-portal-row::-webkit-scrollbar{height:4px}
+.srch-portal-row::-webkit-scrollbar-thumb{background:var(--g3);border-radius:4px}
+.srch-portal-row::-webkit-scrollbar-thumb:hover{background:var(--navy)}
+.srch-portal{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 14px;border:var(--bd);border-radius:var(--r);cursor:pointer;text-decoration:none;color:var(--text);transition:box-shadow .2s;font-size:.72rem;font-weight:600;min-width:70px}
+.srch-portal:hover{box-shadow:var(--sh)}
+.srch-portal .ico{font-size:1.4rem}
+@media(max-width:900px){.srch-pop{padding-top:16px}}
+/* ── 공통 로그인 창: 카카오 · 네이버 · Google · 휴대폰 (메인·독립 프로젝트가 같은 모양을 씁니다) ── */
+.apm-modal{display:none;position:fixed;inset:0;background:rgba(13,31,53,.55);z-index:9000;align-items:center;justify-content:center;padding:20px}
+.apm-modal-box{position:relative;background:#fff;border-radius:14px;max-width:380px;width:100%;padding:20px 20px 12px;text-align:center;font-family:var(--fs,inherit);max-height:92vh;overflow:auto}
+.apm-modal [hidden]{display:none !important}
+.apm-x{position:absolute;top:10px;right:14px;cursor:pointer;color:var(--g4,#8a8f98);font-size:1rem}
+.apm-m-logo{font-weight:900;font-size:1.05rem;color:var(--navy,#0d1f35)}
+.apm-m-logo em{color:var(--gold,#c9a84c);font-style:normal}
+.apm-m-sub{font-size:.76rem;color:var(--g4,#8a8f98);line-height:1.5;margin:2px 0 8px}
+.apm-lm{display:grid;gap:6px}
+.apm-lm button{width:100%;border:0;padding:10px;border-radius:6px;font-size:.88rem;font-weight:800;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px}
+.apm-modal .apm-kakao{background:#FAE100;color:rgba(0,0,0,.85)}
+.apm-modal .apm-kakao:hover{background:#F2D800}
+.apm-naver{background:#03C75A;color:#fff}
+.apm-naver b{font-family:Arial,sans-serif;font-size:1.05rem}
+.apm-google{background:#fff;color:#3c4043;border:1px solid #dadce0 !important}
+.apm-google b{font-family:Arial,sans-serif;font-size:1.05rem;color:#4285F4}
+.apm-lm button.off{opacity:.45;cursor:not-allowed}
+.apm-lm button small{font-size:.66rem;font-weight:700}
+.apm-div{display:flex;align-items:center;gap:10px;margin:10px 0 8px;color:var(--g4,#8a8f98);font-size:.72rem}
+.apm-div::before,.apm-div::after{content:"";flex:1;height:1px;background:#dfe4ea}
+.apm-lf{text-align:left}
+.apm-lf label{display:block;font-size:.72rem;font-weight:700;color:var(--navy,#0d1f35);margin:6px 0 3px}
+.apm-lf input{box-sizing:border-box;width:100%;min-width:0;border:1px solid #cfd6dd;border-radius:6px;padding:9px 10px;font-size:.9rem;font-family:inherit}
+.apm-lf .apm-pri{width:100%;margin-top:8px;border:0;border-radius:6px;padding:10px;background:var(--navy,#0d1f35);color:#fff;font-size:.9rem;font-weight:800;cursor:pointer;font-family:inherit}
+.apm-inrow{display:flex;gap:6px}
+.apm-pwrow{position:relative}
+.apm-pwrow input{padding-right:44px}
+.apm-eye{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:none;color:#6b7785;cursor:pointer;display:grid;place-items:center;border-radius:6px}
+.apm-eye:hover{color:var(--navy,#0d1f35)}
+.apm-eye svg{width:20px;height:20px}
+.apm-eye .ev{display:none}.apm-eye.on .ev{display:block}.apm-eye.on .eh{display:none}
+.apm-sm{flex:none;border:0;border-radius:6px;padding:0 12px;background:var(--navy,#0d1f35);color:#fff;font-size:.78rem;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
+.apm-sm:disabled{opacity:.5;cursor:not-allowed}
+.apm-lf .apm-hint{font-size:.68rem;color:var(--g4,#8a8f98);margin:5px 0 0;line-height:1.4}
+.apm-sec.off{opacity:.55}
+.apm-lf .apm-pri.off{opacity:.55}
+.apm-lm button:focus-visible,.apm-lf button:focus-visible,.apm-lf input:focus-visible{outline:3px solid #c9a84c;outline-offset:2px}
+.apm-err{min-height:1em;margin-top:6px;font-size:.74rem;color:var(--red,#c0392b);line-height:1.5;text-align:left}
+.apm-m-links{margin-top:8px;padding-top:8px;border-top:1px solid #eef0f3;display:flex;justify-content:center;gap:16px;font-size:.74rem}
+.apm-m-links a{color:var(--navy,#0d1f35);font-weight:700;cursor:pointer;text-decoration:none}
+</style>
 <style>
 /* 공개 URL: aiplatmarket.com/paper  (실제 파일: public/newspaper/paper/index.html) — 모든 글꼴은 고딕 고정 */
 :root{--acc:#2e7d32;--deep:#1b4332;--stamp:#14532d;--ink:#221f1a;--soft:#5a5448;--line:#c9bfa8;--cream:#f6f3ea;--page-w:80%;
@@ -13,6 +156,23 @@
 @media(min-width:2200px){:root{--page-w:70%}}
 @media(min-width:1100px){html{zoom:1.1}}   /* 100% 배율에서도 110%처럼 또렷하게 */
 html.reading{zoom:1}
+.apm-brand{margin-right:0}   /* 공통 CSS의 '로고를 맨 왼쪽에 밀어붙이는' 여백 해제 → 로고 | 날짜 순서로 붙여 배치 */
+.apm-date{flex:none;margin-right:auto;font-size:.78rem;font-weight:500;color:rgba(255,255,255,.9);white-space:nowrap;padding-left:12px;margin-left:2px;border-left:1px solid rgba(255,255,255,.25)}
+.apm-date .d-short{display:none}
+@media(max-width:700px){.apm-date .d-full{display:none}.apm-date .d-short{display:inline}.apm-date{padding-left:8px}}
+/* 푸터 색상: 신문 기존 푸터(진녹색) 유지 — 공통 푸터 구조는 그대로 */
+footer{ background:#0f2e1a; color:#e6d8bd; }
+
+/* ── 로그인 창: 제목(AIPLATMARKET+국민경제㊉)과 안내 글자를 더 또렷하게 ── */
+.apm-m-logo{font-size:1.12rem;letter-spacing:.02em}
+.apm-m-logo .apm-m-plus{color:#6b7480;margin:0 .22em;font-weight:700}
+.apm-m-logo i{font-style:normal;color:#e53935}
+.apm-m-sub,.apm-div,.apm-lf .apm-hint{color:#3f4955}
+.apm-lf label{color:#0d1f35}
+.apm-lm button.off,.apm-sec.off,.apm-lf .apm-pri.off{opacity:.92}
+.apm-sm:disabled{opacity:.8}
+.apm-lf input:disabled{background:#f1f3f5;color:#3f4955}
+
 *{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:var(--f);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -51,10 +211,9 @@ section{margin-bottom:34px}
 .chip{border:1px solid var(--line);background:#fff;border-radius:14px;padding:5px 13px;font-size:12.5px}
 .chip.on{background:var(--deep);border-color:var(--deep);color:#fff}
 .empty{padding:34px 0;text-align:center;color:var(--soft);font-size:14px}
-footer{background:#111417;color:#aab6ad;font-size:12px;padding:20px 0}
 
 /* ───── 뷰어 (전체화면) ───── */
-#vw{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#16201a;color:#fff}
+#vw{position:fixed;inset:0;z-index:3000;display:flex;flex-direction:column;background:#16201a;color:#fff}
 #vw[hidden]{display:none}
 .vh,.vf{flex:none;display:flex;align-items:center;gap:8px;padding:0 12px;background:#0f1713;min-height:50px}
 .vh{flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
@@ -121,8 +280,8 @@ footer{background:#111417;color:#aab6ad;font-size:12px;padding:20px 0}
 .tbar{padding:12px 0 10px}
 .logo{font-weight:900;letter-spacing:.12em;color:#fff}
 .logo i{font-style:normal;color:#e53935;font-size:1em;vertical-align:baseline;margin-left:.04em}
-.tbar .wrap{display:flex;align-items:center;justify-content:center;gap:12px;text-align:center}
-.ttl{display:flex;align-items:center;gap:12px}.ttl .lg{height:44px;width:auto;flex:none}
+.tbar .wrap{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;text-align:center}
+.ttl{display:flex;align-items:center;gap:12px}.ttl .lg{height:34px;width:auto;flex:none}
 .ttl .logo{font-size:26px}.ttl:hover .logo{text-decoration:underline;text-underline-offset:5px}
 .ttl2{font-size:22px;font-weight:700;color:#fff;letter-spacing:.04em}
 .mbar{background:var(--deep);border-top:1px solid rgba(255,255,255,.12)}
@@ -130,12 +289,345 @@ footer{background:#111417;color:#aab6ad;font-size:12px;padding:20px 0}
 .mbar .wrap::-webkit-scrollbar{display:none}
 .mbar a{flex:0 0 auto;padding:11px 18px;font-size:14px;font-weight:700;color:#d6e6da;border-bottom:3px solid transparent}
 .mbar a:hover{color:#fff}.mbar a.on{color:#fff;border-bottom-color:#66bb6a}
-@media(max-width:700px){.ttl .lg{height:32px}.ttl{gap:8px}.ttl .logo{font-size:21px}.ttl2{font-size:17px}.mbar a{padding:10px 13px;font-size:13px}}
+@media(max-width:700px){.ttl .lg{height:26px}.ttl{gap:8px}.ttl .logo{font-size:21px}.ttl2{font-size:17px}.mbar a{padding:10px 13px;font-size:13px}}
 .toc{list-style:none;margin:0 0 3cqw;padding:0;font-size:2.2cqw}.toc li{display:flex;gap:2.4cqw;padding:1cqw 0;border-bottom:1px solid var(--line)}.toc b{flex:none;width:7cqw;color:var(--acc)}.toc span{color:var(--soft);font-size:1.8cqw}
 .nt{background:var(--cream);padding:3cqw 3.4cqw;margin-bottom:3cqw}.nt h4{margin:0 0 1.4cqw;font-size:3.2cqw;color:var(--deep)}.nt p{margin:0;font-size:2.4cqw;line-height:1.7}
 </style>
 </head>
 <body>
+<!-- ══════════ HEADER — 그대로 <body> 최상단에 붙여넣기 ══════════ -->
+<script>
+/* ▼▼▼ APM_PROJECT 설정 — 이 프로젝트에 맞게 여기만 수정하세요 ▼▼▼ */
+window.APM_PROJECT = {
+  id: 'paper',
+  name: '국민경제㊉ 지면보기',
+  introUrl: '/newspaper#intro',
+  introLabel: '신문사 소개',
+  communityUrl: '',
+  communityLabel: '',
+  footerTitle: '월간 국민경제㊉ · AI PLATMARKET',
+  footerDesc: '소상공인+소비자 상생 디지털 신문',
+  showRegister: false,
+  layout80: true,
+  onNavigate: null,
+  onSearch: null
+};
+/* 로그인 방법을 숨기거나 직접 연결하려면 (선택): window.APM_LOGIN_METHODS = { google: false, idpw: false };  window.APM_AUTH = { idpw: function (id, pw) { … } }; */
+</script>
+
+<!-- 상단 줄: 로고 · 프로젝트 이름 · 검색 바 · 로그인 (로그인 창은 아래 script 의 공통 로그인 코드가 만듭니다) -->
+<div class="apm-top">
+  <a class="apm-brand" href="https://aiplatmarket.com/" aria-label="AI플랫마켓 홈">AI<em>PLAT</em>MARKET</a>
+  <span class="apm-tag" id="apmTag">사람+AI 성장 플랫폼</span>
+  <button type="button" class="apm-search" onclick="apmSearchOpen()" aria-label="통합 검색 열기"><span aria-hidden="true">🔍</span><span class="apm-search-tx">업체·메뉴·지역·뉴스 검색...</span></button>
+  <a class="apm-login" id="apmLoginBtn" href="#" data-apm-login onclick="apmOpenLogin();return false">로그인</a>
+</div>
+
+<nav class="gnb">
+    <div class="gnb-cat-bar-wrap">
+    <div class="gnb-cat-bar" id="gnbCatBar" onscroll="updateGnbScrollHint(this)">
+
+      <!-- 1. AI 플랫폼 -->
+      <div class="gcat" id="gcat-ai">
+        <button class="gcbtn" onclick="toggleCat('ai',event)">🤖 AI 플랫폼 <span class="caret">▾</span></button>
+        <div class="gcdrop" id="gcdrop-ai">
+          <div class="gcdrop-grid">
+            <a class="gcdi platform" href="https://aiplatmarket.com/lifemap" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🔮</span><span class="gcdi-txt"><b>AI인생·진로 탐색존 <span class="gcdi-badge" style="background:var(--red);color:#fff">인기</span></b><span class="gcdi-desc">독립 Platform</span></span></a>
+            <a class="gcdi platform" href="https://aiplatmarket.com/metazone" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🌐</span><span class="gcdi-txt"><b>AI메타플랫존</b><span class="gcdi-desc">독립 Platform</span></span></a>
+            <a class="gcdi platform" href="https://aiplatmarket.com/growth" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🌱</span><span class="gcdi-txt"><b>AI성장플랫존</b><span class="gcdi-desc">독립 Platform</span></span></a>
+            <a class="gcdi platform" href="https://aiplatmarket.com/academy" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎓</span><span class="gcdi-txt"><b>AI인생성장사관학교</b><span class="gcdi-desc">AI교육존 편입 · 독립 Platform</span></span></a>
+            <a class="gcdi platform" href="https://aiplatmarket.com/itemzone" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">📦</span><span class="gcdi-txt"><b>AI아이템존</b><span class="gcdi-desc">사업 코파일럿</span></span></a>
+            <a class="gcdi platform" href="https://chatdoumi.com/rd-simul" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🔬</span><span class="gcdi-txt"><b>AI R&amp;D + SIMUL</b><span class="gcdi-desc">연구·개발·시뮬레이션 Platform</span></span></a>
+            <a class="gcdi platform" href="https://chatdoumi.com/trading" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">📈</span><span class="gcdi-txt"><b>AI매매추천·검증시스템</b><span class="gcdi-desc">추천 검증 · 투자 참고용</span></span></a>
+            <a class="gcdi platform" href="https://aiplatmarket.com/culture" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎨</span><span class="gcdi-txt"><b>AI문화예술</b><span class="gcdi-desc">독립 Platform</span></span></a>
+            <a class="gcdi platform" href="https://aiplatmarket.com/gamezone" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎮</span><span class="gcdi-txt"><b>AI게임존</b><span class="gcdi-desc">독립 Platform</span></span></a>            
+            <a class="gcdi platform" href="https://aiplatmarket.com/promo" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎯</span><span class="gcdi-txt"><b>AI통합홍보센터</b><span class="gcdi-desc">독립 Platform</span></span></a>
+            <a class="gcdi platform" href="https://aiplatmarket.com/video" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎬</span><span class="gcdi-txt"><b>AI영상생성</b><span class="gcdi-desc">독립 Platform</span></span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="gcat-div"></div>
+
+      <!-- AI Hub: 외부 AI 서비스 탐색 + 내부 챗도우미 -->
+      <div class="gcat" id="gcat-aihub">
+        <button class="gcbtn" onclick="toggleCat('aihub',event)">🧠 AI Hub <span class="caret">▾</span></button>
+        <div class="gcdrop" id="gcdrop-aihub">
+          <div class="gcdrop-list">
+            <a class="gcdi" onclick="apmGo('ai-assistant');closeCats()"><span class="gcdi-ico">🤖</span><span class="gcdi-txt"><b>AI플랫마켓 챗도우미</b><span class="gcdi-desc">플랫폼 안내 · 일반 AI 상담</span></span></a>
+            <div class="gcdi-sep"></div>
+            <a class="gcdi" onclick="apmGo('ai-hub');closeCats()"><span class="gcdi-ico">🧭</span><span class="gcdi-txt"><b>AI 서비스 전체보기</b><span class="gcdi-desc">대화·이미지·디자인·영상·코딩 등</span></span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="gcat-div"></div>
+
+      <!-- 2. Commerce -->
+      <div class="gcat" id="gcat-comm">
+        <button class="gcbtn" onclick="toggleCat('comm',event)">🛍 Commerce <span class="caret">▾</span></button>
+        <div class="gcdrop" id="gcdrop-comm">
+          <div class="gcdrop-list">
+            <a class="gcdi" href="https://aiplatmarket.com/shop" target="_blank" rel="noopener" onclick="closeCats()">🛍️ AI더착한쇼핑(몰) <span class="gcdi-badge">독립</span></a>
+            <a class="gcdi" onclick="apmGo('local-products');closeCats()">🌾 지역특산품관</a>
+            <a class="gcdi" onclick="apmGo('good');closeCats()">💚 더착한가게</a>
+            <a class="gcdi" onclick="apmGo('newprod');closeCats()">🆕 더착한상품</a>
+            <a class="gcdi" onclick="apmGo('recipe');closeCats()">👨‍🍳 뉴레시피</a>
+            <a class="gcdi" onclick="window.open('http://www.xn--pr3b17ziqe.com/front/index/f_main.asp','_blank');closeCats()">🎁 판촉물 <span class="gcdi-badge ext">외부</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="gcat-div"></div>
+
+      <!-- 3. Business -->
+      <div class="gcat" id="gcat-biz">
+        <button class="gcbtn" onclick="toggleCat('biz',event)">💼 Business <span class="caret">▾</span></button>
+        <div class="gcdrop" id="gcdrop-biz">
+          <div class="gcdrop-list">
+            <a class="gcdi" onclick="apmGo('startup');closeCats()">🚀 사업창업 <span class="gcdi-badge">준독립</span></a>
+            <a class="gcdi" onclick="apmGo('localcenter');closeCats()">🏛 AI지역경제센터 <span class="gcdi-badge">준독립</span></a>
+            <div class="gcdi-sep">🤝 전국소상공인회</div>
+            <a class="gcdi" onclick="apmGo('create-sanglife');closeCats()">🌱 상생회 만들기</a>
+            <a class="gcdi" onclick="window.open('https://www.kfme.or.kr','_blank');closeCats()">🏢 소상공인연합회</a>
+            <a class="gcdi" onclick="window.open('https://www.semas.or.kr','_blank');closeCats()">🏛 소상공인시장진흥공단 <span class="gcdi-badge ext">외부</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="gcat-div"></div>
+
+      <!-- 4. Community -->
+      <div class="gcat" id="gcat-cmt">
+        <button class="gcbtn" onclick="toggleCat('cmt',event)">💬 Community <span class="caret">▾</span></button>
+        <div class="gcdrop" id="gcdrop-cmt">
+          <div class="gcdrop-list">
+            <a class="gcdi" onclick="apmGo('community');closeCats()">💬 커뮤니티 <span class="gcdi-badge">준독립</span></a>
+            <a class="gcdi" onclick="apmGo('community');closeCats()">📌 자유게시판</a>
+            <a class="gcdi" onclick="apmGo('community');closeCats()">🤝 정보공유</a>
+            <a class="gcdi" onclick="apmGo('community');closeCats()">🛒 공동구매</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="gcat-div"></div>
+
+      <!-- 5. Media -->
+      <div class="gcat" id="gcat-media">
+        <button class="gcbtn" onclick="toggleCat('media',event)">📺 Media <span class="caret">▾</span></button>
+        <div class="gcdrop" id="gcdrop-media">
+          <div class="gcdrop-list">
+            <a class="gcdi" onclick="apmGo('live');closeCats()">📺 LIVE 홈쇼핑</a>
+            <div class="gcdi-sep">📡 인터넷TV</div>
+            <a class="gcdi" onclick="apmGo('region-서울');closeCats()">서울 경제TV</a>
+            <a class="gcdi" onclick="apmGo('region-인천');closeCats()">인천 경제TV</a>
+            <a class="gcdi" onclick="apmGo('region-경기');closeCats()">경기 경제TV</a>
+            <div class="gcdi-sep">🎵 뮤직</div>
+            <a class="gcdi" onclick="apmGo('genre-0');closeCats()">K-POP</a>
+            <a class="gcdi" onclick="apmGo('genre-1');closeCats()">트롯</a>
+            <a class="gcdi" onclick="apmGo('genre-2');closeCats()">발라드</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="gcat-div"></div>
+
+      <!-- 6. Lifestyle -->
+      <div class="gcat" id="gcat-life">
+        <button class="gcbtn" onclick="toggleCat('life',event)">🌿 Lifestyle <span class="caret">▾</span></button>
+        <div class="gcdrop" id="gcdrop-life">
+          <div class="gcdrop-list">
+            <a class="gcdi" onclick="apmGo('sports');closeCats()">⚽ 스포츠&amp;건강</a>
+            <a class="gcdi" onclick="apmGo('travel');closeCats()">✈️ 여행</a>
+            <a class="gcdi" onclick="apmGo('incident');closeCats()">🚨 사건사고</a>
+            <a class="gcdi" onclick="apmGo('news');closeCats()">📰 지역경제뉴스</a>
+            <a class="gcdi" onclick="apmGo('global');closeCats()">🌐 글로벌경제</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="gcat-div"></div>
+
+      <!-- 7. 디지털신문 -->
+      <div class="gcat" id="gcat-paper">
+        <button class="gcbtn" onclick="toggleCat('paper',event)">📰 디지털신문 <span class="caret">▾</span></button>
+        <div class="gcdrop" id="gcdrop-paper">
+          <div class="gcdrop-list">
+            <a class="gcdi" href="https://aiplatmarket.com/newspaper" target="_blank" rel="noopener" onclick="closeCats()">🗞️ 국민경제㊉ 신문</a>
+            <a class="gcdi" href="https://aiplatmarket.com/newspaper#welfare" target="_blank" rel="noopener" onclick="closeCats()">🤝 복지신문</a>
+            <a class="gcdi" href="https://aiplatmarket.com/newspaper#local" target="_blank" rel="noopener" onclick="closeCats()">🏘️ 내고장뉴스</a>
+            <div class="gcdi-sep"></div>
+            <a class="gcdi" href="https://aiplatmarket.com/paper" target="_blank" rel="noopener" onclick="closeCats()">📄 종이신문 그대로 보기</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽: 입점신청 고정 -->
+      <div style="margin-left:auto;display:flex;align-items:center;gap:6px;padding:0 10px;flex-shrink:0">
+        <button class="gcbtn-reg" onclick="apmGo('register')">✅ 입점신청</button>
+        <button class="gcbtn-fb" onclick="apmFeedback()">💡 의견 보내기</button>
+        <button class="gcbtn-chat" onclick="window.open('https://chatdoumi.com','_blank')">🤖 챗도우미</button>
+      </div>
+
+    </div><!-- /gnb-cat-bar -->
+    <div class="gnb-scroll-hint left" id="gnbScrollHintLeft">‹</div>
+    <div class="gnb-scroll-hint" id="gnbScrollHint">›</div>
+    </div><!-- /gnb-cat-bar-wrap -->
+</nav>
+
+<!-- 통합 검색 팝업 (메인과 같은 내용) -->
+<div class="srch-pop" id="apmSrchPop" onclick="if(event.target===this)apmSearchClose()">
+  <div class="srch-pop-box">
+    <div class="srch-pop-hd">
+      <span style="font-size:1.2rem">🔍</span>
+      <input class="srch-pop-inp" id="apmSrchInp" placeholder="업체·메뉴·지역·뉴스 검색..." onkeydown="if(event.key==='Enter')apmSearchDo()">
+      <button class="srch-pop-btn" onclick="apmSearchDo()">검색</button>
+      <button class="srch-pop-close" onclick="apmSearchClose()">✕</button>
+    </div>
+    <div class="srch-pop-body">
+
+      <!-- 국내 빠른 태그 -->
+      <div class="srch-sec-ttl">🏠 국내 빠른 검색</div>
+      <div class="srch-tags">
+        <span class="srch-tag" onclick="apmSearchKw('삼겹살')">삼겹살</span>
+        <span class="srch-tag" onclick="apmSearchKw('네일샵')">네일샵</span>
+        <span class="srch-tag" onclick="apmSearchKw('헬스장')">헬스장</span>
+        <span class="srch-tag" onclick="apmSearchKw('족발')">족발</span>
+        <span class="srch-tag" onclick="apmSearchKw('카페')">카페</span>
+        <span class="srch-tag" onclick="apmSearchKw('치킨')">치킨</span>
+        <span class="srch-tag" onclick="apmSearchKw('세탁소')">세탁소</span>
+        <span class="srch-tag" onclick="apmSearchKw('학원')">학원</span>
+        <span class="srch-tag" onclick="apmSearchKw('피자')">피자</span>
+        <span class="srch-tag" onclick="apmSearchKw('미용실')">미용실</span>
+        <span class="srch-tag" onclick="apmSearchKw('한의원')">한의원</span>
+        <span class="srch-tag" onclick="apmSearchKw('창업정보')">창업정보</span>
+        <span class="srch-tag" onclick="apmSearchKw('부동산')">부동산</span>
+        <span class="srch-tag" onclick="apmSearchPage('news')">지역뉴스</span>
+        <span class="srch-tag" onclick="apmSearchPage('welfare')">지역복지</span>
+        <span class="srch-tag" onclick="apmSearchPage('event')">지역행사</span>
+      </div>
+
+      <!-- 글로벌 태그 -->
+      <div class="srch-sec-ttl">🌐 글로벌 검색</div>
+      <div class="srch-tags">
+        <span class="srch-tag" onclick="apmSearchPage('global')">글로벌경제</span>
+        <span class="srch-tag" onclick="apmSearchPage('travel')">해외여행</span>
+        <span class="srch-tag" onclick="apmSearchPage('recipe')">세계레시피</span>
+        <span class="srch-tag" onclick="apmSearchKw('수출입')">수출입</span>
+        <span class="srch-tag" onclick="apmSearchKw('해외직구')">해외직구</span>
+        <span class="srch-tag" onclick="apmSearchKw('환율')">환율정보</span>
+        <span class="srch-tag" onclick="apmSearchKw('해외부동산')">해외부동산</span>
+        <span class="srch-tag" onclick="apmSearchPortal('https://finance.yahoo.com','Yahoo Finance')">Yahoo Finance</span>
+        <span class="srch-tag" onclick="apmSearchPortal('https://www.bloomberg.com','Bloomberg')">Bloomberg</span>
+      </div>
+
+      <!-- 포털 검색 (가로 스크롤) -->
+      <div class="srch-sec-ttl">🔎 국내 포털</div>
+      <div class="srch-portal-row" style="display:flex;gap:7px;overflow-x:auto;padding-bottom:8px">
+        <a class="srch-portal" href="#" onclick="apmPortalSearch('naver');return false" target="_blank"><span class="ico">🟢</span>네이버</a>
+        <a class="srch-portal" href="#" onclick="apmPortalSearch('google');return false" target="_blank"><span class="ico">🔵</span>구글</a>
+        <a class="srch-portal" href="https://www.daum.net/" id="daumLink" target="_blank" onclick="apmPortalSearch('daum');return false"><span class="ico">🟠</span>다음</a>
+        <a class="srch-portal" href="https://map.naver.com/v5/search/" onclick="apmPortalSearch('navermap');return false" target="_blank"><span class="ico">🗺</span>지도</a>
+        <a class="srch-portal" href="https://blog.naver.com/search/search.naver?query=" id="blogLink" target="_blank" onclick="apmPortalSearch('blog');return false"><span class="ico">📝</span>블로그</a>
+        <a class="srch-portal" href="https://shopping.naver.com/search/all?query=" id="shopLink" target="_blank" onclick="apmPortalSearch('shop');return false"><span class="ico">🛒</span>쇼핑</a>
+        <a class="srch-portal" href="https://www.youtube.com/results?search_query=" id="youtubeLink" target="_blank" onclick="apmPortalSearch('youtube');return false"><span class="ico">▶</span>유튜브</a>
+        <a class="srch-portal" href="https://www.newswire.co.kr/newsSearch/?q=" id="newswireLink" target="_blank" onclick="apmPortalSearch('newswire');return false"><span class="ico">📰</span>뉴스와이어</a>
+      </div>
+
+      <!-- AI 챗 포털 → 카테고리별 확장 -->
+      <div class="srch-sec-ttl" style="display:flex;align-items:center;justify-content:space-between">
+        🤖 AI 서비스
+        <span style="font-size:.66rem;color:var(--g4);font-weight:400">분야별 주요 AI 모아보기</span>
+      </div>
+
+      <!-- 대화형 AI -->
+      <div style="font-size:.66rem;font-weight:800;color:var(--g4);letter-spacing:.5px;margin:6px 0 5px">💬 대화형 AI</div>
+      <div class="srch-portal-row" style="display:flex;gap:7px;overflow-x:auto;padding-bottom:8px">
+        <a class="srch-portal" href="https://chatdoumi.com" target="_blank" style="border-color:var(--navy);color:var(--navy);font-weight:800"><span class="ico">🤖</span>챗도우미</a>
+        <a class="srch-portal" href="https://chat.openai.com" target="_blank"><span class="ico">🟢</span>ChatGPT</a>
+        <a class="srch-portal" href="https://claude.ai" target="_blank"><span class="ico">🟠</span>Claude</a>
+        <a class="srch-portal" href="https://gemini.google.com" target="_blank" title="Gemini Enterprise Agent Platform (2026.04)"><span class="ico">🔵</span>Gemini✦</a>
+        <a class="srch-portal" href="https://www.perplexity.ai" target="_blank"><span class="ico">🔮</span>Perplexity</a>
+        <a class="srch-portal" href="https://copilot.microsoft.com" target="_blank"><span class="ico">⚡</span>Copilot</a>
+        <a class="srch-portal" href="https://grok.x.ai" target="_blank"><span class="ico">𝕏</span>Grok</a>
+        <a class="srch-portal" href="https://clova.ai" target="_blank"><span class="ico">🍀</span>클로바X</a>
+        <a class="srch-portal" href="https://wrtn.ai" target="_blank"><span class="ico">✍</span>뤼튼</a>
+        <a class="srch-portal" href="https://www.askup.net" target="_blank"><span class="ico">💬</span>AskUp</a>
+        <a class="srch-portal" href="https://www.meta.ai" target="_blank"><span class="ico">🔵</span>Meta AI</a>
+        <a class="srch-portal" href="https://mistral.ai/fr/chat" target="_blank"><span class="ico">🌬</span>Mistral</a>
+      </div>
+
+      <!-- 이미지·디자인 AI -->
+      <div style="font-size:.66rem;font-weight:800;color:var(--g4);letter-spacing:.5px;margin:8px 0 5px">🎨 이미지·디자인 AI</div>
+      <div class="srch-portal-row" style="display:flex;gap:7px;overflow-x:auto;padding-bottom:8px">
+        <a class="srch-portal" href="https://www.canva.com" target="_blank"><span class="ico">🎨</span>Canva</a>
+        <a class="srch-portal" href="https://www.midjourney.com" target="_blank"><span class="ico">🖼</span>Midjourney</a>
+        <a class="srch-portal" href="https://openai.com/dall-e-3" target="_blank"><span class="ico">🟢</span>DALL·E</a>
+        <a class="srch-portal" href="https://stability.ai" target="_blank"><span class="ico">🌀</span>Stable Diff.</a>
+        <a class="srch-portal" href="https://www.adobe.com/kr/products/firefly.html" target="_blank"><span class="ico">🔥</span>Adobe Firefly</a>
+        <a class="srch-portal" href="https://ideogram.ai" target="_blank"><span class="ico">💡</span>Ideogram</a>
+        <a class="srch-portal" href="https://www.bing.com/create" target="_blank"><span class="ico">🎭</span>Bing 이미지</a>
+        <a class="srch-portal" href="https://leonardo.ai" target="_blank"><span class="ico">🦁</span>Leonardo AI</a>
+      </div>
+
+      <!-- 영상·음악 AI -->
+      <div style="font-size:.66rem;font-weight:800;color:var(--g4);letter-spacing:.5px;margin:8px 0 5px">🎬 영상·음악 AI</div>
+      <div class="srch-portal-row" style="display:flex;gap:7px;overflow-x:auto;padding-bottom:8px">
+        <a class="srch-portal" href="https://www.sora.com" target="_blank"><span class="ico">🎬</span>Sora</a>
+        <a class="srch-portal" href="https://runwayml.com" target="_blank"><span class="ico">🎞</span>Runway</a>
+        <a class="srch-portal" href="https://pika.art" target="_blank"><span class="ico">⚡</span>Pika</a>
+        <a class="srch-portal" href="https://www.heygen.com" target="_blank"><span class="ico">👤</span>HeyGen</a>
+        <a class="srch-portal" href="https://suno.com" target="_blank"><span class="ico">🎵</span>Suno</a>
+        <a class="srch-portal" href="https://www.udio.com" target="_blank"><span class="ico">🎶</span>Udio</a>
+        <a class="srch-portal" href="https://www.aiva.ai" target="_blank"><span class="ico">🎼</span>AIVA</a>
+        <a class="srch-portal" href="https://elevenlabs.io" target="_blank"><span class="ico">🔊</span>ElevenLabs</a>
+        <a class="srch-portal" href="https://klingai.com" target="_blank"><span class="ico">📹</span>Kling AI</a>
+      </div>
+
+      <!-- 업무·코딩·설계 AI -->
+      <div style="font-size:.66rem;font-weight:800;color:var(--g4);letter-spacing:.5px;margin:8px 0 5px">💼 업무·코딩·설계 AI</div>
+      <div class="srch-portal-row" style="display:flex;gap:7px;overflow-x:auto;padding-bottom:8px">
+        <a class="srch-portal" href="https://github.com/features/copilot" target="_blank"><span class="ico">💻</span>GitHub Copilot</a>
+        <a class="srch-portal" href="https://cursor.sh" target="_blank"><span class="ico">⌨</span>Cursor</a>
+        <a class="srch-portal" href="https://www.notion.so/product/ai" target="_blank"><span class="ico">📝</span>Notion AI</a>
+        <a class="srch-portal" href="https://gamma.app" target="_blank"><span class="ico">🎯</span>Gamma(PPT)</a>
+        <a class="srch-portal" href="https://www.beautiful.ai" target="_blank"><span class="ico">✨</span>Beautiful.AI</a>
+        <a class="srch-portal" href="https://www.taskade.com" target="_blank"><span class="ico">✅</span>Taskade</a>
+        <a class="srch-portal" href="https://www.autodeskforma.com" target="_blank"><span class="ico">🏗</span>Autodesk AI</a>
+        <a class="srch-portal" href="https://www.jasper.ai" target="_blank"><span class="ico">📢</span>Jasper(마케팅)</a>
+        <a class="srch-portal" href="https://www.copy.ai" target="_blank"><span class="ico">📋</span>Copy.ai</a>
+      </div>
+
+      <!-- 국내 특화 AI -->
+      <div style="font-size:.66rem;font-weight:800;color:var(--g4);letter-spacing:.5px;margin:8px 0 5px">🇰🇷 국내 특화 AI</div>
+      <div class="srch-portal-row" style="display:flex;gap:7px;overflow-x:auto;padding-bottom:8px">
+        <a class="srch-portal" href="https://chatdoumi.com" target="_blank" style="border-color:var(--navy);color:var(--navy);font-weight:800"><span class="ico">🤖</span>챗도우미</a>
+        <a class="srch-portal" href="https://wrtn.ai" target="_blank"><span class="ico">✍</span>뤼튼</a>
+        <a class="srch-portal" href="https://clova.ai" target="_blank"><span class="ico">🍀</span>클로바X</a>
+        <a class="srch-portal" href="https://www.askup.net" target="_blank"><span class="ico">💬</span>AskUp</a>
+        <a class="srch-portal" href="https://typecast.ai" target="_blank"><span class="ico">🎙</span>타입캐스트</a>
+        <a class="srch-portal" href="https://www.deepbrain.io" target="_blank"><span class="ico">🧠</span>딥브레인AI</a>
+        <a class="srch-portal" href="https://brain.kakao.com" target="_blank"><span class="ico">💛</span>카카오브레인</a>
+        <a class="srch-portal" href="https://clovaspeech.naver.com" target="_blank"><span class="ico">🎤</span>클로바 보이스</a>
+      </div>
+
+      <!-- 글로벌 포털 (가로 스크롤) -->
+      <div class="srch-sec-ttl">🌍 글로벌 포털</div>
+      <div class="srch-portal-row" style="display:flex;gap:7px;overflow-x:auto;padding-bottom:8px">
+        <a class="srch-portal" href="#" onclick="apmPortalSearch('bing');return false" target="_blank"><span class="ico">⚪</span>빙</a>
+        <a class="srch-portal" href="#" id="yahooLink" onclick="apmPortalSearch('yahoo');return false" target="_blank"><span class="ico">🟣</span>야후</a>
+        <a class="srch-portal" href="#" id="baiduLink" onclick="apmPortalSearch('baidu');return false" target="_blank"><span class="ico">🔴</span>바이두</a>
+        <a class="srch-portal" href="#" id="ddgLink" onclick="apmPortalSearch('ddg');return false" target="_blank"><span class="ico">🦆</span>덕덕고</a>
+        <a class="srch-portal" href="https://www.ecosia.org/search?q=" id="ecosiaLink" onclick="apmPortalSearch('ecosia');return false" target="_blank"><span class="ico">🌿</span>에코시아</a>
+        <a class="srch-portal" href="https://yandex.com/search/?text=" id="yandexLink" target="_blank" onclick="apmPortalSearch('yandex');return false"><span class="ico">🌐</span>얀덱스</a>
+        <a class="srch-portal" href="https://www.ask.com/web?q=" id="askLink" target="_blank"><span class="ico">❓</span>Ask</a>
+        <a class="srch-portal" href="https://www.index.hu" target="_blank"><span class="ico">📰</span>인덱스</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- ══════════ /HEADER ══════════ -->
 <header class="top">
   <div class="tbar"><div class="wrap"><a class="ttl" href="/newspaper"><img class="lg" src="/newspaper/paper/assets/news22-logo.png" alt="뉴스22 로고" onerror="this.remove()"><span class="logo">국민경제<i>㊉</i></span></a><span class="ttl2">지면보기</span></div></div>
   <nav class="mbar" aria-label="디지털신문 메뉴"><div class="wrap"><a href="/newspaper">디지털신문</a><a class="on" href="/paper">지면보기</a><a href="#past">지난신문</a><a href="/">AI플랫마켓</a></div></nav>
@@ -148,7 +640,66 @@ footer{background:#111417;color:#aab6ad;font-size:12px;padding:20px 0}
     <div class="grid" id="grid"></div><p class="empty" id="empty" hidden>조건에 맞는 신문이 없습니다.</p>
   </section>
 </main>
-<footer><div class="wrap">© 국민경제㊉신문사 · AI플랫마켓 디지털신문</div></footer>
+<!-- ══════════ FOOTER — 그대로 <body> 최하단(스크립트 앞)에 붙여넣기 ══════════ -->
+<footer>
+  <div class="ft-outer">
+    <div class="ft">
+<!-- 좌: 브랜드 + 사업자 정보 -->
+    <div style="min-width:240px">
+      <div class="ft-logo" id="apmFtTitle">AI PLATMARKET · 월간 국민경제㊉</div>
+      <div id="apmFtDesc" class="ft-copy" style="color:rgba(255,255,255,.5);margin:2px 0 8px">소상공인+소비자 상생 플랫폼</div>
+      <div style="font-size:.7rem;line-height:2;color:rgba(255,255,255,.45)">
+        © 2026 <strong style="color:rgba(255,255,255,.65)">22세기대한</strong>. All rights reserved.<br>
+        대표: 김형식 &nbsp;|&nbsp; 발행인 겸 편집인: 김형식 &nbsp;|&nbsp; 월간지 등록번호:부평, 라00025<br>
+        사업자등록번호: 227-18-34338<br>
+        주소: 인천광역시 부평구 항동로 33번길 36-11 1층<br>
+        TEL: 0505-505-9000<br>
+        <!-- 이메일 드롭다운 -->
+        <span style="position:relative;display:inline-block">
+          <span id="ftEmailBtn" onclick="toggleFtEmail()" style="cursor:pointer;color:var(--gold);text-decoration:underline;font-size:.7rem">📧 이메일 문의 ▾</span>
+          <div id="ftEmailDd" style="display:none;position:absolute;bottom:100%;left:0;background:#fff;border:1px solid #dde2ea;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.18);z-index:100;min-width:210px;overflow:hidden;margin-bottom:4px">
+            <a href="mailto:newstar114@naver.com" style="display:block;padding:9px 14px;font-size:.8rem;color:var(--navy);font-weight:600;border-bottom:1px solid #eee;transition:background .15s" onmouseover="this.style.background='#fce8e6'" onmouseout="this.style.background=''">
+              📮 newstar114@naver.com<br><span style="font-size:.68rem;color:var(--g4);font-weight:400">네이버 메일</span>
+            </a>
+            <a href="mailto:a55946564@gmail.com" style="display:block;padding:9px 14px;font-size:.8rem;color:var(--navy);font-weight:600;transition:background .15s" onmouseover="this.style.background='#fce8e6'" onmouseout="this.style.background=''">
+              📮 a55946564@gmail.com<br><span style="font-size:.68rem;color:var(--g4);font-weight:400">Gmail</span>
+            </a>
+          </div>
+        </span>
+      </div>
+    </div>
+
+    <!-- 우: 링크 + 관리자 -->
+    <div style="display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;gap:14px">
+      <div class="ft-links">
+        <a id="apmFtIntro" href="#" onclick="apmGo('about');return false">서비스 소개</a>
+        <a href="#" onclick="apmGo('preview');return false">🚀 프리뷰 보기</a>
+        <a href="#" onclick="apmGo('terms');return false">이용약관</a>
+        <a href="https://aiplatmarket.com/privacy">개인정보처리방침</a>
+        <a href="#" onclick="apmGo('adcontact');return false">광고문의</a>
+        <a href="#" onclick="apmGo('register');return false">입점문의</a>
+        <a id="apmFtCommunity" href="#" onclick="apmGo('community');return false">커뮤니티</a>
+        <a href="#" onclick="apmFeedback();return false">💡 불편사항·개선 제안</a>
+      </div>
+      <!-- 관리자 버튼 (푸터 우측 하단) -->
+      <a href="https://aiplatmarket.com/admin" target="_blank"
+         style="display:inline-flex;align-items:center;gap:5px;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.5);color:var(--gold);padding:5px 14px;border-radius:4px;font-size:.74rem;font-weight:700;transition:all .2s;text-decoration:none"
+         onmouseover="this.style.background='rgba(201,168,76,.3)'" onmouseout="this.style.background='rgba(201,168,76,.15)'"
+         title="관리자 대시보드">
+        ⚙️ 관리자 대시보드
+      </a>
+      <!-- PC/모바일 버전 전환 (드롭다운) -->
+    </div>
+  </div>
+  
+  
+    </div>
+  
+    
+    
+  
+</footer>
+<!-- ══════════ /FOOTER ══════════ -->
 
 <div id="vw" hidden role="dialog" aria-label="지면보기 뷰어">
   <div class="vh">
@@ -166,6 +717,536 @@ footer{background:#111417;color:#aab6ad;font-size:12px;padding:20px 0}
     <input id="rg" type="range" min="1" value="1" aria-label="면 이동"><button id="vnx">다음</button><button id="vl" aria-label="마지막 면">≫</button></div>
 </div>
 
+<script>
+/* AI플랫마켓 표준 헤더/Footer 동작 코드 — 그대로 body 닫기 직전에 붙여넣으세요 */
+var APM_BASE = 'https://aiplatmarket.com';
+
+/* 작은 안내 메시지 (프로젝트에 toast() 가 없으면 이것을 대신 사용) */
+function apmToast(msg) {
+  var t = document.createElement('div');
+  t.className = 'apm-toast'; t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(function () { t.remove(); }, 2200);
+}
+if (typeof window.toast !== 'function') window.toast = apmToast;
+
+/* 링크 이동: 메인(AI플랫마켓)의 화면은 새 탭, 프로젝트 자체 주소(APM_PROJECT)는 같은 탭/같은 페이지 안 */
+function apmOpen(url, own) {
+  if (url.charAt(0) === '#') {                                    // 같은 페이지 안 이동: 열려 있는 메뉴·검색창을 닫고 이동
+    try { closeCats(); } catch (e) {}
+    apmSearchClose();
+    var c = window.APM_PROJECT || {};
+    if (typeof c.onNavigate === 'function') { c.onNavigate(url); return; }
+    var t = null; try { t = document.querySelector(url); } catch (e) {}
+    if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth' }); else location.hash = url;
+    return;
+  }
+  if (own) { location.assign(url); return; }
+  window.open(url, '_blank', 'noopener');
+}
+function apmGo(id) {
+  id = String(id || 'home');
+  var c = window.APM_PROJECT || {};
+  if (id === 'about' && c.introUrl)           return apmOpen(c.introUrl, true);
+  if (id === 'community' && c.communityUrl)   return apmOpen(c.communityUrl, true);
+  apmOpen(id === 'home' ? APM_BASE + '/' : APM_BASE + '/#' + encodeURIComponent(id));
+}
+function apmFeedback() {
+  var id = (window.APM_PROJECT && window.APM_PROJECT.id) || 'general';
+  if (typeof FeedbackManager !== 'undefined') FeedbackManager.open(id);   // 프로젝트가 이미 불러온 경우
+  else apmOpen(APM_BASE + '/#feedback');
+}
+
+/* ══ 통합 검색 팝업 — 메인과 같은 내용 (검색 결과는 메인 데이터를 쓰므로 기본은 메인에서 새 탭으로 보여 줌) ══ */
+function apmSearchOpen() {
+  var p = document.getElementById('apmSrchPop'); if (!p) return;
+  p.classList.add('op');
+  setTimeout(function () { var i = document.getElementById('apmSrchInp'); if (i) i.focus(); }, 100);
+}
+function apmSearchClose() { var p = document.getElementById('apmSrchPop'); if (p) p.classList.remove('op'); }
+function apmSearchDo() {
+  var i = document.getElementById('apmSrchInp'), q = ((i && i.value) || '').trim();
+  if (!q) return;
+  apmSearchClose();
+  var c = window.APM_PROJECT || {};
+  if (typeof c.onSearch === 'function') { c.onSearch(q); return; }        // 프로젝트가 자체 검색을 연결한 경우
+  apmOpen(APM_BASE + '/?q=' + encodeURIComponent(q));
+}
+function apmSearchKw(kw) { var i = document.getElementById('apmSrchInp'); if (i) i.value = kw; apmSearchDo(); }
+function apmSearchPage(pg) { apmSearchClose(); apmGo(pg); }
+function apmSearchPortal(url) { window.open(url, '_blank', 'noopener'); }
+function apmPortalSearch(portal) {
+  const q = encodeURIComponent(document.getElementById('apmSrchInp')?.value || '');
+  const urls = {
+    naver:    `https://search.naver.com/search.naver?query=${q}`,
+    google:   `https://www.google.co.kr/search?q=${q}`,
+    daum:     `https://search.daum.net/search?q=${q}`,
+    bing:     `https://www.bing.com/search?q=${q}`,
+    yahoo:    `https://search.yahoo.com/search?p=${q}`,
+    baidu:    `https://www.baidu.com/s?wd=${q}`,
+    ddg:      `https://duckduckgo.com/?q=${q}`,
+    ecosia:   `https://www.ecosia.org/search?q=${q}`,
+    yandex:   `https://yandex.com/search/?text=${q}`,
+    youtube:  `https://www.youtube.com/results?search_query=${q}`,
+    navermap: `https://map.naver.com/v5/search/${q}`,
+    blog:     `https://blog.naver.com/search/search.naver?query=${q}`,
+    shop:     `https://shopping.naver.com/search/all?query=${q}`,
+    newswire: `https://www.newswire.co.kr/newsSearch/?q=${q}`,
+  };
+  if (urls[portal]) window.open(urls[portal], '_blank');
+}
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') apmSearchClose(); });
+
+/* ══ 공통 로그인 — 메인(aiplatmarket.com)과 같은 코드입니다 ══ */
+/* ══ AI플랫마켓 공통 로그인 ══
+   메인과 모든 독립 프로젝트가 같은 코드를 씁니다. 프로젝트별 차이는 window.APM_PROJECT / APM_LOGIN_METHODS / APM_AUTH 로만 둡니다.
+   방법: 카카오 · 네이버 · 구글 (서버가 처리하는 팝업, 비밀키는 서버에만 있음) / 휴대폰 번호 (Firebase 인증번호 → 서버가 확인)
+   각 방법은 서버(/api/config)가 "설정됨"이라고 알려 줄 때만 켜지고, 아니면 "준비 중"으로 표시됩니다.
+   · APM_LOGIN_METHODS = { kakao, naver, google, phone, idpw }   값이 false 이면 그 방법을 화면에서 숨김
+   · APM_AUTH = { kakao, naver, google, idpw(id,pw), phoneSend(phone), phoneVerify(phone,code) }
+       프로젝트가 직접 인증을 연결하고 싶을 때 채우는 함수들. Promise 로 {id, name, email} 을 돌려주면 됩니다.
+       자체 아이디(이메일)/비밀번호(idpw)는 화면에 보이지만, APM_AUTH.idpw 를 연결하기 전까지는 '준비 중'(입력 불가)으로 표시됩니다.
+   로그인 상태: 카카오 → kakao_user, 그 외 → apm_user (메인과 같은 키). 로그아웃은 둘 다 지웁니다.
+   ※ 화면 표시용 로그인입니다. 포인트·유료 기능은 서버가 검증한 로그인 확인 후에만 처리해야 합니다. */
+window.APM_AUTH = window.APM_AUTH || {};
+window.APM_LOGIN_METHODS = window.APM_LOGIN_METHODS || {};
+var APM_AUTH_BASE = (typeof APM_BASE === 'string') ? APM_BASE : '';
+function apmAuthOrigin() { try { return APM_AUTH_BASE ? new URL(APM_AUTH_BASE).origin : location.origin; } catch (e) { return location.origin; } }
+function apmHook(n) { return typeof (window.APM_AUTH || {})[n] === 'function'; }
+var APM_NAMES = { kakao: '카카오', naver: '네이버', google: 'Google', idpw: '아이디', phone: '휴대폰' };
+
+/* ── 로그인 상태 ── */
+function apmUser() {
+  try { return JSON.parse(localStorage.getItem('kakao_user') || localStorage.getItem('apm_user') || 'null'); } catch (e) { return null; }
+}
+function apmRenderLogin() {
+  var u = apmUser(), list = document.querySelectorAll('[data-apm-login]');
+  for (var i = 0; i < list.length; i++) list[i].textContent = u ? '👤 ' + (u.name || '회원') + ' · 로그아웃' : '로그인';   // textContent: 이름의 태그가 실행되지 않음
+}
+function apmCleanUser(u, provider) {
+  function s(v, n) { return String(v == null ? '' : v).slice(0, n); }
+  u = u || {};
+  var id = s(u.id, 100) || (s(u.email, 120) || s(u.name, 60) ? provider + ':' + (s(u.email, 120) || s(u.name, 60)) : '');   // 직접 연결한 함수가 id 를 안 주면 보조 식별값을 만든다
+  if (!id) return null;
+  return { id: id, name: s(u.name, 60) || '회원', email: s(u.email, 120), provider: provider || s(u.provider, 20) };
+}
+function apmSaveUser(user, provider) {
+  var u = apmCleanUser(user, provider);
+  if (!u) { apmLoginError('로그인 정보를 확인하지 못했습니다.'); return; }
+  try {
+    localStorage.removeItem('kakao_user'); localStorage.removeItem('apm_user');
+    localStorage.setItem(provider === 'kakao' ? 'kakao_user' : 'apm_user', JSON.stringify(u));
+  } catch (e) { apmLoginError('브라우저 저장소를 사용할 수 없습니다.'); return; }
+  apmRenderLogin(); apmCloseLogin(); apmToast('✅ ' + u.name + '님 로그인 완료!');
+}
+function apmLogout() {
+  try { localStorage.removeItem('kakao_user'); localStorage.removeItem('apm_user'); } catch (e) {}
+  try { if (window.Kakao && Kakao.Auth && Kakao.Auth.getAccessToken && Kakao.Auth.getAccessToken()) Kakao.Auth.logout(function () {}); } catch (e) {}
+  apmRenderLogin(); apmToast('로그아웃되었습니다');
+}
+
+/* ── 서버 설정 (어떤 로그인이 켜져 있는지) ── */
+/* 네트워크 요청 (응답이 없을 때 무한 대기하지 않도록 시간 제한) */
+function apmFetchJson(url, opts, ms) {
+  var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null, timer = null;
+  opts = opts || {};
+  if (ctl) { opts.signal = ctl.signal; timer = setTimeout(function () { ctl.abort(); }, ms || 8000); }
+  return fetch(url, opts).then(function (r) { clearTimeout(timer); return r.json(); }, function (e) { clearTimeout(timer); throw e; });
+}
+var _apmCfg = null, _apmCfgVal = null;                              // _apmCfgVal: 설정을 받은 뒤의 값 (버튼을 누르는 즉시 팝업을 열 수 있게 보관)
+function apmAuthConfig() {
+  if (!_apmCfg) {
+    _apmCfg = apmFetchJson(APM_AUTH_BASE + '/api/config', {}, 8000).then(function (d) {
+      var c = d.config || d, L = c.login || {};
+      _apmCfgVal = { kakaoKey: c.kakao_js_key || '', kakao: !!L.kakao, naver: !!L.naver, google: !!L.google, phone: !!(L.phone && c.firebase_web), firebase: c.firebase_web || null };
+      return _apmCfgVal;
+    }).catch(function () { _apmCfg = null; _apmCfgVal = null; return null; });
+  }
+  return _apmCfg;
+}
+
+/* ── 로그인 창 ── */
+function apmBuildModal() {
+  if (document.getElementById('apmLoginModal')) return;
+  var cfg = window.APM_PROJECT || {};
+  var m = document.createElement('div');
+  m.id = 'apmLoginModal'; m.className = 'apm-modal';
+  m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', '로그인');
+  m.innerHTML =
+    '<div class="apm-modal-box">' +
+      '<span class="apm-x" data-act="close" aria-label="닫기">✕</span>' +
+      '<div class="apm-m-logo">AI<em>PLAT</em>MARKET</div>' +
+      '<div class="apm-m-sub">로그인 방법을 선택하세요</div>' +
+      '<div class="apm-sec" data-m="idpw" id="apmIdPwSec">' +
+        '<form class="apm-lf" id="apmIdPwForm" autocomplete="on">' +
+          '<label for="apmIdIn">아이디(이메일)</label>' +
+          '<input id="apmIdIn" name="username" type="text" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="이메일 주소">' +
+          '<label for="apmPwIn">비밀번호</label>' +
+          '<div class="apm-pwrow"><input id="apmPwIn" name="password" type="password" autocomplete="current-password" maxlength="64" placeholder="비밀번호">' +
+          '<button type="button" class="apm-eye" id="apmPwEye" data-act="pweye" aria-label="비밀번호 보기" aria-pressed="false"><svg class="eh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg><svg class="ev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div>' +
+          '<button type="submit" class="apm-pri" id="apmIdPwBtn">로그인</button>' +
+          '<p class="apm-hint" id="apmIdHint"></p>' +
+        '</form>' +
+      '</div>' +
+      '<div class="apm-div"><span>간편 로그인</span></div>' +
+      '<div class="apm-lm" id="apmLoginMain">' +
+        '<button type="button" class="apm-kakao" data-m="kakao" data-prov="kakao"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" fill-opacity=".9" d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.69 6.75l-.95 3.46c-.08.3.26.54.52.37l4.08-2.7c.55.07 1.09.12 1.66.12 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg> 카카오로 시작하기</button>' +
+        '<button type="button" class="apm-naver" data-m="naver" data-prov="naver"><b>N</b> 네이버로 시작하기</button>' +
+        '<button type="button" class="apm-google" data-m="google" data-prov="google"><b>G</b> Google로 시작하기</button>' +
+      '</div>' +
+      '<div class="apm-sec" data-m="phone" id="apmPhoneSec">' +
+        '<div class="apm-div"><span>휴대폰 번호로 로그인</span></div>' +
+        '<div class="apm-lf" id="apmLoginPhone">' +
+          '<label for="apmPhoneIn">휴대폰 번호</label>' +
+          '<div class="apm-inrow"><input id="apmPhoneIn" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000"><button type="button" class="apm-sm" id="apmPhoneSend" data-act="phsend">인증번호 받기</button></div>' +
+          '<div id="apmCodeBox" hidden><label for="apmCodeIn">인증번호</label>' +
+          '<div class="apm-inrow"><input id="apmCodeIn" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6자리 숫자"><button type="button" class="apm-sm" id="apmCodeOk" data-act="phverify">확인</button></div></div>' +
+          '<p class="apm-hint" id="apmPhoneHint">입력하신 번호는 본인 확인 용도로만 사용합니다.</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="apm-err" id="apmLoginErr" role="alert"></div>' +
+      '<div class="apm-m-links" id="apmLoginLinks"></div>' +
+      '<div id="apmRecaptcha"></div>' +
+    '</div>';
+  document.body.appendChild(m);
+  var box = m.querySelector('#apmLoginLinks'), n = 0;          // 프로젝트 설정에 따라 보이는 링크 (입점 신청은 메인 전용이라 기본은 없음)
+  if (cfg.showRegister) { var a = document.createElement('a'); a.textContent = '무료 입점 신청하기'; a.setAttribute('data-act', 'register'); box.appendChild(a); n++; }
+  if (cfg.adminLink)    { var b = document.createElement('a'); b.textContent = '관리자'; b.setAttribute('data-act', 'admin'); box.appendChild(b); n++; }
+  if (!n) box.style.display = 'none';
+  m.addEventListener('click', function (e) {
+    if (e.target === m) return apmCloseLogin();
+    var t = e.target.closest ? e.target.closest('[data-prov],[data-act]') : null;
+    if (!t) return;
+    if (t.getAttribute('data-prov')) return apmProviderClick(t.getAttribute('data-prov'), t);
+    var act = t.getAttribute('data-act');
+    if (act === 'close') apmCloseLogin();
+    else if (act === 'phsend') apmPhoneSend();
+    else if (act === 'phverify') apmPhoneVerify();
+    else if (act === 'pweye') apmTogglePw();
+    else if (act === 'register') { apmCloseLogin(); if (typeof cfg.onRegister === 'function') cfg.onRegister(); else apmGo('register'); }
+    else if (act === 'admin') window.open('/admin', '_blank');
+  });
+  m.addEventListener('submit', function (e) { if (e.target && e.target.id === 'apmIdPwForm') apmIdPwLogin(e); });
+  m.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    if (e.target.id === 'apmPhoneIn') { e.preventDefault(); apmPhoneSend(); } else if (e.target.id === 'apmCodeIn') { e.preventDefault(); apmPhoneVerify(); }
+  });
+  var ph = m.querySelector('#apmPhoneIn');
+  ph.addEventListener('input', function () {                    // 010-1234-5678 모양으로 자동 정리
+    var d = ph.value.replace(/\D/g, '').slice(0, 11);
+    ph.value = d.length > 7 ? d.replace(/(\d{3})(\d{3,4})(\d{0,4})/, '$1-$2-$3') : d.length > 3 ? d.replace(/(\d{3})(\d+)/, '$1-$2') : d;
+  });
+}
+function apmLoginError(msg) {
+  var e = document.getElementById('apmLoginErr'); if (!e) return;
+  e.textContent = msg || '';
+  var cfg = window.APM_PROJECT || {};
+  if (msg && cfg.id !== 'main') {                                    // 프로젝트에서 실패하면 메인에서 로그인하는 길을 안내
+    var a = document.createElement('a');
+    a.textContent = 'AI플랫마켓에서 로그인'; a.style.cssText = 'color:var(--navy,#0d1f35);font-weight:700;text-decoration:underline;cursor:pointer;margin-left:4px';
+    a.onclick = function () { apmGo('login'); };
+    e.appendChild(a);
+  }
+}
+function apmLoginShow() {                                            // 열 때마다 처음 상태로 + 방법별 표시 설정
+  var m = document.getElementById('apmLoginModal'); if (!m) return;
+  var M = window.APM_LOGIN_METHODS || {};
+  apmLoginError('');
+  Array.prototype.forEach.call(m.querySelectorAll('[data-m]'), function (el) {
+    var k = el.getAttribute('data-m');
+    el.hidden = (M[k] === false);
+  });
+  var c = document.getElementById('apmCodeBox'); if (c) c.hidden = true;
+  var pw = document.getElementById('apmPwIn'); if (pw) { pw.value = ''; pw.type = 'password'; }
+  var eb = document.getElementById('apmPwEye'); if (eb) { eb.classList.remove('on'); eb.setAttribute('aria-pressed', 'false'); eb.setAttribute('aria-label', '비밀번호 보기'); }
+}
+function apmApplyAvailability() {                                    // 설정이 없는 로그인 방법은 "준비 중"으로 표시
+  apmAuthConfig().then(function (c) {
+    var m = document.getElementById('apmLoginModal'); if (!m) return;
+    var on = {
+      kakao:  apmHook('kakao')  || !!(c && (c.kakao || c.kakaoKey)),
+      naver:  apmHook('naver')  || !!(c && c.naver),
+      google: apmHook('google') || !!(c && c.google),
+      phone:  (apmHook('phoneSend') && apmHook('phoneVerify')) || !!(c && c.phone),
+      idpw:   apmHook('idpw')                                   // 자체 회원 로그인은 서버 연동(APM_AUTH.idpw) 후에만 켜진다
+    };
+    ['kakao', 'naver', 'google'].forEach(function (p) {
+      var b = m.querySelector('[data-prov="' + p + '"]'); if (!b) return;
+      var sm = b.querySelector('small');
+      b.classList.toggle('off', !on[p]);
+      if (!on[p]) { if (!sm) { sm = document.createElement('small'); b.appendChild(sm); } sm.textContent = c ? '(준비 중)' : '(확인 실패)'; }
+      else if (sm) sm.remove();
+    });
+    var isec = document.getElementById('apmIdPwSec'), ihint = document.getElementById('apmIdHint');
+    if (isec) {
+      var ib = document.getElementById('apmIdPwBtn'); if (ib) ib.classList.toggle('off', !on.idpw);     // 버튼은 눌러서 안내를 볼 수 있게 두고, 모양만 흐리게
+      if (ihint) ihint.textContent = on.idpw ? '' : '아이디(이메일) 로그인은 준비 중입니다. 아래 간편 로그인을 이용해 주세요.';
+    }
+    var sec = document.getElementById('apmPhoneSec'), hint = document.getElementById('apmPhoneHint');
+    if (sec) {
+      sec.classList.toggle('off', !on.phone);
+      Array.prototype.forEach.call(sec.querySelectorAll('input,button'), function (el) { el.disabled = !on.phone; });
+      if (hint) hint.textContent = on.phone ? '입력하신 번호는 본인 확인 용도로만 사용합니다.' : (c ? '휴대폰 로그인은 준비 중입니다.' : '휴대폰 로그인 설정을 확인하지 못했습니다.');
+    }
+    if (!c) apmLoginError('로그인 설정을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
+  });
+}
+function apmOpenLogin() {
+  var u = apmUser();
+  if (u) { if (confirm((u.name || '회원') + '님, 로그아웃 하시겠습니까?')) apmLogout(); return; }
+  apmBuildModal(); apmLoginShow();
+  document.getElementById('apmLoginModal').style.display = 'flex';
+  apmApplyAvailability();
+}
+function apmCloseLogin() { var m = document.getElementById('apmLoginModal'); if (m) m.style.display = 'none'; }
+
+/* ── 공통 실행: 직접 연결한 함수 호출 ── */
+function apmRun(fn, args, provider) {
+  var r;
+  try { r = fn.apply(window.APM_AUTH, args); } catch (e) { apmLoginError(APM_NAMES[provider] + ' 로그인을 시작하지 못했습니다. 잠시 후 다시 시도해 주세요.'); return; }
+  Promise.resolve(r).then(function (u) { if (u) apmSaveUser(u, provider); }, function () { apmLoginError(APM_NAMES[provider] + ' 로그인에 실패했습니다. 정보를 확인하고 다시 시도해 주세요.'); });
+}
+function apmProviderClick(p, btn) {
+  if (btn && btn.classList.contains('off')) { apmToast('준비 중입니다. 곧 이용하실 수 있습니다.'); return; }
+  apmSocialLogin(p);
+}
+function apmSocialLogin(p) {
+  apmLoginError('');
+  if (p === 'kakao') return apmKakaoLogin();
+  if (apmHook(p)) return apmRun(window.APM_AUTH[p], [], p);
+  var go = function (c) { if (c && c[p]) apmOAuthLogin(p); else apmLoginError(APM_NAMES[p] + ' 로그인은 준비 중입니다. 다른 방법으로 로그인해 주세요.'); };
+  if (_apmCfgVal) go(_apmCfgVal); else apmAuthConfig().then(go);      // 설정을 이미 받았다면 클릭 즉시 팝업을 열어 팝업 차단을 피한다
+}
+
+/* ── 카카오 ── */
+function apmLoadKakao(cb) {                                          // (서버 방식을 쓸 수 없을 때만) 카카오 JS SDK
+  apmAuthConfig().then(function (c) {
+    var key = c && c.kakaoKey; if (!key) return cb(false);
+    window.__KAKAO_JS_KEY = key;
+    var init = function () { try { if (!Kakao.isInitialized()) Kakao.init(key); cb(true); } catch (e) { cb(false); } };
+    if (window.Kakao) return init();
+    if (document.getElementById('kakaoSdk')) {
+      var n = 0, t = setInterval(function () { if (window.Kakao) { clearInterval(t); init(); } else if (++n > 30) { clearInterval(t); cb(false); } }, 200);
+      return;
+    }
+    var s = document.createElement('script');
+    s.id = 'kakaoSdk'; s.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js'; s.crossOrigin = 'anonymous';
+    s.onload = init; s.onerror = function () { cb(false); };
+    document.head.appendChild(s);
+  });
+}
+function apmKakaoSdkLogin() {
+  var run = function () {
+    if (!(window.Kakao && Kakao.Auth && typeof Kakao.Auth.login === 'function')) { apmLoginError('카카오 로그인을 시작할 수 없습니다. 다른 방법으로 로그인해 주세요.'); return; }
+    Kakao.Auth.login({
+      success: function () {
+        Kakao.API.request({ url: '/v2/user/me',
+          success: function (res) { var p = res.properties || {}, a = res.kakao_account || {}; apmSaveUser({ id: res.id, name: p.nickname || '사용자', email: a.email || '' }, 'kakao'); },
+          fail: function () { apmLoginError('사용자 정보를 불러오지 못했습니다.'); } });
+      },
+      fail: function (err) { apmLoginError('카카오 로그인에 실패했습니다.' + ((err && (err.error_description || err.error)) ? ' (' + (err.error_description || err.error) + ')' : '')); }
+    });
+  };
+  if (window.Kakao && Kakao.isInitialized && Kakao.isInitialized()) return run();
+  apmToast('⏳ 카카오 로그인 준비 중...');
+  apmLoadKakao(function (ok) { if (ok) run(); else apmLoginError('카카오 로그인을 준비하지 못했습니다. 잠시 후 다시 시도해 주세요.'); });
+}
+function apmKakaoLogin() {
+  apmLoginError('');
+  if (apmHook('kakao')) return apmRun(window.APM_AUTH.kakao, [], 'kakao');
+  var go = function (c) {
+    if (c && c.kakao) apmOAuthLogin('kakao');                        // 서버가 처리하는 방식 (권장)
+    else apmKakaoSdkLogin();                                         // 서버 설정이 없으면 카카오 JS SDK 방식 (SDK 버전에 따라 지원되지 않을 수 있음)
+  };
+  if (_apmCfgVal) go(_apmCfgVal); else apmAuthConfig().then(go);
+}
+
+/* ── 서버가 처리하는 팝업 (카카오·네이버·구글. 비밀키는 서버에만 있음) ── */
+var _apmPopup = null;
+function apmOAuthLogin(provider) {
+  apmLoginError('');
+  if (_apmPopup && !_apmPopup.closed) { try { _apmPopup.focus(); } catch (e) {} return; }   // 이미 열려 있으면 그 창을 앞으로
+  var w = window.open(APM_AUTH_BASE + '/api/auth/' + provider + '/start?origin=' + encodeURIComponent(location.origin), 'apmAuth', 'width=480,height=680');
+  if (!w) { apmLoginError('팝업이 차단되었습니다. 팝업을 허용한 뒤 다시 눌러 주세요.'); return; }
+  _apmPopup = w;
+  var done = false, timer = null, killer = setTimeout(function () { if (!done) { cleanup(); apmLoginError('로그인이 오래 걸리고 있습니다. 다시 시도해 주세요.'); try { w.close(); } catch (e) {} } }, 300000);
+  function cleanup() { clearInterval(timer); clearTimeout(killer); _apmPopup = null; window.removeEventListener('message', onMsg); }
+  function onMsg(ev) {
+    if (ev.origin !== apmAuthOrigin()) return;                       // 우리 서버가 보낸 메시지만 받는다
+    var d = ev.data;
+    if (!d || d.type !== 'apm-auth') return;
+    done = true; cleanup();
+    if (d.ok && d.user) apmSaveUser(d.user, provider); else apmLoginError(d.message || '로그인에 실패했습니다.');
+  }
+  window.addEventListener('message', onMsg);
+  timer = setInterval(function () { if (w.closed && !done) { cleanup(); apmLoginError('로그인 창이 닫혔습니다.'); } }, 600);
+}
+
+/* ── 자체 아이디/비밀번호 (APM_AUTH.idpw 를 연결한 프로젝트에서만 보임) ── */
+function apmIdPwLogin(ev) {
+  if (ev) ev.preventDefault();
+  apmLoginError('');
+  var id = (document.getElementById('apmIdIn').value || '').trim(), pw = document.getElementById('apmPwIn').value || '';
+  if (!id || !pw) { apmLoginError('아이디(이메일)와 비밀번호를 입력해 주세요.'); return false; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(id)) { apmLoginError('아이디는 이메일 주소 형식으로 입력해 주세요. (예: name@email.com)'); return false; }
+  if (!apmHook('idpw')) { apmLoginError('아이디(이메일) 로그인은 준비 중입니다. 아래 간편 로그인을 이용해 주세요.'); document.getElementById('apmPwIn').value = ''; return false; }
+  apmRun(window.APM_AUTH.idpw, [id, pw], 'idpw');
+  document.getElementById('apmPwIn').value = '';                     // 비밀번호는 전송 직후 입력칸을 비운다
+  return false;
+}
+function apmTogglePw() {
+  var p = document.getElementById('apmPwIn'), b = document.getElementById('apmPwEye'), show = p.type === 'password';
+  p.type = show ? 'text' : 'password';
+  b.classList.toggle('on', show); b.setAttribute('aria-pressed', show ? 'true' : 'false'); b.setAttribute('aria-label', show ? '비밀번호 숨기기' : '비밀번호 보기'); p.focus();
+}
+
+/* ── 휴대폰 번호 (직접 연결한 함수가 있으면 그것, 없으면 Firebase 인증번호 → 서버가 확인) ── */
+var _apmFb = { auth: null, app: null, verifier: null, confirm: null, sentAt: 0 };
+function apmPhoneDigits() { return (document.getElementById('apmPhoneIn').value || '').replace(/\D/g, ''); }
+function apmPhoneE164(v) { return /^01[016789]\d{7,8}$/.test(v) ? '+82' + v.slice(1) : ''; }
+function apmLoadScript(src, cb) { var s = document.createElement('script'); s.src = src; s.onload = function () { cb(true); }; s.onerror = function () { cb(false); }; document.head.appendChild(s); }
+function apmFirebaseReady(cb) {
+  if (_apmFb.auth) return cb(true);
+  apmAuthConfig().then(function (c) {
+    if (!c || !c.firebase) return cb(false);
+    var go = function () {
+      try {
+        var found = null, apps = firebase.apps || [];
+        for (var i = 0; i < apps.length; i++) if (apps[i].name === 'apm-login') found = apps[i];
+        _apmFb.app = found || firebase.initializeApp(c.firebase, 'apm-login');   // 프로젝트가 쓰는 다른 Firebase 앱과 섞이지 않도록 별도 이름
+        _apmFb.auth = firebase.auth(_apmFb.app); _apmFb.auth.languageCode = 'ko';
+        cb(true);
+      } catch (e) { cb(false); }
+    };
+    if (window.firebase && firebase.auth) return go();
+    var base = 'https://www.gstatic.com/firebasejs/10.12.2/';
+    apmLoadScript(base + 'firebase-app-compat.js', function (a) { if (!a) return cb(false); apmLoadScript(base + 'firebase-auth-compat.js', function (b) { if (!b) return cb(false); go(); }); });
+  });
+}
+function apmPhoneErr(err) {
+  var c = (err && err.code) || '';
+  if (/too-many-requests/.test(c)) return '요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.';
+  if (/invalid-phone-number/.test(c)) return '휴대폰 번호 형식이 올바르지 않습니다.';
+  if (/quota/.test(c)) return '오늘은 인증번호 발송 한도를 넘었습니다. 다른 방법으로 로그인해 주세요.';
+  return '인증번호를 보내지 못했습니다. 잠시 후 다시 시도해 주세요.';
+}
+function apmShowCodeBox() { document.getElementById('apmCodeBox').hidden = false; document.getElementById('apmCodeIn').focus(); apmToast('인증번호를 보냈습니다'); }
+function apmPhoneSend() {
+  apmLoginError('');
+  var v = apmPhoneDigits();
+  if (!/^01[016789]\d{7,8}$/.test(v)) { apmLoginError('휴대폰 번호를 정확히 입력해 주세요. (예: 010-1234-5678)'); return; }
+  var btn = document.getElementById('apmPhoneSend');
+  if (apmHook('phoneSend') && apmHook('phoneVerify')) {              // 직접 연결한 인증 사용
+    Promise.resolve().then(function () { return window.APM_AUTH.phoneSend(v); }).then(apmShowCodeBox, function () { apmLoginError('인증번호를 보내지 못했습니다. 잠시 후 다시 시도해 주세요.'); });
+    return;
+  }
+  if (Date.now() - _apmFb.sentAt < 30000) { apmLoginError('인증번호는 30초 뒤에 다시 받을 수 있습니다.'); return; }
+  btn.disabled = true;
+  apmFirebaseReady(function (ok) {
+    if (!ok) { btn.disabled = false; apmLoginError('휴대폰 인증을 준비하지 못했습니다. 잠시 후 다시 시도해 주세요.'); return; }
+    try {
+      if (!_apmFb.verifier) _apmFb.verifier = new firebase.auth.RecaptchaVerifier('apmRecaptcha', { size: 'invisible' }, _apmFb.app);
+      _apmFb.auth.signInWithPhoneNumber(apmPhoneE164(v), _apmFb.verifier).then(function (cr) {
+        _apmFb.confirm = cr; _apmFb.sentAt = Date.now(); btn.disabled = false; apmShowCodeBox();
+      }).catch(function (err) {
+        btn.disabled = false;
+        try { _apmFb.verifier.clear(); } catch (e) {} _apmFb.verifier = null;
+        apmLoginError(apmPhoneErr(err));
+      });
+    } catch (e) { btn.disabled = false; apmLoginError('휴대폰 인증을 시작하지 못했습니다.'); }
+  });
+}
+function apmPhoneVerify() {
+  apmLoginError('');
+  var v = apmPhoneDigits(), code = (document.getElementById('apmCodeIn').value || '').replace(/\D/g, '');
+  if (code.length < 4) { apmLoginError('인증번호를 입력해 주세요.'); return; }
+  if (apmHook('phoneSend') && apmHook('phoneVerify')) { apmRun(window.APM_AUTH.phoneVerify, [v, code], 'phone'); return; }
+  if (!_apmFb.confirm) { apmLoginError('먼저 인증번호를 받아 주세요.'); return; }
+  if (code.length !== 6) { apmLoginError('인증번호 6자리를 입력해 주세요.'); return; }
+  var okBtn = document.getElementById('apmCodeOk'); okBtn.disabled = true;
+  _apmFb.confirm.confirm(code).then(function (cred) { return cred.user.getIdToken(); }).then(function (idToken) {
+    return apmFetchJson(APM_AUTH_BASE + '/api/auth/firebase', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken: idToken }) }, 12000);
+  }).then(function (d) {
+    okBtn.disabled = false;
+    try { _apmFb.auth.signOut(); } catch (e) {}                      // 로그인 확인이 끝나면 Firebase 쪽 세션은 남기지 않는다
+    _apmFb.confirm = null;
+    if (d && d.ok && d.user) apmSaveUser(d.user, 'phone'); else apmLoginError((d && d.error) || '인증을 확인하지 못했습니다.');
+  }).catch(function (err) {
+    okBtn.disabled = false;
+    apmLoginError(/invalid-verification-code/.test((err && err.code) || '') ? '인증번호가 올바르지 않습니다.' : (err && err.name === 'AbortError') ? '응답이 늦어지고 있습니다. 잠시 후 다시 시도해 주세요.' : '인증을 확인하지 못했습니다. 다시 시도해 주세요.');
+  });
+}
+window.addEventListener('storage', function (e) { if (e.key === 'kakao_user' || e.key === 'apm_user') apmRenderLogin(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') apmCloseLogin(); });
+
+/* ── 프로젝트 설정 적용 (상단 이름 · 푸터 · 80% 폭 · 로그인 표시) ── */
+function apmApplyProject() {
+  var c = window.APM_PROJECT || {};
+  var tag = document.getElementById('apmTag'); if (tag && c.name) tag.textContent = c.name;
+  var intro = document.getElementById('apmFtIntro'); if (intro && c.introLabel) intro.textContent = c.introLabel;
+  var com = document.getElementById('apmFtCommunity'); if (com && c.communityLabel) com.textContent = c.communityLabel;
+  var ft = document.getElementById('apmFtTitle'); if (ft && c.footerTitle) ft.textContent = c.footerTitle;
+  var fd = document.getElementById('apmFtDesc'); if (fd && c.footerDesc) fd.textContent = c.footerDesc;
+  if (c.layout80) document.body.classList.add('apm-w80');
+  apmRenderLogin();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apmApplyProject); else apmApplyProject();
+
+/* ── GNB 드롭다운 · 푸터 이메일 (메인과 동일 코드) ── */
+function toggleFtEmail() {
+  const dd = document.getElementById('ftEmailDd');
+  if (!dd) return;
+  dd.style.display = dd.style.display === 'none' ? 'block' : 'none';
+}
+
+function updateGnbScrollHint(bar) {
+  const hint = document.getElementById('gnbScrollHint');
+  const hintL = document.getElementById('gnbScrollHintLeft');
+  if (!hint) return;
+  const canScrollMore = bar.scrollWidth - bar.scrollLeft - bar.clientWidth > 4;
+  const canScrollBack = bar.scrollLeft > 4;
+  hint.classList.toggle('show', canScrollMore);
+  if (hintL) hintL.classList.toggle('show', canScrollBack);
+}
+
+function toggleCat(id, e) {
+  if (e) e.stopPropagation();
+  const cat = document.getElementById('gcat-' + id);
+  if (!cat) return;
+  const isOpen = cat.classList.contains('open');
+  closeCats();
+  if (isOpen) return;
+  cat.classList.add('open');
+
+  const btn  = cat.querySelector('.gcbtn');
+  const drop = cat.querySelector('.gcdrop');
+  if (!btn || !drop) return;
+  const r = btn.getBoundingClientRect();
+  drop.style.top  = (r.bottom + 1) + 'px';
+  drop.style.left = r.left + 'px';
+  drop.style.right = 'auto';
+
+  // 화면 밖으로 잘리지 않도록 보정 (position:fixed 기준)
+  requestAnimationFrame(() => {
+    const dr = drop.getBoundingClientRect();
+    if (dr.right > window.innerWidth - 8) {
+      drop.style.left = 'auto';
+      drop.style.right = '8px';
+    }
+    if (dr.bottom > window.innerHeight - 8) {
+      drop.style.top = (r.top - dr.height - 1) + 'px'; // 아래 공간 부족하면 위로 펼침
+    }
+  });
+}
+
+function closeCats() {
+  document.querySelectorAll('.gcat.open').forEach(c => c.classList.remove('open'));
+}
+window.addEventListener('scroll', function () { closeCats(); }, { passive: true });
+window.addEventListener('resize', function () { closeCats(); });
+document.addEventListener('click', function (e) { if (!e.target.closest('.gcat')) closeCats(); });
+window.addEventListener('load', function () { var bar = document.getElementById('gnbCatBar'); if (bar) updateGnbScrollHint(bar); });
+</script>
 <script>
 /* ═════ 데이터 ═════
    BASE: 이 페이지는 /paper 로 열리므로 상대경로가 아닌 실제 파일 위치(절대경로)를 기준으로 합니다.
@@ -213,6 +1294,17 @@ const ISSUES=[
 
 /* ═════ 목록 ═════ */
 const $=s=>document.querySelector(s);
+/* 공통 GNB 상단 줄 맨 왼쪽 날짜: 접속한 날짜(한국 시간) 자동 표시, 자정 지나면 자동 갱신. 공통 헤더 마크업은 수정하지 않고 스크립트로 끼워 넣음 */
+function showDate(){
+  const f=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'numeric',day:'numeric',weekday:'long'}).formatToParts(new Date());
+  const g=t=>(f.find(x=>x.type===t)||{}).value||'';
+  let el=document.getElementById('apmDate');
+  if(!el){const top=document.querySelector('.apm-top');if(!top)return;
+    el=document.createElement('span');el.id='apmDate';el.className='apm-date';el.setAttribute('aria-label','오늘 날짜');const br=top.querySelector('.apm-brand');top.insertBefore(el,br?br.nextSibling:top.firstChild)}
+  const html=`<span class="d-full">${g('year')}년 ${g('month')}월 ${g('day')}일 ${g('weekday')}</span><span class="d-short">${g('month')}/${g('day')}(${g('weekday').charAt(0)})</span>`;
+  if(el.innerHTML!==html)el.innerHTML=html;
+}
+showDate();setInterval(showDate,60000);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const cards=()=>ISSUES.flatMap(i=>i.volumes.map(v=>({paper:i.paper,issue:i.id,title:`${i.title}${v.label?' '+v.label:''}`,date:i.date,region:i.region,...v,thumb:v.thumb||th(v.pdf)})));
 function card(c,isNew){
@@ -427,6 +1519,14 @@ $('#vgen').onclick=async()=>{
 };
 function relayout(){if(!S)return;const s=isSpread();if(s!==S.spread){S.spread=s;render()}else fit()}
 addEventListener('resize',relayout);addEventListener('orientationchange',()=>setTimeout(relayout,200));
+</script>
+<script>
+/* 로그인 창이 만들어질 때 제목을 'AIPLATMARKET+국민경제㊉' 로 바꿈 (공통 스크립트는 수정하지 않음) */
+(function(){
+  function deco(){var m=document.getElementById('apmLoginModal');if(!m)return;var l=m.querySelector('.apm-m-logo');
+    if(l&&!l.getAttribute('data-kmk')){l.setAttribute('data-kmk','1');l.innerHTML='AI<em>PLAT</em>MARKET<span class="apm-m-plus">+</span>국민경제<i>㊉</i>'}}
+  new MutationObserver(deco).observe(document.body,{childList:true});deco();
+})();
 </script>
 </body>
 </html>
