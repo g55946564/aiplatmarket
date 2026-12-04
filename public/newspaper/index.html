@@ -263,8 +263,8 @@ button{ font-family:inherit; }
 .brand-center{ flex:1; text-align:center; cursor:pointer; }
 .brand-inner{ display:inline-block; text-align:left; }
 .brand-center{ display:flex; align-items:center; justify-content:center; gap:14px; }
-.brand-logo{ height:44px; width:auto; flex:none; }
-@media(max-width:700px){ .brand-center{ gap:8px; } .brand-logo{ height:30px; } }
+.brand-logo{ height:44px; width:auto; flex:none; position:relative; top:7px; }   /* 「국민경제」 글자 밑단에 맞춤(실측) */
+@media(max-width:700px){ .brand-center{ gap:8px; } .brand-logo{ height:30px; top:4px; } }
 .eco-pre{ font-size:11px; letter-spacing:.2em; color:var(--ink-soft); margin-bottom:4px; }
 .eco-main{
   font-family:'Noto Sans KR', sans-serif; font-weight:900; font-size:40px;
@@ -767,6 +767,22 @@ button{ font-family:inherit; }
 body{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
 /* 푸터 색상: 신문 기존 푸터(진녹색) 유지 — 공통 푸터 구조는 그대로 */
 footer{ background:#0f2e1a; color:#e6d8bd; }
+
+/* ── 공통 헤더·푸터는 본문(메인) 너비를 넘지 않음 (창 크기·F12 개발자도구 열림 시에도 동일) ── */
+.apm-top,nav.gnb,.gnb-cat-bar,footer{ width:var(--page-w); max-width:100%; margin-left:auto; margin-right:auto; box-sizing:border-box; }
+body{ overflow-x:clip; }
+/* ── 로고: 「국민경제」 글자 밑단(기준선)에 맞춤 ── */
+.brand-center{ align-items:flex-end; align-items:last baseline; }
+/* ── 햄버거 패널 속 날씨(작게) · 환율 ── */
+.wx-compact{ margin:-4px -4px 10px; padding:8px 10px; background:#f6f3ea; border:1px solid var(--line); }
+.wx-compact .wx-head{ font-size:12px; font-weight:700; color:var(--acc-deep); margin-bottom:2px; }
+.wx-compact .wx-now{ padding:2px 0; gap:8px; }
+.wx-compact .wx-ic{ font-size:22px; }.wx-compact .wx-t{ font-size:20px; }
+.wx-compact .wx-tx{ font-size:12px; }.wx-compact .wx-tx small{ font-size:10.5px; }
+.wx-compact .wx-day{ font-size:11px; padding:3px 0; }
+.wx-compact .wx-day:nth-child(n+3){ display:none; }
+.wx-compact .wx-src{ font-size:10px; margin-top:3px; }
+.quick-drawer .fx-card{ margin-top:14px; }
 /* 검색은 메인 자체 검색창 하나만 사용 — 공통 헤더의 검색 아이콘은 숨김 */
 .apm-search{ display:none !important; }
 
@@ -792,6 +808,7 @@ footer{ background:#0f2e1a; color:#e6d8bd; }
 .wx-src,.fx-note{font-size:10.5px;color:var(--ink-soft);margin-top:6px;line-height:1.5}
 .fx-row{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13px}
 .fx-row b{font-size:15px;color:var(--acc-deep)}.fx-row small{font-weight:400;font-size:11px;margin-left:2px;color:var(--ink-soft)}
+.wx-err small{display:block;margin-top:2px;font-size:10.5px}
 .wx-err{font-size:12px;color:var(--ink-soft);padding:8px 0;line-height:1.7}.wx-err button{margin-top:4px;font:inherit;font-size:12px;padding:3px 10px;border:1px solid var(--line);background:#fff;cursor:pointer}
 .sub-story h3 a{color:inherit;text-decoration:none}.sub-story h3 a:hover{text-decoration:underline}
 
@@ -822,7 +839,7 @@ window.APM_PROJECT = {
   footerTitle: '월간 국민경제㊉ · AI PLATMARKET',
   footerDesc: '소상공인+소비자 상생 디지털 신문',
   showRegister: false,
-  layout80: true,
+  layout80: false,
   onNavigate: function (hash) { if (hash === '#intro') { openInfoModal('intro'); return; } location.hash = hash; },
   onSearch: null
 };
@@ -855,6 +872,7 @@ window.APM_PROJECT = {
             <a class="gcdi platform" href="https://chatdoumi.com/trading" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">📈</span><span class="gcdi-txt"><b>AI매매추천·검증시스템</b><span class="gcdi-desc">추천 검증 · 투자 참고용</span></span></a>
             <a class="gcdi platform" href="https://aiplatmarket.com/culture" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎨</span><span class="gcdi-txt"><b>AI문화예술</b><span class="gcdi-desc">독립 Platform</span></span></a>
             <a class="gcdi platform" href="https://aiplatmarket.com/gamezone" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎮</span><span class="gcdi-txt"><b>AI게임존</b><span class="gcdi-desc">독립 Platform</span></span></a>            
+            <a class="gcdi platform" href="https://chatdoumi.com/lucky" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🍀</span><span class="gcdi-txt"><b>AI럭키존</b><span class="gcdi-desc">종합 경품 이벤트 플랫폼 · 추첨식 · 민간복권(준비중)</span></span></a>
             <a class="gcdi platform" href="https://aiplatmarket.com/promo" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎯</span><span class="gcdi-txt"><b>AI통합홍보센터</b><span class="gcdi-desc">독립 Platform</span></span></a>
             <a class="gcdi platform" href="https://aiplatmarket.com/video" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎬</span><span class="gcdi-txt"><b>AI영상생성</b><span class="gcdi-desc">독립 Platform</span></span></a>
           </div>
@@ -1315,10 +1333,6 @@ window.APM_PROJECT = {
 
     <!-- 열1: 주요 뉴스 단신 -->
     <aside class="col-briefs">
-      <div class="wx-card" id="wxCard">
-        <div class="col-heading wx-head"><span>오늘의 날씨</span><select id="wxCity" aria-label="날씨 지역 선택"></select></div>
-        <div class="wx-body" id="wxBody" aria-live="polite">불러오는 중…</div>
-      </div>
       <div class="col-heading">주요 뉴스 단신</div>
       <div class="brief-strip" id="generalBriefList"></div>
     </aside>
@@ -1345,12 +1359,7 @@ window.APM_PROJECT = {
 
     <!-- 열4: 오피니언 -->
     <aside class="col-opinion">
-      <div class="fx-card" id="fxCard">
-        <div class="col-heading">오늘의 환율</div>
-        <div class="fx-body" id="fxBody" aria-live="polite">불러오는 중…</div>
-        <div class="fx-note" id="fxNote"></div>
-      </div>
-      <div class="col-heading" style="margin-top:20px;">오피니언</div>
+      <div class="col-heading">오피니언</div>
       <div id="opinionList"></div>
 
       <div class="col-heading" style="margin-top:20px;">AD · PR 기사</div>
@@ -1547,6 +1556,10 @@ window.APM_PROJECT = {
     </div>
   </div>
   <div class="quick-body">
+    <div class="wx-card wx-compact" id="wxCard">
+      <div class="wx-head"><span>🌤 오늘의 날씨</span><select id="wxCity" aria-label="날씨 지역 선택"></select></div>
+      <div class="wx-body" id="wxBody" aria-live="polite">패널을 열면 불러옵니다</div>
+    </div>
     <div class="nav-menu-item" onclick="closeLeftNavDrawer();openLoginModal()"><span>🔐 로그인 / 회원가입</span></div>
     <div class="nav-menu-item" onclick="goToRegionView()"><span>📍 지역별 보기</span></div>
     <div class="nav-menu-item"><span>🗺 사이트맵</span></div>
@@ -1591,6 +1604,12 @@ window.APM_PROJECT = {
       <strong>오늘의 동네 시세</strong><br>
       복숭아 1kg 8,900원 (▼ 3%) · 애호박 1개 1,200원 (— 0%) · 식빵 1인분 3,200원 (▲ 1%)<br>
       내일 발행 예보: 내고장뉴스 · 소비자 인터뷰 특집
+    </div>
+
+    <div class="fx-card" id="fxCard">
+      <div class="box-title">💱 오늘의 환율</div>
+      <div class="fx-body" id="fxBody" aria-live="polite">패널을 열면 불러옵니다</div>
+      <div class="fx-note" id="fxNote"></div>
     </div>
   </div>
 </div>
@@ -3948,6 +3967,12 @@ window.addEventListener('load', function () { var bar = document.getElementById(
     try { const r = await fetch(url, { signal: ctl.signal }); if(!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); }
     finally { clearTimeout(t); }
   };
+  /* 직접 호출이 막혀도(CSP·광고차단·사내망) 서버 중계(/api/paper/...)로 한 번 더 시도 */
+  const getJSON2 = async (direct, proxy, ms) => {
+    try{ return await getJSON(direct, ms); }
+    catch(e1){ try{ return await getJSON(proxy, 10000); } catch(e2){ const err = new Error(why(e1)); err.detail = why(e1) + ' / 중계: ' + why(e2); throw err; } }
+  };
+  const why = e => e && e.name === 'AbortError' ? '시간 초과' : /HTTP (\d+)/.test((e && e.message) || '') ? '응답 오류 ' + RegExp.$1 : '연결 차단 또는 네트워크 오류';
   const cache = {
     get(k, ttl){ try{ const o = JSON.parse(sessionStorage.getItem(k) || 'null'); return o && Date.now() - o.t < ttl ? o.v : null; }catch(e){ return null; } },
     set(k, v){ try{ sessionStorage.setItem(k, JSON.stringify({ t: Date.now(), v })); }catch(e){} }
@@ -3993,25 +4018,29 @@ window.addEventListener('load', function () { var bar = document.getElementById(
     try{
       let d = cache.get(key, 10 * 60 * 1000);
       if(!d){
-        d = await getJSON('https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon +
+        d = await getJSON2('https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon +
           '&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m' +
-          '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul&forecast_days=3');
+          '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul&forecast_days=3',
+          '/api/paper/weather?lat=' + lat + '&lon=' + lon);
         cache.set(key, d);
       }
       const c = d.current, dl = d.daily, [ic, tx] = WMO(c.weather_code);
       const day = i => { const [i2, t2] = WMO(dl.weather_code[i]); return `<div class="wx-day"><span>${['오늘','내일','모레'][i]}</span><span>${i2} ${t2}</span><span>${n0(dl.temperature_2m_min[i])}° / ${n0(dl.temperature_2m_max[i])}°</span><span>☂ ${n0(dl.precipitation_probability_max[i] || 0)}%</span></div>`; };
       body.innerHTML = `<div class="wx-now"><span class="wx-ic">${ic}</span><span class="wx-t">${n0(c.temperature_2m)}°</span><span class="wx-tx">${tx}<small>체감 ${n0(c.apparent_temperature)}° · 습도 ${n0(c.relative_humidity_2m)}% · 바람 ${Number(c.wind_speed_10m).toFixed(1)}m/s</small></span></div>${day(0)}${day(1)}${day(2)}<div class="wx-src">자료: Open-Meteo (참고용)</div>`;
     }catch(e){
-      console.warn('[날씨] 불러오기 실패', e);
-      body.innerHTML = '<div class="wx-err">날씨 정보를 불러오지 못했습니다.<br><button type="button" id="wxRetry">다시 시도</button></div>';
+      console.warn('[날씨] 불러오기 실패', e.detail || e);
+      body.innerHTML = '<div class="wx-err">날씨 정보를 불러오지 못했습니다.<small>(' + esc(e.message) + ')</small><br><button type="button" id="wxRetry">다시 시도</button></div>';
       const b = $('wxRetry'); if(b) b.onclick = loadWeather;
     }
   }
+  function onFirstOpen(el, fn){ if(!el) return; let done = false; const run = () => { if(!done && el.classList.contains('open')){ done = true; fn(); } }; new MutationObserver(run).observe(el, { attributes: true, attributeFilter: ['class'] }); run(); }
   const wxSel = $('wxCity');
   if(wxSel){
     wxSel.innerHTML = Object.keys(CITIES).map(c => `<option>${c}</option>`).join('');
     try{ const s = localStorage.getItem('kmk_wx_city'); if(s && CITIES[s]) wxSel.value = s; }catch(e){}
-    wxSel.addEventListener('change', loadWeather); loadWeather(); setInterval(loadWeather, 10 * 60 * 1000);
+    wxSel.addEventListener('change', loadWeather);
+    let wxOn = false; const wxStart = () => { if(wxOn) return; wxOn = true; loadWeather(); setInterval(loadWeather, 10 * 60 * 1000); };
+    onFirstOpen($('leftNavDrawer'), wxStart); setTimeout(wxStart, 4000);
   }
 
   /* 3) 환율 (우측 패널) — open.er-api.com 무료 공개 API(키 없음, 하루 1회 갱신) */
@@ -4019,7 +4048,7 @@ window.addEventListener('load', function () { var bar = document.getElementById(
     const body = $('fxBody'), note = $('fxNote'); if(!body) return;
     try{
       let d = cache.get('kmk_fx', 30 * 60 * 1000);
-      if(!d){ d = await getJSON('https://open.er-api.com/v6/latest/USD'); cache.set('kmk_fx', d); }
+      if(!d){ d = await getJSON2('https://open.er-api.com/v6/latest/USD', '/api/paper/fx'); cache.set('kmk_fx', d); }
       const r = d.rates; if(!r || !r.KRW) throw new Error('KRW 없음');
       const rows = [['🇺🇸 미국 USD', r.KRW], ['🇯🇵 일본 JPY(100엔)', r.KRW / r.JPY * 100], ['🇪🇺 유럽 EUR', r.KRW / r.EUR], ['🇨🇳 중국 CNY', r.KRW / r.CNY]];
       const fmt = v => Number(v).toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -4027,12 +4056,13 @@ window.addEventListener('load', function () { var bar = document.getElementById(
       const t = d.time_last_update_utc ? new Date(d.time_last_update_utc).toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric' }) : '';
       note.textContent = (t ? t + ' 기준 · ' : '') + '하루 1회 갱신되는 참고용 환율이며 은행 고시환율과 다를 수 있습니다. 자료: open.er-api.com';
     }catch(e){
-      console.warn('[환율] 불러오기 실패', e);
-      body.innerHTML = '<div class="wx-err">환율 정보를 불러오지 못했습니다.<br><button type="button" id="fxRetry">다시 시도</button></div>'; note.textContent = '';
+      console.warn('[환율] 불러오기 실패', e.detail || e);
+      body.innerHTML = '<div class="wx-err">환율 정보를 불러오지 못했습니다.<small>(' + esc(e.message) + ')</small><br><button type="button" id="fxRetry">다시 시도</button></div>'; note.textContent = '';
       const b = $('fxRetry'); if(b) b.onclick = loadFx;
     }
   }
-  loadFx(); setInterval(loadFx, 30 * 60 * 1000);
+  let fxOn = false; const fxStart = () => { if(fxOn) return; fxOn = true; loadFx(); setInterval(loadFx, 30 * 60 * 1000); };
+  onFirstOpen($('quickDrawer'), fxStart); setTimeout(fxStart, 4000);
 
   /* 4) 정책·금융 메뉴의 가상화폐·주식·선물 뉴스 — 서버가 수집한 뉴스(제목·출처·원문 링크)를 받아 표시 */
   const MARKET = { crypto: '가상화폐', stock: '주식', futures: '선물' };
