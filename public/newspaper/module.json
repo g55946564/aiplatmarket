@@ -8,7 +8,7 @@
   "status": "dev",
   "routes": ["/newspaper", "/paper"],
   "files": { "/newspaper": "public/newspaper/index.html", "/paper": "public/newspaper/paper/index.html" },
-  "ai_core": { "enabled": true, "engines": ["claude","gpt","gemini","rule"], "endpoint": "/api/newspaper/news-feed" },
+  "ai_core": { "enabled": true, "engines": ["claude","gpt","gemini","rule"], "endpoint": "/api/paper/news-feed" },
   "owner": "형식",
   "updated": "2026-11-20"
 }
