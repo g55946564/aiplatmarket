@@ -263,8 +263,8 @@ button{ font-family:inherit; }
 .brand-center{ flex:1; text-align:center; cursor:pointer; }
 .brand-inner{ display:inline-block; text-align:left; }
 .brand-center{ display:flex; align-items:center; justify-content:center; gap:14px; }
-.brand-logo{ height:44px; width:auto; flex:none; position:relative; top:7px; }   /* 「국민경제」 글자 밑단에 맞춤(실측) */
-@media(max-width:700px){ .brand-center{ gap:8px; } .brand-logo{ height:30px; top:4px; } }
+.brand-logo{ height:40px; width:auto; flex:none; position:relative; }   /* 밑단 정렬은 아래 스크립트가 계산 */
+@media(max-width:700px){ .brand-center{ gap:8px; } .brand-logo{ height:27px; } }
 .eco-pre{ font-size:11px; letter-spacing:.2em; color:var(--ink-soft); margin-bottom:4px; }
 .eco-main{
   font-family:'Noto Sans KR', sans-serif; font-weight:900; font-size:40px;
@@ -768,6 +768,22 @@ body{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
 /* 푸터 색상: 신문 기존 푸터(진녹색) 유지 — 공통 푸터 구조는 그대로 */
 footer{ background:#0f2e1a; color:#e6d8bd; }
 
+/* ── PC·태블릿·좁은 미리보기 창(600px 이상): 좌·우 햄버거 패널은 본문 좌·우 끝에서 시작하고, 공통 헤더·타이틀·검색창은 그대로 보이게
+      자체 GNB(섹션 메뉴) 높이부터 아래로 펼쳐짐. 위치 값은 아래 스크립트(placeDrawers)가 계산 ── */
+@media(min-width:600px){
+  .quick-drawer{ top:var(--dr-top,0px); bottom:0; height:auto; z-index:190; transform:none; visibility:hidden; opacity:0; transition:opacity .2s ease, visibility .2s ease; }
+  .quick-drawer.open{ visibility:visible; opacity:1; }
+  .left-nav-drawer{ left:var(--dr-left,0px); right:auto; }
+  .quick-drawer:not(.left-nav-drawer){ right:var(--dr-right,0px); left:auto; }
+  .scrim{ top:var(--dr-top,0px); z-index:180; background:rgba(20,15,8,.28); }
+}
+
+/* ── 헤더·GNB·본문·푸터를 하나의 틀(#pageShell) 안에 넣어, 모두 같은 너비를 쓰게 함 (브라우저 전체 너비 아님) ── */
+:root{ --shell-w:min(100%, max(80%, 1020px)); }   /* 기본 80%, 창이 좁을 때도 GNB가 잘리지 않도록 최소폭 1020px 확보 */
+@media(max-width:1100px){ :root{ --shell-w:100%; } }
+@media(min-width:2200px){ :root{ --shell-w:70%; } }
+#pageShell{ width:var(--shell-w); max-width:100%; margin:0 auto; --page-w:100%; }
+
 /* ── 공통 헤더·푸터는 본문(메인) 너비를 넘지 않음 (창 크기·F12 개발자도구 열림 시에도 동일) ── */
 .apm-top,nav.gnb,.gnb-cat-bar,footer{ width:var(--page-w); max-width:100%; margin-left:auto; margin-right:auto; box-sizing:border-box; }
 body{ overflow-x:clip; }
@@ -826,6 +842,7 @@ body{ overflow-x:clip; }
 </head>
 <body>
 
+<div id="pageShell">
 <!-- ══════════ HEADER — 그대로 <body> 최상단에 붙여넣기 ══════════ -->
 <script>
 /* ▼▼▼ APM_PROJECT 설정 — 이 프로젝트에 맞게 여기만 수정하세요 ▼▼▼ */
@@ -1541,6 +1558,7 @@ window.APM_PROJECT = {
   
 </footer>
 <!-- ══════════ /FOOTER ══════════ -->
+</div><!-- /pageShell -->
 
 <!-- ══════════════════════════ 플랫폼 공통 푸터 (framework/core.js가 자동으로 채움) ══════════════════════════ -->
 
@@ -3968,9 +3986,10 @@ window.addEventListener('load', function () { var bar = document.getElementById(
     finally { clearTimeout(t); }
   };
   /* 직접 호출이 막혀도(CSP·광고차단·사내망) 서버 중계(/api/paper/...)로 한 번 더 시도 */
-  const getJSON2 = async (direct, proxy, ms) => {
-    try{ return await getJSON(direct, ms); }
-    catch(e1){ try{ return await getJSON(proxy, 10000); } catch(e2){ const err = new Error(why(e1)); err.detail = why(e1) + ' / 중계: ' + why(e2); throw err; } }
+  const getJSON2 = async (direct, proxy, ms, proxyFirst) => {
+    const first = proxyFirst ? [proxy, 10000] : [direct, ms], second = proxyFirst ? [direct, ms] : [proxy, 10000];
+    try{ return await getJSON(first[0], first[1]); }
+    catch(e1){ try{ return await getJSON(second[0], second[1]); } catch(e2){ const err = new Error(why(proxyFirst ? e2 : e1)); err.detail = why(e1) + ' / ' + why(e2); throw err; } }
   };
   const why = e => e && e.name === 'AbortError' ? '시간 초과' : /HTTP (\d+)/.test((e && e.message) || '') ? '응답 오류 ' + RegExp.$1 : '연결 차단 또는 네트워크 오류';
   const cache = {
@@ -4048,13 +4067,20 @@ window.addEventListener('load', function () { var bar = document.getElementById(
     const body = $('fxBody'), note = $('fxNote'); if(!body) return;
     try{
       let d = cache.get('kmk_fx', 30 * 60 * 1000);
-      if(!d){ d = await getJSON2('https://open.er-api.com/v6/latest/USD', '/api/paper/fx'); cache.set('kmk_fx', d); }
-      const r = d.rates; if(!r || !r.KRW) throw new Error('KRW 없음');
-      const rows = [['🇺🇸 미국 USD', r.KRW], ['🇯🇵 일본 JPY(100엔)', r.KRW / r.JPY * 100], ['🇪🇺 유럽 EUR', r.KRW / r.EUR], ['🇨🇳 중국 CNY', r.KRW / r.CNY]];
+      if(!d){ d = await getJSON2('https://open.er-api.com/v6/latest/USD', '/api/paper/fx', 8000, true); cache.set('kmk_fx', d); }
       const fmt = v => Number(v).toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      body.innerHTML = rows.map(([n, v]) => `<div class="fx-row"><span>${n}</span><b>${fmt(v)}<small>원</small></b></div>`).join('');
-      const t = d.time_last_update_utc ? new Date(d.time_last_update_utc).toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric' }) : '';
-      note.textContent = (t ? t + ' 기준 · ' : '') + '하루 1회 갱신되는 참고용 환율이며 은행 고시환율과 다를 수 있습니다. 자료: open.er-api.com';
+      let rows, text;
+      if(d.rows && d.rows.length){            // 서버가 준 공식 고시값(한국수출입은행 매매기준율)
+        rows = d.rows.map(x => [(x.flag ? x.flag + ' ' : '') + x.name, x.value]);
+        text = String(d.date || '').replace(/-/g, '.') + ' ' + (d.label || '고시 환율') + ' · 영업일 11시경 갱신 · 실시간 시세·은행별 매매율과 다를 수 있습니다.';
+      } else {                                 // 대체: 외부 일 1회 갱신 시장 중간값(참고용)
+        const r = d.rates; if(!r || !r.KRW) throw new Error('KRW 없음');
+        rows = [['🇺🇸 미국 USD', r.KRW], ['🇯🇵 일본 JPY(100엔)', r.KRW / r.JPY * 100], ['🇪🇺 유럽 EUR', r.KRW / r.EUR], ['🇨🇳 중국 CNY', r.KRW / r.CNY]];
+        const t = d.time_last_update_utc ? new Date(d.time_last_update_utc).toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric' }) : '';
+        text = (t ? t + ' 기준 · ' : '') + '⚠ 참고용: 하루 1회 갱신되는 시장 중간값이라 은행 고시환율과 차이가 날 수 있습니다.';
+      }
+      body.innerHTML = rows.map(([n, v]) => `<div class="fx-row"><span>${esc(n)}</span><b>${fmt(v)}<small>원</small></b></div>`).join('');
+      note.textContent = text;
     }catch(e){
       console.warn('[환율] 불러오기 실패', e.detail || e);
       body.innerHTML = '<div class="wx-err">환율 정보를 불러오지 못했습니다.<small>(' + esc(e.message) + ')</small><br><button type="button" id="fxRetry">다시 시도</button></div>'; note.textContent = '';
@@ -4089,6 +4115,53 @@ window.addEventListener('load', function () { var bar = document.getElementById(
     }catch(e){ console.warn('[금융 뉴스] 수집 서버 연결 전이거나 응답 실패 — 안내 화면 유지', e); }
   }
   loadMarketNews(); setInterval(loadMarketNews, 10 * 60 * 1000);
+})();
+</script>
+<script>
+/* 로고 밑단을 「국민경제」 글자 밑단(글자가 실제로 그려지는 아랫끝)에 맞춤.
+   글꼴·화면 크기·확대 배율이 달라도 실제 글자 크기와 기준선을 측정해 계산하므로 어긋나지 않습니다. */
+(function(){
+  function align(logoSel, textSel){
+    var lg = document.querySelector(logoSel), tx = document.querySelector(textSel);
+    if(!lg || !tx || !lg.getBoundingClientRect().height) return;
+    var mk = tx.querySelector('.bl-mark');
+    if(!mk){ mk = document.createElement('span'); mk.className = 'bl-mark'; mk.setAttribute('aria-hidden', 'true'); mk.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; tx.appendChild(mk); }
+    lg.style.top = '0px';
+    var cs = getComputedStyle(tx), ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    var d = ctx.measureText('국민경제').actualBoundingBoxDescent; if(!isFinite(d)) d = 0;
+    var z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+    var delta = (mk.getBoundingClientRect().bottom - lg.getBoundingClientRect().bottom) / z + d;
+    lg.style.top = (delta - 1).toFixed(2) + 'px';   /* 이미지 가장자리 1px 보정(실측) */
+  }
+  var t;
+  function run(){ align('.brand-logo', '.eco-main'); align('.ttl .lg', '.ttl .logo'); }
+  function later(){ clearTimeout(t); t = setTimeout(run, 120); }
+  window.__alignLogos = run;
+  document.addEventListener('DOMContentLoaded', run); window.addEventListener('load', run); window.addEventListener('resize', later); window.addEventListener('orientationchange', later);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+  Array.prototype.forEach.call(document.querySelectorAll('.brand-logo, .ttl .lg'), function(i){ i.addEventListener('load', run); });
+  run();
+})();
+</script>
+<script>
+/* PC 햄버거 패널 위치 계산: 본문(#pageShell) 좌·우 끝 + 자체 GNB(#sectionBar) 높이. 스크롤하면 공통 헤더(스티키) 아래에 붙음 */
+(function(){
+  var mq = window.matchMedia('(min-width:600px)'), pend = false;
+  function place(){
+    pend = false;
+    var root = document.documentElement, shell = document.getElementById('pageShell'), bar = document.getElementById('sectionBar'), nav = document.querySelector('nav.gnb');
+    if(!mq.matches || !shell || !bar){ ['--dr-top', '--dr-left', '--dr-right'].forEach(function(k){ root.style.removeProperty(k); }); return; }
+    var z = parseFloat(getComputedStyle(root).zoom) || 1, sr = shell.getBoundingClientRect(), br = bar.getBoundingClientRect();
+    var top = Math.max(br.top, nav ? nav.getBoundingClientRect().bottom : 0, 0);
+    root.style.setProperty('--dr-top', (top / z).toFixed(1) + 'px');
+    root.style.setProperty('--dr-left', (sr.left / z).toFixed(1) + 'px');
+    root.style.setProperty('--dr-right', ((window.innerWidth - sr.right) / z).toFixed(1) + 'px');
+  }
+  function sched(){ if(!pend){ pend = true; requestAnimationFrame(place); } }
+  window.addEventListener('scroll', sched, { passive: true }); window.addEventListener('resize', sched); window.addEventListener('load', sched);
+  ['leftNavDrawer', 'quickDrawer'].forEach(function(id){ var el = document.getElementById(id); if(el) new MutationObserver(sched).observe(el, { attributes: true, attributeFilter: ['class'] }); });
+  place();
 })();
 </script>
 </body>
