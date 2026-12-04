@@ -163,6 +163,13 @@ html.reading{zoom:1}
 /* 푸터 색상: 신문 기존 푸터(진녹색) 유지 — 공통 푸터 구조는 그대로 */
 footer{ background:#0f2e1a; color:#e6d8bd; }
 
+/* ── 공통 헤더·푸터와 상단 타이틀·메뉴 띠는 본문 너비를 넘지 않음 (창 크기·F12 개발자도구 열림 시에도 동일) ── */
+.apm-top,nav.gnb,.gnb-cat-bar,footer,.top{ width:var(--page-w); max-width:100%; margin-left:auto; margin-right:auto; box-sizing:border-box; }
+body{ overflow-x:clip; }
+/* ── 로고: 「국민경제㊉」 글자 밑단(기준선)에 맞춤 ── */
+.ttl{ align-items:baseline; }
+.tbar .wrap{ align-items:baseline; }
+
 /* ── 로그인 창: 제목(AIPLATMARKET+국민경제㊉)과 안내 글자를 더 또렷하게 ── */
 .apm-m-logo{font-size:1.12rem;letter-spacing:.02em}
 .apm-m-logo .apm-m-plus{color:#6b7480;margin:0 .22em;font-weight:700}
@@ -281,7 +288,7 @@ section{margin-bottom:34px}
 .logo{font-weight:900;letter-spacing:.12em;color:#fff}
 .logo i{font-style:normal;color:#e53935;font-size:1em;vertical-align:baseline;margin-left:.04em}
 .tbar .wrap{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;text-align:center}
-.ttl{display:flex;align-items:center;gap:12px}.ttl .lg{height:34px;width:auto;flex:none}
+.ttl{display:flex;align-items:center;gap:12px}.ttl .lg{height:34px;width:auto;flex:none;position:relative;top:-5px}   /* 「국민경제㊉」 글자 밑단에 맞춤(실측) */
 .ttl .logo{font-size:26px}.ttl:hover .logo{text-decoration:underline;text-underline-offset:5px}
 .ttl2{font-size:22px;font-weight:700;color:#fff;letter-spacing:.04em}
 .mbar{background:var(--deep);border-top:1px solid rgba(255,255,255,.12)}
@@ -289,7 +296,7 @@ section{margin-bottom:34px}
 .mbar .wrap::-webkit-scrollbar{display:none}
 .mbar a{flex:0 0 auto;padding:11px 18px;font-size:14px;font-weight:700;color:#d6e6da;border-bottom:3px solid transparent}
 .mbar a:hover{color:#fff}.mbar a.on{color:#fff;border-bottom-color:#66bb6a}
-@media(max-width:700px){.ttl .lg{height:26px}.ttl{gap:8px}.ttl .logo{font-size:21px}.ttl2{font-size:17px}.mbar a{padding:10px 13px;font-size:13px}}
+@media(max-width:700px){.ttl .lg{height:26px;top:-3px}.ttl{gap:8px}.ttl .logo{font-size:21px}.ttl2{font-size:17px}.mbar a{padding:10px 13px;font-size:13px}}
 .toc{list-style:none;margin:0 0 3cqw;padding:0;font-size:2.2cqw}.toc li{display:flex;gap:2.4cqw;padding:1cqw 0;border-bottom:1px solid var(--line)}.toc b{flex:none;width:7cqw;color:var(--acc)}.toc span{color:var(--soft);font-size:1.8cqw}
 .nt{background:var(--cream);padding:3cqw 3.4cqw;margin-bottom:3cqw}.nt h4{margin:0 0 1.4cqw;font-size:3.2cqw;color:var(--deep)}.nt p{margin:0;font-size:2.4cqw;line-height:1.7}
 </style>
@@ -308,7 +315,7 @@ window.APM_PROJECT = {
   footerTitle: '월간 국민경제㊉ · AI PLATMARKET',
   footerDesc: '소상공인+소비자 상생 디지털 신문',
   showRegister: false,
-  layout80: true,
+  layout80: false,
   onNavigate: null,
   onSearch: null
 };
@@ -341,6 +348,7 @@ window.APM_PROJECT = {
             <a class="gcdi platform" href="https://chatdoumi.com/trading" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">📈</span><span class="gcdi-txt"><b>AI매매추천·검증시스템</b><span class="gcdi-desc">추천 검증 · 투자 참고용</span></span></a>
             <a class="gcdi platform" href="https://aiplatmarket.com/culture" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎨</span><span class="gcdi-txt"><b>AI문화예술</b><span class="gcdi-desc">독립 Platform</span></span></a>
             <a class="gcdi platform" href="https://aiplatmarket.com/gamezone" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎮</span><span class="gcdi-txt"><b>AI게임존</b><span class="gcdi-desc">독립 Platform</span></span></a>            
+            <a class="gcdi platform" href="https://chatdoumi.com/lucky" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🍀</span><span class="gcdi-txt"><b>AI럭키존</b><span class="gcdi-desc">종합 경품 이벤트 플랫폼 · 추첨식 · 민간복권(준비중)</span></span></a>
             <a class="gcdi platform" href="https://aiplatmarket.com/promo" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎯</span><span class="gcdi-txt"><b>AI통합홍보센터</b><span class="gcdi-desc">독립 Platform</span></span></a>
             <a class="gcdi platform" href="https://aiplatmarket.com/video" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎬</span><span class="gcdi-txt"><b>AI영상생성</b><span class="gcdi-desc">독립 Platform</span></span></a>
           </div>
