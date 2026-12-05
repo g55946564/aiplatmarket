@@ -6,6 +6,10 @@
                                                   (서버 30분 캐시)
  • 환율 정확도: 한국수출입은행 Open API 인증키(무료 신청)를 환경변수에 등록하면 '고시 매매기준율'을 사용합니다.
    환경변수 이름은 아래 KEXIM_KEY 줄 참고(다르면 이름만 바꾸세요). 실시간 시세가 아니라 영업일 1회 고시값입니다.
+ GET /api/paper/coins                           → 업비트 KRW 마켓 시세(BTC·ETH·XRP·SOL·DOGE) (서버 10초 캐시, 키 불필요)
+ GET /api/paper/stocks                          → 코스피·코스닥 지수 + 주요 종목 전 영업일 종가 (공공데이터포털 '금융위원회' 오픈API, 인증키 필요, 30분 캐시)
+   · 환경변수 DATA_GO_KR_KEY (또는 PUBLIC_DATA_KEY / DATA_GO_KR_SERVICE_KEY) 에 '일반 인증키'를 등록. 없으면 {available:false} 로 응답해 화면이 안내 문구를 표시.
+   · 실시간 시세가 아니라 영업일 다음 날 제공되는 종가 데이터입니다. 실시간이 필요하면 증권사 오픈API 등 별도 계약이 필요합니다.
  • 화면은 먼저 외부 API를 직접 호출하고, 실패하면 이 주소로 다시 시도합니다. 이 라우트가 없어도 화면은 정상(오류 안내만 표시).
  • 의존성 없음(Node 18+ 내장 fetch). 위도·경도는 한국 범위만 허용(남용 방지).
 
@@ -15,6 +19,7 @@
    app.get('/api/paper/fx', w.fx);
 */
 const KEXIM_KEY = process.env.KOREAEXIM_AUTHKEY || process.env.KEXIM_AUTHKEY || process.env.EXIM_AUTHKEY || process.env.KOREAEXIM_API_KEY || '';
+const DATA_KEY = process.env.DATA_GO_KR_KEY || process.env.PUBLIC_DATA_KEY || process.env.DATA_GO_KR_SERVICE_KEY || '';
 const cache = new Map();
 async function cached(key, ttl, url){
   const c = cache.get(key);
@@ -70,4 +75,46 @@ async function fx(req, res){
     cache.set('fx', { at: Date.now(), data }); res.set('Cache-Control', 'public, max-age=600'); res.json(data);
   }catch(e){ if(c) return res.json(c.data); console.warn('[paper-widgets] fx 실패:', e.message); res.status(502).json({ error: 'upstream failed' }); }
 }
-module.exports = { weather, fx, fetchKexim };
+/* ── 가상화폐: 업비트 공개 시세(KRW 마켓). 서버가 10초 캐시로 대신 호출 → 브라우저의 호출 횟수 제한(Origin 헤더) 회피 ── */
+const COIN_MARKETS = ['KRW-BTC', 'KRW-ETH', 'KRW-XRP', 'KRW-SOL', 'KRW-DOGE'];
+async function coins(req, res){
+  try{ res.set('Cache-Control', 'public, max-age=5'); res.json(await cached('coins', 10 * 1000, 'https://api.upbit.com/v1/ticker?markets=' + COIN_MARKETS.join(','))); }
+  catch(e){ console.warn('[paper-widgets] coins 실패:', e.message); res.status(502).json({ error: 'upstream failed' }); }
+}
+
+/* ── 주식: 공공데이터포털 금융위원회 지수시세·주식시세(전 영업일 종가) ── */
+const STOCKS = [['005930', '삼성전자'], ['000660', 'SK하이닉스'], ['035420', 'NAVER'], ['005380', '현대차'], ['035720', '카카오']];
+const dgKey = () => /%[0-9A-Fa-f]{2}/.test(DATA_KEY) ? DATA_KEY : encodeURIComponent(DATA_KEY);   // 인코딩/디코딩 키 모두 허용
+const items = j => { const it = j && j.response && j.response.body && j.response.body.items && j.response.body.items.item; return Array.isArray(it) ? it : it ? [it] : []; };
+async function dg(url){
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 9000);
+  try{ const r = await fetch(url, { signal: ctl.signal }); if(!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); }
+  finally { clearTimeout(t); }
+}
+async function fetchStocks(){
+  const base = 'https://apis.data.go.kr/1160100/service/';
+  const idxUrl = (name, ymd) => base + 'GetMarketIndexInfoService/getStockMarketIndex?serviceKey=' + dgKey() + '&resultType=json&numOfRows=1&pageNo=1&basDt=' + ymd + '&idxNm=' + encodeURIComponent(name);
+  let ymd = '', kospi = null;
+  for(let back = 0; back <= 7 && !kospi; back++){                    // 휴일·미제공일은 건너뛰고 가장 최근 영업일을 찾음
+    ymd = kstYmd(back).replace(/-/g, '');
+    kospi = items(await dg(idxUrl('코스피', ymd)))[0] || null;
+  }
+  if(!kospi) throw new Error('최근 7일 지수 데이터 없음');
+  const kosdaq = items(await dg(idxUrl('코스닥', ymd)))[0];
+  const idx = [kospi, kosdaq].filter(Boolean).map(o => ({ name: o.idxNm, value: num(o.clpr), diff: num(o.vs), rate: num(o.fltRt) }));
+  const stocks = (await Promise.all(STOCKS.map(async ([code, name]) => {
+    try{
+      const o = items(await dg(base + 'GetStockSecuritiesInfoService/getStockPriceInfo?serviceKey=' + dgKey() + '&resultType=json&numOfRows=1&pageNo=1&basDt=' + ymd + '&likeSrtnCd=' + code))[0];
+      return o ? { name, code, price: num(o.clpr), diff: num(o.vs), rate: num(o.fltRt) } : null;
+    }catch(e){ return null; }
+  }))).filter(Boolean);
+  return { available: true, date: ymd.slice(0, 4) + '-' + ymd.slice(4, 6) + '-' + ymd.slice(6), label: '전 영업일 종가 기준 · 금융위원회 시세정보(공공데이터포털)', indices: idx, stocks };
+}
+async function stocks(req, res){
+  if(!DATA_KEY) return res.json({ available: false, reason: 'no_key' });
+  const c = cache.get('stocks');
+  if(c && Date.now() - c.at < 30 * 60 * 1000) return res.json(c.data);
+  try{ const data = await fetchStocks(); cache.set('stocks', { at: Date.now(), data }); res.set('Cache-Control', 'public, max-age=600'); res.json(data); }
+  catch(e){ console.warn('[paper-widgets] stocks 실패:', e.message); if(c) return res.json(c.data); res.status(502).json({ error: 'upstream failed' }); }
+}
+module.exports = { weather, fx, coins, stocks, fetchKexim, fetchStocks };
