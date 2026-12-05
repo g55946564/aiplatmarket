@@ -768,9 +768,37 @@ body{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
 /* 푸터 색상: 신문 기존 푸터(진녹색) 유지 — 공통 푸터 구조는 그대로 */
 footer{ background:#0f2e1a; color:#e6d8bd; }
 
-/* ── PC·태블릿·좁은 미리보기 창(600px 이상): 좌·우 햄버거 패널은 본문 좌·우 끝에서 시작하고, 공통 헤더·타이틀·검색창은 그대로 보이게
+/* ── 닫기(✕) 위치: 좌측 = 로그인/회원가입 줄 오른쪽 / 우측 = 탭 메뉴 바 맨 오른쪽 ── */
+.nav-login-row{ cursor:default; gap:8px; }
+.nav-login-hit{ flex:1; cursor:pointer; }
+.nav-login-hit:hover{ color:var(--acc-deep); }
+.drawer-x{ flex:none; border:none; background:none; color:var(--ink); font-size:18px; line-height:1; padding:6px 8px; cursor:pointer; border-radius:6px; }
+.drawer-x:hover{ background:rgba(0,0,0,.08); }
+.drawer-x.on-dark{ color:#fff; align-self:center; margin-bottom:6px; }
+.drawer-x.on-dark:hover{ background:rgba(255,255,255,.18); }
+.quick-tabbar{ display:flex; align-items:flex-end; gap:6px; }
+.quick-tabbar .quick-tabs{ flex:1 1 auto; min-width:0; }
+
+/* ── 패널 머리줄: 닫기 버튼만 남김 / 날씨 메뉴(펼침) / 시세 카드 ── */
+#leftNavDrawer .quick-drawer-head .row,#quickDrawer .quick-drawer-head .row{ justify-content:flex-end; }
+.nav-menu-item .nav-arrow{ font-size:12px; color:var(--ink-soft); transition:transform .15s; }
+.nav-menu-item.open .nav-arrow{ transform:rotate(180deg); }
+.nav-submenu.wx-sub{ display:none; padding:6px 4px 10px; }
+.nav-submenu.wx-sub.open{ display:block; }
+.wx-sub .wx-compact{ margin:0; }
+.mk-card,.fx-card{ border:1px solid var(--line-strong); margin-bottom:16px; }
+.mk-card .box-title,.fx-card .box-title{ background:var(--acc-deep); }   /* 제목 글자색이 흰색이라 배경 필요 */
+.mk-card .mk-body,.fx-card .fx-body{ padding:4px 12px 2px; }
+.mk-card .fx-note,.fx-card .fx-note{ padding:0 12px 10px; }
+.mk-row{ display:grid; grid-template-columns:1fr auto 64px; gap:8px; align-items:baseline; padding:6px 0; border-bottom:1px dashed var(--line); font-size:13px; }
+.mk-nm small{ display:block; font-size:10.5px; color:var(--ink-soft); }
+.mk-row b{ font-size:13.5px; text-align:right; color:var(--ink); } .mk-row b small{ font-weight:400; font-size:10.5px; margin-left:1px; color:var(--ink-soft); }
+.mk-chg{ font-size:12px; font-weight:700; text-align:right; white-space:nowrap; }
+.mk-chg.up{ color:#d32f2f; } .mk-chg.down{ color:#1565c0; } .mk-chg.even{ color:var(--ink-soft); }
+
+/* ── 모든 화면(PC·태블릿·모바일): 좌·우 햄버거 패널은 본문 좌·우 끝에서 시작하고, 공통 헤더·타이틀·검색창은 그대로 보이게
       자체 GNB(섹션 메뉴) 높이부터 아래로 펼쳐짐. 위치 값은 아래 스크립트(placeDrawers)가 계산 ── */
-@media(min-width:600px){
+@media all{
   .quick-drawer{ top:var(--dr-top,0px); bottom:0; height:auto; z-index:190; transform:none; visibility:hidden; opacity:0; transition:opacity .2s ease, visibility .2s ease; }
   .quick-drawer.open{ visibility:visible; opacity:1; }
   .left-nav-drawer{ left:var(--dr-left,0px); right:auto; }
@@ -1567,18 +1595,15 @@ window.APM_PROJECT = {
 
 <!-- 좌측 내비게이션 드로어: AIPLATMARKET / 로그인 / 회원가입 / 지역별 보기 / 사이트맵 -->
 <div class="quick-drawer left-nav-drawer" id="leftNavDrawer">
-  <div class="quick-drawer-head">
-    <div class="row">
-      <a class="drawer-brand-link" href="https://aiplatmarket.com" target="_blank" rel="noopener">AI<em>PLAT</em>MARKET</a>
-      <button class="viewer-back-link" id="btnLeftNavClose" style="border:none;color:#fff;font-size:18px;">✕</button>
-    </div>
-  </div>
   <div class="quick-body">
-    <div class="wx-card wx-compact" id="wxCard">
-      <div class="wx-head"><span>🌤 오늘의 날씨</span><select id="wxCity" aria-label="날씨 지역 선택"></select></div>
-      <div class="wx-body" id="wxBody" aria-live="polite">패널을 열면 불러옵니다</div>
+    <div class="nav-menu-item nav-login-row"><span class="nav-login-hit" onclick="closeLeftNavDrawer();openLoginModal()">🔐 로그인 / 회원가입</span><button class="drawer-x" id="btnLeftNavClose" type="button" aria-label="메뉴 닫기">✕</button></div>
+    <div class="nav-menu-item" id="navWxToggle" role="button" aria-expanded="false"><span>🌤 오늘의 날씨</span><span class="nav-arrow">▾</span></div>
+    <div class="nav-submenu wx-sub" id="navWxSub">
+      <div class="wx-card wx-compact" id="wxCard">
+        <div class="wx-head"><span>지역</span><select id="wxCity" aria-label="날씨 지역 선택"></select></div>
+        <div class="wx-body" id="wxBody" aria-live="polite">불러오는 중…</div>
+      </div>
     </div>
-    <div class="nav-menu-item" onclick="closeLeftNavDrawer();openLoginModal()"><span>🔐 로그인 / 회원가입</span></div>
     <div class="nav-menu-item" onclick="goToRegionView()"><span>📍 지역별 보기</span></div>
     <div class="nav-menu-item"><span>🗺 사이트맵</span></div>
     <div class="nav-submenu" id="navSitemapSubmenu"></div>
@@ -1588,19 +1613,30 @@ window.APM_PROJECT = {
 <!-- 우측 드로어: CHATDOUMI 링크 + 실시간 소식(모든 메뉴 하위 내용을 한 번에 나열) -->
 <div class="quick-drawer" id="quickDrawer">
   <div class="quick-drawer-head">
-    <a class="drawer-brand-link" href="https://chatdoumi.com" target="_blank" rel="noopener">Chat<em>Doumi</em></a>
-    <div class="row"><strong>실시간 소식</strong><button class="viewer-back-link" id="btnQuickClose" style="border:none;color:#fff;font-size:18px;">✕</button></div>
-    <div class="quick-tabs" id="quickTabs">
-      <button class="active" data-feed="platmarket">AI플랫마켓 소식</button>
-      <button data-feed="merchant">소상공인 정보</button>
-      <button data-feed="news">오늘의 뉴스</button>
-      <button data-feed="store">상생 스토어</button>
-      <button data-feed="event">이벤트·혜택</button>
+    <div class="quick-tabbar">
+      <div class="quick-tabs" id="quickTabs">
+        <button class="active" data-feed="platmarket">AI플랫마켓 소식</button>
+        <button data-feed="merchant">소상공인 정보</button>
+        <button data-feed="news">오늘의 뉴스</button>
+        <button data-feed="store">상생 스토어</button>
+        <button data-feed="event">이벤트·혜택</button>
+      </div>
+      <button class="drawer-x on-dark" id="btnQuickClose" type="button" aria-label="패널 닫기">✕</button>
     </div>
   </div>
   <div class="quick-body" id="quickBody"></div>
 
   <div class="quick-body-extra">
+    <div class="mk-card" id="stockCard">
+      <div class="box-title">📈 오늘의 주식</div>
+      <div class="mk-body" id="stockBody" aria-live="polite">패널을 열면 불러옵니다</div>
+      <div class="fx-note" id="stockNote"></div>
+    </div>
+    <div class="mk-card" id="coinCard">
+      <div class="box-title">🪙 가상화폐 · 업비트(KRW)</div>
+      <div class="mk-body" id="coinBody" aria-live="polite">패널을 열면 불러옵니다</div>
+      <div class="fx-note" id="coinNote"></div>
+    </div>
     <div class="sidebar-box">
       <div class="box-title">이주의 상생 스토어</div>
       <div class="store-item"><div class="store-thumb"><div class="mini-stamp">인증</div></div>
@@ -4115,6 +4151,51 @@ window.addEventListener('load', function () { var bar = document.getElementById(
     }catch(e){ console.warn('[금융 뉴스] 수집 서버 연결 전이거나 응답 실패 — 안내 화면 유지', e); }
   }
   loadMarketNews(); setInterval(loadMarketNews, 10 * 60 * 1000);
+
+  /* 5) 좌측 패널 '오늘의 날씨' 메뉴(펼침) */
+  const wt = $('navWxToggle');
+  if(wt) wt.addEventListener('click', () => { const sub = $('navWxSub'); const o = sub.classList.toggle('open'); wt.classList.toggle('open', o); wt.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+
+  /* 6) 우측 패널 시세: 가상화폐(업비트/KRW, 열려 있는 동안 30초 갱신) · 주식(전 영업일 종가) */
+  const onOpen = (el, fn) => { if(!el) return; let was = false; const run = () => { const o = el.classList.contains('open'); if(o && !was) fn(); was = o; }; new MutationObserver(run).observe(el, { attributes: true, attributeFilter: ['class'] }); run(); };
+  const dir = r => r > 0 ? ['up', '▲'] : r < 0 ? ['down', '▼'] : ['even', '―'];
+  const fmtN = (v, d) => Number(v).toLocaleString('ko-KR', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+  const fmtP = v => Number(v).toLocaleString('ko-KR', { maximumFractionDigits: v >= 1000 ? 0 : v >= 100 ? 1 : v >= 10 ? 2 : 4 });
+  const mkRow = (name, sub, price, rate) => { const [c, a] = dir(rate); return `<div class="mk-row"><span class="mk-nm">${esc(name)}${sub ? '<small>' + esc(sub) + '</small>' : ''}</span><b>${price}</b><span class="mk-chg ${c}">${a} ${Math.abs(rate).toFixed(2)}%</span></div>`; };
+  const errBox = (msg, id) => '<div class="wx-err">' + msg + '<br><button type="button" id="' + id + '">다시 시도</button></div>';
+  const COINS = { 'KRW-BTC': ['비트코인', 'BTC'], 'KRW-ETH': ['이더리움', 'ETH'], 'KRW-XRP': ['리플', 'XRP'], 'KRW-SOL': ['솔라나', 'SOL'], 'KRW-DOGE': ['도지코인', 'DOGE'] };
+  let coinAt = 0;
+  async function loadCoins(force){
+    const body = $('coinBody'), note = $('coinNote'); if(!body) return;
+    if(!force && Date.now() - coinAt < 15000) return; coinAt = Date.now();
+    try{
+      const arr = await getJSON2('https://api.upbit.com/v1/ticker?markets=' + Object.keys(COINS).join(','), '/api/paper/coins', 8000, true);
+      if(!Array.isArray(arr) || !arr.length) throw new Error('빈 응답');
+      body.innerHTML = Object.keys(COINS).map(m => { const o = arr.find(x => x.market === m); return o ? mkRow(COINS[m][0], COINS[m][1], fmtP(o.trade_price) + '<small>원</small>', Number(o.signed_change_rate) * 100) : ''; }).join('');
+      note.textContent = '업비트 KRW 마켓 · 전일 대비 · 패널을 연 동안 30초마다 갱신 · 투자 권유가 아니며 투자 책임은 본인에게 있습니다.';
+    }catch(e){
+      console.warn('[코인] 불러오기 실패', e.detail || e); coinAt = 0; note.textContent = '';
+      body.innerHTML = errBox('가상화폐 시세를 불러오지 못했습니다.<small>(' + esc(e.message) + ')</small>', 'coinRetry'); const b = $('coinRetry'); if(b) b.onclick = () => loadCoins(true);
+    }
+  }
+  let stockAt = 0;
+  async function loadStocks(force){
+    const body = $('stockBody'), note = $('stockNote'); if(!body) return;
+    if(!force && body.dataset.ok && Date.now() - stockAt < 10 * 60 * 1000) return; stockAt = Date.now();
+    try{
+      const d = await getJSON('/api/paper/stocks', 12000);
+      if(d && d.available === false){ body.innerHTML = '<div class="wx-err">주식 시세는 서버 연결 후 표시됩니다.<small>(공공데이터포털 인증키 등록 필요)</small></div>'; note.textContent = ''; return; }
+      const rows = [].concat((d.indices || []).map(x => mkRow(x.name, '지수', fmtN(x.value, 2), x.rate)), (d.stocks || []).map(x => mkRow(x.name, x.code, fmtN(x.price) + '<small>원</small>', x.rate)));
+      if(!rows.length) throw new Error('빈 응답');
+      body.innerHTML = rows.join(''); body.dataset.ok = '1';
+      note.textContent = (d.date ? d.date.replace(/-/g, '.') + ' ' : '') + (d.label || '전 영업일 종가 기준') + ' · 실시간 시세가 아닙니다 · 투자 권유가 아닙니다.';
+    }catch(e){
+      console.warn('[주식] 불러오기 실패', e); note.textContent = '';
+      body.innerHTML = errBox('주식 시세를 불러오지 못했습니다.<small>(' + esc(why(e)) + ' — 서버 연결 전일 수 있습니다)</small>', 'stockRetry'); const b = $('stockRetry'); if(b) b.onclick = () => loadStocks(true);
+    }
+  }
+  onOpen($('quickDrawer'), () => { loadCoins(); loadStocks(); });
+  setInterval(() => { const q = $('quickDrawer'); if(q && q.classList.contains('open')) loadCoins(); }, 30000);
 })();
 </script>
 <script>
@@ -4147,7 +4228,7 @@ window.addEventListener('load', function () { var bar = document.getElementById(
 <script>
 /* PC 햄버거 패널 위치 계산: 본문(#pageShell) 좌·우 끝 + 자체 GNB(#sectionBar) 높이. 스크롤하면 공통 헤더(스티키) 아래에 붙음 */
 (function(){
-  var mq = window.matchMedia('(min-width:600px)'), pend = false;
+  var mq = { matches: true }, pend = false;
   function place(){
     pend = false;
     var root = document.documentElement, shell = document.getElementById('pageShell'), bar = document.getElementById('sectionBar'), nav = document.querySelector('nav.gnb');
