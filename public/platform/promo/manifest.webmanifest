@@ -1,0 +1,31 @@
+{
+  "name": "AI통합홍보센터",
+  "short_name": "AI홍보센터",
+  "description": "AI플랫마켓 AI통합홍보센터",
+  "lang": "ko",
+  "start_url": "/platform/promo/",
+  "scope": "/platform/promo/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0d1f35",
+  "icons": [
+    {
+      "src": "/platform/promo/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/platform/promo/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/platform/promo/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
