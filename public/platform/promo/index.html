@@ -1,6 +1,18 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI통합홍보센터 · AI플랫마켓</title>
+<!-- 탭 아이콘(파비콘) · 모바일 홈 화면 바로가기 아이콘 — 같은 폴더의 icons/ 와 manifest.webmanifest 필요 -->
+<link rel="icon" type="image/svg+xml" href="/platform/promo/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/platform/promo/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/platform/promo/icons/favicon-16.png">
+<link rel="shortcut icon" href="/platform/promo/icons/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/platform/promo/icons/apple-touch-icon.png">
+<link rel="manifest" href="/platform/promo/manifest.webmanifest">
+<meta name="theme-color" content="#0d1f35">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AI홍보센터">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <!-- 표준 헤더/푸터: AIPLATMARKET_HEADER_FOOTER (모듈판 v2) 원문 + 이 모듈 본문 -->
 <style>
 :root{
@@ -301,6 +313,20 @@ body.is-admin .locked-view{display:none}
   .searchbar{min-width:150px;flex-basis:100%;max-width:none}
 }
 
+
+/* [보완 2026.12.06] 상단바: 프로젝트 이름 라벨은 아래 타이틀과 중복되어 제거, 모바일에서도 날짜가 눌리지 않도록 폭 확보 */
+.fw-mod-label{display:none !important}
+.fw-today{flex:0 0 auto}
+.fw-today-wrap{flex:1 1 auto}
+@media(max-width:640px){
+  .fw-top{gap:6px;padding:8px 10px}
+  .fw-logo{font-size:.92rem}
+  .fw-today-wrap{padding:0;justify-content:center}
+  .fw-top-right{flex:0 0 auto}
+  .fw-login-btn{padding:5px 10px;font-size:.72rem}
+  .fw-user{max-width:30vw}
+}
+@media(max-width:340px){.fw-logo{font-size:.82rem}.fw-login-btn{padding:4px 7px}}
 </style></head><body>
 
 <div id="frame">
@@ -1570,7 +1596,6 @@ function loadPricing() {
 
 /* ── 초기화 ── */
 function initPromoPage() {
-  var lbl = $('fwModLabel'); if (lbl) lbl.textContent = '🎯 AI통합홍보센터';
   renderAdvList(); renderSupList(); renderCmtList(); renderFaq(); loadPricing();
   ['gnbCatBar', 'modGnb', 'chipBar'].forEach(wheelToHorizontal);
   if (window.FWAuth) { prefillFromUser(FWAuth.user()); FWAuth.onChange(prefillFromUser); }
