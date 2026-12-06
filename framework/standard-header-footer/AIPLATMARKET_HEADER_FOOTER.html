@@ -19,6 +19,9 @@ AI플랫마켓 표준 헤더(GNB) + 표준 Footer — 독립 프로젝트 공통
 - 탭 아이콘(파비콘) · 홈 화면 바로가기 아이콘: APM_PROJECT.iconBase / icon / shortName / themeColor 추가.
   안정적으로 쓰려면 프로젝트 head 에 아이콘·manifest 를 직접 넣고(안내 주석 참고), 이 코드는 빠진 것만 보충합니다.
 
+- 상단 돋보기(통합 검색 팝업): APM_PROJECT.showSearch: false 로 끌 수 있습니다. 프로젝트가 자체 검색바를 갖고 있을 때 사용하세요
+  (예: AI통합홍보센터는 타이틀 아래 검색바에 팝업 내용을 병합).
+
 【이전 버전에서 바뀐 점】
 - 헤더의 '종합홈 · 지역경제 · 글로벌경제' 링크 줄을 삭제했습니다.
 - 통합 검색: 헤더에 검색 바가 생기고, 누르면 메인과 같은 통합 검색 팝업이 펼쳐집니다.
@@ -227,6 +230,7 @@ window.APM_PROJECT = {
   footerDesc: '',              // 푸터 왼쪽 설명 (비우면 '소상공인+소비자 상생 플랫폼')
   showRegister: false,         // 로그인 창에 '입점 신청하기'를 넣을지 (입점 신청은 메인 전용이라 기본 false. 필요한 프로젝트만 true)
   layout80: true,              // PC 에서 헤더·푸터 내용을 브라우저 가운데 80% 폭에 맞춤 (기본 true. 전체 폭으로 쓰려면 false)
+  showSearch: true,           // 상단 공통 돋보기(통합 검색 팝업). 프로젝트 안에 자체 검색바가 있으면 false (돋보기 버튼·팝업이 제거됨)
   onNavigate: null,            // 같은 페이지 안 주소('#…')로 이동할 때 호출할 함수: function (hash) { … }  (없으면 location.hash 변경)
   onSearch: null               // 통합 검색 팝업에서 검색할 때 호출할 함수: function (검색어) { … }  (없으면 메인에서 검색 결과를 새 탭으로 보여 줌)
 };
@@ -1150,6 +1154,10 @@ function apmApplyProject() {
   var ft = document.getElementById('apmFtTitle'); if (ft && c.footerTitle) ft.textContent = c.footerTitle;
   var fd = document.getElementById('apmFtDesc'); if (fd && c.footerDesc) fd.textContent = c.footerDesc;
   if (c.layout80 === false) document.body.classList.add('apm-full');
+  if (c.showSearch === false) {                                    // 공통 돋보기 사용 안 함: 버튼·팝업 제거
+    var sb = document.querySelector('.apm-search'); if (sb) sb.remove();
+    var sp = document.getElementById('apmSrchPop'); if (sp) sp.remove();
+  }
   apmRenderLogin();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apmApplyProject); else apmApplyProject();
