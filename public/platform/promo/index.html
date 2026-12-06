@@ -2160,8 +2160,4 @@ function initPromoPage() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPromoPage); else initPromoPage();
 
 </script>
-<script>
-/* 홈 화면 아이콘(앱 설치) 인식용 서비스 워커 */
-if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('/promo/sw.js', { scope: '/promo/' }).catch(function () {}); });
-</script>
 </body></html>

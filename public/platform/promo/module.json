@@ -4,14 +4,14 @@
   "title": "AI통합홍보센터",
   "icon": "🎯",
   "description": "광고주 홍보 신청 · 서포터즈 참여형 홍보 · 플랫폼 자체 마케팅 · 판촉물 · 커뮤니티를 한 곳에서 관리하는 AI플랫마켓 마케팅 자동화 센터",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "dev",
   "routes": [
     "/promo",
     "/platform/promo/"
   ],
   "subdomain": "aiplatmarket.com/promo",
-  "framework_version": "header-footer-v2",
+  "framework_version": "header-footer-v2 (2026.12.06 보완판)",
   "layout": "브라우저 80% 폭 · 좌20/중60/우20 · 헤더·GNB 고정 · 중앙 하단 질문바",
   "ai_features": [
     "AI 직접 호출 없음 — 규칙 기반 FAQ 안내(트라이얼). AI 호출이 필요해지면 AICore.process()만 사용"
@@ -23,7 +23,7 @@
     "promotionQuestions (MVP: localStorage)"
   ],
   "pricing_source": "ChatDoumi AI Core 중앙 정책 (GET /api/pricing/plans) — 실패 시 /price.md 기준값으로 폴백",
-  "auth": "표준 헤더 v2 FWAuth(카카오·네이버·Google·휴대폰) — 모듈 자체 로그인, /api/config·/api/auth/* 계약 사용",
+  "auth": "표준 헤더 공통 로그인(카카오·네이버·Google·휴대폰) — 모듈 자체 로그인, 본문은 FWAuth 호환 연결로 사용, /api/config·/api/auth/* 계약 사용",
   "external_links": {
     "판촉물몰": "http://www.xn--pr3b17ziqe.com/front/index/f_main.asp"
   },
@@ -38,6 +38,6 @@
   ],
   "owner": "형식",
   "created": "2026-06-18",
-  "updated": "2026-11-04",
-  "note": "명칭은 AI통합홍보센터, 폴더·서브도메인은 promo로 통일. 판촉물 GNB 링크는 외부 URL(window.open)로 직접 연결되어 /promo 라우트와 충돌 없음."
+  "updated": "2026-12-07",
+  "note": "명칭은 AI통합홍보센터, 폴더·서브도메인은 promo로 통일. 판촉물몰 링크는 본문(빠른 메뉴·판촉물 탭)에서 외부 URL(window.open)로 직접 연결되어 /promo 라우트와 충돌 없음. 상단 공통 돋보기는 제거하고 타이틀 아래 자체 검색바에 통합 검색을 병합함."
 }
