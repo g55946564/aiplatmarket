@@ -12,7 +12,14 @@ AI플랫마켓 표준 헤더(GNB) + 표준 Footer — 독립 프로젝트 공통
 4. HEADER 맨 위의 "APM_PROJECT 설정"만 이 프로젝트에 맞게 수정
    (프로젝트 이름, 푸터 소개·커뮤니티·제목·설명, 80% 폭, 입점 신청 링크 포함 여부)
 
-【이번 버전에서 바뀐 점 — 프로젝트마다 다시 붙여넣어야 함】
+【2026.12.06 보완 — 프로젝트마다 다시 붙여넣어야 함】
+- 상단 줄: 로그인 옆에 표시되던 프로젝트 이름(예: AI통합홍보센터)을 기본으로 숨겼습니다. 본문 제목과 중복되기 때문이며,
+  그 자리에 자동 날짜(한국 시간, 자정에 자동 변경)가 들어갑니다. 이름도 같이 보이게 하려면 APM_PROJECT.topShowName: true.
+- 모바일: 날짜가 숨겨지던 문제 수정. 520px 이하에서는 짧은 형식(12.06(일))으로 항상 표시됩니다.
+- 탭 아이콘(파비콘) · 홈 화면 바로가기 아이콘: APM_PROJECT.iconBase / icon / shortName / themeColor 추가.
+  안정적으로 쓰려면 프로젝트 head 에 아이콘·manifest 를 직접 넣고(안내 주석 참고), 이 코드는 빠진 것만 보충합니다.
+
+【이전 버전에서 바뀐 점】
 - 헤더의 '종합홈 · 지역경제 · 글로벌경제' 링크 줄을 삭제했습니다.
 - 통합 검색: 헤더에 검색 바가 생기고, 누르면 메인과 같은 통합 검색 팝업이 펼쳐집니다.
   검색어를 입력하면 기본으로 메인(aiplatmarket.com)에서 결과를 새 탭으로 보여 주고, 프로젝트가 자체 검색을 연결하려면
@@ -110,12 +117,23 @@ footer a{color:inherit}
 .apm-brand em{color:var(--gold);font-style:normal}
 .apm-logo{width:34px;height:29px;flex:none;background:url("data:image/png;base64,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") center/contain no-repeat}
 .apm-tag{flex:1;min-width:0;color:rgba(255,255,255,.65);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apm-date{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:rgba(255,255,255,.82);letter-spacing:.2px}
+.apm-date .d-s{display:none}
 .apm-login{color:var(--gold) !important;font-weight:800;white-space:nowrap;cursor:pointer}
 .apm-search{display:flex;align-items:center;gap:8px;flex:0 1 330px;min-width:0;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:rgba(255,255,255,.85);border-radius:20px;padding:5px 12px;font-size:.74rem;cursor:text;font-family:inherit;white-space:nowrap;overflow:hidden}
 .apm-search:hover{background:rgba(255,255,255,.2)}
 .apm-search-tx{overflow:hidden;text-overflow:ellipsis}
 @media(max-width:700px){.apm-search{flex:none;width:34px;height:30px;padding:0;justify-content:center;border-radius:50%}.apm-search-tx{display:none}}
-@media(max-width:520px){.apm-tag{display:none}.apm-brand{margin-right:auto}}
+/* 모바일: 날짜는 숨기지 않고 짧은 형식(12.06(일))으로 표시 */
+@media(max-width:520px){
+  .apm-top{gap:6px;padding:7px 10px}
+  .apm-brand{font-size:.82rem;gap:5px;min-width:0}
+  .apm-logo{width:28px;height:24px}
+  .apm-tag{flex:1 1 auto;text-align:center;font-size:.68rem}
+  .apm-date .d-l{display:none}.apm-date .d-s{display:inline}
+  .apm-login{display:inline-block;max-width:34vw;overflow:hidden;text-overflow:ellipsis;font-size:.72rem}
+}
+@media(max-width:340px){.apm-brand span.apm-bt{display:none}}
 /* PC 80% 폭 (기본): 배경 띠는 전체 폭, 내용만 브라우저 가운데 80% — 헤더 상단 줄 · 메뉴 줄 · 푸터. 전체 폭으로 쓰려면 APM_PROJECT.layout80 = false */
 @media(min-width:1001px){
   body:not(.apm-full){--apm-pad:max(14px,calc((100vw - min(80vw,1900px))/2))}
@@ -195,7 +213,12 @@ footer a{color:inherit}
 /* ▼▼▼ APM_PROJECT 설정 — 이 프로젝트에 맞게 여기만 수정하세요 ▼▼▼ */
 window.APM_PROJECT = {
   id:   'project-id',          // 의견 보내기 구분용 프로젝트 id (예: 'lifemap')
-  name: '',                    // 상단 줄에 표시할 프로젝트 이름 (예: 'AI인생·진로 탐색존'). 비우면 '사람+AI 성장 플랫폼'
+  name: '',                    // 프로젝트 이름 (예: 'AI통합홍보센터'). 탭 제목·앱 이름에 사용. 상단 줄에는 기본으로 표시하지 않음(본문 제목과 중복 방지)
+  topShowName: false,          // true 로 하면 상단 줄 날짜 앞에 프로젝트 이름도 표시 (기본 false: 날짜만 표시 → 본문 제목과 중복 없음)
+  shortName: '',               // 홈 화면 아이콘 아래 짧은 이름 (예: 'AI홍보센터'). 비우면 name
+  iconBase: '',                // 아이콘 폴더 주소 (예: './icons/'). 비우면 head 에 직접 넣은 아이콘을 그대로 사용
+  icon: '',                    // (선택) 이모티콘 파비콘. 예: '🎯'. 값이 있으면 탭 아이콘을 이모티콘으로 바꿈 (로고 아이콘이 없는 프로젝트용)
+  themeColor: '#0d1f35',       // 모바일 브라우저 상단바 색
   introUrl: '',                // 이 프로젝트 자체의 서비스 소개 주소. 예: '#intro'(같은 페이지 안), '/lifemap/about.html'. 비우면 AI플랫마켓 서비스 소개
   introLabel: '',              // 푸터 링크 이름을 바꾸고 싶을 때 (비우면 '서비스 소개')
   communityUrl: '',            // 이 프로젝트 자체의 커뮤니티 주소. 비우면 AI플랫마켓 커뮤니티
@@ -212,8 +235,8 @@ window.APM_PROJECT = {
 
 <!-- 상단 줄: 로고 · 프로젝트 이름 · 검색 바 · 로그인 (로그인 창은 아래 script 의 공통 로그인 코드가 만듭니다) -->
 <div class="apm-top">
-  <a class="apm-brand" href="https://aiplatmarket.com/" aria-label="AI플랫마켓 홈"><span class="apm-logo" aria-hidden="true"></span>AI<em>PLAT</em>MARKET</a>
-  <span class="apm-tag" id="apmTag">사람+AI 성장 플랫폼</span>
+  <a class="apm-brand" href="https://aiplatmarket.com/" aria-label="AI플랫마켓 홈"><span class="apm-logo" aria-hidden="true"></span><span class="apm-bt">AI<em>PLAT</em>MARKET</span></a>
+  <span class="apm-tag" id="apmTag"><span class="apm-date" id="apmDate" aria-live="off"><span aria-hidden="true">📅</span><span class="d-l" id="apmDateL"></span><span class="d-s" id="apmDateS"></span></span></span>
   <button type="button" class="apm-search" onclick="apmSearchOpen()" aria-label="통합 검색 열기"><span aria-hidden="true">🔍</span><span class="apm-search-tx">업체·메뉴·지역·뉴스 검색...</span></button>
   <a class="apm-login" id="apmLoginBtn" href="#" data-apm-login onclick="apmOpenLogin();return false">로그인</a>
 </div>
@@ -1050,10 +1073,78 @@ function apmPhoneVerify() {
 window.addEventListener('storage', function (e) { if (e.key === 'kakao_user' || e.key === 'apm_user') apmRenderLogin(); });
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') apmCloseLogin(); });
 
-/* ── 프로젝트 설정 적용 (상단 이름 · 푸터 · 80% 폭 · 로그인 표시) ── */
+/* ── 상단 줄 날짜: 자동 갱신 (한국 시간 기준, 자정에 바뀜). PC 는 2026.12.06 (일), 모바일은 12.06(일) ── */
+function apmDateParts() {
+  var p = {};
+  try {
+    new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short' })
+      .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+  } catch (e) {
+    var d = new Date(), w = ['일','월','화','수','목','금','토'];
+    p = { year: String(d.getFullYear()), month: ('0' + (d.getMonth() + 1)).slice(-2), day: ('0' + d.getDate()).slice(-2), weekday: w[d.getDay()] };
+  }
+  return p;
+}
+function apmRenderDate() {
+  var p = apmDateParts(), c = window.APM_PROJECT || {};
+  var l = document.getElementById('apmDateL'), s = document.getElementById('apmDateS');
+  var pre = (c.topShowName && c.name) ? c.name + ' · ' : '';
+  if (l) l.textContent = pre + p.year + '.' + p.month + '.' + p.day + ' (' + p.weekday + ')';
+  if (s) s.textContent = p.month + '.' + p.day + '(' + p.weekday + ')';
+}
+function apmStartDate(c) {
+  apmRenderDate();
+  function next() {                                         // 자정(한국 시간)에 맞춰 다시 그림, 최소 1분 간격
+    var n = new Date(), ms = 60000;
+    try {
+      var k = new Date(n.toLocaleString('en-US', { timeZone: 'Asia/Seoul' }));
+      ms = Math.max(60000, new Date(k.getFullYear(), k.getMonth(), k.getDate() + 1, 0, 0, 2) - k);
+    } catch (e) {}
+    setTimeout(function () { apmRenderDate(); next(); }, ms);
+  }
+  next();
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) apmRenderDate(); });   // 모바일 절전 후 돌아왔을 때 갱신
+}
+
+/* ── 탭 아이콘 · 홈 화면 앱 아이콘: head 에 이미 있으면 그대로 두고, 없는 것만 채움 ── */
+function apmEnsureLink(rel, href, extra) {
+  var sel = 'link[rel="' + rel + '"]' + (extra && extra.sizes ? '[sizes="' + extra.sizes + '"]' : '');
+  if (document.head.querySelector(sel)) return;
+  var l = document.createElement('link'); l.rel = rel; l.href = href;
+  for (var k in (extra || {})) l.setAttribute(k, extra[k]);
+  document.head.appendChild(l);
+}
+function apmEnsureMeta(name, content) {
+  if (!content || document.head.querySelector('meta[name="' + name + '"]')) return;
+  var m = document.createElement('meta'); m.name = name; m.content = content; document.head.appendChild(m);
+}
+function apmApplyIcons(c) {
+  if (c.name && !document.title) document.title = c.name + ' | AI플랫마켓';
+  if (c.icon) {                                              // 이모티콘 파비콘 (기존 아이콘보다 우선)
+    var old = document.head.querySelectorAll('link[rel="icon"],link[rel="shortcut icon"]');
+    for (var i = 0; i < old.length; i++) old[i].remove();
+    var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>" + c.icon + "</text></svg>";
+    apmEnsureLink('icon', 'data:image/svg+xml,' + encodeURIComponent(svg), { type: 'image/svg+xml' });
+  }
+  if (c.iconBase) {
+    var b = c.iconBase;
+    apmEnsureLink('icon', b + 'favicon-32.png', { type: 'image/png', sizes: '32x32' });
+    apmEnsureLink('icon', b + 'favicon-16.png', { type: 'image/png', sizes: '16x16' });
+    apmEnsureLink('shortcut icon', b + 'favicon.ico');
+    apmEnsureLink('apple-touch-icon', b + 'apple-touch-icon.png', { sizes: '180x180' });
+  }
+  apmEnsureMeta('theme-color', c.themeColor);
+  apmEnsureMeta('mobile-web-app-capable', 'yes');
+  apmEnsureMeta('apple-mobile-web-app-capable', 'yes');
+  apmEnsureMeta('apple-mobile-web-app-title', c.shortName || c.name);
+  apmEnsureMeta('apple-mobile-web-app-status-bar-style', 'black-translucent');
+}
+
+/* ── 프로젝트 설정 적용 (날짜 · 아이콘 · 푸터 · 80% 폭 · 로그인 표시) ── */
 function apmApplyProject() {
   var c = window.APM_PROJECT || {};
-  var tag = document.getElementById('apmTag'); if (tag && c.name) tag.textContent = c.name;
+  apmStartDate(c);
+  apmApplyIcons(c);
   var intro = document.getElementById('apmFtIntro'); if (intro && c.introLabel) intro.textContent = c.introLabel;
   var com = document.getElementById('apmFtCommunity'); if (com && c.communityLabel) com.textContent = c.communityLabel;
   var ft = document.getElementById('apmFtTitle'); if (ft && c.footerTitle) ft.textContent = c.footerTitle;
