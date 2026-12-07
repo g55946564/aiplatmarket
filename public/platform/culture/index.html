@@ -217,7 +217,7 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}.c-ctr .c-main{
 .c-panel{background:#fff;border:1px solid #e3e0ef;border-radius:14px;padding:14px;margin-bottom:12px}
 .c-flow{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 0;padding:0;list-style:none;counter-reset:s}.c-flow li{counter-increment:s;background:#f1effa;border-radius:8px;padding:4px 9px;font-size:.74rem}.c-flow li:before{content:counter(s)". ";color:#6f5fd0;font-weight:700}
 .c-kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:10px 0}.c-kind{border:2px solid #e3e0ef;background:#fff;border-radius:12px;padding:10px 4px;cursor:pointer;font-size:.8rem}.c-kind[aria-pressed=true]{border-color:#3a2a7a;background:#f1effa;font-weight:700}.c-kind span{display:block;font-size:1.3rem}
-.c-in,.c-ta,.c-sel{width:100%;border:1px solid #cfcae6;border-radius:10px;padding:10px 12px;font:inherit;background:#fff}.c-ta{min-height:150px;resize:vertical}
+.c-in,.c-ta,.c-sel{box-sizing:border-box;width:100%;border:1px solid #cfcae6;border-radius:10px;padding:10px 12px;font:inherit;background:#fff}.c-ta{min-height:150px;resize:vertical}
 label.c-l{display:block;font-size:.74rem;font-weight:700;color:#4a4566;margin:9px 0 4px}
 .c-btn{border:0;border-radius:10px;padding:9px 15px;font-weight:700;cursor:pointer;background:#231a4a;color:#fff;font-size:.84rem}.c-btn.alt{background:#eceaf8;color:#231a4a}.c-btn.go{background:#2b9d8a}
 .c-steps{display:flex;gap:5px;overflow-x:auto;padding-bottom:6px;margin:10px 0;scrollbar-width:thin}.c-steps button{flex:none;border:0;background:#fff;border:1px solid #e3e0ef;border-radius:9px;padding:6px 11px;font-size:.78rem;cursor:pointer;white-space:nowrap}.c-steps button[aria-current=step]{background:#231a4a;color:#fff;font-weight:700}
@@ -247,6 +247,13 @@ footer{background:linear-gradient(135deg,#2b1a45,#1a1238)!important}.ft-intro{fo
 .c-side.L{left:0;transform:translateX(-105%)}.c-side.R{right:0;transform:translateX(105%)}.c-side.op{transform:none}
 .c-ph button{display:block}.c-ov.op{display:block}.c-form{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.c-side{transition:none}}
+
+.c-tools,.c-agency{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.c-tool{border:1px solid #e3e0ef;border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;display:block;text-align:left;padding:0;color:inherit;text-decoration:none}.c-tool:hover{box-shadow:0 8px 22px rgba(35,26,74,.14)}
+.c-tool .th{padding:9px 12px;color:#fff;font-weight:700;font-size:.86rem;display:flex;justify-content:space-between;gap:8px}.c-tool .th em{font-style:normal;font-size:.7rem;opacity:.85;font-weight:500}.c-tool .tb{padding:8px 12px;font-size:.76rem;color:#6b6786}.c-tool .tl{padding:0 12px 9px;font-size:.7rem;color:#4a3f9a}
+.c-quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}.c-quick button{border:1px solid #e3e0ef;background:#fff;border-radius:11px;padding:10px 4px;cursor:pointer;font-size:.78rem}.c-quick button:hover{border-color:#6f5fd0}.c-quick span{display:block;font-size:1.25rem}
+.c-pr{border:1px solid #e3e0ef;border-radius:11px;background:#fff;padding:9px 11px;margin-bottom:8px;font-size:.78rem}.c-pr b{display:block;margin-bottom:3px}.c-pr .a{display:flex;gap:6px;margin-top:6px}.c-pr .a button{border:1px solid #d9d5ee;background:#fff;border-radius:8px;padding:2px 10px;font-size:.72rem;cursor:pointer}
+.c-vh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:20px 0 8px}.c-vh h3{margin:0;font-size:1rem}.c-vh span{font-size:.72rem;color:#6b6786}
 </style>
 </head>
 <body>
@@ -1128,9 +1135,9 @@ var SP=[
 {id:'market',i:'🛍',n:'Culture Market',d:'작품·콘텐츠 유통과 이용허락',f:['작품 판매·이용허락','라이선스·이용 조건 표시','AI플랫마켓 커머스 연계'],k:'판매 마켓 굿즈 라이선스'},
 {id:'library',i:'📖',n:'Future Library',d:'미래 연대기·디지털 아카이브',f:['미래문명 연구·기록','디지털 도서관·아카이브'],k:'도서관 아카이브 기록'},
 {id:'festival',i:'🎪',n:'Culture Festival',d:'공모전·축제·공동 프로젝트',f:['문화예술 공모전','온·오프라인 전시·축제','창작 경연·공동 프로젝트'],k:'공모전 축제 행사'}];
-var KINDS=[['▶','유튜브 영상'],['📱','쇼츠'],['🛍','상품 홍보영상'],['💬','SNS 영상'],['✨','자유 제작']];
+var KINDS=[['🎬','AI 영상'],['📱','AI 쇼츠'],['▶','유튜브 영상'],['🛍','상품 홍보영상'],['💬','SNS 영상'],['✨','자유 제작']];
 var STEPS=['콘텐츠 기획','대본','스토리보드','영상 제작','편집','썸네일','완성·게시','성장 분석'];
-var HELP=['주제·대상·목적을 적어 두면 이후 단계가 쉬워져요.','대본은 도입·본문·마무리로 나눠 보세요.','장면별 화면·자막·길이를 정리합니다.','생성 엔진 연동 후 장면별 영상을 만듭니다.','자막·음성·음악·화면비율을 맞춥니다.','제목과 썸네일 문구를 정합니다.','게시 연동(YouTube 등)은 준비 중입니다.','채널·콘텐츠 분석은 준비 중입니다.'];
+var HELP=['영상의 주제나 아이디어를 자유롭게 적어주세요.','AI가 기획 내용을 바탕으로 대본 초안을 만들어드려요.','장면별로 어떤 장면이 필요한지 정리해요.','아래 AI 영상 생성 도구 중 하나를 선택해 실제 영상을 만드세요.','자막·전환·배경음악을 다듬는 단계예요.','클릭률을 높이는 썸네일 문구·이미지를 정해요.','완성된 영상을 내 프로젝트에 저장하고 배포하세요. (게시 연동은 준비 중)','채널·콘텐츠 분석은 준비 중입니다.'];
 var KEEP=['AI 영상 만들기','AI 쇼츠 만들기','유튜브 영상 제작','콘텐츠 기획','AI 대본','스토리보드','영상 편집','자막·음성·음악','화면비율','AI 썸네일','썸네일 문구·제목','유튜브 성장지원','채널·콘텐츠 분석','크리에이터 교육','내 프로젝트'];
 var FLOW=['아이디어','기획','대본','스토리보드','영상 제작','편집','썸네일','게시·홍보','성장 분석'];
 var TAGS=['일러스트','작곡','웹툰','전자책','숏폼','캐릭터','공모전','전시','저작권','라이선스','포트폴리오','굿즈'];
@@ -1194,9 +1201,9 @@ function panel(w){var L=w==='L',tabs=L?LT:RT,sel=L?lt:rt,B=L?LB:RB;
 function tab(w,t){if(w==='L')lt=t;else rt=t;panel(w)}
 function drawPanels(){panel('L');panel('R')}
 /* 프로젝트 */
-function fillP(){var e=$('pList');if(!e)return;e.innerHTML=P.length?P.map(function(p){var s=item(p.studio)||ST[0];return '<div class="c-panel" style="margin:0"><h3>'+s.i+' '+esc(p.name)+'</h3><small>'+s.n+' · '+esc(p.genre)+'</small><small>'+esc(p.step)+' · '+esc(p.ai)+' · '+esc(p.open)+' · '+esc(p.lic)+'</small><small>마지막 수정 '+esc(p.at)+'</small><div class="a"><button onclick="pOpenP(\''+p.id+'\')">계속 제작</button><button onclick="pDup(\''+p.id+'\')">복제</button><button onclick="pDel(\''+p.id+'\')">삭제</button></div></div>'}).join(''):'<div class="c-panel">아직 프로젝트가 없어요. 위에서 만들거나 Video Studio에서 영상 제작을 시작해 보세요.</div>'}
+function fillP(){var e=$('pList');if(!e)return;e.innerHTML=P.length?P.map(function(p){var s=item(p.studio)||ST[0];return '<div class="c-panel" style="margin:0"><h3>'+s.i+' '+esc(p.name)+'</h3><small>'+s.n+' · '+esc(p.genre)+'</small><small>'+esc(p.status||'기획 중')+' · '+esc(p.step)+' · '+esc(p.ai)+' · '+esc(p.open)+' · '+esc(p.lic)+'</small><small>마지막 수정 '+esc(p.at)+'</small><div class="a"><button onclick="pOpenP(\''+p.id+'\')">계속 제작</button><button onclick="pDup(\''+p.id+'\')">복제</button><button onclick="pDel(\''+p.id+'\')">삭제</button></div></div>'}).join(''):'<div class="c-panel">아직 프로젝트가 없어요. 위에서 만들거나 Video Studio에서 영상 제작을 시작해 보세요.</div>'}
 function now(){var d=new Date();return d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
-function mk(o){var p={id:'p'+Date.now()+Math.floor(Math.random()*99),studio:'video',name:'새 프로젝트',genre:'자유',ai:'AI 미사용',open:'비공개',lic:'상업 이용 불가',step:'기획',si:0,kind:'자유 제작',ratio:'16:9',data:{},at:now()};for(var k in o)p[k]=o[k];P.unshift(p);store();panel('L');return p}
+function mk(o){var p={id:'p'+Date.now()+Math.floor(Math.random()*99),studio:'video',name:'새 프로젝트',genre:'자유',ai:'AI 미사용',open:'비공개',lic:'상업 이용 불가',status:'기획 중',step:'기획',si:0,kind:'자유 제작',ratio:'16:9',data:{},at:now()};for(var k in o)p[k]=o[k];P.unshift(p);store();panel('L');return p}
 function pAdd(){var n=$('pName').value.trim();if(!n){toast('프로젝트명을 입력해 주세요.');$('pName').focus();return}
  var p=mk({studio:$('pStudio').value,name:n,genre:$('pGenre').value,ai:$('pAi').value,open:$('pOpen').value,lic:$('pLic').value});toast('프로젝트를 만들었어요.');if(p.studio==='video')pOpenP(p.id);else render()}
 function pDup(id){var o=find(id);if(!o)return;var c=JSON.parse(JSON.stringify(o));c.id='p'+Date.now();c.name=o.name+' (복제)';c.at=now();P.unshift(c);store();panel('L');render()}
@@ -1205,9 +1212,9 @@ function pOpenP(id){var p=find(id);if(!p)return;if(p.studio!=='video'){go(p.stud
 function pick(id){if(id==='video'){cur=cur&&find(cur)?cur:null;go('video');return}var s=item(id);if(SP.filter(function(x){return x.id===id})[0]){info(id);side();return}go(id);side()}
 /* Video Studio */
 function vBegin(){var t=$('vTopic').value.trim();if(!t){toast('주제를 입력해 주세요.');$('vTopic').focus();return}
- var p=mk({studio:'video',name:t.slice(0,40),kind:KINDS[kind][1],ratio:kind===1?'9:16':'16:9',data:{0:t}});cur=p.id;render()}
+ var p=mk({studio:'video',name:t.slice(0,40),kind:KINDS[kind][1],ratio:KINDS[kind][1].indexOf('쇼츠')>-1?'9:16':'16:9',data:{0:t}});cur=p.id;render()}
 function vExit(){cur=null;render()}
-function vSave(q){var p=find(cur),t=$('sText');if(!p||!t)return;p.data[p.si]=t.value;var r=$('vRatio');if(r)p.ratio=r.value;p.step=STEPS[p.si];p.at=now();store();panel('L');if(!q)toast('저장했어요.')}
+function vSave(q){var p=find(cur),t=$('sText');if(!p||!t)return;p.data[p.si]=t.value;var r=$('vRatio');if(r)p.ratio=r.value;p.step=STEPS[p.si];if(p.status!=='완성')p.status=p.si>0?'제작 중':'기획 중';p.at=now();store();panel('L');if(!q)toast('저장했어요.')}
 function vJump(i){vSave(1);find(cur).si=i;render()}
 function vGo(d){var p=find(cur),n=p.si+d;if(n<0||n>=STEPS.length){toast(d>0?'마지막 단계예요.':'첫 단계예요.');return}vSave(1);p.si=n;p.step=STEPS[n];store();render()}
 /* AI 호출 인터페이스 — 지금은 예시(Mock). 연동 시 이 함수들만 AI Core 호출로 바꿉니다. */
@@ -1251,7 +1258,38 @@ window.APM_PROJECT.onNavigate=function(h){if(HM[h])go(HM[h])};
 var _pi=document.createElement('input');_pi.id='apmSrchInp';_pi.type='hidden';document.body.appendChild(_pi);
 $('cTags').innerHTML=TAGS.map(function(t){return '<span class="srch-tag" onclick="cSearchKw(\''+t+'\')">'+t+'</span>'}).join('');
 $('cMenu').innerHTML=ST.concat(SP).map(function(s){return '<span class="srch-tag" onclick="cGoItem(\''+s.id+'\')">'+s.i+' '+s.n+'</span>'}).join('');
-load();if(HM[location.hash])view=HM[location.hash];drawGnb();drawPanels();render();fit();
+
+/* ── 영상생성센터 참조 병합: 도구·대행·프롬프트·성장지원·기존 데이터 ── */
+var TOOLS=[['🚀','Runway','Gen-3 Alpha 영상 생성. 텍스트→영상, 이미지→영상 변환','runwayml.com','https://runwayml.com','linear-gradient(135deg,#1a0a2e,#4a1a8a)'],['🎥','Veo (Google)','Google DeepMind의 고품질 영상 생성 AI','deepmind.google','https://deepmind.google/veo','linear-gradient(135deg,#0d47a1,#1976d2)'],['✨','Kling AI','한국어 지원 영상 생성. 사실적 영상·애니 제작','klingai.com','https://klingai.com','linear-gradient(135deg,#880e4f,#c2185b)'],['🌀','Sora (OpenAI)','OpenAI의 텍스트→영상 생성. 고품질 장편 영상','openai.com','https://openai.com/sora','linear-gradient(135deg,#212121,#424242)']];
+var AGENCY=[['📱','AI 쇼츠 제작','5~15만원','내 가게 15~60초 쇼츠 AI 제작. 유튜브·인스타·틱톡 최적화.','linear-gradient(135deg,#c0392b,#e74c3c)'],['📢','홍보영상 제작','10~30만원','업체 소개·제품 홍보 영상. AI 나레이션·자막 자동 생성.','linear-gradient(135deg,#1a5c8a,#2980b9)'],['🎤','인터뷰 영상','15~40만원','사장님 인터뷰 촬영·편집. 국민경제㊉ 유튜브 채널 게재.','linear-gradient(135deg,#1a7a4a,#27ae60)'],['🎵','뮤직비디오','문의','AI 음악+영상 결합 콘텐츠. 브랜드 감성 영상 제작.','linear-gradient(135deg,#6c1fa8,#9b59b6)']];
+var PRM=[['🍕','음식점 홍보','#9b59b6','따뜻하고 정겨운 한국 음식점 내부, 김이 모락모락 나는 떡볶이가 담긴 접시, 미소짓는 손님들, 영화 같은 조명, 4K 고품질'],['💇','미용실 소개','#2980b9','전문적인 미용실, 정성스럽게 머리를 자르는 스타일리스트, 모던한 인테리어, 부드러운 자연광, 만족스러워하는 손님'],['🌾','특산품 홍보','#27ae60','신선한 지역 농산물, 생기 있는 색감, 수확하는 농부, 황금빛 노을빛 조명, 다큐멘터리 스타일']];
+var GROW=['채널 분석','콘텐츠 분석','제목 분석','썸네일 분석','성장 전략'];
+var VTOOL=[['📝','콘텐츠 기획',0],['✍️','AI 대본',1],['🎞','영상 편집',4],['🖼','썸네일 제작',5],['🎙','AI 음성·음악',4]];
+function toolCards(){return '<div class="c-tools">'+TOOLS.map(function(t){return '<a class="c-tool" href="'+t[4]+'" target="_blank" rel="noopener"><div class="th"><span>'+t[0]+' '+t[1]+'</span></div><div class="tb">'+t[2]+'</div><div class="tl">'+t[3]+' →</div></a>'}).join('')+'</div>'}
+function prmList(ins){return PRM.map(function(r,i){return '<div class="c-pr"><b style="color:'+r[2]+'">'+r[0]+' '+r[1]+'</b>“'+r[3]+'”<div class="a">'+(ins?'<button onclick="vPrompt('+i+')">작업창에 넣기</button>':'')+'<button onclick="prmCopy('+i+')">복사</button></div></div>'}).join('')}
+function prmCopy(i){var t=PRM[i][3];try{navigator.clipboard.writeText(t).then(function(){toast('프롬프트를 복사했어요.')},function(){toast('복사하지 못했어요. 직접 선택해 복사해 주세요.')})}catch(e){toast('복사하지 못했어요. 직접 선택해 복사해 주세요.')}}
+function vPrompt(i){var t=$('sText');if(!t)return;t.value=(t.value?t.value+'\n\n':'')+PRM[i][3];vSave(1);toast('작업창에 넣었어요.')}
+function vExtras(){return '<div class="c-vh"><h3>🎬 영상 제작 대행 서비스</h3><span>직접 만들기 어려우면 맡기세요</span></div><div class="c-agency">'+AGENCY.map(function(a){return '<button class="c-tool" onclick="apmGo(\'adcontact\')"><div class="th" style="background:'+a[4]+'"><span>'+a[0]+' '+a[1]+'</span><em>'+a[2]+'</em></div><div class="tb">'+a[3]+'</div><div class="tl">문의하기 →</div></button>'}).join('')+'</div><p class="c-note">대행 금액은 참고용이며, 문의 후 확정됩니다. 문의는 AI플랫마켓 메인에서 새 탭으로 열려요.</p>'+
+ '<div class="c-vh"><h3>📚 영상 생성 프롬프트 라이브러리</h3><span>복사해서 위 도구에 붙여넣기</span></div>'+prmList(!!find(cur))+'<button class="c-btn alt" onclick="apmGo(\'adcontact\')">📋 맞춤 프롬프트 요청</button>'+
+ '<div class="c-vh"><h3>📈 유튜브 성장지원</h3><span>만들고 나서가 더 중요합니다</span></div><div class="c-quick">'+GROW.map(function(g){return '<button onclick="toast(\''+g+' — 준비 중입니다\')">'+g+'</button>'}).join('')+'</div>'}
+function vTool(i){if(!find(cur)){toast('먼저 주제를 입력하고 제작을 시작해 주세요.');var t=$('vTopic');if(t)t.focus();return}vJump(i)}
+function kPick(i){kind=i;var t=$('vTopic'),v=t?t.value:'';render();t=$('vTopic');t.value=v&&!/^[^:]{2,8}: $/.test(v)?v:KINDS[i][1]+': ';t.focus()}
+function vDone(){var p=find(cur);vSave(1);p.status='완성';p.at=now();store();panel('L');toast('완성으로 표시했어요.');render()}
+function vNote(){return '<div class="c-help" style="margin-top:12px">저장하는 프로젝트는 이 브라우저에 보관됩니다. 기존 AI 영상생성센터에서 만든 프로젝트는 자동으로 가져옵니다.</div>'}
+V.video=function(){var p=find(cur),vp=P.filter(function(x){return x.studio==='video'}).slice(0,3);
+ if(!p)return '<div class="c-sec"><h2>🎬 AI Video Studio</h2><p class="c-sub">아이디어를 말하면 영상이 됩니다. 쇼츠·홍보영상·유튜브 콘텐츠를 기획부터 성장까지 한 곳에서 만들어요.</p></div><div class="c-panel"><h3 style="margin:0">무엇을 만들고 싶으신가요?</h3><div class="c-kinds">'+KINDS.map(function(k,i){return '<button class="c-kind" aria-pressed="'+(i===kind)+'" onclick="kPick('+i+')"><span>'+k[0]+'</span>'+k[1]+'</button>'}).join('')+'</div><label class="c-l" for="vTopic">주제 또는 아이디어</label><input class="c-in" id="vTopic" placeholder="예) 우리 가게 떡볶이 소개 쇼츠 15초" onkeydown="if(event.key===\'Enter\')vBegin()"><div class="c-bar"><button class="c-btn go" onclick="vBegin()">AI 영상 만들기</button></div></div>'+
+ (vp.length?'<div class="c-vh"><h3>최근 영상 프로젝트</h3><span>'+vp.length+'개</span></div>'+vp.map(function(x){return '<button class="c-li" style="background:#fff;border:1px solid #e3e0ef;border-radius:10px;margin-bottom:6px" onclick="pOpenP(\''+x.id+'\')"><span class="i">🎬</span><span>'+esc(x.name)+'<small>'+esc(x.status||'기획 중')+' · '+esc(x.step)+' · '+esc(x.at)+'</small></span></button>'}).join(''):'')+
+ '<div class="c-vh"><h3>🛠 AI 영상 생성 도구</h3><span>클릭 시 새 창으로 이동</span></div>'+toolCards()+
+ '<div class="c-vh"><h3>제작 도구</h3><span>기획부터 완성까지</span></div><div class="c-quick">'+VTOOL.map(function(v){return '<button onclick="vTool('+v[2]+')"><span>'+v[0]+'</span>'+v[1]+'</button>'}).join('')+'</div>'+vExtras()+
+ '<div class="c-panel" style="margin-top:14px"><b>이어받은 기능</b><div class="c-keep" style="margin-top:8px">'+KEEP.map(function(k){return '<span>'+k+'</span>'}).join('')+'</div></div>'+vNote();
+ var pv=p.data[0]?'📝 '+esc(p.data[0].split('\n')[0].slice(0,60))+(p.data[0].length>60?'…':''):'아직 미리볼 영상이 없어요.<br>기획을 먼저 작성해보세요.';
+ return '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>'+esc(p.kind)+' · '+esc(p.name)+'</b><span class="c-tag '+(p.status==='완성'?'on':'')+'" style="margin:0">'+esc(p.status||'기획 중')+'</span></div><div class="c-steps">'+STEPS.map(function(s,i){return '<button '+(i===p.si?'aria-current="step"':'')+' onclick="vJump('+i+')">'+(i+1)+'. '+s+'</button>'}).join('')+'</div><div class="c-vh" style="margin:0 0 6px"><h3>'+STEPS[p.si]+'</h3><span>'+(p.si+1)+' / '+STEPS.length+' 단계</span></div><div class="c-help" style="margin:0 0 8px">'+HELP[p.si]+'</div>'+
+ (p.si===3?'<div class="c-vh" style="margin:6px 0"><h3>🛠 AI 영상 생성 도구</h3><span>새 창으로 이동</span></div>'+toolCards()+'<div class="c-vh" style="margin:12px 0 6px"><h3>프롬프트 라이브러리</h3></div>'+prmList(1):'')+
+ '<textarea class="c-ta" id="sText" aria-label="현재 단계 내용" style="margin-top:8px" placeholder="'+(p.si?'이 단계의 내용을 직접 쓰거나 AI 제안을 받아 보세요.':'영상의 주제나 아이디어를 입력하세요.')+'">'+esc(p.data[p.si]||'')+'</textarea><label class="c-l" for="vRatio">화면비율</label><select class="c-sel" id="vRatio" onchange="vSave(1)">'+['16:9','9:16','1:1'].map(function(r){return '<option'+(r===p.ratio?' selected':'')+'>'+r+'</option>'}).join('')+'</select><div class="c-prev'+(p.ratio==='9:16'?' v':'')+'"><span>'+pv+'</span></div><div class="c-bar"><button class="c-btn alt" onclick="vGo(-1)">이전</button><button class="c-btn alt" onclick="vSave()">저장</button><button class="c-btn alt" onclick="vAsk()">AI 제안 받기</button>'+(p.si===6?'<button class="c-btn go" onclick="vDone()">완성으로 표시</button>':'<button class="c-btn" onclick="vGo(1)">다음 단계</button>')+'<button class="c-btn go" onclick="vMake()">제작 시작</button></div>'+
+ '<div class="c-vh"><h3>제작 도구</h3><span>단계로 바로 이동</span></div><div class="c-quick">'+VTOOL.map(function(v){return '<button onclick="vTool('+v[2]+')"><span>'+v[0]+'</span>'+v[1]+'</button>'}).join('')+'</div>'+vExtras()+vNote()};
+/* 기존 AI 영상생성센터에서 저장한 프로젝트를 한 번만 가져옴 (원본은 삭제하지 않음) */
+function importLegacy(){try{if(localStorage.getItem('culture_legacy_done'))return;var l=JSON.parse(localStorage.getItem('aiplatmarket_videocenter_projects')||'[]');if(l.length){l.slice().reverse().forEach(function(x){var p=mk({studio:'video',name:String(x.title||'제목 없는 프로젝트').slice(0,60),status:'기획 완료',kind:'AI 영상',data:{0:String(x.title||'')},at:String(x.date||now())});});toast('기존 영상생성센터 프로젝트 '+l.length+'개를 가져왔어요.')}localStorage.setItem('culture_legacy_done','1')}catch(e){}}
+load();importLegacy();if(HM[location.hash])view=HM[location.hash];drawGnb();drawPanels();render();fit();
 addEventListener('resize',function(){fit();if(!matchMedia('(max-width:900px)').matches)side()});addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 </script>
 </body>
