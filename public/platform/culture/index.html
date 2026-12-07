@@ -2,365 +2,1257 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>AI Culture Zone | AI문화예술존</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI문화예술 | AI플랫마켓</title>
+<meta name="description" content="AI문화예술 — 창작·제작·전시·출판·유통·문화행사를 잇는 AI플랫마켓 문화예술 플랫폼">
+<link rel="canonical" href="https://aiplatmarket.com/culture">
+<link rel="icon" type="image/svg+xml" href="./icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png">
+<link rel="shortcut icon" href="./icons/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#231a4a">
+<meta name="application-name" content="AI문화예술">
+<meta name="apple-mobile-web-app-title" content="AI문화예술">
 <style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Pretendard',sans-serif;
+:root{
+  --navy:#0d1f35; --navy2:#1a3556; --red:#c0392b; --gold:#c9a84c;
+  --grn:#1a7a4a; --grn2:#0d5c36; --gnb-grn:#15603e; --gnb-grn2:#0e4a30;
+  --g1:#f5f6f8; --g2:#e8eaed; --g3:#c4c8cd; --g4:#8a8f98;
+  --bd:1px solid var(--g2); --r:10px; --fs:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;
 }
 
-body{
-background:#f5f7fb;
-color:#222;
-}
+nav.gnb{background:#fff;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(13,31,53,.06)}
+.gnb-top{display:flex;align-items:stretch;border-bottom:2px solid var(--g2);padding:0;position:relative;overflow:visible}
+.gnb-top-scroll{padding-left:0px}
+.gnb-top-scroll::-webkit-scrollbar{display:none}
+.gnb-top-fixed{padding:4px 0 4px 2px}
+.gnb-sub{padding:0;scrollbar-width:none}
+.gnb-sub::-webkit-scrollbar{display:none}
+.gnb-sub::-webkit-scrollbar-thumb{background:var(--g3);border-radius:4px}
+.gnb-sub::-webkit-scrollbar-thumb:hover{background:var(--navy)}
+.gnb-cat-bar-wrap{position:relative}
+.gnb-cat-bar{display:flex;align-items:center;background:linear-gradient(135deg,var(--gnb-grn),var(--gnb-grn2));min-height:38px;position:relative;z-index:250;overflow-x:auto;overflow-y:visible;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent;-webkit-overflow-scrolling:touch}
+.gnb-cat-bar::-webkit-scrollbar{height:5px}
+.gnb-scroll-hint{display:none;position:absolute;right:0;top:0;bottom:0;width:30px;background:linear-gradient(to right,rgba(14,74,48,0),rgba(14,74,48,.95) 55%);pointer-events:none;align-items:center;justify-content:flex-end;color:var(--gold);font-size:.95rem;font-weight:900;padding-right:4px;animation:gnbHintPulse 1.6s ease-in-out infinite}
+.gnb-scroll-hint.left{right:auto;left:0;background:linear-gradient(to left,rgba(14,74,48,0),rgba(14,74,48,.95) 55%);justify-content:flex-start;padding-left:4px;padding-right:0}
+.gcat{position:relative;flex-shrink:0}
+.gcbtn{display:flex;align-items:center;gap:4px;padding:9px 13px;background:transparent;border:none;color:rgba(255,255,255,.82);font-size:.75rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s;font-family:inherit}
+.gcbtn:hover,.gcat.open .gcbtn{background:rgba(255,255,255,.13);color:#fff}
+.caret{font-size:.6rem;transition:transform .2s;opacity:.7}
+.gcat.open .caret{transform:rotate(180deg)}
+.gcdrop{display:none;position:fixed;background:var(--color-background-primary,#fff);border:0.5px solid #d0d5dd;border-radius:10px;box-shadow:0 12px 32px rgba(13,31,53,.14);z-index:9999;min-width:260px;max-width:92vw;padding:8px}
+.gcat.open .gcdrop{display:block}
+.gcdrop-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.gcdrop-list{display:flex;flex-direction:column;gap:2px}
+.gcdi{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border-radius:7px;cursor:pointer;font-size:.76rem;color:var(--navy);text-decoration:none;transition:background .12s;line-height:1.4}
+.gcdi:hover{background:#f0f4ff}
+.gcdi-ico{flex-shrink:0;font-size:1rem;line-height:1.35;margin-top:1px}
+.gcdi-txt{display:flex;flex-direction:column;min-width:0}
+.gcdi.platform b{display:block;font-size:.76rem;font-weight:700;color:var(--navy);line-height:1.35;white-space:normal}
+.gcdi-desc{display:block;font-size:.62rem;color:var(--g4);margin-top:1px;line-height:1.3;white-space:normal}
+.gcdi-badge{font-size:.58rem;padding:1px 5px;border-radius:3px;font-weight:700;background:#e8f0fe;color:#1a56a0;margin-left:4px;flex-shrink:0;white-space:nowrap;display:inline-block;vertical-align:middle}
+.gcdi-badge.ext{background:#fce8e6;color:var(--red)}
+.gcdi-sep{padding:7px 10px 3px;font-size:.63rem;font-weight:700;color:var(--g4);text-transform:uppercase;letter-spacing:.06em;border-top:0.5px solid var(--g2);margin-top:4px;cursor:default}
+.gcat-div{width:1px;height:14px;background:rgba(255,255,255,.18);align-self:center;flex-shrink:0}
+.gcbtn-reg{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;padding:5px 11px;border-radius:5px;font-size:.7rem;font-weight:700;cursor:pointer;transition:all .15s;font-family:inherit;white-space:nowrap}
+.gcbtn-reg:hover{background:rgba(46,204,113,.3)}
+.gcbtn-chat{background:rgba(201,168,76,.18);border:1px solid rgba(201,168,76,.45);color:var(--gold);padding:5px 11px;border-radius:5px;font-size:.7rem;font-weight:700;cursor:pointer;transition:all .15s;font-family:inherit;white-space:nowrap}
+.gcbtn-chat:hover{background:rgba(201,168,76,.3)}
+.gcbtn-fb{background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.3);color:rgba(255,255,255,.85);padding:5px 11px;border-radius:5px;font-size:.7rem;font-weight:700;cursor:pointer;transition:all .15s;font-family:inherit;white-space:nowrap}
+.gcbtn-fb:hover{background:rgba(201,168,76,.25);color:#fff}
+footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-shrink:0}
+.ft-outer{max-width:1200px;margin:0 auto;padding:28px 24px;box-sizing:border-box}
+.ft{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.ft-logo{font-family:var(--fs);font-size:1.1rem;font-weight:900;color:#fff;margin-bottom:3px}
+.ft-copy{font-size:.7rem}
+.ft-links{display:flex;gap:12px;flex-wrap:wrap}
+.ft-links a{font-size:.73rem;transition:color .2s}
+.ft-links a:hover{color:var(--gold)}
 
-header{
-background:linear-gradient(135deg,#6d28d9,#7c3aed);
-color:white;
-padding:60px 20px;
-text-align:center;
+/* ── 링크 기본 모양 정리: 프로젝트에 링크 스타일이 있어도 헤더·푸터는 메인과 같게 보이도록 ── */
+nav.gnb a,footer a,.apm-top a{text-decoration:none}
+footer a{color:inherit}
+/* ── 프로젝트 공통 상단 줄(로고 · 프로젝트 이름 · 검색 · 로그인) ── */
+.apm-top{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--navy);color:#fff;padding:7px 16px;font-size:.74rem}
+.apm-top a{color:inherit}
+.apm-brand{font-weight:900;font-size:.95rem;white-space:nowrap}
+.apm-brand{display:inline-flex;align-items:center;gap:8px}
+.apm-brand em{color:var(--gold);font-style:normal}
+.apm-logo{width:34px;height:29px;flex:none;background:url("data:image/png;base64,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") center/contain no-repeat}
+.apm-tag{flex:1;min-width:0;color:rgba(255,255,255,.65);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apm-date{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:rgba(255,255,255,.82);letter-spacing:.2px}
+.apm-date .d-s{display:none}
+.apm-login{color:var(--gold) !important;font-weight:800;white-space:nowrap;cursor:pointer}
+.apm-search{display:flex;align-items:center;gap:8px;flex:0 1 330px;min-width:0;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:rgba(255,255,255,.85);border-radius:20px;padding:5px 12px;font-size:.74rem;cursor:text;font-family:inherit;white-space:nowrap;overflow:hidden}
+.apm-search:hover{background:rgba(255,255,255,.2)}
+.apm-search-tx{overflow:hidden;text-overflow:ellipsis}
+@media(max-width:700px){.apm-search{flex:none;width:34px;height:30px;padding:0;justify-content:center;border-radius:50%}.apm-search-tx{display:none}}
+/* 모바일: 날짜는 숨기지 않고 짧은 형식(12.06(일))으로 표시 */
+@media(max-width:520px){
+  .apm-top{gap:6px;padding:7px 10px}
+  .apm-brand{font-size:.82rem;gap:5px;min-width:0}
+  .apm-logo{width:28px;height:24px}
+  .apm-tag{flex:1 1 auto;text-align:center;font-size:.68rem}
+  .apm-date .d-l{display:none}.apm-date .d-s{display:inline}
+  .apm-login{display:inline-block;max-width:34vw;overflow:hidden;text-overflow:ellipsis;font-size:.72rem}
 }
-
-header h1{
-font-size:42px;
-margin-bottom:15px;
+@media(max-width:340px){.apm-brand span.apm-bt{display:none}}
+/* PC 80% 폭 (기본): 배경 띠는 전체 폭, 내용만 브라우저 가운데 80% — 헤더 상단 줄 · 메뉴 줄 · 푸터. 전체 폭으로 쓰려면 APM_PROJECT.layout80 = false */
+@media(min-width:1001px){
+  body:not(.apm-full){--apm-pad:max(14px,calc((100vw - min(80vw,1900px))/2))}
+  body:not(.apm-full) .apm-top,body:not(.apm-full) .gnb-cat-bar{padding-left:var(--apm-pad);padding-right:var(--apm-pad)}
+  body:not(.apm-full) .ft-outer{max-width:none;padding-left:var(--apm-pad);padding-right:var(--apm-pad)}
 }
-
-header p{
-font-size:18px;
-opacity:.9;
-}
-
-.container{
-max-width:1400px;
-margin:auto;
-padding:40px 20px;
-}
-
-.section-title{
-font-size:32px;
-margin-bottom:30px;
-font-weight:700;
-}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-gap:25px;
-}
-
-.card{
-background:white;
-border-radius:20px;
-padding:25px;
-box-shadow:0 10px 25px rgba(0,0,0,.08);
-transition:.3s;
-cursor:pointer;
-}
-
-.card:hover{
-transform:translateY(-5px);
-}
-
-.card h3{
-margin-bottom:15px;
-color:#6d28d9;
-}
-
-.card ul{
-padding-left:18px;
-line-height:1.8;
-}
-
-.status{
-margin-top:15px;
-display:inline-block;
-padding:6px 12px;
-border-radius:30px;
-background:#e0f2fe;
-color:#0284c7;
-font-size:13px;
-}
-
-.coming{
-background:#fef3c7;
-color:#b45309;
-}
-
-.hero-tools{
-margin-top:20px;
-display:flex;
-gap:10px;
-justify-content:center;
-flex-wrap:wrap;
-}
-
-.hero-tools button{
-padding:12px 20px;
-border:none;
-border-radius:10px;
-cursor:pointer;
-background:white;
-color:#6d28d9;
-font-weight:700;
-}
-
-.ai-panel{
-margin-top:50px;
-background:white;
-padding:30px;
-border-radius:20px;
-box-shadow:0 10px 25px rgba(0,0,0,.08);
-}
-
-textarea{
-width:100%;
-height:140px;
-padding:15px;
-border:1px solid #ddd;
-border-radius:10px;
-}
-
-button.generate{
-margin-top:15px;
-background:#6d28d9;
-color:white;
-border:none;
-padding:12px 25px;
-border-radius:10px;
-cursor:pointer;
-}
-
-.result{
-margin-top:20px;
-padding:20px;
-background:#f8fafc;
-border-radius:10px;
-min-height:100px;
-}
-
-footer{
-margin-top:80px;
-background:#111827;
-color:white;
-text-align:center;
-padding:30px;
-}
+.apm-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:10px;font-size:.78rem;z-index:9500;max-width:90vw}
+/* ── 통합 검색 팝업 (메인과 같은 모양) ── */
+.srch-pop{display:none;position:fixed;inset:0;background:rgba(13,31,53,.7);z-index:5000;align-items:flex-start;justify-content:center;padding-top:60px}
+.srch-pop.op{display:flex}
+.srch-pop-box{background:#fff;border-radius:12px;width:min(700px,96vw);max-height:85vh;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3);display:flex;flex-direction:column}
+.srch-pop-hd{background:var(--navy);padding:10px 12px;display:flex;align-items:center;gap:7px;flex-wrap:nowrap;min-width:0}
+.srch-pop-inp{flex:1;min-width:0;border:none;background:rgba(255,255,255,.15);color:#fff;padding:8px 10px;border-radius:6px;font-size:.88rem;outline:none;font-family:inherit}
+.srch-pop-inp::placeholder{color:rgba(255,255,255,.5)}
+.srch-pop-btn{background:var(--gold);color:var(--navy);border:none;padding:8px 12px;border-radius:6px;font-size:.8rem;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.srch-pop-close{background:none;border:none;color:rgba(255,255,255,.6);font-size:1.1rem;cursor:pointer;flex-shrink:0;padding:2px 4px}
+.srch-pop-body{flex:1;overflow-y:auto;padding:12px 14px}
+.srch-sec-ttl{font-size:.7rem;font-weight:800;color:var(--g4);letter-spacing:1px;text-transform:uppercase;margin:12px 0 7px}
+.srch-tags{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:var(--g3) transparent}
+.srch-tags::-webkit-scrollbar{height:4px}
+.srch-tags::-webkit-scrollbar-thumb{background:var(--g3);border-radius:4px}
+.srch-tags::-webkit-scrollbar-thumb:hover{background:var(--navy)}
+.srch-tag{background:var(--g1);border:var(--bd);color:var(--text);padding:4px 11px;border-radius:20px;font-size:.76rem;cursor:pointer;white-space:nowrap;transition:all .15s;flex-shrink:0}
+.srch-tag:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.srch-portal-row{display:flex;gap:7px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:var(--g3) transparent}
+.srch-portal-row::-webkit-scrollbar{height:4px}
+.srch-portal-row::-webkit-scrollbar-thumb{background:var(--g3);border-radius:4px}
+.srch-portal-row::-webkit-scrollbar-thumb:hover{background:var(--navy)}
+.srch-portal{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 14px;border:var(--bd);border-radius:var(--r);cursor:pointer;text-decoration:none;color:var(--text);transition:box-shadow .2s;font-size:.72rem;font-weight:600;min-width:70px}
+.srch-portal:hover{box-shadow:var(--sh)}
+.srch-portal .ico{font-size:1.4rem}
+@media(max-width:900px){.srch-pop{padding-top:16px}}
+/* ── 공통 로그인 창: 카카오 · 네이버 · Google · 휴대폰 (메인·독립 프로젝트가 같은 모양을 씁니다) ── */
+.apm-modal{display:none;position:fixed;inset:0;background:rgba(13,31,53,.55);z-index:9000;align-items:center;justify-content:center;padding:20px}
+.apm-modal-box{position:relative;background:#fff;border-radius:14px;max-width:380px;width:100%;padding:20px 20px 12px;text-align:center;font-family:var(--fs,inherit);max-height:92vh;overflow:auto}
+.apm-modal [hidden]{display:none !important}
+.apm-x{position:absolute;top:10px;right:14px;cursor:pointer;color:var(--g4,#8a8f98);font-size:1rem}
+.apm-m-logo{font-weight:900;font-size:1.05rem;color:var(--navy,#0d1f35)}
+.apm-m-logo em{color:var(--gold,#c9a84c);font-style:normal}
+.apm-m-sub{font-size:.76rem;color:var(--g4,#8a8f98);line-height:1.5;margin:2px 0 8px}
+.apm-lm{display:grid;gap:6px}
+.apm-lm button{width:100%;border:0;padding:10px;border-radius:6px;font-size:.88rem;font-weight:800;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px}
+.apm-modal .apm-kakao{background:#FAE100;color:rgba(0,0,0,.85)}
+.apm-modal .apm-kakao:hover{background:#F2D800}
+.apm-naver{background:#03C75A;color:#fff}
+.apm-naver b{font-family:Arial,sans-serif;font-size:1.05rem}
+.apm-google{background:#fff;color:#3c4043;border:1px solid #dadce0 !important}
+.apm-google b{font-family:Arial,sans-serif;font-size:1.05rem;color:#4285F4}
+.apm-lm button.off{opacity:.45;cursor:not-allowed}
+.apm-lm button small{font-size:.66rem;font-weight:700}
+.apm-div{display:flex;align-items:center;gap:10px;margin:10px 0 8px;color:var(--g4,#8a8f98);font-size:.72rem}
+.apm-div::before,.apm-div::after{content:"";flex:1;height:1px;background:#dfe4ea}
+.apm-lf{text-align:left}
+.apm-lf label{display:block;font-size:.72rem;font-weight:700;color:var(--navy,#0d1f35);margin:6px 0 3px}
+.apm-lf input{box-sizing:border-box;width:100%;min-width:0;border:1px solid #cfd6dd;border-radius:6px;padding:9px 10px;font-size:.9rem;font-family:inherit}
+.apm-lf .apm-pri{width:100%;margin-top:8px;border:0;border-radius:6px;padding:10px;background:var(--navy,#0d1f35);color:#fff;font-size:.9rem;font-weight:800;cursor:pointer;font-family:inherit}
+.apm-inrow{display:flex;gap:6px}
+.apm-pwrow{position:relative}
+.apm-pwrow input{padding-right:44px}
+.apm-eye{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:none;color:#6b7785;cursor:pointer;display:grid;place-items:center;border-radius:6px}
+.apm-eye:hover{color:var(--navy,#0d1f35)}
+.apm-eye svg{width:20px;height:20px}
+.apm-eye .ev{display:none}.apm-eye.on .ev{display:block}.apm-eye.on .eh{display:none}
+.apm-sm{flex:none;border:0;border-radius:6px;padding:0 12px;background:var(--navy,#0d1f35);color:#fff;font-size:.78rem;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
+.apm-sm:disabled{opacity:.5;cursor:not-allowed}
+.apm-lf .apm-hint{font-size:.68rem;color:var(--g4,#8a8f98);margin:5px 0 0;line-height:1.4}
+.apm-sec.off{opacity:.55}
+.apm-lf .apm-pri.off{opacity:.55}
+.apm-lm button:focus-visible,.apm-lf button:focus-visible,.apm-lf input:focus-visible{outline:3px solid #c9a84c;outline-offset:2px}
+.apm-err{min-height:1em;margin-top:6px;font-size:.74rem;color:var(--red,#c0392b);line-height:1.5;text-align:left}
+.apm-m-links{margin-top:8px;padding-top:8px;border-top:1px solid #eef0f3;display:flex;justify-content:center;gap:16px;font-size:.74rem}
+.apm-m-links a{color:var(--navy,#0d1f35);font-weight:700;cursor:pointer;text-decoration:none}
+</style>
+<style>
+html{scroll-behavior:smooth}body{margin:0;background:#f4f3f8;color:#1c1830;font-family:var(--fs);line-height:1.6}
+:focus-visible{outline:3px solid #7fd1bd;outline-offset:2px}
+button{font-family:inherit}
+/* 자체 타이틀 · 검색 · GNB 3줄 (고정) */
+.c-top{position:sticky;top:var(--gh,0px);z-index:150;background:linear-gradient(135deg,#231a4a,#3a2a7a);color:#fff}
+.c-t1{display:flex;align-items:center;gap:10px;padding:8px 14px}
+.c-tt{flex:1;min-width:0;display:flex;align-items:baseline;gap:10px;white-space:nowrap;overflow:hidden}
+.c-tt b{font-size:1.25rem;letter-spacing:-.5px}.c-tt span{font-size:.8rem;color:#d3cdf5;overflow:hidden;text-overflow:ellipsis}
+.c-hb{display:none;border:1px solid #ffffff55;background:#ffffff18;color:#fff;border-radius:9px;width:38px;height:36px;font-size:1.1rem;cursor:pointer;flex:none}
+.c-t2{padding:0 14px 8px}
+.c-sb{display:flex;align-items:center;gap:8px;width:100%;background:#fff;color:#6b6786;border:0;border-radius:999px;padding:8px 14px;font-size:.86rem;cursor:text;text-align:left}
+.c-sb span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.c-sb b{background:#231a4a;color:#fff;border-radius:999px;padding:2px 12px;font-size:.76rem;white-space:nowrap;flex:none}
+.c-t3{display:flex;gap:4px;overflow-x:auto;padding:0 14px 6px;scrollbar-width:thin;scrollbar-color:#7fd1bd #ffffff22}
+.c-t3::-webkit-scrollbar{height:7px}.c-t3::-webkit-scrollbar-thumb{background:#7fd1bd;border-radius:9px}.c-t3::-webkit-scrollbar-track{background:#ffffff22}
+.c-t3 button{flex:none;border:0;background:none;color:#e6e2ff;padding:7px 13px;border-radius:8px;font-size:.84rem;cursor:pointer;white-space:nowrap}
+.c-t3 button:hover{background:#ffffff1f}.c-t3 button[aria-current=page]{background:#fff;color:#231a4a;font-weight:700}
+@media(min-width:901px){.c-top{padding-left:var(--apm-pad,14px);padding-right:var(--apm-pad,14px)}body.apm-full .c-top{padding:0}}
+/* 3분할: 브라우저 폭의 80% 안에서 좌20 : 중앙40 : 우20 (= 25:50:25) */
+.c-app{display:grid;grid-template-columns:25% 50% 25%;height:calc(100dvh - var(--ho,200px));min-height:420px;padding:0 var(--apm-pad,14px)}
+body.apm-full .c-app{padding:0}
+.c-side,.c-ctr{min-width:0;min-height:0;display:flex;flex-direction:column;background:#fff}
+.c-side.L{border-right:1px solid #e3e0ef}.c-side.R{border-left:1px solid #e3e0ef}
+.c-ctr{background:#f4f3f8}
+.c-ph{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 0;font-size:.82rem;font-weight:800;color:#231a4a;flex:none}
+.c-ph button{display:none;border:0;background:#eceaf8;border-radius:8px;width:30px;height:28px;cursor:pointer}
+.c-pt{display:flex;gap:5px;overflow-x:auto;padding:8px 12px;flex:none;scrollbar-width:thin;scrollbar-color:#b8b0e8 transparent;border-bottom:1px solid #eceaf5}
+.c-pt::-webkit-scrollbar{height:5px}.c-pt::-webkit-scrollbar-thumb{background:#b8b0e8;border-radius:9px}
+.c-pt button{flex:none;border:1px solid #d9d5ee;background:#fff;border-radius:99px;padding:4px 12px;font-size:.76rem;cursor:pointer;white-space:nowrap}.c-pt button[aria-selected=true]{background:#231a4a;color:#fff;border-color:#231a4a}
+.c-pb,.c-main{flex:1;min-height:0;overflow-y:auto;padding:12px;overscroll-behavior:contain}.c-main{padding:16px}
+.c-li{display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:0;background:none;border-bottom:1px solid #f0eef8;padding:9px 4px;cursor:pointer;font-size:.84rem;color:inherit}
+.c-li:hover{background:#f7f6fc}.c-li small{display:block;color:#6b6786;font-size:.72rem}.c-li .i{font-size:1.25rem;flex:none}
+.c-ask{position:fixed;bottom:0;left:calc(var(--apm-pad,0px) + (100vw - 2*var(--apm-pad,0px))*.25);width:calc((100vw - 2*var(--apm-pad,0px))*.5);z-index:130;box-sizing:border-box;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #e3e0ef;box-shadow:0 -4px 16px rgba(35,26,74,.08)}
+body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}.c-ctr .c-main{padding-bottom:84px}
+.c-ask input{flex:1;min-width:0;border:1px solid #cfcae6;border-radius:99px;padding:10px 16px;font:inherit;font-size:.9rem}.c-ask button{border:0;background:#231a4a;color:#fff;border-radius:99px;padding:0 18px;font-weight:700;cursor:pointer;flex:none}
+/* 공통 부품 */
+.c-sec h2,.c-h{font-size:1.1rem;margin:0 0 4px;letter-spacing:-.4px}.c-sub{color:#6b6786;font-size:.8rem;margin:0 0 12px}
+.c-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.c-card{background:#fff;border:1px solid #e3e0ef;border-radius:14px;padding:14px;text-align:left;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start}
+.c-card:hover{border-color:#6f5fd0;box-shadow:0 8px 22px rgba(35,26,74,.12)}.c-card .i{font-size:1.4rem}.c-card h3{font-size:.92rem;margin:6px 0 2px}.c-card p{margin:0;font-size:.74rem;color:#6b6786}
+.c-tag{display:inline-block;margin-top:8px;font-size:.66rem;padding:2px 9px;border-radius:99px;background:#eceaf8;color:#4a3f9a}.c-tag.on{background:#d9f2ea;color:#14664f}.c-tag.wait{background:#fdf0d5;color:#8a5a00}
+.c-card.hl{border-color:#2b9d8a;box-shadow:0 0 0 2px #7fd1bd55}
+.c-panel{background:#fff;border:1px solid #e3e0ef;border-radius:14px;padding:14px;margin-bottom:12px}
+.c-flow{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 0;padding:0;list-style:none;counter-reset:s}.c-flow li{counter-increment:s;background:#f1effa;border-radius:8px;padding:4px 9px;font-size:.74rem}.c-flow li:before{content:counter(s)". ";color:#6f5fd0;font-weight:700}
+.c-kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:10px 0}.c-kind{border:2px solid #e3e0ef;background:#fff;border-radius:12px;padding:10px 4px;cursor:pointer;font-size:.8rem}.c-kind[aria-pressed=true]{border-color:#3a2a7a;background:#f1effa;font-weight:700}.c-kind span{display:block;font-size:1.3rem}
+.c-in,.c-ta,.c-sel{width:100%;border:1px solid #cfcae6;border-radius:10px;padding:10px 12px;font:inherit;background:#fff}.c-ta{min-height:150px;resize:vertical}
+label.c-l{display:block;font-size:.74rem;font-weight:700;color:#4a4566;margin:9px 0 4px}
+.c-btn{border:0;border-radius:10px;padding:9px 15px;font-weight:700;cursor:pointer;background:#231a4a;color:#fff;font-size:.84rem}.c-btn.alt{background:#eceaf8;color:#231a4a}.c-btn.go{background:#2b9d8a}
+.c-steps{display:flex;gap:5px;overflow-x:auto;padding-bottom:6px;margin:10px 0;scrollbar-width:thin}.c-steps button{flex:none;border:0;background:#fff;border:1px solid #e3e0ef;border-radius:9px;padding:6px 11px;font-size:.78rem;cursor:pointer;white-space:nowrap}.c-steps button[aria-current=step]{background:#231a4a;color:#fff;font-weight:700}
+.c-bar{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
+.c-prev{aspect-ratio:16/9;background:#1c1830;color:#aaa6c8;border-radius:10px;display:grid;place-items:center;font-size:.76rem;text-align:center;margin:8px 0}.c-prev.v{aspect-ratio:9/16;max-width:130px;margin:8px auto}
+.c-help,.c-note{font-size:.74rem;border-radius:9px;padding:7px 10px;margin-top:8px}.c-help{color:#6b6786;background:#eeecf8}.c-note{color:#8a5a00;background:#fdf6e3}
+.c-pj{display:grid;gap:10px}.c-pj h3{margin:0 0 3px;font-size:.92rem}.c-pj small{color:#6b6786;display:block}.c-pj .a{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.c-pj .a button{border:1px solid #d9d5ee;background:#fff;border-radius:8px;padding:3px 10px;font-size:.74rem;cursor:pointer}
+.c-form{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.c-form .full{grid-column:1/-1}
+.c-keep{display:flex;flex-wrap:wrap;gap:5px}.c-keep span{background:#eceaf8;border-radius:99px;padding:2px 10px;font-size:.72rem}
+.c-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.c-plan{background:#fff;border:1px solid #e3e0ef;border-radius:14px;padding:14px;display:flex;flex-direction:column}.c-plan.pop{border:2px solid #2b9d8a}
+.c-plan h3{margin:0;font-size:1rem}.c-plan .pr{font-size:1.3rem;font-weight:800;color:#231a4a;margin:2px 0 6px}.c-plan .pr small{font-size:.72rem;color:#6b6786;font-weight:400}
+.c-plan p{font-size:.76rem;color:#6b6786;margin:0 0 6px}.c-plan ul{margin:0 0 10px;padding-left:17px;font-size:.78rem;flex:1}.c-plan .c-btn{width:100%}
+.c-mini{border:1px solid #e3e0ef;border-radius:11px;padding:9px 10px;margin-bottom:8px;display:flex;align-items:center;gap:8px}.c-mini b{font-size:.84rem}.c-mini small{display:block;color:#6b6786;font-size:.72rem}.c-mini .c-btn{margin-left:auto;padding:5px 11px;font-size:.74rem}
+.c-chat{display:flex;flex-direction:column;gap:8px;margin-top:12px}.c-bub{max-width:92%;padding:9px 12px;border-radius:14px;font-size:.84rem;white-space:pre-wrap}.c-bub.u{align-self:flex-end;background:#231a4a;color:#fff}.c-bub.a{background:#fff;border:1px solid #e3e0ef}
+details.c-fq{border-bottom:1px solid #eee;padding:7px 0;font-size:.8rem}details.c-fq summary{cursor:pointer;font-weight:700}details.c-fq p{margin:5px 0 0;color:#6b6786}
+.c-mask{position:fixed;inset:0;background:rgba(13,10,31,.65);z-index:6000;display:none;align-items:center;justify-content:center;padding:16px}.c-mask.op{display:flex}
+.c-md{background:#fff;border-radius:16px;width:min(520px,100%);max-height:88vh;overflow:auto;padding:22px}.c-md h3{margin:0 0 8px}.c-md ul{padding-left:18px;font-size:.88rem}
+.c-sr button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #eee;background:none;padding:9px 4px;font-size:.86rem;cursor:pointer}.c-sr button:hover{background:#f4f3f8}.c-sr small{color:#6b6786}
+.c-ov{display:none;position:fixed;inset:0;background:rgba(13,10,31,.5);z-index:140}
+footer{background:linear-gradient(135deg,#2b1a45,#1a1238)!important}.ft-intro{font-size:.74rem;line-height:1.7;color:rgba(255,255,255,.62);margin:0 0 10px;max-width:520px}
+/* 모바일: 좌우 패널은 타이틀 좌우 햄버거로 펼침 */
+@media(max-width:900px){
+.c-hb{display:block}.c-tt{flex-direction:column;gap:0;align-items:center;text-align:center}.c-tt span{font-size:.7rem;max-width:100%}
+.c-app{grid-template-columns:1fr;padding:0}.c-ask{left:0;width:100%}
+.c-side{position:fixed;top:var(--dt,120px);bottom:0;width:min(88vw,340px);z-index:160;transition:transform .22s;box-shadow:0 0 30px rgba(0,0,0,.3)}
+.c-side.L{left:0;transform:translateX(-105%)}.c-side.R{right:0;transform:translateX(105%)}.c-side.op{transform:none}
+.c-ph button{display:block}.c-ov.op{display:block}.c-form{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.c-side{transition:none}}
 </style>
 </head>
-
 <body>
-
-<header>
-
-<h1>🎨 AI Culture Zone</h1>
-
-<p>
-문화 · 예술 · 창작 · 콘텐츠 · 관광을 연결하는
-AI문화예술 플랫폼
-</p>
-
-<div class="hero-tools">
-<button onclick="scrollToSection()">서비스 둘러보기</button>
-<button onclick="openAI()">AI 창작 체험</button>
-</div>
-
-</header>
-
-<div class="container" id="main">
-
-<h2 class="section-title">
-AI 문화예술 서비스
-</h2>
-
-<div class="grid">
-
-<div class="card">
-<h3>🎨 AI예술창작관</h3>
-<ul>
-<li>이미지 생성</li>
-<li>시 창작</li>
-<li>소설 생성</li>
-<li>동화 제작</li>
-<li>웹툰 기획</li>
-</ul>
-<span class="status">MVP 운영중</span>
-</div>
-
-<div class="card">
-<h3>🎵 AI음악스튜디오</h3>
-<ul>
-<li>가사 생성</li>
-<li>작곡 아이디어</li>
-<li>BGM 제작</li>
-<li>AI 가수 기획</li>
-</ul>
-<span class="status">MVP 운영중</span>
-</div>
-
-<div class="card">
-<h3>🎭 AI디자인센터</h3>
-<ul>
-<li>로고 제작</li>
-<li>캐릭터 생성</li>
-<li>포스터 제작</li>
-<li>굿즈 디자인</li>
-</ul>
-<span class="status">MVP 운영중</span>
-</div>
-
-<div class="card">
-<h3>🏯 AI전통문화관</h3>
-<ul>
-<li>문화유산 해설</li>
-<li>전통문화 스토리</li>
-<li>민속 콘텐츠</li>
-<li>풍수 스토리텔링</li>
-</ul>
-<span class="status">MVP 운영중</span>
-</div>
-
-<div class="card">
-<h3>📹 AI콘텐츠제작센터</h3>
-<ul>
-<li>유튜브 기획</li>
-<li>블로그 작성</li>
-<li>전자책 제작</li>
-<li>숏폼 콘텐츠</li>
-</ul>
-<span class="status">MVP 운영중</span>
-</div>
-
-<div class="card">
-<h3>🌏 AI문화관광관</h3>
-<ul>
-<li>지역 문화자원</li>
-<li>축제 스토리</li>
-<li>관광 콘텐츠</li>
-<li>문화 해설</li>
-</ul>
-<span class="status">MVP 운영중</span>
-</div>
-
-<div class="card">
-<h3>🖼 작가·아티스트관</h3>
-<ul>
-<li>포트폴리오</li>
-<li>작품 등록</li>
-<li>작가 소개</li>
-</ul>
-<span class="status coming">2차 확장 예정</span>
-</div>
-
-<div class="card">
-<h3>🎪 공연예술관</h3>
-<ul>
-<li>연극</li>
-<li>뮤지컬</li>
-<li>국악</li>
-<li>축제</li>
-</ul>
-<span class="status coming">2차 확장 예정</span>
-</div>
-
-<div class="card">
-<h3>🖼 전시갤러리</h3>
-<ul>
-<li>온라인 전시</li>
-<li>AI 갤러리</li>
-<li>작품 전시</li>
-</ul>
-<span class="status coming">2차 확장 예정</span>
-</div>
-
-<div class="card">
-<h3>🛍 문화마켓</h3>
-<ul>
-<li>굿즈 판매</li>
-<li>문화상품</li>
-<li>아트마켓</li>
-</ul>
-<span class="status coming">2차 확장 예정</span>
-</div>
-
-</div>
-
-<div class="ai-panel" id="aiPanel">
-
-<h2>AI 창작 체험</h2>
-
-<p style="margin:15px 0;">
-아이디어를 입력하면 창작 방향을 제안합니다.
-</p>
-
-<textarea
-id="prompt"
-placeholder="예) 달토끼가 떡을 찧는 포크송 가사를 만들어줘">
-</textarea>
-
-<button class="generate" onclick="generateIdea()">
-AI 제안 생성
-</button>
-
-<div class="result" id="result">
-창작 결과가 여기에 표시됩니다.
-</div>
-
-</div>
-
-</div>
-
-<footer>
-
-AI Culture Zone © 2026
-
-</footer>
-
+<!-- ══════════ HEADER — 그대로 <body> 최상단에 붙여넣기 ══════════ -->
 <script>
-
-function scrollToSection(){
-document.getElementById('main')
-.scrollIntoView({behavior:'smooth'});
-}
-
-function openAI(){
-document.getElementById('aiPanel')
-.scrollIntoView({behavior:'smooth'});
-}
-
-function generateIdea(){
-
-const text =
-document.getElementById('prompt').value;
-
-if(!text){
-alert('주제를 입력하세요.');
-return;
-}
-
-document.getElementById('result').innerHTML = `
-<h3>AI 창작 제안</h3>
-<p>
-"${text}" 를 기반으로
-문화·예술·콘텐츠 제작 프로젝트를
-확장할 수 있습니다.
-</p>
-<ul>
-<li>스토리 기획</li>
-<li>음악 제작</li>
-<li>캐릭터 개발</li>
-<li>영상 콘텐츠 제작</li>
-<li>문화관광 콘텐츠 연계</li>
-</ul>
-`;
-}
-
+/* ▼▼▼ APM_PROJECT 설정 — 이 프로젝트에 맞게 여기만 수정하세요 ▼▼▼ */
+window.APM_PROJECT = {
+  id:'culture', name:'AI문화예술', topShowName:false, shortName:'AI문화예술', iconBase:'./icons/', icon:'',
+  themeColor:'#231a4a', introUrl:'#about', introLabel:'AI문화예술 소개', communityUrl:'', communityLabel:'창작자 커뮤니티',
+  footerTitle:'AI PLATMARKET · AI문화예술', footerDesc:'창작·제작·전시·출판·유통을 잇는 문화예술 플랫폼',
+  showRegister:false, layout80:true, showSearch:false, onNavigate:null, onSearch:null
+};
+/* 로그인 방법을 숨기거나 직접 연결하려면 (선택): window.APM_LOGIN_METHODS = { google: false, idpw: false };  window.APM_AUTH = { idpw: function (id, pw) { … } }; */
 </script>
 
+<!-- 상단 줄: 로고 · 프로젝트 이름 · 검색 바 · 로그인 (로그인 창은 아래 script 의 공통 로그인 코드가 만듭니다) -->
+<div class="apm-top">
+  <a class="apm-brand" href="https://aiplatmarket.com/" aria-label="AI플랫마켓 홈"><span class="apm-logo" aria-hidden="true"></span><span class="apm-bt">AI<em>PLAT</em>MARKET</span></a>
+  <span class="apm-tag" id="apmTag"><span class="apm-date" id="apmDate" aria-live="off"><span aria-hidden="true">📅</span><span class="d-l" id="apmDateL"></span><span class="d-s" id="apmDateS"></span></span></span>
+  <a class="apm-login" id="apmLoginBtn" href="#" data-apm-login onclick="apmOpenLogin();return false">로그인</a>
+</div>
+
+<nav class="gnb">
+    <div class="gnb-cat-bar-wrap">
+    <div class="gnb-cat-bar" id="gnbCatBar" onscroll="updateGnbScrollHint(this)">
+
+      <!-- 1. AI 플랫폼 -->
+      <div class="gcat" id="gcat-ai">
+        <button class="gcbtn" onclick="toggleCat('ai',event)">🤖 AI 플랫폼 <span class="caret">▾</span></button>
+        <div class="gcdrop" id="gcdrop-ai">
+          <div class="gcdrop-grid">
+            <a class="gcdi platform" href="https://aiplatmarket.com/lifemap" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🔮</span><span class="gcdi-txt"><b>AI인생·진로 탐색존 <span class="gcdi-badge" style="background:var(--red);color:#fff">인기</span></b><span class="gcdi-desc">독립 Platform</span></span></a>
+            <a class="gcdi platform" href="https://aiplatmarket.com/metazone" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🌐</span><span class="gcdi-txt"><b>AI메타플랫존</b><span class="gcdi-desc">독립 Platform</span></span></a>
+            <a class="gcdi platform" href="https://aiplatmarket.com/growth" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🌱</span><span class="gcdi-txt"><b>AI성장플랫존</b><span class="gcdi-desc">독립 Platform</span></span></a>
+            <a class="gcdi platform" href="https://aiplatmarket.com/academy" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎓</span><span class="gcdi-txt"><b>AI인생성장사관학교</b><span class="gcdi-desc">AI교육존 편입 · 독립 Platform</span></span></a>
+            <a class="gcdi platform" href="https://aiplatmarket.com/itemzone" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">📦</span><span class="gcdi-txt"><b>AI아이템존</b><span class="gcdi-desc">사업 코파일럿</span></span></a>
+            <a class="gcdi platform" href="https://chatdoumi.com/rd-simul" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🔬</span><span class="gcdi-txt"><b>AI R&amp;D + SIMUL</b><span class="gcdi-desc">연구·개발·시뮬레이션 Platform</span></span></a>
+            <a class="gcdi platform" href="https://chatdoumi.com/trading" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">📈</span><span class="gcdi-txt"><b>AI매매추천·검증시스템</b><span class="gcdi-desc">추천 검증 · 투자 참고용</span></span></a>
+            <a class="gcdi platform" href="https://aiplatmarket.com/culture" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎨</span><span class="gcdi-txt"><b>AI문화예술</b><span class="gcdi-desc">독립 Platform</span></span></a>
+            <a class="gcdi platform" href="https://aiplatmarket.com/gamezone" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎮</span><span class="gcdi-txt"><b>AI게임존</b><span class="gcdi-desc">독립 Platform</span></span></a>            
+            <a class="gcdi platform" href="https://chatdoumi.com/lucky" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🍀</span><span class="gcdi-txt"><b>AI럭키존</b><span class="gcdi-desc">종합 경품 이벤트 플랫폼</span><span class="gcdi-desc">추첨식 · 민간복권(준비중)</span></span></a>
+            <a class="gcdi platform" href="https://aiplatmarket.com/promo" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎯</span><span class="gcdi-txt"><b>AI통합홍보센터</b><span class="gcdi-desc">독립 Platform</span></span></a>
+            <a class="gcdi platform" href="https://aiplatmarket.com/video" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎬</span><span class="gcdi-txt"><b>AI영상생성</b><span class="gcdi-desc">독립 Platform</span></span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="gcat-div"></div>
+
+      <!-- AI Hub: 외부 AI 서비스 탐색 + 내부 챗도우미 -->
+      <div class="gcat" id="gcat-aihub">
+        <button class="gcbtn" onclick="toggleCat('aihub',event)">🧠 AI Hub <span class="caret">▾</span></button>
+        <div class="gcdrop" id="gcdrop-aihub">
+          <div class="gcdrop-list">
+            <a class="gcdi" onclick="apmGo('ai-assistant');closeCats()"><span class="gcdi-ico">🤖</span><span class="gcdi-txt"><b>AI플랫마켓 챗도우미</b><span class="gcdi-desc">플랫폼 안내 · 일반 AI 상담</span></span></a>
+            <div class="gcdi-sep"></div>
+            <a class="gcdi" onclick="apmGo('ai-hub');closeCats()"><span class="gcdi-ico">🧭</span><span class="gcdi-txt"><b>AI 서비스 전체보기</b><span class="gcdi-desc">대화·이미지·디자인·영상·코딩 등</span></span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="gcat-div"></div>
+
+      <!-- 2. Commerce -->
+      <div class="gcat" id="gcat-comm">
+        <button class="gcbtn" onclick="toggleCat('comm',event)">🛍 Commerce <span class="caret">▾</span></button>
+        <div class="gcdrop" id="gcdrop-comm">
+          <div class="gcdrop-list">
+            <a class="gcdi" href="https://aiplatmarket.com/shop" target="_blank" rel="noopener" onclick="closeCats()">🛍️ AI더착한쇼핑(몰) <span class="gcdi-badge">독립</span></a>
+            <a class="gcdi" onclick="apmGo('local-products');closeCats()">🌾 지역특산품관</a>
+            <a class="gcdi" onclick="apmGo('good');closeCats()">💚 더착한가게</a>
+            <a class="gcdi" onclick="apmGo('newprod');closeCats()">🆕 더착한상품</a>
+            <a class="gcdi" onclick="apmGo('recipe');closeCats()">👨‍🍳 뉴레시피</a>
+            <a class="gcdi" onclick="window.open('http://www.xn--pr3b17ziqe.com/front/index/f_main.asp','_blank');closeCats()">🎁 판촉물 <span class="gcdi-badge ext">외부</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="gcat-div"></div>
+
+      <!-- 3. Business -->
+      <div class="gcat" id="gcat-biz">
+        <button class="gcbtn" onclick="toggleCat('biz',event)">💼 Business <span class="caret">▾</span></button>
+        <div class="gcdrop" id="gcdrop-biz">
+          <div class="gcdrop-list">
+            <a class="gcdi" onclick="apmGo('startup');closeCats()">🚀 사업창업 <span class="gcdi-badge">준독립</span></a>
+            <a class="gcdi" onclick="apmGo('localcenter');closeCats()">🏛 AI지역경제센터 <span class="gcdi-badge">준독립</span></a>
+            <div class="gcdi-sep">🤝 전국소상공인회</div>
+            <a class="gcdi" onclick="apmGo('create-sanglife');closeCats()">🌱 상생회 만들기</a>
+            <a class="gcdi" onclick="window.open('https://www.kfme.or.kr','_blank');closeCats()">🏢 소상공인연합회</a>
+            <a class="gcdi" onclick="window.open('https://www.semas.or.kr','_blank');closeCats()">🏛 소상공인시장진흥공단 <span class="gcdi-badge ext">외부</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="gcat-div"></div>
+
+      <!-- 4. Community -->
+      <div class="gcat" id="gcat-cmt">
+        <button class="gcbtn" onclick="toggleCat('cmt',event)">💬 Community <span class="caret">▾</span></button>
+        <div class="gcdrop" id="gcdrop-cmt">
+          <div class="gcdrop-list">
+            <a class="gcdi" onclick="apmGo('community');closeCats()">💬 커뮤니티 <span class="gcdi-badge">준독립</span></a>
+            <a class="gcdi" onclick="apmGo('community');closeCats()">📌 자유게시판</a>
+            <a class="gcdi" onclick="apmGo('community');closeCats()">🤝 정보공유</a>
+            <a class="gcdi" onclick="apmGo('community');closeCats()">🛒 공동구매</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="gcat-div"></div>
+
+      <!-- 5. Media -->
+      <div class="gcat" id="gcat-media">
+        <button class="gcbtn" onclick="toggleCat('media',event)">📺 Media <span class="caret">▾</span></button>
+        <div class="gcdrop" id="gcdrop-media">
+          <div class="gcdrop-list">
+            <a class="gcdi" onclick="apmGo('live');closeCats()">📺 LIVE 홈쇼핑</a>
+            <div class="gcdi-sep">📡 인터넷TV</div>
+            <a class="gcdi" onclick="apmGo('region-서울');closeCats()">서울 경제TV</a>
+            <a class="gcdi" onclick="apmGo('region-인천');closeCats()">인천 경제TV</a>
+            <a class="gcdi" onclick="apmGo('region-경기');closeCats()">경기 경제TV</a>
+            <div class="gcdi-sep">🎵 뮤직</div>
+            <a class="gcdi" onclick="apmGo('genre-0');closeCats()">K-POP</a>
+            <a class="gcdi" onclick="apmGo('genre-1');closeCats()">트롯</a>
+            <a class="gcdi" onclick="apmGo('genre-2');closeCats()">발라드</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="gcat-div"></div>
+
+      <!-- 6. Lifestyle -->
+      <div class="gcat" id="gcat-life">
+        <button class="gcbtn" onclick="toggleCat('life',event)">🌿 Lifestyle <span class="caret">▾</span></button>
+        <div class="gcdrop" id="gcdrop-life">
+          <div class="gcdrop-list">
+            <a class="gcdi" onclick="apmGo('sports');closeCats()">⚽ 스포츠&amp;건강</a>
+            <a class="gcdi" onclick="apmGo('travel');closeCats()">✈️ 여행</a>
+            <a class="gcdi" onclick="apmGo('incident');closeCats()">🚨 사건사고</a>
+            <a class="gcdi" onclick="apmGo('news');closeCats()">📰 지역경제뉴스</a>
+            <a class="gcdi" onclick="apmGo('global');closeCats()">🌐 글로벌경제</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="gcat-div"></div>
+
+      <!-- 7. 디지털신문 -->
+      <div class="gcat" id="gcat-paper">
+        <button class="gcbtn" onclick="toggleCat('paper',event)">📰 디지털신문 <span class="caret">▾</span></button>
+        <div class="gcdrop" id="gcdrop-paper">
+          <div class="gcdrop-list">
+            <a class="gcdi" href="https://aiplatmarket.com/newspaper" target="_blank" rel="noopener" onclick="closeCats()">🗞️ 국민경제㊉ 신문</a>
+            <a class="gcdi" href="https://aiplatmarket.com/newspaper#welfare" target="_blank" rel="noopener" onclick="closeCats()">🤝 복지신문</a>
+            <a class="gcdi" href="https://aiplatmarket.com/newspaper#local" target="_blank" rel="noopener" onclick="closeCats()">🏘️ 내고장뉴스</a>
+            <div class="gcdi-sep"></div>
+            <a class="gcdi" href="https://aiplatmarket.com/paper" target="_blank" rel="noopener" onclick="closeCats()">📄 종이신문 그대로 보기</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽: 입점신청 고정 -->
+      <div style="margin-left:auto;display:flex;align-items:center;gap:6px;padding:0 10px;flex-shrink:0">
+        <button class="gcbtn-reg" onclick="apmGo('register')">✅ 입점신청</button>
+        <button class="gcbtn-fb" onclick="apmFeedback()">💡 의견 보내기</button>
+        <button class="gcbtn-chat" onclick="window.open('https://chatdoumi.com','_blank')">🤖 챗도우미</button>
+      </div>
+
+    </div><!-- /gnb-cat-bar -->
+    <div class="gnb-scroll-hint left" id="gnbScrollHintLeft">‹</div>
+    <div class="gnb-scroll-hint" id="gnbScrollHint">›</div>
+    </div><!-- /gnb-cat-bar-wrap -->
+</nav>
+
+<!-- ══════════ /HEADER ══════════ -->
+<div class="c-top" id="cTop">
+<div class="c-t1"><button class="c-hb" onclick="side('L')" aria-label="왼쪽 메뉴 열기" aria-expanded="false" id="hbL">☰</button>
+<div class="c-tt"><b>AI 문화예술</b><span>창작·제작·전시·출판·유통을 잇는 문화예술 플랫폼</span></div>
+<button class="c-hb" onclick="side('R')" aria-label="오른쪽 메뉴 열기" aria-expanded="false" id="hbR">☰</button></div>
+<div class="c-t2"><button class="c-sb" type="button" onclick="cSearchOpen()" aria-label="문화예술 검색 열기">🔍 <span>작품·작가·스튜디오·전시·공모전 검색</span><b>검색</b></button></div>
+<nav class="c-t3" id="cGnb" aria-label="AI문화예술 메뉴"></nav>
+</div>
+<div class="c-ov" id="cOv" onclick="side()"></div>
+<div class="c-app" id="cApp">
+<aside class="c-side L" id="sL" aria-label="왼쪽 패널"></aside>
+<section class="c-ctr"><div class="c-main" id="cMain"></div>
+<form class="c-ask" onsubmit="return ask(event)"><input id="cAsk" placeholder="만들고 싶은 것이나 궁금한 점을 입력하세요" aria-label="창작 질문 입력" maxlength="200"><button type="submit">보내기</button></form></section>
+<aside class="c-side R" id="sR" aria-label="오른쪽 패널"></aside>
+</div>
+
+
+<!-- ══════════ FOOTER — 그대로 <body> 최하단(스크립트 앞)에 붙여넣기 ══════════ -->
+<footer>
+  <div class="ft-outer">
+    <div class="ft">
+<!-- 좌: 브랜드 + 사업자 정보 -->
+    <div style="min-width:240px">
+      <div class="ft-logo" id="apmFtTitle">AI PLATMARKET · 월간 국민경제㊉</div>
+      <div id="apmFtDesc" class="ft-copy" style="color:rgba(255,255,255,.5);margin:2px 0 8px">창작·제작·전시·출판·유통을 잇는 문화예술 플랫폼</div>
+      <p class="ft-intro">AI문화예술은 그림·음악·영상·전자책·웹툰을 만드는 5개 창작 스튜디오와, 전시·작가·유통·기록·문화행사를 잇는 5개 활동 공간으로 구성됩니다. 창작의 주체는 사람이고 AI는 보조 도구입니다. 작품의 AI 활용 여부와 이용허락을 투명하게 표시합니다.</p>
+      <div style="font-size:.7rem;line-height:2;color:rgba(255,255,255,.45)">
+        © 2026 <strong style="color:rgba(255,255,255,.65)">22세기대한</strong>. All rights reserved.<br>
+        대표: 김형식 &nbsp;|&nbsp; 발행인 겸 편집인: 김형식 &nbsp;|&nbsp; 월간지 등록번호:부평, 라00025<br>
+        사업자등록번호: 227-18-34338<br>
+        주소: 인천광역시 부평구 항동로 33번길 36-11 1층<br>
+        TEL: 0505-505-9000<br>
+        <!-- 이메일 드롭다운 -->
+        <span style="position:relative;display:inline-block">
+          <span id="ftEmailBtn" onclick="toggleFtEmail()" style="cursor:pointer;color:var(--gold);text-decoration:underline;font-size:.7rem">📧 이메일 문의 ▾</span>
+          <div id="ftEmailDd" style="display:none;position:absolute;bottom:100%;left:0;background:#fff;border:1px solid #dde2ea;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.18);z-index:100;min-width:210px;overflow:hidden;margin-bottom:4px">
+            <a href="mailto:newstar114@naver.com" style="display:block;padding:9px 14px;font-size:.8rem;color:var(--navy);font-weight:600;border-bottom:1px solid #eee;transition:background .15s" onmouseover="this.style.background='#fce8e6'" onmouseout="this.style.background=''">
+              📮 newstar114@naver.com<br><span style="font-size:.68rem;color:var(--g4);font-weight:400">네이버 메일</span>
+            </a>
+            <a href="mailto:a55946564@gmail.com" style="display:block;padding:9px 14px;font-size:.8rem;color:var(--navy);font-weight:600;transition:background .15s" onmouseover="this.style.background='#fce8e6'" onmouseout="this.style.background=''">
+              📮 a55946564@gmail.com<br><span style="font-size:.68rem;color:var(--g4);font-weight:400">Gmail</span>
+            </a>
+          </div>
+        </span>
+      </div>
+    </div>
+
+    <!-- 우: 링크 + 관리자 -->
+    <div style="display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;gap:14px">
+      <div class="ft-links">
+        <a id="apmFtIntro" href="#" onclick="apmGo('about');return false">서비스 소개</a>
+        <a href="https://aiplatmarket.com/terms">이용약관</a>
+        <a href="https://aiplatmarket.com/privacy">개인정보처리방침</a>
+        <a href="#" onclick="apmGo('adcontact');return false">전시·광고 문의</a>
+        <a href="#" onclick="info('artist');return false">작가·창작자 등록</a>
+        <a id="apmFtCommunity" href="#" onclick="apmGo('community');return false">커뮤니티</a>
+        <a href="#" onclick="apmFeedback();return false">💡 불편사항·개선 제안</a>
+      </div>
+      <!-- 관리자 버튼 (푸터 우측 하단) -->
+      <a href="https://aiplatmarket.com/admin" target="_blank"
+         style="display:inline-flex;align-items:center;gap:5px;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.5);color:var(--gold);padding:5px 14px;border-radius:4px;font-size:.74rem;font-weight:700;transition:all .2s;text-decoration:none"
+         onmouseover="this.style.background='rgba(201,168,76,.3)'" onmouseout="this.style.background='rgba(201,168,76,.15)'"
+         title="관리자 대시보드">
+        ⚙️ 관리자 대시보드
+      </a>
+      <!-- PC/모바일 버전 전환 (드롭다운) -->
+    </div>
+  </div>
+  
+  
+    </div>
+  
+    
+    
+  
+</footer>
+<!-- ══════════ /FOOTER ══════════ -->
+<div class="srch-pop" id="cSrchPop" onclick="if(event.target===this)cSearchClose()"><div class="srch-pop-box">
+<div class="srch-pop-hd"><input class="srch-pop-inp" id="cSrchInp" placeholder="작품·작가·스튜디오·전시·공모전 검색..." oninput="cSearchRun()" onkeydown="if(event.key==='Enter')cSearchRun()" aria-label="문화예술 검색"><button class="srch-pop-btn" onclick="cSearchRun()">검색</button><button class="srch-pop-close" onclick="cSearchClose()" aria-label="닫기">✕</button></div>
+<div class="srch-pop-body"><div class="c-sr" id="cSrchRes"></div>
+<div class="srch-sec-ttl">🎨 빠른 검색</div><div class="srch-tags" id="cTags"></div>
+<div class="srch-sec-ttl">🧩 스튜디오 · 활동 공간</div><div class="srch-tags" id="cMenu"></div>
+<div class="srch-sec-ttl">🔎 포털에서 찾기</div><div class="srch-portal-row" style="display:flex;gap:7px;overflow-x:auto;padding-bottom:8px">
+<a class="srch-portal" href="#" onclick="apmPortalSearch('naver');return false"><span class="ico">🟢</span>네이버</a><a class="srch-portal" href="#" onclick="apmPortalSearch('google');return false"><span class="ico">🔵</span>구글</a><a class="srch-portal" href="#" onclick="apmPortalSearch('youtube');return false"><span class="ico">▶</span>유튜브</a><a class="srch-portal" href="#" onclick="apmPortalSearch('blog');return false"><span class="ico">📝</span>블로그</a><a class="srch-portal" href="#" onclick="apmPortalSearch('shop');return false"><span class="ico">🛒</span>쇼핑</a></div>
+<div class="srch-sec-ttl">✨ 창작 AI 서비스</div><div class="srch-portal-row" style="display:flex;gap:7px;overflow-x:auto;padding-bottom:8px">
+<a class="srch-portal" href="https://chatdoumi.com" target="_blank" rel="noopener"><span class="ico">🤖</span>챗도우미</a><a class="srch-portal" href="https://www.midjourney.com" target="_blank" rel="noopener"><span class="ico">🖼</span>Midjourney</a><a class="srch-portal" href="https://www.canva.com" target="_blank" rel="noopener"><span class="ico">🎨</span>Canva</a><a class="srch-portal" href="https://suno.com" target="_blank" rel="noopener"><span class="ico">🎵</span>Suno</a><a class="srch-portal" href="https://runwayml.com" target="_blank" rel="noopener"><span class="ico">🎞</span>Runway</a><a class="srch-portal" href="https://elevenlabs.io" target="_blank" rel="noopener"><span class="ico">🔊</span>ElevenLabs</a></div>
+<div class="srch-sec-ttl">🏛 문화·저작권 정보</div><div class="srch-portal-row" style="display:flex;gap:7px;overflow-x:auto;padding-bottom:8px">
+<a class="srch-portal" href="https://www.culture.go.kr" target="_blank" rel="noopener"><span class="ico">🎭</span>문화포털</a><a class="srch-portal" href="https://www.copyright.or.kr" target="_blank" rel="noopener"><span class="ico">©</span>한국저작권위원회</a><a class="srch-portal" href="https://www.mmca.go.kr" target="_blank" rel="noopener"><span class="ico">🖼</span>국립현대미술관</a><a class="srch-portal" href="https://www.sac.or.kr" target="_blank" rel="noopener"><span class="ico">🎼</span>예술의전당</a></div>
+</div></div></div>
+<div class="c-mask" id="mask" onclick="if(event.target===this)mClose()"><div class="c-md" role="dialog" aria-modal="true" id="md"></div></div>
+
+<script>
+/* AI플랫마켓 표준 헤더/Footer 동작 코드 — 그대로 body 닫기 직전에 붙여넣으세요 */
+var APM_BASE = 'https://aiplatmarket.com';
+
+/* 작은 안내 메시지 (프로젝트에 toast() 가 없으면 이것을 대신 사용) */
+function apmToast(msg) {
+  var t = document.createElement('div');
+  t.className = 'apm-toast'; t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(function () { t.remove(); }, 2200);
+}
+if (typeof window.toast !== 'function') window.toast = apmToast;
+
+/* 링크 이동: 메인(AI플랫마켓)의 화면은 새 탭, 프로젝트 자체 주소(APM_PROJECT)는 같은 탭/같은 페이지 안 */
+function apmOpen(url, own) {
+  if (url.charAt(0) === '#') {                                    // 같은 페이지 안 이동: 열려 있는 메뉴·검색창을 닫고 이동
+    try { closeCats(); } catch (e) {}
+    apmSearchClose();
+    var c = window.APM_PROJECT || {};
+    if (typeof c.onNavigate === 'function') { c.onNavigate(url); return; }
+    var t = null; try { t = document.querySelector(url); } catch (e) {}
+    if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth' }); else location.hash = url;
+    return;
+  }
+  if (own) { location.assign(url); return; }
+  window.open(url, '_blank', 'noopener');
+}
+function apmGo(id) {
+  id = String(id || 'home');
+  var c = window.APM_PROJECT || {};
+  if (id === 'about' && c.introUrl)           return apmOpen(c.introUrl, true);
+  if (id === 'community' && c.communityUrl)   return apmOpen(c.communityUrl, true);
+  apmOpen(id === 'home' ? APM_BASE + '/' : APM_BASE + '/#' + encodeURIComponent(id));
+}
+function apmFeedback() {
+  var id = (window.APM_PROJECT && window.APM_PROJECT.id) || 'general';
+  if (typeof FeedbackManager !== 'undefined') FeedbackManager.open(id);   // 프로젝트가 이미 불러온 경우
+  else apmOpen(APM_BASE + '/#feedback');
+}
+
+/* ══ 통합 검색 팝업 — 메인과 같은 내용 (검색 결과는 메인 데이터를 쓰므로 기본은 메인에서 새 탭으로 보여 줌) ══ */
+function apmSearchOpen() {
+  var p = document.getElementById('apmSrchPop'); if (!p) return;
+  p.classList.add('op');
+  setTimeout(function () { var i = document.getElementById('apmSrchInp'); if (i) i.focus(); }, 100);
+}
+function apmSearchClose() { var p = document.getElementById('apmSrchPop'); if (p) p.classList.remove('op'); }
+function apmSearchDo() {
+  var i = document.getElementById('apmSrchInp'), q = ((i && i.value) || '').trim();
+  if (!q) return;
+  apmSearchClose();
+  var c = window.APM_PROJECT || {};
+  if (typeof c.onSearch === 'function') { c.onSearch(q); return; }        // 프로젝트가 자체 검색을 연결한 경우
+  apmOpen(APM_BASE + '/?q=' + encodeURIComponent(q));
+}
+function apmSearchKw(kw) { var i = document.getElementById('apmSrchInp'); if (i) i.value = kw; apmSearchDo(); }
+function apmSearchPage(pg) { apmSearchClose(); apmGo(pg); }
+function apmSearchPortal(url) { window.open(url, '_blank', 'noopener'); }
+function apmPortalSearch(portal) {
+  const q = encodeURIComponent(document.getElementById('apmSrchInp')?.value || '');
+  const urls = {
+    naver:    `https://search.naver.com/search.naver?query=${q}`,
+    google:   `https://www.google.co.kr/search?q=${q}`,
+    daum:     `https://search.daum.net/search?q=${q}`,
+    bing:     `https://www.bing.com/search?q=${q}`,
+    yahoo:    `https://search.yahoo.com/search?p=${q}`,
+    baidu:    `https://www.baidu.com/s?wd=${q}`,
+    ddg:      `https://duckduckgo.com/?q=${q}`,
+    ecosia:   `https://www.ecosia.org/search?q=${q}`,
+    yandex:   `https://yandex.com/search/?text=${q}`,
+    youtube:  `https://www.youtube.com/results?search_query=${q}`,
+    navermap: `https://map.naver.com/v5/search/${q}`,
+    blog:     `https://blog.naver.com/search/search.naver?query=${q}`,
+    shop:     `https://shopping.naver.com/search/all?query=${q}`,
+    newswire: `https://www.newswire.co.kr/newsSearch/?q=${q}`,
+  };
+  if (urls[portal]) window.open(urls[portal], '_blank');
+}
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') apmSearchClose(); });
+
+/* ══ 공통 로그인 — 메인(aiplatmarket.com)과 같은 코드입니다 ══ */
+/* ══ AI플랫마켓 공통 로그인 ══
+   메인과 모든 독립 프로젝트가 같은 코드를 씁니다. 프로젝트별 차이는 window.APM_PROJECT / APM_LOGIN_METHODS / APM_AUTH 로만 둡니다.
+   방법: 카카오 · 네이버 · 구글 (서버가 처리하는 팝업, 비밀키는 서버에만 있음) / 휴대폰 번호 (Firebase 인증번호 → 서버가 확인)
+   각 방법은 서버(/api/config)가 "설정됨"이라고 알려 줄 때만 켜지고, 아니면 "준비 중"으로 표시됩니다.
+   · APM_LOGIN_METHODS = { kakao, naver, google, phone, idpw }   값이 false 이면 그 방법을 화면에서 숨김
+   · APM_AUTH = { kakao, naver, google, idpw(id,pw), phoneSend(phone), phoneVerify(phone,code) }
+       프로젝트가 직접 인증을 연결하고 싶을 때 채우는 함수들. Promise 로 {id, name, email} 을 돌려주면 됩니다.
+       자체 아이디(이메일)/비밀번호(idpw)는 화면에 보이지만, APM_AUTH.idpw 를 연결하기 전까지는 '준비 중'(입력 불가)으로 표시됩니다.
+   로그인 상태: 카카오 → kakao_user, 그 외 → apm_user (메인과 같은 키). 로그아웃은 둘 다 지웁니다.
+   ※ 화면 표시용 로그인입니다. 포인트·유료 기능은 서버가 검증한 로그인 확인 후에만 처리해야 합니다. */
+window.APM_AUTH = window.APM_AUTH || {};
+window.APM_LOGIN_METHODS = window.APM_LOGIN_METHODS || {};
+var APM_AUTH_BASE = (typeof APM_BASE === 'string') ? APM_BASE : '';
+function apmAuthOrigin() { try { return APM_AUTH_BASE ? new URL(APM_AUTH_BASE).origin : location.origin; } catch (e) { return location.origin; } }
+function apmHook(n) { return typeof (window.APM_AUTH || {})[n] === 'function'; }
+var APM_NAMES = { kakao: '카카오', naver: '네이버', google: 'Google', idpw: '아이디', phone: '휴대폰' };
+
+/* ── 로그인 상태 ── */
+function apmUser() {
+  try { return JSON.parse(localStorage.getItem('kakao_user') || localStorage.getItem('apm_user') || 'null'); } catch (e) { return null; }
+}
+function apmRenderLogin() {
+  var u = apmUser(), list = document.querySelectorAll('[data-apm-login]');
+  for (var i = 0; i < list.length; i++) list[i].textContent = u ? '👤 ' + (u.name || '회원') + ' · 로그아웃' : '로그인';   // textContent: 이름의 태그가 실행되지 않음
+}
+function apmCleanUser(u, provider) {
+  function s(v, n) { return String(v == null ? '' : v).slice(0, n); }
+  u = u || {};
+  var id = s(u.id, 100) || (s(u.email, 120) || s(u.name, 60) ? provider + ':' + (s(u.email, 120) || s(u.name, 60)) : '');   // 직접 연결한 함수가 id 를 안 주면 보조 식별값을 만든다
+  if (!id) return null;
+  return { id: id, name: s(u.name, 60) || '회원', email: s(u.email, 120), provider: provider || s(u.provider, 20) };
+}
+function apmSaveUser(user, provider) {
+  var u = apmCleanUser(user, provider);
+  if (!u) { apmLoginError('로그인 정보를 확인하지 못했습니다.'); return; }
+  try {
+    localStorage.removeItem('kakao_user'); localStorage.removeItem('apm_user');
+    localStorage.setItem(provider === 'kakao' ? 'kakao_user' : 'apm_user', JSON.stringify(u));
+  } catch (e) { apmLoginError('브라우저 저장소를 사용할 수 없습니다.'); return; }
+  apmRenderLogin(); apmCloseLogin(); apmToast('✅ ' + u.name + '님 로그인 완료!');
+}
+function apmLogout() {
+  try { localStorage.removeItem('kakao_user'); localStorage.removeItem('apm_user'); } catch (e) {}
+  try { if (window.Kakao && Kakao.Auth && Kakao.Auth.getAccessToken && Kakao.Auth.getAccessToken()) Kakao.Auth.logout(function () {}); } catch (e) {}
+  apmRenderLogin(); apmToast('로그아웃되었습니다');
+}
+
+/* ── 서버 설정 (어떤 로그인이 켜져 있는지) ── */
+/* 네트워크 요청 (응답이 없을 때 무한 대기하지 않도록 시간 제한) */
+function apmFetchJson(url, opts, ms) {
+  var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null, timer = null;
+  opts = opts || {};
+  if (ctl) { opts.signal = ctl.signal; timer = setTimeout(function () { ctl.abort(); }, ms || 8000); }
+  return fetch(url, opts).then(function (r) { clearTimeout(timer); return r.json(); }, function (e) { clearTimeout(timer); throw e; });
+}
+var _apmCfg = null, _apmCfgVal = null;                              // _apmCfgVal: 설정을 받은 뒤의 값 (버튼을 누르는 즉시 팝업을 열 수 있게 보관)
+function apmAuthConfig() {
+  if (!_apmCfg) {
+    _apmCfg = apmFetchJson(APM_AUTH_BASE + '/api/config', {}, 8000).then(function (d) {
+      var c = d.config || d, L = c.login || {};
+      _apmCfgVal = { kakaoKey: c.kakao_js_key || '', kakao: !!L.kakao, naver: !!L.naver, google: !!L.google, phone: !!(L.phone && c.firebase_web), firebase: c.firebase_web || null };
+      return _apmCfgVal;
+    }).catch(function () { _apmCfg = null; _apmCfgVal = null; return null; });
+  }
+  return _apmCfg;
+}
+
+/* ── 로그인 창 ── */
+function apmBuildModal() {
+  if (document.getElementById('apmLoginModal')) return;
+  var cfg = window.APM_PROJECT || {};
+  var m = document.createElement('div');
+  m.id = 'apmLoginModal'; m.className = 'apm-modal';
+  m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', '로그인');
+  m.innerHTML =
+    '<div class="apm-modal-box">' +
+      '<span class="apm-x" data-act="close" aria-label="닫기">✕</span>' +
+      '<div class="apm-m-logo">AI<em>PLAT</em>MARKET</div>' +
+      '<div class="apm-m-sub">로그인 방법을 선택하세요</div>' +
+      '<div class="apm-sec" data-m="idpw" id="apmIdPwSec">' +
+        '<form class="apm-lf" id="apmIdPwForm" autocomplete="on">' +
+          '<label for="apmIdIn">아이디(이메일)</label>' +
+          '<input id="apmIdIn" name="username" type="text" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="이메일 주소">' +
+          '<label for="apmPwIn">비밀번호</label>' +
+          '<div class="apm-pwrow"><input id="apmPwIn" name="password" type="password" autocomplete="current-password" maxlength="64" placeholder="비밀번호">' +
+          '<button type="button" class="apm-eye" id="apmPwEye" data-act="pweye" aria-label="비밀번호 보기" aria-pressed="false"><svg class="eh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg><svg class="ev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div>' +
+          '<button type="submit" class="apm-pri" id="apmIdPwBtn">로그인</button>' +
+          '<p class="apm-hint" id="apmIdHint"></p>' +
+        '</form>' +
+      '</div>' +
+      '<div class="apm-div"><span>간편 로그인</span></div>' +
+      '<div class="apm-lm" id="apmLoginMain">' +
+        '<button type="button" class="apm-kakao" data-m="kakao" data-prov="kakao"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" fill-opacity=".9" d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.69 6.75l-.95 3.46c-.08.3.26.54.52.37l4.08-2.7c.55.07 1.09.12 1.66.12 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg> 카카오로 시작하기</button>' +
+        '<button type="button" class="apm-naver" data-m="naver" data-prov="naver"><b>N</b> 네이버로 시작하기</button>' +
+        '<button type="button" class="apm-google" data-m="google" data-prov="google"><b>G</b> Google로 시작하기</button>' +
+      '</div>' +
+      '<div class="apm-sec" data-m="phone" id="apmPhoneSec">' +
+        '<div class="apm-div"><span>휴대폰 번호로 로그인</span></div>' +
+        '<div class="apm-lf" id="apmLoginPhone">' +
+          '<label for="apmPhoneIn">휴대폰 번호</label>' +
+          '<div class="apm-inrow"><input id="apmPhoneIn" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000"><button type="button" class="apm-sm" id="apmPhoneSend" data-act="phsend">인증번호 받기</button></div>' +
+          '<div id="apmCodeBox" hidden><label for="apmCodeIn">인증번호</label>' +
+          '<div class="apm-inrow"><input id="apmCodeIn" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6자리 숫자"><button type="button" class="apm-sm" id="apmCodeOk" data-act="phverify">확인</button></div></div>' +
+          '<p class="apm-hint" id="apmPhoneHint">입력하신 번호는 본인 확인 용도로만 사용합니다.</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="apm-err" id="apmLoginErr" role="alert"></div>' +
+      '<div class="apm-m-links" id="apmLoginLinks"></div>' +
+      '<div id="apmRecaptcha"></div>' +
+    '</div>';
+  document.body.appendChild(m);
+  var box = m.querySelector('#apmLoginLinks'), n = 0;          // 프로젝트 설정에 따라 보이는 링크 (입점 신청은 메인 전용이라 기본은 없음)
+  if (cfg.showRegister) { var a = document.createElement('a'); a.textContent = '무료 입점 신청하기'; a.setAttribute('data-act', 'register'); box.appendChild(a); n++; }
+  if (cfg.adminLink)    { var b = document.createElement('a'); b.textContent = '관리자'; b.setAttribute('data-act', 'admin'); box.appendChild(b); n++; }
+  if (!n) box.style.display = 'none';
+  m.addEventListener('click', function (e) {
+    if (e.target === m) return apmCloseLogin();
+    var t = e.target.closest ? e.target.closest('[data-prov],[data-act]') : null;
+    if (!t) return;
+    if (t.getAttribute('data-prov')) return apmProviderClick(t.getAttribute('data-prov'), t);
+    var act = t.getAttribute('data-act');
+    if (act === 'close') apmCloseLogin();
+    else if (act === 'phsend') apmPhoneSend();
+    else if (act === 'phverify') apmPhoneVerify();
+    else if (act === 'pweye') apmTogglePw();
+    else if (act === 'register') { apmCloseLogin(); if (typeof cfg.onRegister === 'function') cfg.onRegister(); else apmGo('register'); }
+    else if (act === 'admin') window.open('/admin', '_blank');
+  });
+  m.addEventListener('submit', function (e) { if (e.target && e.target.id === 'apmIdPwForm') apmIdPwLogin(e); });
+  m.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    if (e.target.id === 'apmPhoneIn') { e.preventDefault(); apmPhoneSend(); } else if (e.target.id === 'apmCodeIn') { e.preventDefault(); apmPhoneVerify(); }
+  });
+  var ph = m.querySelector('#apmPhoneIn');
+  ph.addEventListener('input', function () {                    // 010-1234-5678 모양으로 자동 정리
+    var d = ph.value.replace(/\D/g, '').slice(0, 11);
+    ph.value = d.length > 7 ? d.replace(/(\d{3})(\d{3,4})(\d{0,4})/, '$1-$2-$3') : d.length > 3 ? d.replace(/(\d{3})(\d+)/, '$1-$2') : d;
+  });
+}
+function apmLoginError(msg) {
+  var e = document.getElementById('apmLoginErr'); if (!e) return;
+  e.textContent = msg || '';
+  var cfg = window.APM_PROJECT || {};
+  if (msg && cfg.id !== 'main') {                                    // 프로젝트에서 실패하면 메인에서 로그인하는 길을 안내
+    var a = document.createElement('a');
+    a.textContent = 'AI플랫마켓에서 로그인'; a.style.cssText = 'color:var(--navy,#0d1f35);font-weight:700;text-decoration:underline;cursor:pointer;margin-left:4px';
+    a.onclick = function () { apmGo('login'); };
+    e.appendChild(a);
+  }
+}
+function apmLoginShow() {                                            // 열 때마다 처음 상태로 + 방법별 표시 설정
+  var m = document.getElementById('apmLoginModal'); if (!m) return;
+  var M = window.APM_LOGIN_METHODS || {};
+  apmLoginError('');
+  Array.prototype.forEach.call(m.querySelectorAll('[data-m]'), function (el) {
+    var k = el.getAttribute('data-m');
+    el.hidden = (M[k] === false);
+  });
+  var c = document.getElementById('apmCodeBox'); if (c) c.hidden = true;
+  var pw = document.getElementById('apmPwIn'); if (pw) { pw.value = ''; pw.type = 'password'; }
+  var eb = document.getElementById('apmPwEye'); if (eb) { eb.classList.remove('on'); eb.setAttribute('aria-pressed', 'false'); eb.setAttribute('aria-label', '비밀번호 보기'); }
+}
+function apmApplyAvailability() {                                    // 설정이 없는 로그인 방법은 "준비 중"으로 표시
+  apmAuthConfig().then(function (c) {
+    var m = document.getElementById('apmLoginModal'); if (!m) return;
+    var on = {
+      kakao:  apmHook('kakao')  || !!(c && (c.kakao || c.kakaoKey)),
+      naver:  apmHook('naver')  || !!(c && c.naver),
+      google: apmHook('google') || !!(c && c.google),
+      phone:  (apmHook('phoneSend') && apmHook('phoneVerify')) || !!(c && c.phone),
+      idpw:   apmHook('idpw')                                   // 자체 회원 로그인은 서버 연동(APM_AUTH.idpw) 후에만 켜진다
+    };
+    ['kakao', 'naver', 'google'].forEach(function (p) {
+      var b = m.querySelector('[data-prov="' + p + '"]'); if (!b) return;
+      var sm = b.querySelector('small');
+      b.classList.toggle('off', !on[p]);
+      if (!on[p]) { if (!sm) { sm = document.createElement('small'); b.appendChild(sm); } sm.textContent = c ? '(준비 중)' : '(확인 실패)'; }
+      else if (sm) sm.remove();
+    });
+    var isec = document.getElementById('apmIdPwSec'), ihint = document.getElementById('apmIdHint');
+    if (isec) {
+      var ib = document.getElementById('apmIdPwBtn'); if (ib) ib.classList.toggle('off', !on.idpw);     // 버튼은 눌러서 안내를 볼 수 있게 두고, 모양만 흐리게
+      if (ihint) ihint.textContent = on.idpw ? '' : '아이디(이메일) 로그인은 준비 중입니다. 아래 간편 로그인을 이용해 주세요.';
+    }
+    var sec = document.getElementById('apmPhoneSec'), hint = document.getElementById('apmPhoneHint');
+    if (sec) {
+      sec.classList.toggle('off', !on.phone);
+      Array.prototype.forEach.call(sec.querySelectorAll('input,button'), function (el) { el.disabled = !on.phone; });
+      if (hint) hint.textContent = on.phone ? '입력하신 번호는 본인 확인 용도로만 사용합니다.' : (c ? '휴대폰 로그인은 준비 중입니다.' : '휴대폰 로그인 설정을 확인하지 못했습니다.');
+    }
+    if (!c) apmLoginError('로그인 설정을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
+  });
+}
+function apmOpenLogin() {
+  var u = apmUser();
+  if (u) { if (confirm((u.name || '회원') + '님, 로그아웃 하시겠습니까?')) apmLogout(); return; }
+  apmBuildModal(); apmLoginShow();
+  document.getElementById('apmLoginModal').style.display = 'flex';
+  apmApplyAvailability();
+}
+function apmCloseLogin() { var m = document.getElementById('apmLoginModal'); if (m) m.style.display = 'none'; }
+
+/* ── 공통 실행: 직접 연결한 함수 호출 ── */
+function apmRun(fn, args, provider) {
+  var r;
+  try { r = fn.apply(window.APM_AUTH, args); } catch (e) { apmLoginError(APM_NAMES[provider] + ' 로그인을 시작하지 못했습니다. 잠시 후 다시 시도해 주세요.'); return; }
+  Promise.resolve(r).then(function (u) { if (u) apmSaveUser(u, provider); }, function () { apmLoginError(APM_NAMES[provider] + ' 로그인에 실패했습니다. 정보를 확인하고 다시 시도해 주세요.'); });
+}
+function apmProviderClick(p, btn) {
+  if (btn && btn.classList.contains('off')) { apmToast('준비 중입니다. 곧 이용하실 수 있습니다.'); return; }
+  apmSocialLogin(p);
+}
+function apmSocialLogin(p) {
+  apmLoginError('');
+  if (p === 'kakao') return apmKakaoLogin();
+  if (apmHook(p)) return apmRun(window.APM_AUTH[p], [], p);
+  var go = function (c) { if (c && c[p]) apmOAuthLogin(p); else apmLoginError(APM_NAMES[p] + ' 로그인은 준비 중입니다. 다른 방법으로 로그인해 주세요.'); };
+  if (_apmCfgVal) go(_apmCfgVal); else apmAuthConfig().then(go);      // 설정을 이미 받았다면 클릭 즉시 팝업을 열어 팝업 차단을 피한다
+}
+
+/* ── 카카오 ── */
+function apmLoadKakao(cb) {                                          // (서버 방식을 쓸 수 없을 때만) 카카오 JS SDK
+  apmAuthConfig().then(function (c) {
+    var key = c && c.kakaoKey; if (!key) return cb(false);
+    window.__KAKAO_JS_KEY = key;
+    var init = function () { try { if (!Kakao.isInitialized()) Kakao.init(key); cb(true); } catch (e) { cb(false); } };
+    if (window.Kakao) return init();
+    if (document.getElementById('kakaoSdk')) {
+      var n = 0, t = setInterval(function () { if (window.Kakao) { clearInterval(t); init(); } else if (++n > 30) { clearInterval(t); cb(false); } }, 200);
+      return;
+    }
+    var s = document.createElement('script');
+    s.id = 'kakaoSdk'; s.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js'; s.crossOrigin = 'anonymous';
+    s.onload = init; s.onerror = function () { cb(false); };
+    document.head.appendChild(s);
+  });
+}
+function apmKakaoSdkLogin() {
+  var run = function () {
+    if (!(window.Kakao && Kakao.Auth && typeof Kakao.Auth.login === 'function')) { apmLoginError('카카오 로그인을 시작할 수 없습니다. 다른 방법으로 로그인해 주세요.'); return; }
+    Kakao.Auth.login({
+      success: function () {
+        Kakao.API.request({ url: '/v2/user/me',
+          success: function (res) { var p = res.properties || {}, a = res.kakao_account || {}; apmSaveUser({ id: res.id, name: p.nickname || '사용자', email: a.email || '' }, 'kakao'); },
+          fail: function () { apmLoginError('사용자 정보를 불러오지 못했습니다.'); } });
+      },
+      fail: function (err) { apmLoginError('카카오 로그인에 실패했습니다.' + ((err && (err.error_description || err.error)) ? ' (' + (err.error_description || err.error) + ')' : '')); }
+    });
+  };
+  if (window.Kakao && Kakao.isInitialized && Kakao.isInitialized()) return run();
+  apmToast('⏳ 카카오 로그인 준비 중...');
+  apmLoadKakao(function (ok) { if (ok) run(); else apmLoginError('카카오 로그인을 준비하지 못했습니다. 잠시 후 다시 시도해 주세요.'); });
+}
+function apmKakaoLogin() {
+  apmLoginError('');
+  if (apmHook('kakao')) return apmRun(window.APM_AUTH.kakao, [], 'kakao');
+  var go = function (c) {
+    if (c && c.kakao) apmOAuthLogin('kakao');                        // 서버가 처리하는 방식 (권장)
+    else apmKakaoSdkLogin();                                         // 서버 설정이 없으면 카카오 JS SDK 방식 (SDK 버전에 따라 지원되지 않을 수 있음)
+  };
+  if (_apmCfgVal) go(_apmCfgVal); else apmAuthConfig().then(go);
+}
+
+/* ── 서버가 처리하는 팝업 (카카오·네이버·구글. 비밀키는 서버에만 있음) ── */
+var _apmPopup = null;
+function apmOAuthLogin(provider) {
+  apmLoginError('');
+  if (_apmPopup && !_apmPopup.closed) { try { _apmPopup.focus(); } catch (e) {} return; }   // 이미 열려 있으면 그 창을 앞으로
+  var w = window.open(APM_AUTH_BASE + '/api/auth/' + provider + '/start?origin=' + encodeURIComponent(location.origin), 'apmAuth', 'width=480,height=680');
+  if (!w) { apmLoginError('팝업이 차단되었습니다. 팝업을 허용한 뒤 다시 눌러 주세요.'); return; }
+  _apmPopup = w;
+  var done = false, timer = null, killer = setTimeout(function () { if (!done) { cleanup(); apmLoginError('로그인이 오래 걸리고 있습니다. 다시 시도해 주세요.'); try { w.close(); } catch (e) {} } }, 300000);
+  function cleanup() { clearInterval(timer); clearTimeout(killer); _apmPopup = null; window.removeEventListener('message', onMsg); }
+  function onMsg(ev) {
+    if (ev.origin !== apmAuthOrigin()) return;                       // 우리 서버가 보낸 메시지만 받는다
+    var d = ev.data;
+    if (!d || d.type !== 'apm-auth') return;
+    done = true; cleanup();
+    if (d.ok && d.user) apmSaveUser(d.user, provider); else apmLoginError(d.message || '로그인에 실패했습니다.');
+  }
+  window.addEventListener('message', onMsg);
+  timer = setInterval(function () { if (w.closed && !done) { cleanup(); apmLoginError('로그인 창이 닫혔습니다.'); } }, 600);
+}
+
+/* ── 자체 아이디/비밀번호 (APM_AUTH.idpw 를 연결한 프로젝트에서만 보임) ── */
+function apmIdPwLogin(ev) {
+  if (ev) ev.preventDefault();
+  apmLoginError('');
+  var id = (document.getElementById('apmIdIn').value || '').trim(), pw = document.getElementById('apmPwIn').value || '';
+  if (!id || !pw) { apmLoginError('아이디(이메일)와 비밀번호를 입력해 주세요.'); return false; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(id)) { apmLoginError('아이디는 이메일 주소 형식으로 입력해 주세요. (예: name@email.com)'); return false; }
+  if (!apmHook('idpw')) { apmLoginError('아이디(이메일) 로그인은 준비 중입니다. 아래 간편 로그인을 이용해 주세요.'); document.getElementById('apmPwIn').value = ''; return false; }
+  apmRun(window.APM_AUTH.idpw, [id, pw], 'idpw');
+  document.getElementById('apmPwIn').value = '';                     // 비밀번호는 전송 직후 입력칸을 비운다
+  return false;
+}
+function apmTogglePw() {
+  var p = document.getElementById('apmPwIn'), b = document.getElementById('apmPwEye'), show = p.type === 'password';
+  p.type = show ? 'text' : 'password';
+  b.classList.toggle('on', show); b.setAttribute('aria-pressed', show ? 'true' : 'false'); b.setAttribute('aria-label', show ? '비밀번호 숨기기' : '비밀번호 보기'); p.focus();
+}
+
+/* ── 휴대폰 번호 (직접 연결한 함수가 있으면 그것, 없으면 Firebase 인증번호 → 서버가 확인) ── */
+var _apmFb = { auth: null, app: null, verifier: null, confirm: null, sentAt: 0 };
+function apmPhoneDigits() { return (document.getElementById('apmPhoneIn').value || '').replace(/\D/g, ''); }
+function apmPhoneE164(v) { return /^01[016789]\d{7,8}$/.test(v) ? '+82' + v.slice(1) : ''; }
+function apmLoadScript(src, cb) { var s = document.createElement('script'); s.src = src; s.onload = function () { cb(true); }; s.onerror = function () { cb(false); }; document.head.appendChild(s); }
+function apmFirebaseReady(cb) {
+  if (_apmFb.auth) return cb(true);
+  apmAuthConfig().then(function (c) {
+    if (!c || !c.firebase) return cb(false);
+    var go = function () {
+      try {
+        var found = null, apps = firebase.apps || [];
+        for (var i = 0; i < apps.length; i++) if (apps[i].name === 'apm-login') found = apps[i];
+        _apmFb.app = found || firebase.initializeApp(c.firebase, 'apm-login');   // 프로젝트가 쓰는 다른 Firebase 앱과 섞이지 않도록 별도 이름
+        _apmFb.auth = firebase.auth(_apmFb.app); _apmFb.auth.languageCode = 'ko';
+        cb(true);
+      } catch (e) { cb(false); }
+    };
+    if (window.firebase && firebase.auth) return go();
+    var base = 'https://www.gstatic.com/firebasejs/10.12.2/';
+    apmLoadScript(base + 'firebase-app-compat.js', function (a) { if (!a) return cb(false); apmLoadScript(base + 'firebase-auth-compat.js', function (b) { if (!b) return cb(false); go(); }); });
+  });
+}
+function apmPhoneErr(err) {
+  var c = (err && err.code) || '';
+  if (/too-many-requests/.test(c)) return '요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.';
+  if (/invalid-phone-number/.test(c)) return '휴대폰 번호 형식이 올바르지 않습니다.';
+  if (/quota/.test(c)) return '오늘은 인증번호 발송 한도를 넘었습니다. 다른 방법으로 로그인해 주세요.';
+  return '인증번호를 보내지 못했습니다. 잠시 후 다시 시도해 주세요.';
+}
+function apmShowCodeBox() { document.getElementById('apmCodeBox').hidden = false; document.getElementById('apmCodeIn').focus(); apmToast('인증번호를 보냈습니다'); }
+function apmPhoneSend() {
+  apmLoginError('');
+  var v = apmPhoneDigits();
+  if (!/^01[016789]\d{7,8}$/.test(v)) { apmLoginError('휴대폰 번호를 정확히 입력해 주세요. (예: 010-1234-5678)'); return; }
+  var btn = document.getElementById('apmPhoneSend');
+  if (apmHook('phoneSend') && apmHook('phoneVerify')) {              // 직접 연결한 인증 사용
+    Promise.resolve().then(function () { return window.APM_AUTH.phoneSend(v); }).then(apmShowCodeBox, function () { apmLoginError('인증번호를 보내지 못했습니다. 잠시 후 다시 시도해 주세요.'); });
+    return;
+  }
+  if (Date.now() - _apmFb.sentAt < 30000) { apmLoginError('인증번호는 30초 뒤에 다시 받을 수 있습니다.'); return; }
+  btn.disabled = true;
+  apmFirebaseReady(function (ok) {
+    if (!ok) { btn.disabled = false; apmLoginError('휴대폰 인증을 준비하지 못했습니다. 잠시 후 다시 시도해 주세요.'); return; }
+    try {
+      if (!_apmFb.verifier) _apmFb.verifier = new firebase.auth.RecaptchaVerifier('apmRecaptcha', { size: 'invisible' }, _apmFb.app);
+      _apmFb.auth.signInWithPhoneNumber(apmPhoneE164(v), _apmFb.verifier).then(function (cr) {
+        _apmFb.confirm = cr; _apmFb.sentAt = Date.now(); btn.disabled = false; apmShowCodeBox();
+      }).catch(function (err) {
+        btn.disabled = false;
+        try { _apmFb.verifier.clear(); } catch (e) {} _apmFb.verifier = null;
+        apmLoginError(apmPhoneErr(err));
+      });
+    } catch (e) { btn.disabled = false; apmLoginError('휴대폰 인증을 시작하지 못했습니다.'); }
+  });
+}
+function apmPhoneVerify() {
+  apmLoginError('');
+  var v = apmPhoneDigits(), code = (document.getElementById('apmCodeIn').value || '').replace(/\D/g, '');
+  if (code.length < 4) { apmLoginError('인증번호를 입력해 주세요.'); return; }
+  if (apmHook('phoneSend') && apmHook('phoneVerify')) { apmRun(window.APM_AUTH.phoneVerify, [v, code], 'phone'); return; }
+  if (!_apmFb.confirm) { apmLoginError('먼저 인증번호를 받아 주세요.'); return; }
+  if (code.length !== 6) { apmLoginError('인증번호 6자리를 입력해 주세요.'); return; }
+  var okBtn = document.getElementById('apmCodeOk'); okBtn.disabled = true;
+  _apmFb.confirm.confirm(code).then(function (cred) { return cred.user.getIdToken(); }).then(function (idToken) {
+    return apmFetchJson(APM_AUTH_BASE + '/api/auth/firebase', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken: idToken }) }, 12000);
+  }).then(function (d) {
+    okBtn.disabled = false;
+    try { _apmFb.auth.signOut(); } catch (e) {}                      // 로그인 확인이 끝나면 Firebase 쪽 세션은 남기지 않는다
+    _apmFb.confirm = null;
+    if (d && d.ok && d.user) apmSaveUser(d.user, 'phone'); else apmLoginError((d && d.error) || '인증을 확인하지 못했습니다.');
+  }).catch(function (err) {
+    okBtn.disabled = false;
+    apmLoginError(/invalid-verification-code/.test((err && err.code) || '') ? '인증번호가 올바르지 않습니다.' : (err && err.name === 'AbortError') ? '응답이 늦어지고 있습니다. 잠시 후 다시 시도해 주세요.' : '인증을 확인하지 못했습니다. 다시 시도해 주세요.');
+  });
+}
+window.addEventListener('storage', function (e) { if (e.key === 'kakao_user' || e.key === 'apm_user') apmRenderLogin(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') apmCloseLogin(); });
+
+/* ── 상단 줄 날짜: 자동 갱신 (한국 시간 기준, 자정에 바뀜). PC 는 2026.12.06 (일), 모바일은 12.06(일) ── */
+function apmDateParts() {
+  var p = {};
+  try {
+    new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short' })
+      .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+  } catch (e) {
+    var d = new Date(), w = ['일','월','화','수','목','금','토'];
+    p = { year: String(d.getFullYear()), month: ('0' + (d.getMonth() + 1)).slice(-2), day: ('0' + d.getDate()).slice(-2), weekday: w[d.getDay()] };
+  }
+  return p;
+}
+function apmRenderDate() {
+  var p = apmDateParts(), c = window.APM_PROJECT || {};
+  var l = document.getElementById('apmDateL'), s = document.getElementById('apmDateS');
+  var pre = (c.topShowName && c.name) ? c.name + ' · ' : '';
+  if (l) l.textContent = pre + p.year + '.' + p.month + '.' + p.day + ' (' + p.weekday + ')';
+  if (s) s.textContent = p.month + '.' + p.day + '(' + p.weekday + ')';
+}
+function apmStartDate(c) {
+  apmRenderDate();
+  function next() {                                         // 자정(한국 시간)에 맞춰 다시 그림, 최소 1분 간격
+    var n = new Date(), ms = 60000;
+    try {
+      var k = new Date(n.toLocaleString('en-US', { timeZone: 'Asia/Seoul' }));
+      ms = Math.max(60000, new Date(k.getFullYear(), k.getMonth(), k.getDate() + 1, 0, 0, 2) - k);
+    } catch (e) {}
+    setTimeout(function () { apmRenderDate(); next(); }, ms);
+  }
+  next();
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) apmRenderDate(); });   // 모바일 절전 후 돌아왔을 때 갱신
+}
+
+/* ── 탭 아이콘 · 홈 화면 앱 아이콘: head 에 이미 있으면 그대로 두고, 없는 것만 채움 ── */
+function apmEnsureLink(rel, href, extra) {
+  var sel = 'link[rel="' + rel + '"]' + (extra && extra.sizes ? '[sizes="' + extra.sizes + '"]' : '');
+  if (document.head.querySelector(sel)) return;
+  var l = document.createElement('link'); l.rel = rel; l.href = href;
+  for (var k in (extra || {})) l.setAttribute(k, extra[k]);
+  document.head.appendChild(l);
+}
+function apmEnsureMeta(name, content) {
+  if (!content || document.head.querySelector('meta[name="' + name + '"]')) return;
+  var m = document.createElement('meta'); m.name = name; m.content = content; document.head.appendChild(m);
+}
+function apmApplyIcons(c) {
+  if (c.name && !document.title) document.title = c.name + ' | AI플랫마켓';
+  if (c.icon) {                                              // 이모티콘 파비콘 (기존 아이콘보다 우선)
+    var old = document.head.querySelectorAll('link[rel="icon"],link[rel="shortcut icon"]');
+    for (var i = 0; i < old.length; i++) old[i].remove();
+    var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>" + c.icon + "</text></svg>";
+    apmEnsureLink('icon', 'data:image/svg+xml,' + encodeURIComponent(svg), { type: 'image/svg+xml' });
+  }
+  if (c.iconBase) {
+    var b = c.iconBase;
+    apmEnsureLink('icon', b + 'favicon-32.png', { type: 'image/png', sizes: '32x32' });
+    apmEnsureLink('icon', b + 'favicon-16.png', { type: 'image/png', sizes: '16x16' });
+    apmEnsureLink('shortcut icon', b + 'favicon.ico');
+    apmEnsureLink('apple-touch-icon', b + 'apple-touch-icon.png', { sizes: '180x180' });
+  }
+  apmEnsureMeta('theme-color', c.themeColor);
+  apmEnsureMeta('mobile-web-app-capable', 'yes');
+  apmEnsureMeta('apple-mobile-web-app-capable', 'yes');
+  apmEnsureMeta('apple-mobile-web-app-title', c.shortName || c.name);
+  apmEnsureMeta('apple-mobile-web-app-status-bar-style', 'black-translucent');
+}
+
+/* ── 프로젝트 설정 적용 (날짜 · 아이콘 · 푸터 · 80% 폭 · 로그인 표시) ── */
+function apmApplyProject() {
+  var c = window.APM_PROJECT || {};
+  apmStartDate(c);
+  apmApplyIcons(c);
+  var intro = document.getElementById('apmFtIntro'); if (intro && c.introLabel) intro.textContent = c.introLabel;
+  var com = document.getElementById('apmFtCommunity'); if (com && c.communityLabel) com.textContent = c.communityLabel;
+  var ft = document.getElementById('apmFtTitle'); if (ft && c.footerTitle) ft.textContent = c.footerTitle;
+  var fd = document.getElementById('apmFtDesc'); if (fd && c.footerDesc) fd.textContent = c.footerDesc;
+  if (c.layout80 === false) document.body.classList.add('apm-full');
+  if (c.showSearch === false) {                                    // 공통 돋보기 사용 안 함: 버튼·팝업 제거
+    var sb = document.querySelector('.apm-search'); if (sb) sb.remove();
+    var sp = document.getElementById('apmSrchPop'); if (sp) sp.remove();
+  }
+  apmRenderLogin();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apmApplyProject); else apmApplyProject();
+
+/* ── GNB 드롭다운 · 푸터 이메일 (메인과 동일 코드) ── */
+function toggleFtEmail() {
+  const dd = document.getElementById('ftEmailDd');
+  if (!dd) return;
+  dd.style.display = dd.style.display === 'none' ? 'block' : 'none';
+}
+
+function updateGnbScrollHint(bar) {
+  const hint = document.getElementById('gnbScrollHint');
+  const hintL = document.getElementById('gnbScrollHintLeft');
+  if (!hint) return;
+  const canScrollMore = bar.scrollWidth - bar.scrollLeft - bar.clientWidth > 4;
+  const canScrollBack = bar.scrollLeft > 4;
+  hint.classList.toggle('show', canScrollMore);
+  if (hintL) hintL.classList.toggle('show', canScrollBack);
+}
+
+function toggleCat(id, e) {
+  if (e) e.stopPropagation();
+  const cat = document.getElementById('gcat-' + id);
+  if (!cat) return;
+  const isOpen = cat.classList.contains('open');
+  closeCats();
+  if (isOpen) return;
+  cat.classList.add('open');
+
+  const btn  = cat.querySelector('.gcbtn');
+  const drop = cat.querySelector('.gcdrop');
+  if (!btn || !drop) return;
+  const r = btn.getBoundingClientRect();
+  drop.style.top  = (r.bottom + 1) + 'px';
+  drop.style.left = r.left + 'px';
+  drop.style.right = 'auto';
+
+  // 화면 밖으로 잘리지 않도록 보정 (position:fixed 기준)
+  requestAnimationFrame(() => {
+    const dr = drop.getBoundingClientRect();
+    if (dr.right > window.innerWidth - 8) {
+      drop.style.left = 'auto';
+      drop.style.right = '8px';
+    }
+    if (dr.bottom > window.innerHeight - 8) {
+      drop.style.top = (r.top - dr.height - 1) + 'px'; // 아래 공간 부족하면 위로 펼침
+    }
+  });
+}
+
+function closeCats() {
+  document.querySelectorAll('.gcat.open').forEach(c => c.classList.remove('open'));
+}
+window.addEventListener('scroll', function () { closeCats(); }, { passive: true });
+window.addEventListener('resize', function () { closeCats(); });
+document.addEventListener('click', function (e) { if (!e.target.closest('.gcat')) closeCats(); });
+window.addEventListener('load', function () { var bar = document.getElementById('gnbCatBar'); if (bar) updateGnbScrollHint(bar); });
+</script>
+<script>
+var ST=[
+{id:'art',i:'🎨',n:'AI Art Studio',d:'회화·일러스트·디자인·이미지',f:['이미지 생성·편집','작품 콘셉트·스타일 관리','일러스트·그래픽·디자인'],k:'그림 이미지 일러스트 디자인 회화 포스터 로고'},
+{id:'music',i:'🎼',n:'AI Music Studio',d:'작곡·작사·편곡·음원',f:['작곡·작사·편곡','장르·분위기 설정','음원 관리·배포 연계(예정)'],k:'음악 노래 작곡 작사 가사 bgm 음원'},
+{id:'video',i:'🎬',n:'AI Video Studio',d:'영상 기획·제작·편집·숏폼',f:['영상 기획·대본·스토리보드','쇼츠·광고·홍보·교육영상','편집·자막·음성·음악'],k:'영상 쇼츠 유튜브 숏폼 홍보영상 동영상'},
+{id:'ebook',i:'📚',n:'AI eBook Studio',d:'전자책·소설·에세이·출판',f:['소설·시집·동화·에세이','목차·본문·삽화·표지','PDF·EPUB·웹뷰어 확장'],k:'책 전자책 소설 시 동화 에세이 출판'},
+{id:'webtoon',i:'💬',n:'AI Webtoon & Comic',d:'웹툰·만화·캐릭터·스토리',f:['스토리·콘티·컷 구성','대사·연속 장면','캐릭터 일관성 관리'],k:'웹툰 만화 캐릭터 콘티'}];
+var SP=[
+{id:'gallery',i:'🖼',n:'Gallery & Exhibition',d:'온라인 갤러리·개인전·기획전',f:['개인전·단체전·기획전','작품 감상·전시 참여 신청'],k:'전시 갤러리'},
+{id:'artist',i:'🧑‍🎨',n:'Artist Zone',d:'작가 프로필·포트폴리오·협업',f:['작가·창작자 프로필','포트폴리오·활동 이력','협업·커뮤니티'],k:'작가 포트폴리오 협업'},
+{id:'market',i:'🛍',n:'Culture Market',d:'작품·콘텐츠 유통과 이용허락',f:['작품 판매·이용허락','라이선스·이용 조건 표시','AI플랫마켓 커머스 연계'],k:'판매 마켓 굿즈 라이선스'},
+{id:'library',i:'📖',n:'Future Library',d:'미래 연대기·디지털 아카이브',f:['미래문명 연구·기록','디지털 도서관·아카이브'],k:'도서관 아카이브 기록'},
+{id:'festival',i:'🎪',n:'Culture Festival',d:'공모전·축제·공동 프로젝트',f:['문화예술 공모전','온·오프라인 전시·축제','창작 경연·공동 프로젝트'],k:'공모전 축제 행사'}];
+var KINDS=[['▶','유튜브 영상'],['📱','쇼츠'],['🛍','상품 홍보영상'],['💬','SNS 영상'],['✨','자유 제작']];
+var STEPS=['콘텐츠 기획','대본','스토리보드','영상 제작','편집','썸네일','완성·게시','성장 분석'];
+var HELP=['주제·대상·목적을 적어 두면 이후 단계가 쉬워져요.','대본은 도입·본문·마무리로 나눠 보세요.','장면별 화면·자막·길이를 정리합니다.','생성 엔진 연동 후 장면별 영상을 만듭니다.','자막·음성·음악·화면비율을 맞춥니다.','제목과 썸네일 문구를 정합니다.','게시 연동(YouTube 등)은 준비 중입니다.','채널·콘텐츠 분석은 준비 중입니다.'];
+var KEEP=['AI 영상 만들기','AI 쇼츠 만들기','유튜브 영상 제작','콘텐츠 기획','AI 대본','스토리보드','영상 편집','자막·음성·음악','화면비율','AI 썸네일','썸네일 문구·제목','유튜브 성장지원','채널·콘텐츠 분석','크리에이터 교육','내 프로젝트'];
+var FLOW=['아이디어','기획','대본','스토리보드','영상 제작','편집','썸네일','게시·홍보','성장 분석'];
+var TAGS=['일러스트','작곡','웹툰','전자책','숏폼','캐릭터','공모전','전시','저작권','라이선스','포트폴리오','굿즈'];
+var PL=[
+{n:'Free',p:'무료',u:'둘러보며 첫 작품을 기획해 보는 분',b:['스튜디오 둘러보기','프로젝트 만들기·보관(기본)','AI 활용·이용허락 표시']},
+{n:'Free+',p:'9,900원',u:'가볍게 꾸준히 창작하는 분',b:['Free의 모든 기능','AI 제안 이용량 확대','프로젝트 보관 확대']},
+{n:'PRO',p:'29,000원',u:'작품을 자주 만들고 공개하는 창작자',b:['Free+의 모든 기능','다중 스튜디오 활용','전시·포트폴리오 공개 우선 안내'],pop:1},
+{n:'Gold',p:'59,000원',u:'전문 창작과 유통을 함께 하는 창작자',b:['PRO의 모든 기능','고급 제작 기능 우선 이용','유통·이용허락 관리 지원']},
+{n:'비즈니스',p:'99,000원~',u:'팀·기업·기관의 문화예술 콘텐츠 제작',b:['Gold의 모든 기능','팀 프로젝트·권한 관리','기업·기관 맞춤 상담']}];
+var VIEWS=[['home','홈'],['art','🎨 Art'],['music','🎼 Music'],['video','🎬 Video'],['ebook','📚 eBook'],['webtoon','💬 Webtoon'],['spaces','활동 공간'],['projects','내 프로젝트'],['price','이용료'],['about','소개']];
+var LT=[['studio','스튜디오'],['space','활동 공간'],['mine','내 프로젝트'],['flow','작업 흐름'],['link','바로가기']],RT=[['price','이용료'],['ai','AI·비용'],['right','권리·라이선스'],['help','도움말'],['conn','연결']];
+var $=function(i){return document.getElementById(i)},P=[],cur=null,kind=0,view='home',lt='studio',rt='price',feed=[];
+function load(){try{P=JSON.parse(localStorage.getItem('culture_projects')||'[]')}catch(e){P=[]}}
+function store(){try{localStorage.setItem('culture_projects',JSON.stringify(P))}catch(e){toast('이 브라우저에서는 저장할 수 없어요.')}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function find(id){return P.filter(function(p){return p.id===id})[0]}
+function item(id){return ST.concat(SP).filter(function(s){return s.id===id})[0]}
+/* 레이아웃 높이 · 모바일 패널 */
+function fit(){var h=document.querySelector('nav.gnb'),a=document.querySelector('.apm-top'),t=$('cTop'),r=document.documentElement.style;
+ var gh=h?h.offsetHeight:0;r.setProperty('--gh',gh+'px');r.setProperty('--ho',((a?a.offsetHeight:0)+gh+t.offsetHeight)+'px')}
+function side(w){var m=matchMedia('(max-width:900px)').matches;['L','R'].forEach(function(k){var e=$('s'+k),o=(k===w&&!e.classList.contains('op')&&m);if(o)document.documentElement.style.setProperty('--dt',$('cTop').getBoundingClientRect().bottom+'px');e.classList.toggle('op',o);$('hb'+k).setAttribute('aria-expanded',o)});
+ $('cOv').classList.toggle('op',!!document.querySelector('.c-side.op'))}
+/* GNB · 화면 전환 */
+function drawGnb(){$('cGnb').innerHTML=VIEWS.map(function(v){return '<button '+(v[0]===view?'aria-current="page"':'')+' onclick="go(\''+v[0]+'\')">'+v[1]+'</button>'}).join('')}
+function go(v){if(view===v&&v!=='home'&&$('cMain').firstChild){$('cMain').scrollTop=0;side();return}
+ if(cur&&view==='video')vSave(1);view=v;drawGnb();render();$('cMain').scrollTop=0;side()}
+function render(){$('cMain').innerHTML=V[view]();if(view==='projects')fillP()}
+var V={
+home:function(){return '<div class="c-sec"><h2>무엇을 만들고 싶으신가요?</h2><p class="c-sub">아래 입력창에 적거나, 스튜디오를 골라 시작하세요.</p><div class="c-grid">'+ST.map(card).join('')+'</div></div>'+
+ '<div class="c-panel" style="margin-top:14px"><b>창작에서 문화행사까지</b><ol class="c-flow">'+['창작','제작','작품 관리','전시·출판','유통','기록','문화행사'].map(function(f){return '<li>'+f+'</li>'}).join('')+'</ol></div>'+
+ '<div class="c-chat">'+feed.map(function(m){return '<div class="c-bub '+m.r+'">'+m.t+'</div>'}).join('')+'</div>'},
+studios:function(){return '<div class="c-sec"><h2>창작 스튜디오</h2><p class="c-sub">원하는 창작 유형을 고르세요. 모든 스튜디오가 같은 프로젝트 관리를 씁니다.</p><div class="c-grid">'+ST.map(card).join('')+'</div></div>'},
+spaces:function(){return '<div class="c-sec"><h2>문화 활동 공간</h2><p class="c-sub">작품을 공개하고 창작자·관객·구매자와 연결합니다.</p><div class="c-grid">'+SP.map(card).join('')+'</div></div>'},
+price:function(){return '<div class="c-sec"><h2>이용료</h2><p class="c-sub">챗도우미 이용료 정책과 연계됩니다. 세부 혜택과 AI Point는 정책 확정에 따라 달라질 수 있어요.</p><div class="c-plans">'+PL.map(function(p){return '<div class="c-plan'+(p.pop?' pop':'')+'"><h3>'+p.n+'</h3><div class="pr">'+p.p+(p.p.indexOf('원')>-1?' <small>/월</small>':'')+'</div><p>'+p.u+'</p><ul>'+p.b.map(function(b){return '<li>'+b+'</li>'}).join('')+'</ul><button class="c-btn'+(p.pop?' go':'')+'" onclick="startPlan(\''+p.n+'\')">시작하기</button></div>'}).join('')+'</div><p class="c-note">AI 생성 기능은 실행 전에 예상 비용(AI Point)을 확인하고 승인하는 단계를 거칩니다.</p></div>'},
+about:function(){return '<div class="c-panel"><h2 class="c-h">AI문화예술 소개</h2><p style="font-size:.88rem">AI문화예술은 <b>창작 → 제작 → 작품 관리 → 전시·출판 → 유통 → 기록 → 문화행사</b>로 이어지는 하나의 문화예술 생태계입니다. 창작의 주체는 사람이고, AI는 기획과 제작을 돕는 보조 도구입니다.</p><p class="c-note">이 서비스는 계속 개발되고 있어요. 결과가 아쉬우면 질문이나 조건을 바꿔 다시 시도해 주세요. 연결되지 않은 기능은 ‘연동 준비 중’으로 표시됩니다.</p></div>'},
+projects:function(){return '<div class="c-sec"><h2>내 프로젝트</h2><p class="c-sub">이 브라우저에만 저장됩니다.</p></div><div class="c-panel"><b>새 창작 프로젝트</b><div class="c-form"><div><label class="c-l" for="pStudio">창작 분야</label><select class="c-sel" id="pStudio">'+ST.map(function(s){return '<option value="'+s.id+'">'+s.n+'</option>'}).join('')+'</select></div><div><label class="c-l" for="pName">프로젝트명</label><input class="c-in" id="pName" maxlength="60"></div><div><label class="c-l" for="pGenre">장르</label><select class="c-sel" id="pGenre"><option>자유</option><option>예술·디자인</option><option>대중문화</option><option>교육·교양</option><option>지역·전통문화</option><option>미래·SF</option><option>홍보·상업</option></select></div><div><label class="c-l" for="pAi">AI 활용 표시</label><select class="c-sel" id="pAi"><option>AI 미사용</option><option>AI 일부 활용</option><option>AI 주도 생성</option></select></div><div><label class="c-l" for="pOpen">공개 설정</label><select class="c-sel" id="pOpen"><option>비공개</option><option>링크 공유</option><option>공개</option></select></div><div><label class="c-l" for="pLic">이용허락</label><select class="c-sel" id="pLic"><option>상업 이용 불가</option><option>상업 이용 가능</option><option>이용 문의</option></select></div><div class="full" style="margin-top:10px"><button class="c-btn" onclick="pAdd()">프로젝트 만들기</button></div></div><p class="c-note">AI 생성물의 권리는 적용 라이선스와 관련 법률 확인이 필요합니다.</p></div><div class="c-pj" id="pList"></div>'},
+video:function(){var p=find(cur);if(!p)return '<div class="c-sec"><h2>🎬 AI Video Studio</h2><p class="c-sub">기존 AI 영상생성센터의 제작 기능을 이어받은 전용 제작공간입니다.</p></div><div class="c-panel"><h3 style="margin:0">무엇을 만들고 싶으신가요?</h3><div class="c-kinds">'+KINDS.map(function(k,i){return '<button class="c-kind" aria-pressed="'+(i===kind)+'" onclick="kind='+i+';render()"><span>'+k[0]+'</span>'+k[1]+'</button>'}).join('')+'</div><label class="c-l" for="vTopic">주제 또는 아이디어</label><input class="c-in" id="vTopic" placeholder="예) 우리 동네 전통시장을 소개하는 60초 쇼츠"><div class="c-bar"><button class="c-btn go" onclick="vBegin()">영상 제작 시작</button></div></div><div class="c-panel"><b>이어받은 기능</b><div class="c-keep" style="margin-top:8px">'+KEEP.map(function(k){return '<span>'+k+'</span>'}).join('')+'</div></div>';
+ return '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>'+esc(p.kind)+' · '+esc(p.name)+'</b><button class="c-btn alt" onclick="vExit()">새로 시작</button></div><div class="c-steps">'+STEPS.map(function(s,i){return '<button '+(i===p.si?'aria-current="step"':'')+' onclick="vJump('+i+')">'+(i+1)+'. '+s+'</button>'}).join('')+'</div><h3 style="margin:0 0 6px">'+STEPS[p.si]+'</h3><textarea class="c-ta" id="sText" aria-label="현재 단계 내용" placeholder="'+(p.si?'이 단계의 내용을 직접 쓰거나 AI 제안을 받아 보세요.':'영상의 주제나 아이디어를 입력하세요.')+'">'+esc(p.data[p.si]||'')+'</textarea><div class="c-help">'+HELP[p.si]+'</div><label class="c-l" for="vRatio">화면비율</label><select class="c-sel" id="vRatio" onchange="vSave(1)">'+['16:9','9:16','1:1'].map(function(r){return '<option'+(r===p.ratio?' selected':'')+'>'+r+'</option>'}).join('')+'</select><div class="c-prev'+(p.ratio==='9:16'?' v':'')+'">영상 미리보기<br>(생성 엔진 연동 준비 중)</div><div class="c-bar"><button class="c-btn alt" onclick="vGo(-1)">이전</button><button class="c-btn alt" onclick="vSave()">저장</button><button class="c-btn alt" onclick="vAsk()">AI 제안 받기</button><button class="c-btn" onclick="vGo(1)">다음 단계</button><button class="c-btn go" onclick="vMake()">제작 시작</button></div>'}};
+function studioView(id){var s=item(id),mine=P.filter(function(p){return p.studio===id});
+ return '<div class="c-sec"><h2>'+s.i+' '+s.n+'</h2><p class="c-sub">'+s.d+'</p></div><div class="c-panel"><b>주요 기능</b><ul style="margin:6px 0;padding-left:18px;font-size:.84rem">'+s.f.map(function(f){return '<li>'+f+'</li>'}).join('')+'</ul><span class="c-tag wait">연동 준비 중</span><p class="c-note">생성 기능은 AI Core 연동 후 열립니다. 지금은 프로젝트 정보(분야·장르·AI 활용·이용허락)를 먼저 만들어 둘 수 있어요.</p></div><div class="c-panel"><b>새 프로젝트</b><label class="c-l" for="sName2">프로젝트명</label><input class="c-in" id="sName2" maxlength="60" placeholder="예) 나의 첫 '+s.n.replace('AI ','')+' 작품"><div class="c-bar"><button class="c-btn go" onclick="stuAdd(\''+id+'\')">프로젝트 만들기</button></div></div><b style="font-size:.9rem">이 스튜디오의 프로젝트</b><div class="c-pj" style="margin-top:8px">'+(mine.length?mine.map(function(p){return '<div class="c-panel" style="margin:0"><h3>'+esc(p.name)+'</h3><small>'+esc(p.genre)+' · '+esc(p.ai)+' · '+esc(p.open)+'</small><small>마지막 수정 '+esc(p.at)+'</small><div class="a"><button onclick="pDup(\''+p.id+'\')">복제</button><button onclick="pDel(\''+p.id+'\')">삭제</button></div></div>'}).join(''):'<div class="c-panel" style="margin:0">아직 프로젝트가 없어요.</div>')+'</div>'}
+function stuAdd(id){var n=$('sName2').value.trim();if(!n){toast('프로젝트명을 입력해 주세요.');$('sName2').focus();return}mk({studio:id,name:n});toast('프로젝트를 만들었어요.');render()}
+['art','music','ebook','webtoon'].forEach(function(k){V[k]=function(){return studioView(k)}});
+function card(s){var v=s.id==='video',sp=!!SP.filter(function(x){return x.id===s.id})[0];return '<button class="c-card'+(v?' hl':'')+'" onclick="pick(\''+s.id+'\')"><span class="i">'+s.i+'</span><h3>'+s.n+'</h3><p>'+s.d+'</p><span class="c-tag '+(v?'on':'wait')+'">'+(v?'바로 시작':sp?'업그레이드 중':'연동 준비 중')+'</span></button>'}
+/* 좌·우 패널 */
+function li(i,t,s,fn){return '<button class="c-li" onclick="'+fn+'"><span class="i">'+i+'</span><span>'+t+(s?'<small>'+s+'</small>':'')+'</span></button>'}
+function ext(i,t,s,u){return '<a class="c-li" style="text-decoration:none" href="'+u+'" target="_blank" rel="noopener"><span class="i">'+i+'</span><span>'+t+'<small>'+s+'</small></span></a>'}
+var LB={
+studio:function(){return ST.map(function(s){return li(s.i,s.n,s.d,'pick(\''+s.id+'\')')}).join('')},
+space:function(){return SP.map(function(s){return li(s.i,s.n,s.d,'pick(\''+s.id+'\')')}).join('')},
+mine:function(){return (P.length?P.map(function(p){var s=item(p.studio)||ST[0];return li(s.i,esc(p.name),esc(p.step)+' · '+esc(p.at),'pOpenP(\''+p.id+'\')')}).join(''):'<p class="c-help">아직 프로젝트가 없어요.</p>')+'<div class="c-bar" style="justify-content:flex-start"><button class="c-btn" onclick="go(\'projects\')">새 프로젝트</button></div>'},
+flow:function(){return '<b style="font-size:.8rem">전체 흐름</b><ol class="c-flow">'+FLOW.map(function(f){return '<li>'+f+'</li>'}).join('')+'</ol><b style="font-size:.8rem;display:block;margin-top:12px">영상 제작 8단계</b>'+STEPS.map(function(s,i){return li('▫',s,HELP[i],'go(\'video\');'+(cur?'vJump('+i+')':''))}).join('')},
+link:function(){return ext('🤖','챗도우미','AI 상담·공통 AI','https://chatdoumi.com')+ext('🎭','문화포털','공연·전시 정보','https://www.culture.go.kr')+ext('©','한국저작권위원회','저작권 안내','https://www.copyright.or.kr')+ext('🖼','국립현대미술관','전시 정보','https://www.mmca.go.kr')+ext('🎼','예술의전당','공연·전시','https://www.sac.or.kr')}};
+var RB={
+price:function(){return PL.map(function(p){return '<div class="c-mini"><div><b>'+p.n+'</b><small>'+p.p+(p.p.indexOf('원')>-1?' /월':'')+'</small></div><button class="c-btn" onclick="startPlan(\''+p.n+'\')">시작하기</button></div>'}).join('')+'<button class="c-btn alt" style="width:100%" onclick="go(\'price\')">요금제 자세히 보기</button>'},
+ai:function(){return '<b style="font-size:.8rem">AI 실행 7단계</b><ol class="c-flow" style="flex-direction:column">'+['생성 작업 선택','예상 비용(AI Point) 조회','실행 조건 표시','사용자 최종 승인','잔액 확인 후 AI Core 요청','결과를 프로젝트에 연결','실패·취소 시 복구 정책'].map(function(f){return '<li>'+f+'</li>'}).join('')+'</ol><p class="c-note">AI Core·AI Point 연동은 준비 중입니다. 현재는 예시 결과만 나옵니다.</p>'},
+right:function(){return ['창작자·작품 권리 정보 표시','AI 활용 여부와 범위 표시','공개·비공개·이용허락 설정','상업적 이용 가능 여부 표시','판매·전시 전 권리 확인','타인 저작권 침해 가능 요청 제한'].map(function(t){return '<div class="c-mini"><span>✔</span><div><b style="font-weight:600">'+t+'</b></div></div>'}).join('')+'<p class="c-note">AI 생성물의 권리 귀속은 적용 라이선스와 관련 법률 확인이 필요합니다.</p>'},
+help:function(){return [['어디서 시작하나요?','하단 입력창에 만들고 싶은 것을 적거나 스튜디오를 고르세요.'],['AI 제안은 어떻게 실행되나요?','비용 확인과 승인 뒤 실행됩니다. 지금은 예시 결과만 나와요.'],['저장은 어디에 되나요?','현재는 이 브라우저에만 저장됩니다. 회원·파일 저장은 연동 준비 중입니다.'],['결과가 아쉬워요','질문이나 조건을 바꿔 다시 시도해 보세요.'],['기존 영상생성센터 기능은요?','AI Video Studio에서 모두 이어서 쓸 수 있습니다.']].map(function(q){return '<details class="c-fq"><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join('')},
+conn:function(){return ext('🔮','AI인생·진로 탐색존','진로·관심분야 → 콘텐츠 주제','https://aiplatmarket.com/lifemap')+ext('📦','AI아이템존','사업 아이템 → 홍보 콘텐츠','https://aiplatmarket.com/itemzone')+ext('🎯','AI통합홍보센터','콘텐츠 → 홍보·SNS','https://aiplatmarket.com/promo')+ext('🛍','AI더착한쇼핑(몰)','작품·상품 유통 연계','https://aiplatmarket.com/shop')+ext('🌐','AI메타플랫존','가상 전시·스튜디오 확장','https://aiplatmarket.com/metazone')+ext('🤖','챗도우미','공통 AI Core','https://chatdoumi.com')}};
+function panel(w){var L=w==='L',tabs=L?LT:RT,sel=L?lt:rt,B=L?LB:RB;
+ $('s'+w).innerHTML='<div class="c-ph"><span>'+(L?'창작 공간':'이용 안내')+'</span><button onclick="side()" aria-label="패널 닫기">✕</button></div><div class="c-pt" role="tablist">'+tabs.map(function(t){return '<button role="tab" aria-selected="'+(t[0]===sel)+'" onclick="tab(\''+w+'\',\''+t[0]+'\')">'+t[1]+'</button>'}).join('')+'</div><div class="c-pb">'+B[sel]()+'</div>'}
+function tab(w,t){if(w==='L')lt=t;else rt=t;panel(w)}
+function drawPanels(){panel('L');panel('R')}
+/* 프로젝트 */
+function fillP(){var e=$('pList');if(!e)return;e.innerHTML=P.length?P.map(function(p){var s=item(p.studio)||ST[0];return '<div class="c-panel" style="margin:0"><h3>'+s.i+' '+esc(p.name)+'</h3><small>'+s.n+' · '+esc(p.genre)+'</small><small>'+esc(p.step)+' · '+esc(p.ai)+' · '+esc(p.open)+' · '+esc(p.lic)+'</small><small>마지막 수정 '+esc(p.at)+'</small><div class="a"><button onclick="pOpenP(\''+p.id+'\')">계속 제작</button><button onclick="pDup(\''+p.id+'\')">복제</button><button onclick="pDel(\''+p.id+'\')">삭제</button></div></div>'}).join(''):'<div class="c-panel">아직 프로젝트가 없어요. 위에서 만들거나 Video Studio에서 영상 제작을 시작해 보세요.</div>'}
+function now(){var d=new Date();return d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function mk(o){var p={id:'p'+Date.now()+Math.floor(Math.random()*99),studio:'video',name:'새 프로젝트',genre:'자유',ai:'AI 미사용',open:'비공개',lic:'상업 이용 불가',step:'기획',si:0,kind:'자유 제작',ratio:'16:9',data:{},at:now()};for(var k in o)p[k]=o[k];P.unshift(p);store();panel('L');return p}
+function pAdd(){var n=$('pName').value.trim();if(!n){toast('프로젝트명을 입력해 주세요.');$('pName').focus();return}
+ var p=mk({studio:$('pStudio').value,name:n,genre:$('pGenre').value,ai:$('pAi').value,open:$('pOpen').value,lic:$('pLic').value});toast('프로젝트를 만들었어요.');if(p.studio==='video')pOpenP(p.id);else render()}
+function pDup(id){var o=find(id);if(!o)return;var c=JSON.parse(JSON.stringify(o));c.id='p'+Date.now();c.name=o.name+' (복제)';c.at=now();P.unshift(c);store();panel('L');render()}
+function pDel(id){mOpen('<h3>프로젝트를 삭제할까요?</h3><p>삭제하면 되돌릴 수 없어요.</p><div class="c-bar"><button class="c-btn alt" onclick="mClose()">취소</button><button class="c-btn" onclick="P=P.filter(function(p){return p.id!==\''+id+'\'});store();if(cur===\''+id+'\')cur=null;panel(\'L\');render();mClose();toast(\'삭제했어요.\')">삭제</button></div>')}
+function pOpenP(id){var p=find(id);if(!p)return;if(p.studio!=='video'){go(p.studio);return}cur=id;view='video';drawGnb();render();side()}
+function pick(id){if(id==='video'){cur=cur&&find(cur)?cur:null;go('video');return}var s=item(id);if(SP.filter(function(x){return x.id===id})[0]){info(id);side();return}go(id);side()}
+/* Video Studio */
+function vBegin(){var t=$('vTopic').value.trim();if(!t){toast('주제를 입력해 주세요.');$('vTopic').focus();return}
+ var p=mk({studio:'video',name:t.slice(0,40),kind:KINDS[kind][1],ratio:kind===1?'9:16':'16:9',data:{0:t}});cur=p.id;render()}
+function vExit(){cur=null;render()}
+function vSave(q){var p=find(cur),t=$('sText');if(!p||!t)return;p.data[p.si]=t.value;var r=$('vRatio');if(r)p.ratio=r.value;p.step=STEPS[p.si];p.at=now();store();panel('L');if(!q)toast('저장했어요.')}
+function vJump(i){vSave(1);find(cur).si=i;render()}
+function vGo(d){var p=find(cur),n=p.si+d;if(n<0||n>=STEPS.length){toast(d>0?'마지막 단계예요.':'첫 단계예요.');return}vSave(1);p.si=n;p.step=STEPS[n];store();render()}
+/* AI 호출 인터페이스 — 지금은 예시(Mock). 연동 시 이 함수들만 AI Core 호출로 바꿉니다. */
+function mockTag(s){return '[예시 결과 · AI Core 연동 전]\n'+s}
+function generateScript(t){return mockTag('도입(0~5초): "'+t+'" 한 줄 질문으로 시작\n본문: 핵심 3가지를 장면별로 설명\n마무리: 구독·방문을 부르는 한 문장')}
+function generateStoryboard(t){return mockTag('장면1 오프닝 · 장면2 핵심 포인트 · 장면3 사례 · 장면4 마무리\n(각 장면의 화면·자막·길이를 정리)')}
+function generateVideoPrompt(t){return mockTag('주제 "'+t+'" · 밝은 자연광 · 인물 중심 · 부드러운 카메라 이동 · 자막 포함')}
+function generateThumbnail(t){return mockTag('제목 후보: "'+t+', 이것만 알면 됩니다"\n문구 후보: 핵심 숫자 + 짧은 질문')}
+function analyzeContent(t){return mockTag('조회·유지율 데이터 연동 후 콘텐츠별 분석을 제공합니다.')}
+function generateGrowthPlan(t){return mockTag('주 2회 업로드 · 제목/썸네일 A/B 테스트 · 댓글 소통 (예시)')}
+function planText(t){return mockTag('대상: 관심 있는 일반 시청자\n목적: 알리기·공감\n핵심 메시지: "'+t+'"')}
+var FN=[planText,generateScript,generateStoryboard,generateVideoPrompt,function(){return mockTag('자막 스타일·음성·배경음악·화면비율을 선택합니다. (편집 엔진 연동 준비 중)')},generateThumbnail,function(){return mockTag('게시 제목·설명·태그 초안. 게시 연동은 준비 중입니다.')},function(t){return analyzeContent(t)+'\n'+generateGrowthPlan(t)}];
+function vAsk(){var p=find(cur);vSave(1);mOpen('<h3>AI 제안 실행 확인</h3><ul><li>작업: '+STEPS[p.si]+' 제안</li><li>예상 비용: 조회 준비 중 (AI Point는 공통 요금제 정책을 따릅니다)</li><li>실행: 승인 후 AI Core에 요청 · 현재는 예시 결과만 표시</li></ul><div class="c-bar"><button class="c-btn alt" onclick="mClose()">취소</button><button class="c-btn go" onclick="vRun()">승인하고 실행</button></div>')}
+function vRun(){var p=find(cur),b=(p.data[0]||p.name).split('\n')[0],r=FN[p.si](b);mClose();var t=$('sText');t.value=(t.value?t.value+'\n\n':'')+r;vSave(1)}
+function vMake(){mOpen('<h3>영상 제작</h3><p>영상 생성 엔진은 아직 연결되지 않았어요. 지금은 기획·대본·스토리보드까지 정리하고 저장할 수 있습니다.</p><div class="c-bar"><button class="c-btn" onclick="mClose()">확인</button></div>')}
+/* 하단 입력바: 키워드로 알맞은 스튜디오를 안내 (AI 호출 없음) */
+function ask(e){e.preventDefault();var q=$('cAsk').value.trim();if(!q)return false;$('cAsk').value='';lastQ=q;
+ var l=q.toLowerCase(),m=ST.filter(function(s){return s.k.split(' ').some(function(w){return l.indexOf(w)>-1})})[0];
+ feed.push({r:'u',t:esc(q)});
+ feed.push({r:'a',t:m?m.i+' '+m.n+'에서 시작해 보세요. '+m.d+'\n(메뉴 안내이며 AI 비용이 들지 않아요.)\n<button class="c-btn" style="margin-top:6px" onclick="'+(m.id==='video'?'startVideo()':'pick(\''+m.id+'\')')+'">'+m.n+' 열기</button>':'어떤 작품을 만들고 싶은지 조금 더 알려 주세요. 예) 그림, 음악, 영상, 전자책, 웹툰'});
+ if(view!=='home'){if(cur&&view==='video')vSave(1);view='home';drawGnb()}render();var c=$('cMain');c.scrollTop=c.scrollHeight;return false}
+var lastQ='';function startVideo(){var q=lastQ;go('video');setTimeout(function(){var t=$('vTopic');if(t){t.value=q;t.focus()}},30)}
+function startPlan(n){mOpen('<h3>'+n+' 시작하기</h3><p>회원 인증·결제 연동은 준비 중이에요. 요금제는 챗도우미 이용료 정책과 연계되어 확정됩니다.</p><div class="c-bar"><button class="c-btn alt" onclick="mClose()">닫기</button><a class="c-btn" style="text-decoration:none" href="https://chatdoumi.com" target="_blank" rel="noopener">챗도우미 열기</a></div>')}
+/* 안내 · 모달 · 검색 */
+function info(id){var s=item(id);if(!s)return;if(id==='video'){mClose();go('video');return}
+ mOpen('<h3>'+s.i+' '+s.n+'</h3><p>'+s.d+'</p><ul>'+s.f.map(function(f){return '<li>'+f+'</li>'}).join('')+'</ul><p class="c-note">이 기능은 연동 준비 중이에요.</p><div class="c-bar"><button class="c-btn alt" onclick="mClose()">닫기</button>'+(ST.indexOf(s)>-1?'<button class="c-btn" onclick="mClose();go(\''+id+'\')">스튜디오 열기</button>':'')+'</div>')}
+function mOpen(h){$('md').innerHTML=h;$('mask').classList.add('op')}
+function mClose(){$('mask').classList.remove('op')}
+function cSearchOpen(){side();$('cSrchPop').classList.add('op');cSearchRun();setTimeout(function(){$('cSrchInp').focus()},80)}
+function cSearchClose(){$('cSrchPop').classList.remove('op')}
+function cSearchKw(k){cSearchOpen();$('cSrchInp').value=k;cSearchRun()}
+function cGoItem(id){cSearchClose();if(item(id)&&ST.indexOf(item(id))>-1)go(id);else info(id)}
+function cSearchRun(){var i=$('cSrchInp'),q=i.value.trim().toLowerCase(),r=$('cSrchRes'),h=$('apmSrchInp');if(h)h.value=i.value;
+ if(!q){r.innerHTML='';return}
+ var m=ST.concat(SP).filter(function(s){return (s.n+s.d+s.f.join(' ')+s.k).toLowerCase().indexOf(q)>-1}),pm=P.filter(function(p){return p.name.toLowerCase().indexOf(q)>-1}),vm=VIEWS.filter(function(v){return v[1].toLowerCase().indexOf(q)>-1});
+ r.innerHTML=(m.map(function(s){return '<button onclick="cGoItem(\''+s.id+'\')">'+s.i+' <b>'+s.n+'</b><br><small>'+s.d+'</small></button>'}).join('')+vm.map(function(v){return '<button onclick="cSearchClose();go(\''+v[0]+'\')">📍 메뉴 · <b>'+v[1]+'</b></button>'}).join('')+pm.map(function(p){return '<button onclick="cSearchClose();pOpenP(\''+p.id+'\')">📁 내 프로젝트 · <b>'+esc(p.name)+'</b></button>'}).join(''))||'<small>일치하는 메뉴가 없어요. 아래 포털에서 검색해 보세요.</small>'}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){cSearchClose();mClose();side()}});
+/* 공통 헤더 연동 */
+var HM={'#home':'home','#studios':'home','#art':'art','#music':'music','#ebook':'ebook','#webtoon':'webtoon','#video':'video','#spaces':'spaces','#projects':'projects','#price':'price','#about':'about'};
+window.APM_PROJECT.onNavigate=function(h){if(HM[h])go(HM[h])};
+var _pi=document.createElement('input');_pi.id='apmSrchInp';_pi.type='hidden';document.body.appendChild(_pi);
+$('cTags').innerHTML=TAGS.map(function(t){return '<span class="srch-tag" onclick="cSearchKw(\''+t+'\')">'+t+'</span>'}).join('');
+$('cMenu').innerHTML=ST.concat(SP).map(function(s){return '<span class="srch-tag" onclick="cGoItem(\''+s.id+'\')">'+s.i+' '+s.n+'</span>'}).join('');
+load();if(HM[location.hash])view=HM[location.hash];drawGnb();drawPanels();render();fit();
+addEventListener('resize',function(){fit();if(!matchMedia('(max-width:900px)').matches)side()});addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+</script>
 </body>
 </html>
