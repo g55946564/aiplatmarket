@@ -7,17 +7,31 @@
 <meta name="description" content="AI문화예술 — 창작·제작·전시·출판·유통·문화행사를 잇는 AI플랫마켓 문화예술 플랫폼">
 <link rel="canonical" href="https://aiplatmarket.com/culture">
 <link rel="icon" type="image/svg+xml" href="/platform/culture/icons/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/platform/culture/icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/platform/culture/icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/platform/culture/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/platform/culture/icons/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/platform/culture/icons/favicon-96.png">
 <link rel="shortcut icon" href="/platform/culture/icons/favicon.ico">
+<link rel="apple-touch-icon" sizes="57x57" href="/platform/culture/icons/apple-touch-icon-57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="/platform/culture/icons/apple-touch-icon-60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="/platform/culture/icons/apple-touch-icon-72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="/platform/culture/icons/apple-touch-icon-76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="/platform/culture/icons/apple-touch-icon-114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="/platform/culture/icons/apple-touch-icon-120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="/platform/culture/icons/apple-touch-icon-144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/platform/culture/icons/apple-touch-icon-152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="/platform/culture/icons/apple-touch-icon-167.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/platform/culture/icons/apple-touch-icon.png">
-<!-- PWA 안드로이드 홈 화면 설치 아이콘 추가 -->
+<!-- 안드로이드·PWA 홈 화면 아이콘 -->
 <link rel="icon" type="image/png" sizes="192x192" href="/platform/culture/icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/platform/culture/icons/icon-512.png">
 <link rel="manifest" href="/platform/culture/manifest.webmanifest">
 <meta name="theme-color" content="#231a4a">
 <meta name="application-name" content="AI문화예술">
 <meta name="apple-mobile-web-app-title" content="AI문화예술">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root{
   --navy:#0d1f35; --navy2:#1a3556; --red:#c0392b; --gold:#c9a84c;
@@ -204,7 +218,7 @@ body.apm-full .c-app{padding:0}
 .c-pt{display:flex;gap:5px;overflow-x:auto;padding:8px 12px;flex:none;scrollbar-width:thin;scrollbar-color:#b8b0e8 transparent;border-bottom:1px solid #eceaf5}
 .c-pt::-webkit-scrollbar{height:5px}.c-pt::-webkit-scrollbar-thumb{background:#b8b0e8;border-radius:9px}
 .c-pt button{flex:none;border:1px solid #d9d5ee;background:#fff;border-radius:99px;padding:4px 12px;font-size:.76rem;cursor:pointer;white-space:nowrap}.c-pt button[aria-selected=true]{background:#231a4a;color:#fff;border-color:#231a4a}
-.c-pb,.c-main{flex:1;min-height:0;overflow-y:auto;padding:12px;overscroll-behavior:contain}.c-main{padding:16px}
+.c-pb,.c-main{flex:1;min-height:0;overflow-y:auto;padding:12px}.c-main{padding:16px}
 .c-li{display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:0;background:none;border-bottom:1px solid #f0eef8;padding:9px 4px;cursor:pointer;font-size:.84rem;color:inherit}
 .c-li:hover{background:#f7f6fc}.c-li small{display:block;color:#6b6786;font-size:.72rem}.c-li .i{font-size:1.25rem;flex:none}
 .c-ask{position:fixed;bottom:0;left:calc(var(--apm-pad,0px) + (100vw - 2*var(--apm-pad,0px))*.25);width:calc((100vw - 2*var(--apm-pad,0px))*.5);z-index:130;box-sizing:border-box;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #e3e0ef;box-shadow:0 -4px 16px rgba(35,26,74,.08)}
@@ -257,6 +271,22 @@ footer{background:linear-gradient(135deg,#2b1a45,#1a1238)!important}.ft-intro{fo
 .c-quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}.c-quick button{border:1px solid #e3e0ef;background:#fff;border-radius:11px;padding:10px 4px;cursor:pointer;font-size:.78rem}.c-quick button:hover{border-color:#6f5fd0}.c-quick span{display:block;font-size:1.25rem}
 .c-pr{border:1px solid #e3e0ef;border-radius:11px;background:#fff;padding:9px 11px;margin-bottom:8px;font-size:.78rem}.c-pr b{display:block;margin-bottom:3px}.c-pr .a{display:flex;gap:6px;margin-top:6px}.c-pr .a button{border:1px solid #d9d5ee;background:#fff;border-radius:8px;padding:2px 10px;font-size:.72rem;cursor:pointer}
 .c-vh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:20px 0 8px}.c-vh h3{margin:0;font-size:1rem}.c-vh span{font-size:.72rem;color:#6b6786}
+.c-tt b{cursor:pointer;display:inline-flex;align-items:center;gap:8px}.c-ti{width:28px;height:28px;flex:none;border-radius:7px;box-shadow:0 0 0 1px #ffffff44}
+@media(min-width:901px){.c-t2 .c-sb{width:calc((100vw - 2*var(--apm-pad,0px))*.5);max-width:100%;margin:0 auto}body.apm-full .c-t2 .c-sb{width:50vw}}
+@media(max-width:900px){.c-t2{padding:0 62px 8px}}
+
+/* 타이틀 바: 밝은 배경 + 아이콘 윤곽 */
+.c-top{background:#fff;color:#231a4a;border-bottom:1px solid #e3e0ef;box-shadow:0 2px 8px rgba(35,26,74,.08)}
+.c-tt span{color:#6b6786}.c-hb{border:1px solid #cfcae6;background:#f1effa;color:#231a4a}
+.c-sb{background:#f4f3f8;border:1px solid #cfcae6;box-shadow:none}
+.c-t3{scrollbar-color:#8d82d6 #ece9f7}.c-t3::-webkit-scrollbar-thumb{background:#8d82d6}.c-t3::-webkit-scrollbar-track{background:#ece9f7}
+.c-t3 button{color:#4a4566}.c-t3 button:hover{background:#f1effa}.c-t3 button[aria-current=page]{background:#231a4a;color:#fff}
+.c-ti{box-shadow:0 0 0 2px #231a4a,0 2px 6px rgba(35,26,74,.3)}
+/* 모바일: 페이지 전체가 스크롤되어 푸터까지 내려감 */
+@media(max-width:900px){.c-app{height:auto;min-height:0}.c-ctr{min-height:calc(100dvh - var(--ho,200px))}.c-main{overflow:visible;flex:none}.c-side .c-pb{overscroll-behavior:contain}}
+.c-gc{display:flex;justify-content:space-between;align-items:center;gap:8px}
+/* 날짜: 로고(AIPLATMARKET) 바로 오른쪽 */
+.apm-tag{text-align:left}.apm-date{margin-left:2px}
 </style>
 </head>
 <body>
@@ -264,8 +294,8 @@ footer{background:linear-gradient(135deg,#2b1a45,#1a1238)!important}.ft-intro{fo
 <script>
 /* ▼▼▼ APM_PROJECT 설정 — 이 프로젝트에 맞게 여기만 수정하세요 ▼▼▼ */
 window.APM_PROJECT = {
-  id:'culture', name:'AI문화예술', topShowName:false, shortName:'AI문화예술', iconBase:'./icons/', icon:'',
-  themeColor:'#231a4a', introUrl:'#about', introLabel:'AI문화예술 소개', communityUrl:'', communityLabel:'창작자 커뮤니티',
+  id:'culture', name:'AI문화예술', topShowName:false, shortName:'AI문화예술', iconBase:'/platform/culture/icons/', icon:'',
+  themeColor:'#231a4a', introUrl:'#about', introLabel:'AI문화예술 소개', communityUrl:'#community', communityLabel:'창작자 커뮤니티',
   footerTitle:'AI PLATMARKET · AI문화예술', footerDesc:'창작·제작·전시·출판·유통을 잇는 문화예술 플랫폼',
   showRegister:false, layout80:true, showSearch:false, onNavigate:null, onSearch:null
 };
@@ -435,7 +465,7 @@ window.APM_PROJECT = {
 <!-- ══════════ /HEADER ══════════ -->
 <div class="c-top" id="cTop">
 <div class="c-t1"><button class="c-hb" onclick="side('L')" aria-label="왼쪽 메뉴 열기" aria-expanded="false" id="hbL">☰</button>
-<div class="c-tt"><b>AI 문화예술</b><span>창작·제작·전시·출판·유통을 잇는 문화예술 플랫폼</span></div>
+<div class="c-tt"><b role="link" tabindex="0" title="처음 화면으로" onclick="goHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}"><svg class="c-ti" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><defs><linearGradient id="ctg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b46b8"/><stop offset="1" stop-color="#2a1d58"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#ctg)"/><path d="M356 176a136 136 0 1 0 0 160" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round"/><path d="M372 150l14 36 36 14-36 14-14 36-14-36-36-14 36-14z" fill="#7fd1bd"/></svg>AI 문화예술</b><span>창작·제작·전시·출판·유통을 잇는 문화예술 플랫폼</span></div>
 <button class="c-hb" onclick="side('R')" aria-label="오른쪽 메뉴 열기" aria-expanded="false" id="hbR">☰</button></div>
 <div class="c-t2"><button class="c-sb" type="button" onclick="cSearchOpen()" aria-label="문화예술 검색 열기">🔍 <span>작품·작가·스튜디오·전시·공모전 검색</span><b>검색</b></button></div>
 <nav class="c-t3" id="cGnb" aria-label="AI문화예술 메뉴"></nav>
@@ -1150,8 +1180,8 @@ var PL=[
 {n:'PRO',p:'29,000원',u:'작품을 자주 만들고 공개하는 창작자',b:['Free+의 모든 기능','다중 스튜디오 활용','전시·포트폴리오 공개 우선 안내'],pop:1},
 {n:'Gold',p:'59,000원',u:'전문 창작과 유통을 함께 하는 창작자',b:['PRO의 모든 기능','고급 제작 기능 우선 이용','유통·이용허락 관리 지원']},
 {n:'비즈니스',p:'99,000원~',u:'팀·기업·기관의 문화예술 콘텐츠 제작',b:['Gold의 모든 기능','팀 프로젝트·권한 관리','기업·기관 맞춤 상담']}];
-var VIEWS=[['home','홈'],['art','🎨 Art'],['music','🎼 Music'],['video','🎬 Video'],['ebook','📚 eBook'],['webtoon','💬 Webtoon'],['spaces','활동 공간'],['projects','내 프로젝트'],['price','이용료'],['about','소개']];
-var LT=[['studio','스튜디오'],['space','활동 공간'],['mine','내 프로젝트'],['flow','작업 흐름'],['link','바로가기']],RT=[['price','이용료'],['ai','AI·비용'],['right','권리·라이선스'],['help','도움말'],['conn','연결']];
+var VIEWS=[['home','홈'],['art','🎨 Art'],['music','🎼 Music'],['video','🎬 Video'],['ebook','📚 eBook'],['webtoon','💬 Webtoon'],['spaces','활동 공간'],['community','👥 커뮤니티'],['projects','내 프로젝트'],['price','이용료'],['about','소개']];
+var LT=[['studio','스튜디오'],['space','활동 공간'],['mine','내 프로젝트'],['grp','모임'],['flow','작업 흐름'],['link','바로가기']],RT=[['price','이용료'],['ai','AI·비용'],['right','권리·라이선스'],['help','도움말'],['conn','연결']];
 var $=function(i){return document.getElementById(i)},P=[],cur=null,kind=0,view='home',lt='studio',rt='price',feed=[];
 function load(){try{P=JSON.parse(localStorage.getItem('culture_projects')||'[]')}catch(e){P=[]}}
 function store(){try{localStorage.setItem('culture_projects',JSON.stringify(P))}catch(e){toast('이 브라우저에서는 저장할 수 없어요.')}}
@@ -1256,7 +1286,7 @@ function cSearchRun(){var i=$('cSrchInp'),q=i.value.trim().toLowerCase(),r=$('cS
  r.innerHTML=(m.map(function(s){return '<button onclick="cGoItem(\''+s.id+'\')">'+s.i+' <b>'+s.n+'</b><br><small>'+s.d+'</small></button>'}).join('')+vm.map(function(v){return '<button onclick="cSearchClose();go(\''+v[0]+'\')">📍 메뉴 · <b>'+v[1]+'</b></button>'}).join('')+pm.map(function(p){return '<button onclick="cSearchClose();pOpenP(\''+p.id+'\')">📁 내 프로젝트 · <b>'+esc(p.name)+'</b></button>'}).join(''))||'<small>일치하는 메뉴가 없어요. 아래 포털에서 검색해 보세요.</small>'}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){cSearchClose();mClose();side()}});
 /* 공통 헤더 연동 */
-var HM={'#home':'home','#studios':'home','#art':'art','#music':'music','#ebook':'ebook','#webtoon':'webtoon','#video':'video','#spaces':'spaces','#projects':'projects','#price':'price','#about':'about'};
+var HM={'#community':'community','#home':'home','#studios':'home','#art':'art','#music':'music','#ebook':'ebook','#webtoon':'webtoon','#video':'video','#spaces':'spaces','#projects':'projects','#price':'price','#about':'about'};
 window.APM_PROJECT.onNavigate=function(h){if(HM[h])go(HM[h])};
 var _pi=document.createElement('input');_pi.id='apmSrchInp';_pi.type='hidden';document.body.appendChild(_pi);
 $('cTags').innerHTML=TAGS.map(function(t){return '<span class="srch-tag" onclick="cSearchKw(\''+t+'\')">'+t+'</span>'}).join('');
@@ -1292,7 +1322,40 @@ V.video=function(){var p=find(cur),vp=P.filter(function(x){return x.studio==='vi
  '<div class="c-vh"><h3>제작 도구</h3><span>단계로 바로 이동</span></div><div class="c-quick">'+VTOOL.map(function(v){return '<button onclick="vTool('+v[2]+')"><span>'+v[0]+'</span>'+v[1]+'</button>'}).join('')+'</div>'+vExtras()+vNote()};
 /* 기존 AI 영상생성센터에서 저장한 프로젝트를 한 번만 가져옴 (원본은 삭제하지 않음) */
 function importLegacy(){try{if(localStorage.getItem('culture_legacy_done'))return;var l=JSON.parse(localStorage.getItem('aiplatmarket_videocenter_projects')||'[]');if(l.length){l.slice().reverse().forEach(function(x){var p=mk({studio:'video',name:String(x.title||'제목 없는 프로젝트').slice(0,60),status:'기획 완료',kind:'AI 영상',data:{0:String(x.title||'')},at:String(x.date||now())});});toast('기존 영상생성센터 프로젝트 '+l.length+'개를 가져왔어요.')}localStorage.setItem('culture_legacy_done','1')}catch(e){}}
-load();importLegacy();if(HM[location.hash])view=HM[location.hash];drawGnb();drawPanels();render();fit();
+
+/* ── 커뮤니티: 모임 만들기 · 하위 메뉴(게시판)별 글쓰기 · 랜덤(제목 보기만) ── */
+var G=[],gT='mine',gC=null,gB=0,gW=false,gR=[];
+var RS=[['그림','수채화 풍경 스타일, 어떤 프롬프트가 좋을까요?'],['영상','숏폼 대본 3초 훅 아이디어 모아요'],['전시','지역 축제 포스터 디자인 피드백 부탁드려요'],['웹툰','웹툰 첫 화 콘티 공유합니다'],['음악','AI 작곡 BGM, 저작권 확인은 어떻게 하나요?'],['공모전','이번 달 문화예술 공모전 일정 정리'],['전자책','전자책 표지 색감 고르는 팁'],['웹툰','캐릭터 일관성 유지하는 방법 질문']];
+function gLoad(){try{G=JSON.parse(localStorage.getItem('culture_groups')||'[]')}catch(e){G=[]}}
+function gStore(){try{localStorage.setItem('culture_groups',JSON.stringify(G))}catch(e){toast('이 브라우저에서는 저장할 수 없어요.')}}
+function gFind(id){return G.filter(function(g){return g.id===id})[0]}
+function gRender(){panel('L');render()}
+function gNav(){view='community';drawGnb();render();side();$('cMain').scrollTop=0}
+function goHome(){go('home');window.scrollTo(0,0);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+function gOpen(id){gC=id;gT='mine';gB=0;gW=false;gNav()}
+function gMakeGo(){gC=null;gT='make';gNav()}
+function gTab(k){gT=k;gC=null;gW=false;if(k==='rand')gShuffle(1);render()}
+function gShuffle(q){var a=RS.slice();G.filter(function(g){return g.open==='공개'}).forEach(function(g){g.boards.forEach(function(b){b.posts.forEach(function(p){a.push([g.name,p.t])})})});for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}gR=a.slice(0,8);if(!q)render()}
+function gAdd(){var n=$('gName').value.trim();if(!n){toast('모임 이름을 입력해 주세요.');$('gName').focus();return}
+ var bs=[],seen={};($('gBoards').value||'').split(/[,，]/).forEach(function(b){b=b.trim().slice(0,12);if(b&&!seen[b]&&bs.length<8){seen[b]=1;bs.push({n:b,posts:[]})}});if(!bs.length)bs=['공지','자유게시판','작품 공유','질문·답변'].map(function(b){return{n:b,posts:[]}});
+ var g={id:'g'+Date.now(),name:n.slice(0,30),cat:$('gCat').value,desc:$('gDesc').value.trim().slice(0,200),open:$('gOpen').value,boards:bs,at:now()};G.unshift(g);gStore();toast('모임을 만들었어요.');gC=g.id;gT='mine';gB=0;gW=false;gRender()}
+function gDel(id){mOpen('<h3>모임을 삭제할까요?</h3><p>모임과 글이 모두 삭제되며 되돌릴 수 없어요.</p><div class="c-bar"><button class="c-btn alt" onclick="mClose()">취소</button><button class="c-btn" onclick="G=G.filter(function(g){return g.id!==\''+id+'\'});gStore();if(gC===\''+id+'\')gC=null;mClose();gRender();toast(\'삭제했어요.\')">삭제</button></div>')}
+function gBoard(i){gB=i;gW=false;render()}
+function gWrite(){gW=!gW;render();if(gW){var e=$('gTitle');if(e)e.focus()}}
+function gPost(){var g=gFind(gC),b=g&&g.boards[gB],t=$('gTitle').value.trim(),c=$('gBody').value.trim();if(!b)return;if(!t){toast('제목을 입력해 주세요.');$('gTitle').focus();return}if(!c){toast('내용을 입력해 주세요.');$('gBody').focus();return}
+ b.posts.unshift({id:'q'+Date.now(),t:t.slice(0,80),c:c.slice(0,2000),at:now()});gStore();gW=false;toast('글을 올렸어요.');gRender()}
+function gPDel(pid){var g=gFind(gC),b=g.boards[gB];b.posts=b.posts.filter(function(p){return p.id!==pid});gStore();gRender()}
+function gHead(){return '<div class="c-sec"><h2>👥 커뮤니티</h2><p class="c-sub">모임을 만들고, 모임의 게시판마다 글을 쓸 수 있어요. 글은 이 브라우저에만 저장되며 서버 연동은 준비 중입니다.</p></div><div class="c-steps">'+[['mine','내 모임'],['make','모임 만들기'],['rand','랜덤 · 제목 보기']].map(function(k){return '<button '+(gT===k[0]?'aria-current="step"':'')+' onclick="gTab(\''+k[0]+'\')">'+k[1]+'</button>'}).join('')+'</div>'}
+function gMine(){return G.length?G.map(function(g){var n=0;g.boards.forEach(function(b){n+=b.posts.length});return '<div class="c-panel"><div class="c-gc"><div><b>'+esc(g.name)+'</b><small style="display:block;color:#6b6786;font-size:.74rem">'+esc(g.cat)+' · '+esc(g.open)+' · 게시판 '+g.boards.length+'개 · 글 '+n+'개</small></div><button class="c-btn" onclick="gOpen(\''+g.id+'\')">열기</button></div>'+(g.desc?'<p style="font-size:.8rem;margin:8px 0 0">'+esc(g.desc)+'</p>':'')+'</div>'}).join(''):'<div class="c-panel">아직 모임이 없어요.<div class="c-bar" style="justify-content:flex-start"><button class="c-btn go" onclick="gTab(\'make\')">모임 만들기</button></div></div>'}
+function gMake(){return '<div class="c-panel"><b>모임 만들기</b><label class="c-l" for="gName">모임 이름</label><input class="c-in" id="gName" maxlength="30" placeholder="예) 동네 웹툰 작가 모임"><label class="c-l" for="gCat">관심 분야</label><select class="c-sel" id="gCat">'+ST.map(function(s){return '<option>'+s.n+'</option>'}).join('')+'<option>전시·공모전</option><option>기타</option></select><label class="c-l" for="gDesc">소개</label><textarea class="c-ta" id="gDesc" style="min-height:70px" maxlength="200" placeholder="어떤 모임인지 간단히 적어 주세요."></textarea><label class="c-l" for="gBoards">하위 메뉴(게시판) — 쉼표로 구분, 최대 8개</label><input class="c-in" id="gBoards" value="공지, 자유게시판, 작품 공유, 질문·답변"><label class="c-l" for="gOpen">공개 설정</label><select class="c-sel" id="gOpen"><option>공개</option><option>비공개</option></select><div class="c-bar"><button class="c-btn go" onclick="gAdd()">모임 만들기</button></div><p class="c-note">만든 모임의 게시판마다 글쓰기 기능이 생깁니다. 공개 모임의 글 제목은 ‘랜덤’에서 제목만 보일 수 있어요.</p></div>'}
+function gRand(){if(!gR.length)gShuffle(1);return '<div class="c-panel"><div class="c-gc"><b>랜덤 · 제목 보기</b><button class="c-btn alt" onclick="gShuffle()">다시 섞기</button></div><p class="c-note">제목만 볼 수 있고 글쓰기·내용 보기는 지원하지 않아요. 아래는 예시 제목이며, 실제 이용자 글은 서버 연동 후 표시됩니다.</p>'+gR.map(function(r){return '<button class="c-li" onclick="toast(\'랜덤은 제목만 볼 수 있어요. 글을 쓰려면 모임을 만들어 보세요.\')"><span class="i">🎲</span><span>'+esc(r[1])+'<small>'+esc(r[0])+'</small></span></button>'}).join('')+'</div>'}
+function gGroup(){var g=gFind(gC),b=g.boards[gB]||g.boards[0];
+ return '<div class="c-gc" style="margin-bottom:8px"><button class="c-btn alt" onclick="gC=null;gW=false;render()">← 내 모임</button><button class="c-btn alt" onclick="gDel(\''+g.id+'\')">모임 삭제</button></div><div class="c-panel"><b style="font-size:1rem">'+esc(g.name)+'</b><small style="display:block;color:#6b6786;font-size:.74rem">'+esc(g.cat)+' · '+esc(g.open)+'</small>'+(g.desc?'<p style="font-size:.8rem;margin:6px 0 0">'+esc(g.desc)+'</p>':'')+'</div><div class="c-steps" role="tablist">'+g.boards.map(function(x,i){return '<button role="tab" '+(i===gB?'aria-current="step"':'')+' onclick="gBoard('+i+')">'+esc(x.n)+' ('+x.posts.length+')</button>'}).join('')+'</div><div class="c-gc" style="margin-bottom:8px"><b>'+esc(b.n)+'</b><button class="c-btn go" onclick="gWrite()">'+(gW?'닫기':'✏️ 글쓰기')+'</button></div>'+
+ (gW?'<div class="c-panel"><label class="c-l" for="gTitle">제목</label><input class="c-in" id="gTitle" maxlength="80"><label class="c-l" for="gBody">내용</label><textarea class="c-ta" id="gBody" style="min-height:110px" maxlength="2000"></textarea><div class="c-bar"><button class="c-btn" onclick="gPost()">올리기</button></div></div>':'')+
+ (b.posts.length?b.posts.map(function(p){return '<details class="c-fq" style="background:#fff;border:1px solid #e3e0ef;border-radius:10px;padding:9px 12px;margin-bottom:6px"><summary>'+esc(p.t)+' <small style="color:#6b6786;font-weight:400">'+esc(p.at)+'</small></summary><p style="white-space:pre-wrap;color:#1c1830">'+esc(p.c)+'</p><button class="c-btn alt" style="padding:3px 10px;font-size:.72rem" onclick="gPDel(\''+p.id+'\')">삭제</button></details>'}).join(''):'<div class="c-panel">아직 글이 없어요. 첫 글을 써 보세요.</div>')}
+V.community=function(){return gHead()+(gT==='make'?gMake():gT==='rand'?gRand():(gC&&gFind(gC)?gGroup():gMine()))};
+LB.grp=function(){return (G.length?G.map(function(g){return li('👥',esc(g.name),esc(g.cat)+' · 게시판 '+g.boards.length+'개','gOpen(\''+g.id+'\')')}).join(''):'<p class="c-help">아직 모임이 없어요.</p>')+'<div class="c-bar" style="justify-content:flex-start"><button class="c-btn" onclick="gMakeGo()">모임 만들기</button></div>'};
+load();importLegacy();gLoad();if(HM[location.hash])view=HM[location.hash];drawGnb();drawPanels();render();fit();
 addEventListener('resize',function(){fit();if(!matchMedia('(max-width:900px)').matches)side()});addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 </script>
 </body>
