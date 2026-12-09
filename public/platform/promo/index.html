@@ -433,11 +433,9 @@ window.APM_PROJECT = {
             <a class="gcdi platform" href="https://aiplatmarket.com/itemzone" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">📦</span><span class="gcdi-txt"><b>AI아이템존</b><span class="gcdi-desc">사업 코파일럿</span></span></a>
             <a class="gcdi platform" href="https://chatdoumi.com/rd-simul" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🔬</span><span class="gcdi-txt"><b>AI R&amp;D + SIMUL</b><span class="gcdi-desc">연구·개발·시뮬레이션 Platform</span></span></a>
             <a class="gcdi platform" href="https://chatdoumi.com/trading" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">📈</span><span class="gcdi-txt"><b>AI매매추천·검증시스템</b><span class="gcdi-desc">추천 검증 · 투자 참고용</span></span></a>
-            <a class="gcdi platform" href="https://aiplatmarket.com/culture" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎨</span><span class="gcdi-txt"><b>AI문화예술</b><span class="gcdi-desc">독립 Platform</span></span></a>
-            <a class="gcdi platform" href="https://aiplatmarket.com/gamezone" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎮</span><span class="gcdi-txt"><b>AI게임존</b><span class="gcdi-desc">독립 Platform</span></span></a>            
+            <a class="gcdi platform" href="https://aiplatmarket.com/culture" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎨</span><span class="gcdi-txt"><b>AI문화예술</b><span class="gcdi-desc">영상 생성 포함 · 독립 Platform</span></span></a>
             <a class="gcdi platform" href="https://chatdoumi.com/lucky" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🍀</span><span class="gcdi-txt"><b>AI럭키존</b><span class="gcdi-desc">종합 경품 이벤트 플랫폼</span><span class="gcdi-desc">추첨식 · 민간복권(준비중)</span></span></a>
             <a class="gcdi platform" href="https://aiplatmarket.com/promo" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎯</span><span class="gcdi-txt"><b>AI통합홍보센터</b><span class="gcdi-desc">독립 Platform</span></span></a>
-            <a class="gcdi platform" href="https://aiplatmarket.com/video" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎬</span><span class="gcdi-txt"><b>AI영상생성</b><span class="gcdi-desc">독립 Platform</span></span></a>
           </div>
         </div>
       </div>
@@ -1024,6 +1022,11 @@ window.APM_PROJECT = {
         <div class="gc-g"><input id="ga-v" type="number" min="0" placeholder="방문 수" oninput="gcAn()"><input id="ga-c" type="number" min="0" placeholder="관심 클릭 수" oninput="gcAn()">
         <input id="ga-s" type="number" min="0" placeholder="신청·문의 수" oninput="gcAn()"><input id="ga-m" type="number" min="0" placeholder="사용한 광고비(원, 선택)" oninput="gcAn()"></div>
         <div class="gc-out" id="ga-out">방문 수를 입력하면 관심률과 신청 전환율이 계산됩니다. (직접 입력한 값 기준)</div></div>
+
+      <div class="gc-sec" id="gc-rel"><h3>📱 앱 출시 준비 체크리스트 <span class="bd ok">작동</span><span class="bd loc">이 브라우저에만 저장</span></h3>
+        <p class="gc-s">앱 개발창과 합의한 내용을 정리한 목록입니다. <span class="bd ok">확정</span> 합의된 항목 · <span class="bd soon">미정</span> 결정 대기. 체크 표시는 직접 하는 것이며, 앱·서버의 실제 진행 상태는 자동으로 반영되지 않습니다(<span class="bd soon">연동 준비 중</span>). Play 등록 요건은 공식 문서로 최종 확인하세요.</p>
+        <div class="gc-s" id="grProg"></div><div id="grList"></div>
+        <p class="gc-s">설치 안내 화면: <a href="https://aiplatmarket.com/app-install" target="_blank" rel="noopener">aiplatmarket.com/app-install ↗</a></p></div>
 
       <details class="gc-more"><summary>다음 단계 로드맵 (개발 예정)</summary><div class="roadmap-grid">
         <div class="rcard"><div class="ico">🧭</div><h3>AEO+SEO 전략센터</h3><p>ChatGPT·Claude·Gemini·Perplexity 등 AI 답변엔진 노출 전략 + 검색엔진 최적화</p><span class="soon">개발 예정</span></div>
@@ -2265,6 +2268,25 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     flow(); list(); gcPrev();
     $('gcCh').innerHTML = CH.map(function (c) { return '<div class="gc-chn"><b>' + c[0] + '</b> <span class="bd loc">무료 범위 공식 확인</span><br>활용: ' + c[1] + '<br>팁: ' + c[2] + '<br><a href="' + c[3] + '" target="_blank" rel="noopener">공식 사이트 ↗</a></div>'; }).join('');
   });
+})();
+
+/* ═══ 앱 출시 준비 체크리스트 (체크 표시는 이 브라우저에만 저장) ═══ */
+(function () {
+  var G = [['앱 방식·기술', [['Android TWA 방식', 1], ['최소 서비스 워커(sw.js)', 1], ['웹 푸시 (iOS 푸시는 1차 범위 밖)', 1], ['앱 아이콘 최종본 (192·512·마스커블)', 0], ['도메인 인증 파일(assetlinks.json)', 0], ['canonical·og:url을 aiplatmarket.com으로 통일', 0]]],
+    ['서버·보안', [['서버 세션 토큰 발급과 검증', 0], ['포인트 API 사용자 식별 점검', 0], ['광고 신청 저장 필드 지정', 0], ['Render 환경변수 점검 (ADMIN_TOKEN 등)', 0]]],
+    ['개인정보·정책', [['개인정보처리방침 개정 (세션·추적·푸시·데이터 저장 위탁)', 0], ['개정 공지 기간 확보 (시행 7일 전, 중대한 변경 30일 전)', 0], ['광고·제휴 표시 문구 법률 검토', 0]]],
+    ['스토어 등록 자료', [['앱 이름: AI플랫마켓', 1], ['패키지명', 0], ['짧은 설명·전체 설명', 0], ['카테고리·검색 키워드', 0], ['스크린샷·그래픽 이미지', 0], ['콘텐츠 등급 설문·대상 연령', 0], ['데이터 보안 섹션 (수집 항목)', 0], ['광고 포함 여부 (제휴 추천의 광고 표시)', 0], ['심사용 테스트 로그인 안내', 0], ['연락처와 개인정보처리방침 주소 (aiplatmarket.com/privacy)', 1]]],
+    ['홍보센터 연동', [['유입 파라미터 pid·cid·rid 형식', 1], ['이벤트 12종 규격', 1], ['제휴 앱 추천 영역(featured) 규격·배지', 1], ['설치 안내 화면 링크 배치', 1], ['보상(AI Point) 금액·어뷰징 기준', 0], ['pid·rid 우선순위 운영 결정', 0], ['「가입」 정의 확정', 0], ['출시 일정·Play 링크', 0]]]];
+  function st() { try { return JSON.parse(localStorage.getItem('promoRelease')) || {}; } catch (e) { return {}; } }
+  function draw() {
+    var d = st(), n = 0, t = 0;
+    $('grList').innerHTML = G.map(function (g, gi) {
+      return '<div class="gc-chn"><b>' + g[0] + '</b>' + g[1].map(function (it, ii) { var k = gi + '-' + ii; t++; if (d[k]) n++; return '<br><label><input type="checkbox" style="width:auto;margin-right:6px" ' + (d[k] ? 'checked ' : '') + 'onchange="grTog(\'' + k + '\')">' + escapeHtml(it[0]) + '</label> <span class="bd ' + (it[1] ? 'ok' : 'soon') + '">' + (it[1] ? '확정' : '미정') + '</span>'; }).join('') + '</div>';
+    }).join('');
+    $('grProg').innerHTML = '내가 표시한 진행: <b>' + n + ' / ' + t + '</b>';
+  }
+  window.grTog = function (k) { var d = st(); d[k] = !d[k]; try { localStorage.setItem('promoRelease', JSON.stringify(d)); } catch (e) { toast('이 브라우저에 저장하지 못했습니다'); } draw(); };
+  document.addEventListener('DOMContentLoaded', draw);
 })();
 </script>
 </body></html>
