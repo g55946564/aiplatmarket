@@ -1,0 +1,8 @@
+{
+  "id": "app-install",
+  "name": "앱 설치 안내",
+  "group": "platform",
+  "status": "planned",
+  "version": "0.1.0",
+  "description": "AI플랫마켓 앱 설치 안내 화면 (출시 전 비공개)"
+}

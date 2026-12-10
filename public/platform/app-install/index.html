@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>앱 설치 안내 | AI플랫마켓</title>
+<link rel="canonical" href="https://aiplatmarket.com/app-install">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png">
+<style>
+:root{--navy:#0d1f35;--gold:#c9a84c;--red:#d9261c;--line:#e3e7ec;--mute:#5d6672}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f8;color:#1d2530;font-family:system-ui,-apple-system,"Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.75}
+main{max-width:520px;margin:0 auto;padding:40px 22px 56px}
+.logo{display:block;width:128px;height:128px;margin:0 auto 22px;border-radius:50%}
+h1{font-family:"Noto Serif KR","Batang",Georgia,serif;font-size:1.6rem;line-height:1.35;color:var(--navy);text-align:center;margin:0 0 10px}
+.lead{text-align:center;color:var(--mute);margin:0 0 26px}
+#install{display:none;width:100%;font:inherit;font-weight:700;font-size:1.05rem;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:15px;cursor:pointer}
+#install:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#status{min-height:1.7em;text-align:center;margin:12px 0 0;color:var(--navy);font-weight:600}
+.play{margin:26px 0 0;padding:12px 14px;border-left:4px solid var(--gold);background:#fff;color:var(--mute);font-size:.92rem}
+h2{font-size:1rem;color:var(--navy);margin:30px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+h2+p{margin:4px 0 0}
+footer{margin-top:34px;text-align:center;font-size:.88rem}
+footer a{color:#1a56a8;margin:0 8px}
+</style>
+</head>
+<body>
+<main>
+<img class="logo" src="/icons/icon-512.png" alt="AI플랫마켓 로고" width="128" height="128">
+<h1>AI플랫마켓을 앱처럼 쓰세요</h1>
+<p class="lead">홈 화면에서 바로 열리고, 주소창 없이 전체 화면으로 사용할 수 있습니다.</p>
+<button id="install" type="button">홈 화면에 설치</button>
+<p id="status" role="status" aria-live="polite"></p>
+<p class="play">Google Play 앱은 출시 후 이곳에서 안내드립니다.</p>
+
+<h2>Android (Chrome)</h2>
+<p>오른쪽 위 메뉴(⋮)에서 ‘앱 설치’ 또는 ‘홈 화면에 추가’를 누르세요.</p>
+<h2>iPhone (Safari)</h2>
+<p>아래쪽 공유 버튼을 누른 뒤 ‘홈 화면에 추가’를 선택하세요.</p>
+<h2>PC (Chrome·Edge)</h2>
+<p>주소창 오른쪽의 설치 아이콘을 누르세요.</p>
+
+<footer><a href="/">홈으로 돌아가기</a><a href="/privacy">개인정보처리방침</a></footer>
+</main>
+<script>
+(function(){
+  var btn=document.getElementById('install'), st=document.getElementById('status'), deferred=null;
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  if(standalone){ st.textContent='이미 앱으로 실행 중입니다.'; }
+  if('serviceWorker' in navigator){ navigator.serviceWorker.register('/sw.js').catch(function(){}); }
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault(); deferred=e;
+    if(!standalone){ btn.style.display='block'; }
+  });
+  btn.addEventListener('click',function(){
+    if(!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(c){
+      deferred=null; btn.style.display='none';
+      st.textContent = c.outcome==='accepted' ? '설치되었습니다. 홈 화면에서 AI플랫마켓을 열어 보세요.' : '설치를 취소했습니다. 아래 방법으로도 설치할 수 있습니다.';
+    });
+  });
+  window.addEventListener('appinstalled',function(){ btn.style.display='none'; });
+})();
+</script>
+</body>
+</html>
