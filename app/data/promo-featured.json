@@ -1,0 +1,5 @@
+[
+  { "id": "lifemap", "title": "AI LifeMap", "description": "사주·성향·진로를 AI로 살펴보는 서비스", "imageUrl": "", "linkUrl": "https://aiplatmarket.com/lifemap", "disclosure": "own", "order": 1 },
+  { "id": "itemzone", "title": "AI ItemZone", "description": "사업 아이디어와 재무를 AI로 분석하는 서비스", "imageUrl": "", "linkUrl": "https://aiplatmarket.com/itemzone", "disclosure": "own", "order": 2 },
+  { "id": "promo", "title": "AI통합홍보센터", "description": "아이디어 홍보와 고객 반응 검증을 돕는 도구", "imageUrl": "", "linkUrl": "https://aiplatmarket.com/promo", "disclosure": "own", "order": 3 }
+]

@@ -1131,6 +1131,7 @@ app.get('/api/sports', async (req, res) => {
 const MODULE_MAP = {
   // platform/
   academy: { group: 'platform', dir: 'academy' },
+  'app-install': { group: 'platform', dir: 'app-install' },
   itemzone:    { group: 'platform', dir: 'itemzone' },
   culture:     { group: 'platform', dir: 'culture' },
   gamezone:    { group: 'platform', dir: 'gamezone' },
@@ -1761,6 +1762,7 @@ app.patch('/api/feedback/:id', async (req, res) => {
   }
 });
 
+require('./app/app-router')(app);
 app.get('/register', (req,res)=>res.sendFile(path.join(__dirname,'public','index.html')));
 app.use((req,res)=>res.sendFile(path.join(__dirname,'public','index.html')));
 
