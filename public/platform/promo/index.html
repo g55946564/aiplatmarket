@@ -380,6 +380,9 @@ body.is-admin .locked-view{display:none}
 .gc-g{display:grid;gap:8px;grid-template-columns:1fr 1fr}@media(max-width:700px){.gc-g{grid-template-columns:1fr}}.gc-sec input,.gc-sec textarea,.gc-sec select{width:100%;padding:8px 10px;border:1px solid #d8dde3;border-radius:8px;font:inherit;font-size:.84rem}
 .gc-btn{border:0;background:#0d1f35;color:#fff;border-radius:8px;padding:8px 14px;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer;margin:8px 6px 0 0}.gc-btn.sub{background:#e9edf2;color:#0d1f35}
 .gc-out{background:#f7f8fa;border:1px dashed #cfd5dc;border-radius:8px;padding:10px;margin-top:8px;font-size:.82rem;line-height:1.7;white-space:pre-wrap;word-break:break-all}.gc-ad{margin:8px 0}.gc-ad b.over{color:#c0392b}.gc-chn{border-top:1px solid #eef0f3;padding:9px 0;font-size:.82rem;line-height:1.65}.gc-more summary{cursor:pointer;font-weight:800;margin:14px 0}
+.pf-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.pf-card{border:1px solid #e3e7ec;border-radius:12px;padding:12px;background:#fafbfc;display:flex;flex-direction:column;gap:4px}.pf-ico{font-size:1.5rem}.pf-card b{font-size:.9rem}.pf-card span.d{font-size:.76rem;color:#555;line-height:1.5;flex:1}.pf-act{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.pf-act .gc-btn{margin:0;padding:6px 10px;font-size:.74rem;text-decoration:none;display:inline-block}
+.cm-tabs{display:flex;gap:6px;overflow-x:auto;margin:10px 0}.cm-t{border:1px solid #d8dde3;background:#fff;border-radius:999px;padding:6px 12px;font-size:.78rem;font-weight:800;cursor:pointer;white-space:nowrap;font-family:inherit}.cm-t.on{background:#0d1f35;color:#fff;border-color:#0d1f35}.cm-b{font-size:.62rem;font-weight:800;padding:2px 7px;border-radius:999px;background:#eef2f7;color:#0d1f35;margin-right:6px}.cm-guide{font-size:.8rem;color:#555;margin:2px 0 8px}.cm-x{font-size:.76rem;color:#555;margin:2px 0}
+.ap-note{background:#fff8e1;border:1px solid #f0d48a;border-radius:10px;padding:9px 12px;font-size:.82rem;margin:8px 0;line-height:1.6}.ap-note b{color:#8a5a00}.ap-note small{display:block;color:#69707a;font-size:.72rem}
 </style></head><body>
 
 <div id="frame">
@@ -593,7 +596,7 @@ window.APM_PROJECT = {
               <span class="srch-tag" onclick="psKw('답례품')">답례품</span>
               <span class="srch-tag" onclick="psKw('판촉물')">판촉물</span>
               <span class="srch-tag" onclick="psKw('이용료')">이용료</span>
-              <span class="srch-tag" onclick="psKw('AI Point')">AI Point</span>
+              <span class="srch-tag" onclick="psKw('AP')">AP</span>
               <span class="srch-tag" onclick="psKw('커뮤니티')">커뮤니티</span>
               <span class="srch-tag" onclick="psKw('전략본부')">전략본부</span>
             </div>
@@ -834,7 +837,7 @@ window.APM_PROJECT = {
               <input id="adv-period" placeholder="예: 2026-12-01 ~ 2026-12-31">
             </div>
             <div class="fgroup">
-              <label>예산 (AI Point 또는 원)</label>
+              <label>예산 (AP 또는 원)</label>
               <input id="adv-budget" placeholder="예: 100,000원 / 협의">
             </div>
           </div>
@@ -864,10 +867,10 @@ window.APM_PROJECT = {
 
     <!-- ③ 서포터즈 참여형 홍보 -->
     <section class="panel" id="panel-supporter">
-      <span class="tone-strip volunteer">🙌 무보수 자발적 참여 · 일부 활동은 향후 AI Point 보상 연동 예정</span>
+      <span class="tone-strip volunteer">🙌 무보수 자발적 참여 · 일부 활동은 향후 AP 보상 연동 예정</span>
       <h2>서포터즈 · 앰버서더 활동 기록</h2>
       <p class="lead">AI플랫마켓을 좋아하는 이용자가 직접 홍보를 돕는 영역입니다. 지금은 정산 로직 없이
-        <b>"누가 언제 무엇을 했는지"</b>만 기록합니다. 이 기록은 향후 공정기여도 · AI Point 적립 기준의
+        <b>"누가 언제 무엇을 했는지"</b>만 기록합니다. 이 기록은 향후 공정기여도 · AP 적립 기준의
         원본 데이터가 됩니다.</p>
 
       <div class="grid2">
@@ -906,7 +909,7 @@ window.APM_PROJECT = {
           <ol class="steps">
             <li><b>1. 활동하기</b> — 후기 작성, SNS 공유, 추천 링크 배포, 커뮤니티 홍보 중 하나를 진행합니다.</li>
             <li><b>2. 여기에 기록</b> — 활동 내용을 왼쪽 양식으로 등록해 주세요.</li>
-            <li><b>3. 운영자 확인</b> — 향후 공정기여도 · AI Point 정책이 확정되면 소급 반영을 검토합니다.</li>
+            <li><b>3. 운영자 확인</b> — 향후 공정기여도 · AP 정책이 확정되면 소급 반영을 검토합니다.</li>
           </ol>
           <h3 style="font-size:.9rem;margin:20px 0 0" id="sup-list-h">내 활동 내역</h3>
           <div class="list" id="sup-list"></div>
@@ -921,6 +924,10 @@ window.APM_PROJECT = {
       <p class="lead">플랫폼 자신을 알리기 위한 SNS 소재 · 블로그 · 보도자료 · 배너 자료입니다.
         작성/수정은 운영자만 가능합니다.</p>
 
+      <div class="gc-sec" id="pfSec"><h3>🧭 AI플랫마켓 서비스 바로가기 <span class="bd ok">작동</span></h3>
+        <p class="gc-s">각 서비스를 한눈에 보고 바로 이동하세요. 「안내 복사」는 소개 문구와 링크를 한 번에 복사해 SNS·메신저에 붙여넣을 수 있게 만듭니다. 링크에는 캠페인 표시(cid)가 붙으며, 유입 집계는 <span class="bd soon">연동 준비 중</span>입니다.</p>
+        <div class="pf-grid" id="pfGrid"></div></div>
+
       <div class="locked-view">
         <div class="lockbox">
           <div class="ico">🔒</div>
@@ -929,7 +936,7 @@ window.APM_PROJECT = {
         <div class="list" style="margin-top:14px">
           <div class="item"><div class="item-top"><span class="item-title">📱 SNS 카드뉴스 — "AI플랫마켓, 상생을 잇다"</span><span class="item-meta">초안</span></div></div>
           <div class="item"><div class="item-top"><span class="item-title">📰 보도자료 — 소상공인 상생 플랫폼 정식 출범</span><span class="item-meta">검토중</span></div></div>
-          <div class="item"><div class="item-top"><span class="item-title">🖼 배너 — "지금 가입하고 AI Point 받기"</span><span class="item-meta">배포중</span></div></div>
+          <div class="item"><div class="item-top"><span class="item-title">🖼 배너 — "지금 가입하고 AP 받기"</span><span class="item-meta">배포중</span></div></div>
         </div>
       </div>
 
@@ -960,28 +967,25 @@ window.APM_PROJECT = {
       <p class="lead">광고주·서포터즈·운영자가 홍보 관련 질문, 후기, 노하우를 나누는 자체 게시판입니다.
         메인 사이트 커뮤니티와는 별개로, 이 모듈 안에서 바로 글을 쓰고 볼 수 있습니다.</p>
 
+      <div class="cm-tabs" id="cmTabs"></div>
       <div class="grid2">
         <div>
+          <div class="cm-guide" id="cmGuide"></div>
           <div class="fgrid">
-            <div class="fgroup">
-              <label>닉네임 *</label>
-              <input id="cmt-name" placeholder="예: 형식마트">
-            </div>
-            <div class="fgroup">
-              <label>제목 *</label>
-              <input id="cmt-title" placeholder="예: 전단지 광고 신청 후기">
-            </div>
+            <div class="fgroup"><label>게시판 *</label><select id="cmt-cat" onchange="cmtForm(this.value)"></select></div>
+            <div class="fgroup"><label>닉네임 *</label><input id="cmt-name" placeholder="예: 형식마트"></div>
           </div>
-          <div class="fgroup">
-            <label>내용 *</label>
-            <textarea id="cmt-body" placeholder="궁금한 점, 후기, 팁 등을 자유롭게 남겨주세요."></textarea>
+          <div class="fgroup"><label>제목 *</label><input id="cmt-title" placeholder="제목을 입력하세요"></div>
+          <div class="fgrid" id="cmExtra">
+            <div class="fgroup"><label id="cmx1L"></label><input id="cmt-x1"></div>
+            <div class="fgroup"><label id="cmx2L"></label><input id="cmt-x2"></div>
           </div>
+          <div class="fgroup"><label>내용 *</label><textarea id="cmt-body" placeholder="내용을 자유롭게 남겨주세요."></textarea></div>
           <button class="btn btn-primary" onclick="submitCommunityPost()">글 등록</button>
-          <div class="help">이번 MVP는 이 브라우저에만 저장됩니다(localStorage). 여러 이용자가 같은 글을 보려면
-            추후 서버 API/Firestore 연동이 필요합니다 — 메인 개발창에 요청해 주세요.</div>
+          <div class="help">전화번호·주소 같은 개인정보는 글에 쓰지 마세요. 이번 MVP는 이 브라우저에만 저장됩니다(<span class="bd loc">이 브라우저에만 저장</span>). 여러 이용자가 같은 글을 보려면 서버 연동이 필요합니다(<span class="bd soon">연동 준비 중</span>).</div>
         </div>
         <div>
-          <h3 style="font-size:.9rem;margin:0">최근 글</h3>
+          <h3 style="font-size:.9rem;margin:0" id="cmListTitle">최근 글</h3>
           <div class="list" id="cmt-list"></div>
         </div>
       </div>
@@ -1063,7 +1067,7 @@ window.APM_PROJECT = {
       <button class="rec" onclick="goAdvertiser()"><b>🏪 광고 신청하기</b><span>내 가게·상품 홍보를 신청하세요</span></button>
       <button class="rec" onclick="switchView('supporter',true)"><b>🙌 서포터즈 참여</b><span>후기·공유 활동을 기록하세요</span></button>
       <button class="rec" onclick="goAdvertiser('판촉물')"><b>🎁 판촉물 제작</b><span>전단지·현수막·답례품</span></button>
-      <button class="rec" onclick="setChip('fee')"><b>💳 이용료 확인</b><span>요금제와 AI Point 안내</span></button>
+      <button class="rec" onclick="setChip('fee')"><b>💳 이용료 확인</b><span>요금제와 AP 안내</span></button>
       <button class="rec" onclick="switchView('community',true)"><b>💬 커뮤니티</b><span>후기와 노하우를 나눠요</span></button>
     </div>
 
@@ -1072,6 +1076,7 @@ window.APM_PROJECT = {
       <h4>🎯 AI통합홍보센터 이용안내</h4>
       <p>광고주 홍보 신청, 서포터즈 참여형 홍보, 플랫폼 자체 마케팅을 한 공간에서 관리합니다.</p>
       <p>AI 호출이 필요한 기능은 AI플랫마켓 공통 AI Core(ChatDoumi)를 통해서만 처리하며, 이 프로젝트가 직접 AI 모델을 호출하지 않습니다.</p>
+      <p><b>AP(AI Point)</b> — AP는 AI Point의 약칭이며 1 AP = 1원입니다. AI 서비스 이용과 플랫폼 활동 보상(광고 시청·구매·광고 등록 등)에 쓰이며 현금 환급·교환·양도는 되지 않습니다. 적립 기준은 확정 전입니다.</p>
       <p><b>🏪 광고주 서비스</b> — 유료 홍보 신청<br><b>🙌 서포터즈</b> — 무보수 자발적 홍보 활동 기록<br><b>🏢 플랫폼 자체 홍보</b> — 운영자 전용 콘텐츠<br><b>💬 커뮤니티</b> — 이용자 게시판</p>
       <button class="rec" onclick="showAbout()"><b>ℹ️ 서비스 소개 자세히</b><span>영역별 설명 보기</span></button>
     </div>
@@ -1093,7 +1098,7 @@ window.APM_PROJECT = {
     <!-- 서포터즈 혜택 -->
     <div class="chip-panel" id="chip-supporter">
       <h4>🙌 서포터즈 혜택</h4>
-      <p>지금은 무보수 자발적 참여이며, 활동 기록이 쌓이면 향후 공정기여도 · AI Point 보상과 연결하는 방안을 검토합니다. (정산은 아직 구현되지 않았습니다.)</p>
+      <p>지금은 무보수 자발적 참여이며, 활동 기록이 쌓이면 향후 공정기여도 · AP 보상과 연결하는 방안을 검토합니다. (정산은 아직 구현되지 않았습니다.)</p>
       <button class="rec" onclick="jumpTo('supporter','sup-name')"><b>활동 등록하러 가기</b><span>누가·언제·무엇을 했는지 기록</span></button>
     </div>
 
@@ -1190,7 +1195,7 @@ window.APM_PROJECT = {
     </p>
     <ul>
       <li><b>🏪 광고주 서비스</b> — 소상공인 등 외부 이용자가 유료로 홍보를 신청 (신청→검토→승인→진행→리포트)</li>
-      <li><b>🙌 서포터즈 참여</b> — 이용자가 무보수로 자발적 홍보 활동을 하고 기록을 남기는 영역 (향후 공정기여도·AI Point 연동 검토)</li>
+      <li><b>🙌 서포터즈 참여</b> — 이용자가 무보수로 자발적 홍보 활동을 하고 기록을 남기는 영역 (향후 공정기여도·AP 연동 검토)</li>
       <li><b>🏢 플랫폼 자체 홍보</b> — AI플랫마켓 자신을 알리는 콘텐츠, 운영자 전용</li>
       <li><b>🎁 판촉물</b> — 전단지·쇼핑백·현수막·답례품 제작 안내</li>
       <li><b>💬 커뮤니티</b> — 이용자끼리 질문·후기·노하우를 나누는 자체 게시판</li>
@@ -2006,9 +2011,9 @@ var FAQ = [
   { q: '광고는 어떻게 신청하나요?', k: ['신청', '광고', '홍보', '접수', '의뢰', '방법', '어떻게'],
     a: '「광고주 서비스」 화면의 신청서를 작성해 제출하면 검토 대기로 접수됩니다. 이후 운영자 검토·승인 → 진행 → 결과 리포트 순서로 진행됩니다.', go: function () { goAdvertiser(); } },
   { q: '이용료(가격)는 얼마인가요?', k: ['이용료', '가격', '요금', '얼마', '비용', '요금제', '포인트', 'ap', '결제'],
-    a: '요금제는 FREE 0원, FREE+ 월 9,900원, PRO 월 29,000원, GOLD 월 59,000원이며 AI Point(AP)로도 이용할 수 있습니다(1AP=1원). 최종 기준은 ChatDoumi AI Core 중앙 정책이며 우측 「이용료」 메뉴에서 확인할 수 있습니다.', go: function () { openRight('fee'); } },
+    a: '요금제는 FREE 0원, FREE+ 월 9,900원, PRO 월 29,000원, GOLD 월 59,000원이며 AP로도 이용할 수 있습니다(1 AP=1원). 최종 기준은 ChatDoumi AI Core 중앙 정책이며 우측 「이용료」 메뉴에서 확인할 수 있습니다.', go: function () { openRight('fee'); } },
   { q: '서포터즈는 보상이 있나요?', k: ['서포터즈', '앰버서더', '보상', '활동', '참여', '후기', '공유', '적립'],
-    a: '지금은 무보수 자발적 참여이며 활동 기록만 남깁니다. 기록이 쌓이면 향후 공정기여도 · AI Point 보상과 연결하는 방안을 검토합니다(정산은 아직 구현되지 않았습니다).', go: function () { jumpTo('supporter', 'sup-name'); } },
+    a: '지금은 무보수 자발적 참여이며 활동 기록만 남깁니다. 기록이 쌓이면 향후 공정기여도 · AP 보상과 연결하는 방안을 검토합니다(정산은 아직 구현되지 않았습니다).', go: function () { jumpTo('supporter', 'sup-name'); } },
   { q: '판촉물은 어떤 걸 제작할 수 있나요?', k: ['판촉물', '전단지', '리플렛', '쇼핑백', '현수막', '배너', '간판', '답례품', '인쇄', '명함'],
     a: '전단지·리플렛 인쇄(1,000장 15,000원~), 로고 쇼핑백·포장지(최소 100개), 현수막·배너·간판(현수막 3,500원/m²), 로고 인쇄 답례품(50개~)을 안내하고 있습니다(금액은 안내용 예시이며 최종 견적은 신청 후 확정). 「판촉물」 화면의 카드를 누르면 신청서(광고 유형: 판촉물)로 이동합니다. 판촉물몰(외부)에서 직접 주문할 수도 있습니다.', go: function () { switchView('promo'); } },
   { q: '로그인은 어떻게 하나요?', k: ['로그인', '가입', '카카오', '네이버', '구글', '휴대폰', '회원'],
@@ -2067,7 +2072,7 @@ function askQuestion() {
   }
 }
 function postQuestionToCommunity(q) {
-  switchView('community', false);
+  switchView('community', false); if (window.cmtSet) cmtSet('free');
   setTimeout(function () {
     $('cmt-title').value = String(q).slice(0, 40); $('cmt-body').value = q;
     var u = (window.FWAuth && FWAuth.user && FWAuth.user()) || null; prefillFromUser(u);
@@ -2085,7 +2090,7 @@ function searchIndex() {
     { t: '🎁 판촉물', d: '전단지 · 쇼핑백 · 현수막 · 답례품', kw: '판촉물 전단지 리플렛 쇼핑백 현수막 배너 간판 답례품 인쇄', run: function () { switchView('promo'); } },
     { t: '💬 커뮤니티', d: '이용자 게시판', kw: '커뮤니티 게시판 후기 질문', run: function () { switchView('community'); } },
     { t: '🚀 통합 마케팅 전략본부 (예정)', d: 'AEO·SEO · 콘텐츠 · 브랜드 · 광고 · 분석', kw: '전략본부 aeo seo 브랜드 분석 대시보드 로드맵', run: function () { switchView('strategy'); } },
-    { t: '💳 이용료 · 요금제', d: 'FREE · FREE+ · PRO · GOLD · AI Point', kw: '이용료 가격 요금 요금제 포인트 ap', run: function () { openRight('fee'); } },
+    { t: '💳 이용료 · 요금제', d: 'FREE · FREE+ · PRO · GOLD · AP', kw: '이용료 가격 요금 요금제 포인트 ap', run: function () { openRight('fee'); } },
     { t: '🎯 이용안내', d: 'AI통합홍보센터 소개', kw: '이용안내 소개 안내', run: function () { openRight('guide'); } }
   ];
   FAQ.forEach(function (f, i) { items.push({ t: 'Q. ' + f.q, d: f.a.slice(0, 46) + '…', kw: f.k.join(' '), run: function () { showFaqIdx(i); } }); });
@@ -2156,10 +2161,10 @@ function psPortal(portal) {
 document.addEventListener('click', function (e) { if (!e.target.closest || !e.target.closest('.searchbar')) { closeSearch(); } });
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closePanels(); hideAbout(); } });
 
-/* ── AI Point 가격 정책: ChatDoumi AI Core 실시간 조회 → 실패 시 price.md 기준값 폴백 ── */
+/* ── AP 가격 정책: ChatDoumi AI Core 실시간 조회 → 실패 시 price.md 기준값 폴백 ── */
 var STATIC_PLANS = [
-  { name: 'FREE', price: '0원', desc: '기본 기능 제공, 필요 시 AI Point 별도 충전' },
-  { name: 'FREE+', price: '9,900원/월', desc: 'AI 기능 확대, 월 기본 AI Point 제공' },
+  { name: 'FREE', price: '0원', desc: '기본 기능 제공, 필요 시 AP 별도 충전' },
+  { name: 'FREE+', price: '9,900원/월', desc: 'AI 기능 확대, 월 기본 AP 제공' },
   { name: 'PRO', price: '29,000원/월', desc: '소상공인·개인사업자용 AI 기능 확대' },
   { name: 'GOLD', price: '59,000원/월', desc: '고급 AI 기능 및 프리미엄 기능' }
 ];
@@ -2174,7 +2179,7 @@ function renderPriceList(plans, isLive) {
   return rows +
     '<div class="help" style="color:' + (isLive ? 'var(--grn2)' : 'var(--g4)') + '">' +
     (isLive ? '✅ 출처: ChatDoumi AI Core 실시간 정책 (GET /api/pricing/plans)' : '⚠️ 출처: /price.md 기준값 (실시간 API 연결 전 폴백)') + '</div>' +
-    '<div class="help">1 AI Point(AP) = 1원. 서비스 이용 시 AP 차감량은 요청 유형(BASIC/STANDARD/ADVANCED/EXPERT)에 따라 다르며, 최종 기준은 항상 ChatDoumi AI Core 정책입니다.</div>';
+    '<div class="help">1 AP(AI Point) = 1원. 서비스 이용 시 AP 차감량은 요청 유형(BASIC/STANDARD/ADVANCED/EXPERT)에 따라 다르며, 최종 기준은 항상 ChatDoumi AI Core 정책입니다.</div>';
 }
 function loadPricing() {
   var box = $('price-box'); if (!box) return;
@@ -2276,7 +2281,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     ['서버·보안', [['서버 세션 토큰 발급과 검증', 0], ['포인트 API 사용자 식별 점검', 0], ['광고 신청 저장 필드 지정', 0], ['Render 환경변수 점검 (ADMIN_TOKEN 등)', 0]]],
     ['개인정보·정책', [['개인정보처리방침 개정 (세션·추적·푸시·데이터 저장 위탁)', 0], ['개정 공지 기간 확보 (시행 7일 전, 중대한 변경 30일 전)', 0], ['광고·제휴 표시 문구 법률 검토', 0]]],
     ['스토어 등록 자료', [['앱 이름: AI플랫마켓', 1], ['패키지명', 0], ['짧은 설명·전체 설명', 0], ['카테고리·검색 키워드', 0], ['스크린샷·그래픽 이미지', 0], ['콘텐츠 등급 설문·대상 연령', 0], ['데이터 보안 섹션 (수집 항목)', 0], ['광고 포함 여부 (제휴 추천의 광고 표시)', 0], ['심사용 테스트 로그인 안내', 0], ['연락처와 개인정보처리방침 주소 (aiplatmarket.com/privacy)', 1]]],
-    ['홍보센터 연동', [['유입 파라미터 pid·cid·rid 형식', 1], ['이벤트 12종 규격', 1], ['제휴 앱 추천 영역(featured) 규격·배지', 1], ['설치 안내 화면 링크 배치', 1], ['보상(AI Point) 금액·어뷰징 기준', 0], ['pid·rid 우선순위 운영 결정', 0], ['「가입」 정의 확정', 0], ['출시 일정·Play 링크', 0]]]];
+    ['홍보센터 연동', [['유입 파라미터 pid·cid·rid 형식', 1], ['이벤트 12종 규격', 1], ['제휴 앱 추천 영역(featured) 규격·배지', 1], ['설치 안내 화면 링크 배치', 1], ['보상(AP) 금액·어뷰징 기준', 0], ['pid·rid 우선순위 운영 결정', 0], ['「가입」 정의 확정', 0], ['출시 일정·Play 링크', 0]]]];
   function st() { try { return JSON.parse(localStorage.getItem('promoRelease')) || {}; } catch (e) { return {}; } }
   function draw() {
     var d = st(), n = 0, t = 0;
@@ -2287,6 +2292,73 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   }
   window.grTog = function (k) { var d = st(); d[k] = !d[k]; try { localStorage.setItem('promoRelease', JSON.stringify(d)); } catch (e) { toast('이 브라우저에 저장하지 못했습니다'); } draw(); };
   document.addEventListener('DOMContentLoaded', draw);
+})();
+
+/* ═══ 플랫폼 자체 홍보: 서비스 카드 / 커뮤니티: 하위 메뉴별 글쓰기 (저장은 이 브라우저에만) ═══ */
+(function () {
+  var PJ = [["🔮", "AI인생·진로 탐색존", "독립 Platform", "https://aiplatmarket.com/lifemap"], ["🌐", "AI메타플랫존", "독립 Platform", "https://aiplatmarket.com/metazone"], ["🌱", "AI성장플랫존", "독립 Platform", "https://aiplatmarket.com/growth"], ["🎓", "AI인생성장사관학교", "AI교육존 편입 · 독립 Platform", "https://aiplatmarket.com/academy"], ["📦", "AI아이템존", "사업 코파일럿", "https://aiplatmarket.com/itemzone"], ["🔬", "AI R&D + SIMUL", "연구·개발·시뮬레이션 Platform", "https://chatdoumi.com/rd-simul"], ["📈", "AI매매추천·검증시스템", "추천 검증 · 투자 참고용", "https://chatdoumi.com/trading"], ["🎨", "AI문화예술", "영상 생성 포함 · 독립 Platform", "https://aiplatmarket.com/culture"], ["🍀", "AI럭키존", "종합 경품 이벤트 플랫폼", "https://chatdoumi.com/lucky"], ["🎯", "AI통합홍보센터", "독립 Platform", "https://aiplatmarket.com/promo"]];
+  function withCid(u) { try { var x = new URL(u); x.searchParams.set('cid', 'promo-platform'); return x.href; } catch (e) { return u; } }
+  window.pfCopy = function (i) {
+    var p = PJ[i], t = p[0] + ' ' + p[1] + '\n' + p[2] + '\n👉 ' + withCid(p[3]);
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { toast('안내 문구를 복사했습니다'); }, function () { toast('복사하지 못했습니다'); });
+  };
+  function pfDraw() {
+    $('pfGrid').innerHTML = PJ.map(function (p, i) { return '<div class="pf-card"><div class="pf-ico">' + escapeHtml(p[0]) + '</div><b>' + escapeHtml(p[1]) + '</b><span class="d">' + escapeHtml(p[2]) + '</span><div class="pf-act"><a class="gc-btn" href="' + escapeHtml(withCid(p[3])) + '" target="_blank" rel="noopener">바로가기 ↗</a><button class="gc-btn sub" onclick="pfCopy(' + i + ')">안내 복사</button></div></div>'; }).join('');
+  }
+  var CATS = [['all', '전체'], ['ads', '광고주'], ['sup', '서포터즈 모임'], ['meet', '모임 만들기'], ['quick', '간편 홍보하기'], ['free', '자유 게시판']];
+  var CFG = { ads: ['광고주끼리 홍보 경험과 궁금한 점을 나눕니다.', '업종·지역', '홍보 목표 (선택)'], sup: ['서포터즈 활동 모집과 후기를 나눕니다.', '활동 분야', '모임 일정 (선택)'],
+    meet: ['함께할 모임을 직접 만들고 참여할 분을 모읍니다.', '일시·장소 또는 온라인 *', '모집 인원 (선택)'], quick: ['내 가게·상품 홍보 글과 링크를 간단히 올립니다.', '홍보 링크 (https://…)', '태그 (선택)'], free: ['질문·후기·노하우를 자유롭게 나눕니다.', '', ''] };
+  var cur = 'all', label = function (c) { for (var i = 0; i < CATS.length; i++) if (CATS[i][0] === c) return CATS[i][1]; return '자유 게시판'; };
+  window.cmtForm = function (c) {                                   /* 게시판에 맞게 입력칸 이름을 바꿈 */
+    var f = CFG[c] || CFG.free; $('cmt-cat').value = c; $('cmGuide').textContent = f[0];
+    $('cmExtra').style.display = f[1] ? '' : 'none'; $('cmx1L').textContent = f[1]; $('cmx2L').textContent = f[2];
+  };
+  window.cmtSet = function (c) {                                    /* 하위 메뉴 선택: 목록을 거르고 글쓰기 양식도 맞춤 */
+    cur = c; cmtForm(c === 'all' ? 'free' : c);
+    document.querySelectorAll('.cm-t').forEach(function (b) { b.classList.toggle('on', b.dataset.c === c); });
+    $('cmListTitle').textContent = c === 'all' ? '최근 글 (전체)' : label(c) + ' 글'; renderCmtList();
+  };
+  window.submitCommunityPost = function () {
+    var c = $('cmt-cat').value, name = $('cmt-name').value.trim(), title = $('cmt-title').value.trim(), body = $('cmt-body').value.trim(), x1 = $('cmt-x1').value.trim(), x2 = $('cmt-x2').value.trim();
+    if (!name || !title || !body) { toast('필수 항목(*)을 입력해 주세요'); return; }
+    if (c === 'meet' && !x1) { toast('모임의 일시·장소를 입력해 주세요'); return; }
+    if (c === 'quick' && x1 && !/^https?:\/\//i.test(x1)) { toast('홍보 링크는 https:// 로 시작해야 합니다'); return; }
+    if (!CFG[c] || !CFG[c][1]) { x1 = ''; x2 = ''; }
+    var L = loadList(STORE_KEY_CMT); L.unshift({ id: 'cmt_' + Date.now(), cat: c, author: name, title: title, body: body, x1: x1, x2: x2, createdAt: new Date().toISOString() });
+    saveList(STORE_KEY_CMT, L); ['cmt-title', 'cmt-body', 'cmt-x1', 'cmt-x2'].forEach(function (id) { $(id).value = ''; });
+    if (cur !== 'all' && cur !== c) cmtSet(c); else renderCmtList();
+    toast('글이 등록되었습니다');
+  };
+  window.renderCmtList = function () {
+    var all = loadList(STORE_KEY_CMT), el = $('cmt-list'), L = all.filter(function (r) { return cur === 'all' || (r.cat || 'free') === cur; });
+    setCount('cnt-cmt', all.length);
+    if (!L.length) { el.innerHTML = '<div class="empty">아직 등록된 글이 없습니다. 첫 글을 남겨보세요!</div>'; return; }
+    el.innerHTML = L.map(function (r) {
+      var c = r.cat || 'free', x1 = r.x1 ? (c === 'quick' && /^https?:\/\//i.test(r.x1) ? '<a href="' + escapeHtml(r.x1) + '" target="_blank" rel="noopener nofollow">' + escapeHtml(r.x1) + '</a>' : escapeHtml(r.x1)) : '';
+      return '<div class="item"><div class="item-top"><span class="item-title"><span class="cm-b">' + escapeHtml(label(c)) + '</span>' + escapeHtml(r.title) + '</span><span class="item-meta">' + escapeHtml(r.author) + '</span></div>' +
+        (x1 ? '<div class="cm-x">' + escapeHtml(CFG[c] ? CFG[c][1].replace(' *', '') : '') + ': ' + x1 + '</div>' : '') + (r.x2 ? '<div class="cm-x">' + escapeHtml(CFG[c] ? CFG[c][2].replace(' (선택)', '') : '') + ': ' + escapeHtml(r.x2) + '</div>' : '') +
+        '<div style="font-size:.8rem;color:var(--navy2);margin:4px 0;white-space:pre-wrap">' + escapeHtml(r.body) + '</div><div class="item-meta">' + new Date(r.createdAt).toLocaleString('ko-KR') + '</div></div>';
+    }).join('');
+  };
+  document.addEventListener('DOMContentLoaded', function () {
+    pfDraw();
+    $('cmTabs').innerHTML = CATS.map(function (c) { return '<button class="cm-t" data-c="' + c[0] + '" onclick="cmtSet(\'' + c[0] + '\')">' + c[1] + '</button>'; }).join('');
+    $('cmt-cat').innerHTML = CATS.slice(1).map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('');
+    cmtSet('all');
+  });
+})();
+
+/* ═══ 메뉴별 AP 적립 안내 (적립 예정 · 기준은 확정 전) ═══ */
+(function () {
+  var M = { advertiser: '광고 등록', supporter: '광고 시청', platform: '광고 시청 · 구매 · 광고 등록', promo: '구매', community: '광고 등록', strategy: '광고 시청' };
+  document.addEventListener('DOMContentLoaded', function () {
+    Object.keys(M).forEach(function (k) {
+      var p = $('panel-' + k), s = p && p.querySelector('.tone-strip'); if (!p) return;
+      var d = document.createElement('div'); d.className = 'ap-note';
+      d.innerHTML = '🎁 광고 시청 · 구매 · 광고 등록 시 <b>AP 적립 예정</b> — 이 메뉴에서는 <b>' + M[k] + '</b> 항목이 해당됩니다. <span class="bd soon">연동 준비 중</span><small>적립 기준·금액은 확정 후 안내되며, 적립은 서버 연동 후 시작됩니다. 현재는 적립되지 않습니다. (AP = AI Point의 약칭)</small>';
+      if (s) s.insertAdjacentElement('afterend', d); else p.insertBefore(d, p.firstChild);
+    });
+  });
 })();
 </script>
 </body></html>
