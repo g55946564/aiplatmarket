@@ -287,6 +287,16 @@ footer{background:linear-gradient(135deg,#2b1a45,#1a1238)!important}.ft-intro{fo
 .c-gc{display:flex;justify-content:space-between;align-items:center;gap:8px}
 /* 날짜: 로고(AIPLATMARKET) 바로 오른쪽 */
 .apm-tag{text-align:left}.apm-date{margin-left:2px}
+
+/* 로그인 창 밝게 */
+.apm-modal{background:rgba(13,31,53,.42)}
+.apm-lm button.off,.apm-sec.off,.apm-lf .apm-pri.off,.apm-sm:disabled{opacity:1;cursor:pointer}
+
+/* 패널은 GNB 앞(타이틀 바로 아래)에서 열림 */
+.c-ov{z-index:155}.c-ov.op{top:var(--dt,0)}
+.c-ch{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fdf6e3;color:#6b4a00;border-radius:10px;padding:9px 12px;font-size:.78rem;margin:10px 0}
+.c-ch a{background:#c4302b;color:#fff;border-radius:8px;padding:5px 12px;font-weight:700;text-decoration:none;white-space:nowrap;font-size:.76rem}
+.c-wk{display:flex;gap:10px;align-items:flex-start}.c-wk img{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}
 </style>
 </head>
 <body>
@@ -1178,8 +1188,8 @@ var PL=[
 {n:'PRO',p:'29,000원',u:'작품을 자주 만들고 공개하는 창작자',b:['Free+의 모든 기능','다중 스튜디오 활용','전시·포트폴리오 공개 우선 안내'],pop:1},
 {n:'Gold',p:'59,000원',u:'전문 창작과 유통을 함께 하는 창작자',b:['PRO의 모든 기능','고급 제작 기능 우선 이용','유통·이용허락 관리 지원']},
 {n:'비즈니스',p:'99,000원~',u:'팀·기업·기관의 문화예술 콘텐츠 제작',b:['Gold의 모든 기능','팀 프로젝트·권한 관리','기업·기관 맞춤 상담']}];
-var VIEWS=[['home','홈'],['art','🎨 Art'],['music','🎼 Music'],['video','🎬 Video'],['ebook','📚 eBook'],['webtoon','💬 Webtoon'],['spaces','활동 공간'],['community','👥 커뮤니티'],['projects','내 프로젝트'],['price','이용료'],['about','소개']];
-var LT=[['studio','스튜디오'],['space','활동 공간'],['mine','내 프로젝트'],['grp','모임'],['flow','작업 흐름'],['link','바로가기']],RT=[['price','이용료'],['ai','AI·비용'],['right','권리·라이선스'],['help','도움말'],['conn','연결']];
+var VIEWS=[['home','홈'],['art','🎨 Art'],['music','🎼 Music'],['video','🎬 Video'],['ebook','📚 eBook'],['webtoon','💬 Webtoon'],['spaces','활동 공간'],['community','👥 커뮤니티'],['upload','📤 작품 올리기'],['projects','내 프로젝트'],['price','이용료'],['about','소개']];
+var LT=[['studio','스튜디오'],['space','활동 공간'],['mine','내 프로젝트'],['grp','모임'],['works','내 작품'],['flow','작업 흐름'],['link','바로가기']],RT=[['price','이용료'],['ai','AI·비용'],['right','권리·라이선스'],['help','도움말'],['conn','연결']];
 var $=function(i){return document.getElementById(i)},P=[],cur=null,kind=0,view='home',lt='studio',rt='price',feed=[];
 function load(){try{P=JSON.parse(localStorage.getItem('culture_projects')||'[]')}catch(e){P=[]}}
 function store(){try{localStorage.setItem('culture_projects',JSON.stringify(P))}catch(e){toast('이 브라우저에서는 저장할 수 없어요.')}}
@@ -1189,7 +1199,7 @@ function item(id){return ST.concat(SP).filter(function(s){return s.id===id})[0]}
 /* 레이아웃 높이 · 모바일 패널 */
 function fit(){var h=document.querySelector('nav.gnb'),a=document.querySelector('.apm-top'),t=$('cTop'),r=document.documentElement.style;
  var gh=h?h.offsetHeight:0;r.setProperty('--gh',gh+'px');r.setProperty('--ho',((a?a.offsetHeight:0)+gh+t.offsetHeight)+'px')}
-function side(w){var m=matchMedia('(max-width:900px)').matches;['L','R'].forEach(function(k){var e=$('s'+k),o=(k===w&&!e.classList.contains('op')&&m);if(o)document.documentElement.style.setProperty('--dt',$('cTop').getBoundingClientRect().bottom+'px');e.classList.toggle('op',o);$('hb'+k).setAttribute('aria-expanded',o)});
+function side(w){var m=matchMedia('(max-width:900px)').matches;['L','R'].forEach(function(k){var e=$('s'+k),o=(k===w&&!e.classList.contains('op')&&m);if(o)document.documentElement.style.setProperty('--dt',document.querySelector('.c-t1').getBoundingClientRect().bottom+'px');e.classList.toggle('op',o);$('hb'+k).setAttribute('aria-expanded',o)});
  $('cOv').classList.toggle('op',!!document.querySelector('.c-side.op'))}
 /* GNB · 화면 전환 */
 function drawGnb(){$('cGnb').innerHTML=VIEWS.map(function(v){return '<button '+(v[0]===view?'aria-current="page"':'')+' onclick="go(\''+v[0]+'\')">'+v[1]+'</button>'}).join('')}
@@ -1284,7 +1294,7 @@ function cSearchRun(){var i=$('cSrchInp'),q=i.value.trim().toLowerCase(),r=$('cS
  r.innerHTML=(m.map(function(s){return '<button onclick="cGoItem(\''+s.id+'\')">'+s.i+' <b>'+s.n+'</b><br><small>'+s.d+'</small></button>'}).join('')+vm.map(function(v){return '<button onclick="cSearchClose();go(\''+v[0]+'\')">📍 메뉴 · <b>'+v[1]+'</b></button>'}).join('')+pm.map(function(p){return '<button onclick="cSearchClose();pOpenP(\''+p.id+'\')">📁 내 프로젝트 · <b>'+esc(p.name)+'</b></button>'}).join(''))||'<small>일치하는 메뉴가 없어요. 아래 포털에서 검색해 보세요.</small>'}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){cSearchClose();mClose();side()}});
 /* 공통 헤더 연동 */
-var HM={'#community':'community','#home':'home','#studios':'home','#art':'art','#music':'music','#ebook':'ebook','#webtoon':'webtoon','#video':'video','#spaces':'spaces','#projects':'projects','#price':'price','#about':'about'};
+var HM={'#upload':'upload','#community':'community','#home':'home','#studios':'home','#art':'art','#music':'music','#ebook':'ebook','#webtoon':'webtoon','#video':'video','#spaces':'spaces','#projects':'projects','#price':'price','#about':'about'};
 window.APM_PROJECT.onNavigate=function(h){if(HM[h])go(HM[h])};
 var _pi=document.createElement('input');_pi.id='apmSrchInp';_pi.type='hidden';document.body.appendChild(_pi);
 $('cTags').innerHTML=TAGS.map(function(t){return '<span class="srch-tag" onclick="cSearchKw(\''+t+'\')">'+t+'</span>'}).join('');
@@ -1353,7 +1363,69 @@ function gGroup(){var g=gFind(gC),b=g.boards[gB]||g.boards[0];
  (b.posts.length?b.posts.map(function(p){return '<details class="c-fq" style="background:#fff;border:1px solid #e3e0ef;border-radius:10px;padding:9px 12px;margin-bottom:6px"><summary>'+esc(p.t)+' <small style="color:#6b6786;font-weight:400">'+esc(p.at)+'</small></summary><p style="white-space:pre-wrap;color:#1c1830">'+esc(p.c)+'</p><button class="c-btn alt" style="padding:3px 10px;font-size:.72rem" onclick="gPDel(\''+p.id+'\')">삭제</button></details>'}).join(''):'<div class="c-panel">아직 글이 없어요. 첫 글을 써 보세요.</div>')}
 V.community=function(){return gHead()+(gT==='make'?gMake():gT==='rand'?gRand():(gC&&gFind(gC)?gGroup():gMine()))};
 LB.grp=function(){return (G.length?G.map(function(g){return li('👥',esc(g.name),esc(g.cat)+' · 게시판 '+g.boards.length+'개','gOpen(\''+g.id+'\')')}).join(''):'<p class="c-help">아직 모임이 없어요.</p>')+'<div class="c-bar" style="justify-content:flex-start"><button class="c-btn" onclick="gMakeGo()">모임 만들기</button></div>'};
-load();importLegacy();gLoad();if(HM[location.hash])view=HM[location.hash];drawGnb();drawPanels();render();fit();
+
+/* ── 로그인 창: 밝게 · 메인 연동 + 문화예술 자체 로그인 사용 ── */
+var CULTURE_IDPW_API='/api/auth/idpw';   /* 자체 아이디(이메일) 로그인 서버 주소 — 서버 담당 개발과 맞춰 주세요 */
+window.APM_AUTH=window.APM_AUTH||{};
+window.APM_AUTH.idpw=function(id,pw){return apmFetchJson(APM_BASE+CULTURE_IDPW_API,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',body:JSON.stringify({id:id,password:pw})},12000).then(function(d){if(d&&d.ok&&d.user)return d.user;throw new Error((d&&d.error)||'login failed')})};
+function apmApplyAvailability(){var m=document.getElementById('apmLoginModal');if(!m)return;
+ Array.prototype.forEach.call(m.querySelectorAll('.off'),function(e){e.classList.remove('off')});
+ Array.prototype.forEach.call(m.querySelectorAll('.apm-lm button small'),function(e){e.remove()});
+ var ph=document.getElementById('apmPhoneSec');if(ph)Array.prototype.forEach.call(ph.querySelectorAll('input,button'),function(e){e.disabled=false});
+ var ih=document.getElementById('apmIdHint');if(ih)ih.textContent='';
+ var h=document.getElementById('apmPhoneHint');if(h)h.textContent='입력하신 번호는 본인 확인 용도로만 사용합니다.';
+ apmAuthConfig()}   /* 설정은 미리 받아 두어 버튼을 누르면 바로 팝업이 열리게 함 */
+var _apmSoc=apmSocialLogin;
+apmSocialLogin=function(p){apmLoginError('');
+ var go=function(c){var ok=apmHook(p)||!!(c&&(c[p]||(p==='kakao'&&c.kakaoKey)));
+  if(ok)return _apmSoc(p);
+  apmToast('AI플랫마켓 메인 로그인 창으로 이동합니다. 로그인 후 돌아오면 자동 연결돼요.');apmGo('login')};
+ if(_apmCfgVal)go(_apmCfgVal);else apmAuthConfig().then(go)};
+
+/* ── 작품 올리기: 이미 만든 작품·글·저서·다큐·단편영화·영상·음악 등록 ── */
+var YT='https://www.youtube.com/@chatdoumi';
+var WT=[['그림·사진·디자인','art','img'],['글·시·에세이','ebook','text'],['저서·전자책','ebook','link'],['음악','music','link'],['영상·쇼츠','video','video'],['다큐·단편영화','video','video'],['웹툰·만화','webtoon','img'],['기타','art','link']];
+var W=[],wT=0,wD={t:'',d:''};
+function wLoad(){try{W=JSON.parse(localStorage.getItem('culture_works')||'[]')}catch(e){W=[]}}
+function wStore(){try{localStorage.setItem('culture_works',JSON.stringify(W));return true}catch(e){toast('저장 공간이 부족해요. 이미지 크기를 줄이거나 링크로 등록해 주세요.');return false}}
+function chNote(){return '<div class="c-ch"><span>🎬 쇼츠 영상과 용량이 큰 영상은 이곳에 직접 저장하지 않아요. <b>챗도우미 공식 YouTube 채널</b>에서 다시 볼 수 있습니다. 영상은 YouTube 주소(링크)로 등록해 주세요.</span><a href="'+YT+'" target="_blank" rel="noopener noreferrer">채널 보기 ▶</a></div>'}
+function upl(type){var k=WT.map(function(x){return x[0]}).indexOf(type);wT=k<0?0:k;wD={t:'',d:''};view='upload';drawGnb();render();side();$('cMain').scrollTop=0}
+function uplBtn(id){var m={art:'그림·사진·디자인',music:'음악',ebook:'저서·전자책',webtoon:'웹툰·만화',video:'영상·쇼츠'};return '<div class="c-panel" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:.84rem"><b>이미 만든 작품이 있나요?</b> 직접 올려 보세요.</span><button class="c-btn go" onclick="upl(\''+m[id]+'\')">📤 작품 올리기</button></div>'}
+var _sv=studioView;studioView=function(id){return uplBtn(id)+_sv(id)};
+var _vv=V.video;V.video=function(){return (find(cur)?'':uplBtn('video'))+_vv()};
+function uSel(i){var a=$('wTitle'),b=$('wDesc');wD={t:a?a.value:'',d:b?b.value:''};wT=i;render()}
+V.upload=function(){var T=WT[wT],md=T[2],o=function(a,s){return a.map(function(x){return '<option'+(x===s?' selected':'')+'>'+x+'</option>'}).join('')};
+ return '<div class="c-sec"><h2>📤 작품 올리기</h2><p class="c-sub">이미 만든 작품·글·저서·다큐·단편영화·영상·음악을 등록하세요. 새로 만들고 싶다면 위 스튜디오 메뉴를 이용하세요.</p></div>'+
+ '<div class="c-panel"><label class="c-l" for="wType">작품 종류</label><select class="c-sel" id="wType" onchange="uSel(this.selectedIndex)">'+WT.map(function(x,i){return '<option'+(i===wT?' selected':'')+'>'+x[0]+'</option>'}).join('')+'</select>'+
+ (md==='video'?chNote():'')+
+ '<label class="c-l" for="wTitle">제목</label><input class="c-in" id="wTitle" maxlength="80" value="'+esc(wD.t)+'"><label class="c-l" for="wDesc">설명</label><textarea class="c-ta" id="wDesc" style="min-height:70px" maxlength="500">'+esc(wD.d)+'</textarea>'+
+ (md==='text'?'<label class="c-l" for="wBody">본문</label><textarea class="c-ta" id="wBody" maxlength="20000" placeholder="글·시·에세이 본문을 붙여넣어 주세요."></textarea>':'')+
+ (md==='img'?'<label class="c-l" for="wFile">이미지 파일 (400KB 이하는 미리보기로 저장)</label><input class="c-in" type="file" id="wFile" accept="image/*">':'')+
+ (md==='link'?'<label class="c-l" for="wFile">파일 선택 (선택 · 파일명만 기록)</label><input class="c-in" type="file" id="wFile">':'')+
+ (md!=='text'?'<label class="c-l" for="wLink">작품 주소(링크) '+(md==='video'?'(필수 · YouTube 등)':'(선택)')+'</label><input class="c-in" id="wLink" placeholder="https://" inputmode="url">':'')+
+ '<div class="c-form" style="margin-top:4px"><div><label class="c-l" for="wAi">AI 활용 표시</label><select class="c-sel" id="wAi">'+o(['AI 미사용','AI 일부 활용','AI 주도 생성'])+'</select></div><div><label class="c-l" for="wOpen">공개 설정</label><select class="c-sel" id="wOpen">'+o(['비공개','링크 공유','공개'])+'</select></div><div class="full"><label class="c-l" for="wLic">이용허락</label><select class="c-sel" id="wLic">'+o(['상업 이용 불가','상업 이용 가능','이용 문의'])+'</select></div></div>'+
+ '<label style="display:flex;gap:8px;align-items:flex-start;font-size:.78rem;margin-top:10px"><input type="checkbox" id="wOwn" style="margin-top:3px"> 직접 만들었거나 올릴 권리가 있는 작품입니다. 타인의 저작물이 아닙니다.</label>'+
+ '<div class="c-bar"><button class="c-btn go" onclick="wSave()">올리기</button></div>'+
+ '<p class="c-note">파일 저장소는 연동 준비 중이에요. 지금은 글·작은 이미지(400KB 이하)·작품 정보와 링크가 이 브라우저에 저장됩니다. AI 생성물의 권리는 적용 라이선스와 관련 법률 확인이 필요합니다.</p></div>'+
+ '<div class="c-vh"><h3>내 작품</h3><span>'+W.length+'개</span></div>'+
+ (W.length?W.map(function(w){return '<div class="c-panel"><div class="c-wk">'+(w.img?'<img src="'+w.img+'" alt="">':'')+'<div style="min-width:0;flex:1"><span class="c-tag">'+esc(w.type)+'</span><h3 style="margin:4px 0 2px;font-size:.95rem">'+esc(w.title)+'</h3><small style="display:block;color:#6b6786">'+esc(w.ai)+' · '+esc(w.open)+' · '+esc(w.lic)+' · '+esc(w.at)+'</small>'+(w.file?'<small style="display:block;color:#6b6786">파일: '+esc(w.file)+'</small>':'')+(w.desc?'<p style="font-size:.8rem;margin:5px 0 0">'+esc(w.desc)+'</p>':'')+
+  (w.body?'<details class="c-fq"><summary>본문 보기</summary><p style="white-space:pre-wrap;color:#1c1830">'+esc(w.body)+'</p></details>':'')+
+  '<div class="c-bar" style="justify-content:flex-start;margin-top:6px">'+(w.link?'<a class="c-btn alt" style="text-decoration:none" href="'+esc(w.link)+'" target="_blank" rel="noopener noreferrer">작품 열기</a>':'')+'<button class="c-btn alt" onclick="wDel(\''+w.id+'\')">삭제</button></div></div></div></div>'}).join(''):'<div class="c-panel">아직 올린 작품이 없어요.</div>')};
+function wSave(){var T=WT[wT],md=T[2],g=function(i){var e=$(i);return e?e.value.trim():''},title=g('wTitle');
+ if(!title){toast('제목을 입력해 주세요.');$('wTitle').focus();return}
+ var link=g('wLink'),body=g('wBody');
+ if(md==='text'&&!body){toast('본문을 입력해 주세요.');$('wBody').focus();return}
+ if(link&&!/^https?:\/\/\S+$/i.test(link)){toast('링크는 http:// 또는 https:// 로 시작해야 해요.');$('wLink').focus();return}
+ if(md==='video'&&!link){toast('영상은 YouTube 등의 주소(링크)로 등록해 주세요.');$('wLink').focus();return}
+ var f=$('wFile')&&$('wFile').files[0];
+ if(md==='img'&&!f&&!link){toast('이미지 파일을 고르거나 작품 주소를 입력해 주세요.');return}
+ if(!$('wOwn').checked){toast('작품 권리 확인에 체크해 주세요.');return}
+ var w={id:'w'+Date.now(),type:T[0],studio:T[1],title:title.slice(0,80),desc:g('wDesc'),body:body.slice(0,20000),link:link,file:f?f.name+' ('+Math.round(f.size/1024)+'KB)':'',img:'',ai:g('wAi'),open:g('wOpen'),lic:g('wLic'),at:now()};
+ var fin=function(){W.unshift(w);if(!wStore()){W.shift();return}wD={t:'',d:''};toast('작품을 올렸어요.');render()};
+ if(f&&md==='img'&&f.type.indexOf('image/')===0&&f.size<=400000){var r=new FileReader();r.onload=function(){w.img=String(r.result);fin()};r.onerror=fin;r.readAsDataURL(f)}else fin()}
+function wDel(id){W=W.filter(function(w){return w.id!==id});wStore();render();panel('L')}
+LB.works=function(){return (W.length?W.map(function(w){return li('📤',esc(w.title),esc(w.type)+' · '+esc(w.at),'go(\'upload\')')}).join(''):'<p class="c-help">아직 올린 작품이 없어요.</p>')+'<div class="c-bar" style="justify-content:flex-start"><button class="c-btn" onclick="upl(\'그림·사진·디자인\')">작품 올리기</button></div>'};
+wLoad();load();importLegacy();gLoad();if(HM[location.hash])view=HM[location.hash];drawGnb();drawPanels();render();fit();
 addEventListener('resize',function(){fit();if(!matchMedia('(max-width:900px)').matches)side()});addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 </script>
 </body>
