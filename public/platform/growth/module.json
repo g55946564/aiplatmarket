@@ -1,16 +1,18 @@
 {
-  "id": "growthmall",
+  "id": "growth",
   "group": "commerce",
-  "title": "AI성장+마켓몰",
-  "icon": "📈",
-  "description": "AI 성장 분석 + 마켓몰",
-  "version": "0.0.1",
-  "status": "planned",
+  "title": "AI성장플랫존",
+  "icon": "🌱",
+  "description": "AI LifeMap 이후 성장·배움·교류·협업·실행을 잇는 통합 성장·실행 허브",
+  "version": "0.1.0",
+  "status": "mvp",
+  "path": "public/platform/growth/index.html",
   "routes": [
-    "/growthmall",
-    "/commerce/growthmall/"
+    "/growth",
+    "/platform/growth/"
   ],
-  "subdomain": "growthmall.aiplatmarket.com",
+  "url": "https://aiplatmarket.com/growth",
+  "previous_id": "growthmall",
   "framework_version": "1.0.0",
   "ai_features": [],
   "owner": "형식",
