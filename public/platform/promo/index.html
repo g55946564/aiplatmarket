@@ -149,7 +149,7 @@ footer a{color:inherit}
 .apm-naver b{font-family:Arial,sans-serif;font-size:1.05rem}
 .apm-google{background:#fff;color:#3c4043;border:1px solid #dadce0 !important}
 .apm-google b{font-family:Arial,sans-serif;font-size:1.05rem;color:#4285F4}
-.apm-lm button.off{opacity:.45;cursor:not-allowed}
+.apm-lm button.off{opacity:.8;cursor:not-allowed}
 .apm-lm button small{font-size:.66rem;font-weight:700}
 .apm-div{display:flex;align-items:center;gap:10px;margin:10px 0 8px;color:var(--g4,#8a8f98);font-size:.72rem}
 .apm-div::before,.apm-div::after{content:"";flex:1;height:1px;background:#dfe4ea}
@@ -167,8 +167,8 @@ footer a{color:inherit}
 .apm-sm{flex:none;border:0;border-radius:6px;padding:0 12px;background:var(--navy,#0d1f35);color:#fff;font-size:.78rem;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
 .apm-sm:disabled{opacity:.5;cursor:not-allowed}
 .apm-lf .apm-hint{font-size:.68rem;color:var(--g4,#8a8f98);margin:5px 0 0;line-height:1.4}
-.apm-sec.off{opacity:.55}
-.apm-lf .apm-pri.off{opacity:.55}
+.apm-sec.off{opacity:.85}
+.apm-lf .apm-pri.off{opacity:.8}
 .apm-lm button:focus-visible,.apm-lf button:focus-visible,.apm-lf input:focus-visible{outline:3px solid #c9a84c;outline-offset:2px}
 .apm-err{min-height:1em;margin-top:6px;font-size:.74rem;color:var(--red,#c0392b);line-height:1.5;text-align:left}
 .apm-m-links{margin-top:8px;padding-top:8px;border-top:1px solid #eef0f3;display:flex;justify-content:center;gap:16px;font-size:.74rem}
@@ -1349,7 +1349,7 @@ function apmAuthConfig() {
   if (!_apmCfg) {
     _apmCfg = apmFetchJson(APM_AUTH_BASE + '/api/config', {}, 8000).then(function (d) {
       var c = d.config || d, L = c.login || {};
-      _apmCfgVal = { kakaoKey: c.kakao_js_key || '', kakao: !!L.kakao, naver: !!L.naver, google: !!L.google, phone: !!(L.phone && c.firebase_web), firebase: c.firebase_web || null };
+      _apmCfgVal = { kakaoKey: c.kakao_js_key || '', kakao: !!L.kakao, naver: !!L.naver, google: !!L.google, phone: !!(L.phone && c.firebase_web), idpw: !!L.idpw, firebase: c.firebase_web || null };
       return _apmCfgVal;
     }).catch(function () { _apmCfg = null; _apmCfgVal = null; return null; });
   }
@@ -1454,6 +1454,10 @@ function apmLoginShow() {                                            // 열 때�
 function apmApplyAvailability() {                                    // 설정이 없는 로그인 방법은 "준비 중"으로 표시
   apmAuthConfig().then(function (c) {
     var m = document.getElementById('apmLoginModal'); if (!m) return;
+    /* 자체 아이디/비밀번호 로그인: 서버가 /api/config 에 idpw:true 를 알려줄 때만 연결(서버 미구현 상태에서 켜지지 않음) */
+    if (c && c.idpw && !apmHook('idpw')) window.APM_AUTH.idpw = function (id, pw) {
+      return apmFetchJson(APM_AUTH_BASE + '/api/auth/idpw/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: id, pw: pw }) }, 12000).then(function (d) { return d && (d.user || (d.id ? d : null)); });
+    };
     var on = {
       kakao:  apmHook('kakao')  || !!(c && (c.kakao || c.kakaoKey)),
       naver:  apmHook('naver')  || !!(c && c.naver),
