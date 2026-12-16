@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI성장플랫존 | AI Growth PlatZone</title>
-<meta name="claude:search" content="AI성장플랫존: AI플랫마켓의 성장·실행 허브. 좌·중앙·우 3분할 화면에서 성장로드맵, 커뮤니티, 교육, 프로젝트 서비스와 인재매칭센터(건설일용·사무직·알바 등 프로필 올리기), 요금제(Free~비즈니스)를 둘러보고 질문할 수 있는 포털형 서비스 화면입니다.">
+<meta name="claude:search" content="AI성장플랫존: AI플랫마켓의 성장·실행 허브. 좌·중앙·우 3분할 화면에서 성장로드맵, 커뮤니티, 교육, 프로젝트 서비스와 인재매칭센터(건설일용·사무직·알바 등 프로필 올리기), 요금제(Free~Premium)를 둘러보고 질문할 수 있는 포털형 서비스 화면입니다.">
 <link rel="icon" type="image/png" sizes="32x32" href="/platform/growth/icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/platform/growth/icons/favicon-16.png">
 <link rel="shortcut icon" href="/platform/growth/icons/favicon.ico">
@@ -133,9 +133,9 @@ footer a{color:inherit}
 .apm-modal-box{position:relative;background:#fff;border-radius:14px;max-width:380px;width:100%;padding:20px 20px 12px;text-align:center;font-family:var(--fs,inherit);max-height:92vh;overflow:auto}
 .apm-modal [hidden]{display:none !important}
 .apm-x{position:absolute;top:10px;right:14px;cursor:pointer;color:var(--g4,#8a8f98);font-size:1rem}
-.apm-m-ico{font-size:1.6rem;line-height:1.2}
-.apm-m-ttl{font-size:1.02rem;font-weight:900;color:var(--navy,#0d1f35);margin:4px 0 4px}
-.apm-m-sub{font-size:.76rem;color:var(--g4,#8a8f98);line-height:1.6;margin:0 0 12px}
+.apm-m-logo{font-weight:900;font-size:1.05rem;color:var(--navy,#0d1f35)}
+.apm-m-logo em{color:var(--gold,#c9a84c);font-style:normal}
+.apm-m-sub{font-size:.76rem;color:var(--g4,#8a8f98);line-height:1.5;margin:2px 0 8px}
 .apm-lm{display:grid;gap:6px}
 .apm-lm button{width:100%;border:0;padding:10px;border-radius:6px;font-size:.88rem;font-weight:800;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px}
 .apm-modal .apm-kakao{background:#FAE100;color:rgba(0,0,0,.85)}
@@ -238,6 +238,7 @@ footer{background:#0f3a2c}
 .g-pen .g-btn{pointer-events:auto;box-shadow:0 6px 16px rgba(0,0,0,.25);border-radius:999px;padding:11px 16px}
 @media(max-width:1000px){.g-search{width:calc(100% - 92px)}}
 .g-hrow{display:flex;gap:10px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:var(--gpr) var(--gln)}.g-hrow::-webkit-scrollbar{height:6px}.g-hrow::-webkit-scrollbar-thumb{background:var(--gpr);border-radius:6px}.g-hrow::-webkit-scrollbar-track{background:var(--gln);border-radius:6px}.g-hrow>.g-card{flex:none;width:170px}
+.apm-flinks{display:flex;justify-content:center;gap:10px;margin-top:10px;font-size:.78rem}.apm-flinks a{cursor:pointer;color:#444;font-weight:700}.apm-flinks a:hover{text-decoration:underline}.apm-flinks i{font-style:normal;color:#bbb}
 
 </style></head>
 <body>
@@ -249,7 +250,7 @@ window.APM_PROJECT = {
   introUrl: '#intro', introLabel: 'AI성장플랫존 소개', communityUrl: '#community', communityLabel: '성장커뮤니티',
   footerTitle: 'AI성장플랫존 · AI플랫마켓·국민경제㊉',
   footerDesc: 'AI LifeMap에서 발견한 가능성을 성장·배움·교류·협업·실행으로 연결하는 AI플랫마켓의 성장·실행 허브',
-  showRegister: false, layout80: true, showSearch: true,
+  showRegister: true, adminLink: false, layout80: true, showSearch: true,
   onNavigate: function (h) { gRoute(h); var s = document.getElementById('gShell'); if (s) s.scrollIntoView({ block: 'start' }); }, onSearch: function (q) { gSearchDo(q); }
 };
 
@@ -429,7 +430,7 @@ window.APM_PROJECT = {
       <div id="gSrRes"></div>
 <div class="srch-sec-ttl">🌱 성장서비스 빠른 검색</div><div class="srch-tags"><span class="srch-tag" onclick="apmSearchClose();gRoute('#svc-roadmap')">성장로드맵</span><span class="srch-tag" onclick="apmSearchClose();gRoute('#svc-edu')">성장교육</span><span class="srch-tag" onclick="apmSearchClose();gRoute('#community')">커뮤니티</span><span class="srch-tag" onclick="apmSearchClose();gRoute('#cm-groups')">모임</span><span class="srch-tag" onclick="apmSearchClose();gRoute('#cm-create')">모임 만들기</span><span class="srch-tag" onclick="apmSearchClose();gRoute('#qna')">Q&A</span><span class="srch-tag" onclick="apmSearchClose();gRoute('#svc-network')">성장네트워크</span><span class="srch-tag" onclick="apmSearchClose();gRoute('#svc-project')">성장프로젝트</span><span class="srch-tag" onclick="apmSearchClose();gRoute('#svc-challenge')">챌린지·미션</span><span class="srch-tag" onclick="apmSearchClose();gRoute('#svc-report')">성장리포트</span><span class="srch-tag" onclick="apmSearchClose();gRoute('#svc-market')">성장마켓</span><span class="srch-tag" onclick="apmSearchClose();gRoute('#svc-meta')">AI MetaZone</span><span class="srch-tag" onclick="apmSearchClose();gRoute('#svc-ai')">AI 추천·코칭</span></div>
 <div class="srch-sec-ttl">🧑‍💼 인재매칭센터 <span style="font-weight:400;text-transform:none">· 프로필은 구인 사업자 인증 업체만 검색 가능</span></div><div class="srch-tags"><span class="srch-tag" onclick="apmSearchClose();gRoute('#talent')">인재매칭센터 전체</span><span class="srch-tag" onclick="apmSearchClose();gRoute('#tl-construction')">건설일용</span><span class="srch-tag" onclick="apmSearchClose();gRoute('#tl-daily')">일반일용</span><span class="srch-tag" onclick="apmSearchClose();gRoute('#tl-office')">사무직</span><span class="srch-tag" onclick="apmSearchClose();gRoute('#tl-headhunter')">헤드헌터</span><span class="srch-tag" onclick="apmSearchClose();gRoute('#tl-factory')">공장인력</span><span class="srch-tag" onclick="apmSearchClose();gRoute('#tl-tech')">기술인력</span><span class="srch-tag" onclick="apmSearchClose();gRoute('#tl-admin')">행정인력</span><span class="srch-tag" onclick="apmSearchClose();gRoute('#tl-skill')">기능인력</span><span class="srch-tag" onclick="apmSearchClose();gRoute('#tl-parttime')">알바</span><span class="srch-tag" onclick="apmSearchClose();gRoute('#tl-restaurant')">식당인력</span><span class="srch-tag" onclick="apmSearchClose();gRoute('#tl-etc')">기타 인력</span></div>
-<div class="srch-sec-ttl">💳 이용료 · 안내</div><div class="srch-tags"><span class="srch-tag" onclick="apmSearchClose();gRoute('#pricing')">Free·Free+·PRO</span><span class="srch-tag" onclick="apmSearchClose();gRoute('#pricing')">Gold·비즈니스</span><span class="srch-tag" onclick="apmSearchClose();gRoute('#intro')">서비스 소개</span><span class="srch-tag" onclick="apmSearchPortal('https://aiplatmarket.com/lifemap')">AI LifeMap</span></div>
+<div class="srch-sec-ttl">💳 이용료 · 안내</div><div class="srch-tags"><span class="srch-tag" onclick="apmSearchClose();gRoute('#pricing')">Free·Free+·PRO</span><span class="srch-tag" onclick="apmSearchClose();gRoute('#pricing')">Gold·Premium</span><span class="srch-tag" onclick="apmSearchClose();gRoute('#intro')">서비스 소개</span><span class="srch-tag" onclick="apmSearchPortal('https://aiplatmarket.com/lifemap')">AI LifeMap</span></div>
 <!-- 포털 검색 (가로 스크롤) -->
       <div class="srch-sec-ttl">🔎 국내 포털</div>
       <div class="srch-portal-row" style="display:flex;gap:7px;overflow-x:auto;padding-bottom:8px">
@@ -784,16 +785,9 @@ function apmBuildModal() {
   m.innerHTML =
     '<div class="apm-modal-box">' +
       '<span class="apm-x" data-act="close" aria-label="닫기">✕</span>' +
-      '<div class="apm-m-ico" aria-hidden="true">🔐</div>' +
-      '<div class="apm-m-ttl">AI플랫마켓 로그인</div>' +
-      '<p class="apm-m-sub">AI플랫마켓 서비스에서 함께 사용하는 회원 로그인입니다.<br>원하는 방법을 선택해 주세요.</p>' +
-      '<div class="apm-lm" id="apmLoginMain">' +
-        '<button type="button" class="apm-kakao" data-m="kakao" data-prov="kakao"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" fill-opacity=".9" d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.69 6.75l-.95 3.46c-.08.3.26.54.52.37l4.08-2.7c.55.07 1.09.12 1.66.12 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg> 카카오로 시작하기</button>' +
-        '<button type="button" class="apm-naver" data-m="naver" data-prov="naver"><b>N</b> 네이버로 시작하기</button>' +
-        '<button type="button" class="apm-google" data-m="google" data-prov="google"><b>G</b> Google로 시작하기</button>' +
-      '</div>' +
+      '<div class="apm-m-logo">AI<em>PLAT</em>MARKET</div>' +
+      '<div class="apm-m-sub">로그인 방법을 선택하세요</div>' +
       '<div class="apm-sec" data-m="idpw" id="apmIdPwSec">' +
-        '<div class="apm-div"><span>아이디로 로그인</span></div>' +
         '<form class="apm-lf" id="apmIdPwForm" autocomplete="on">' +
           '<label for="apmIdIn">아이디(이메일)</label>' +
           '<input id="apmIdIn" name="username" type="text" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="이메일 주소">' +
@@ -801,7 +795,15 @@ function apmBuildModal() {
           '<div class="apm-pwrow"><input id="apmPwIn" name="password" type="password" autocomplete="current-password" maxlength="64" placeholder="비밀번호">' +
           '<button type="button" class="apm-eye" id="apmPwEye" data-act="pweye" aria-label="비밀번호 보기" aria-pressed="false"><svg class="eh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg><svg class="ev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div>' +
           '<button type="submit" class="apm-pri" id="apmIdPwBtn">로그인</button>' +
+          '<p class="apm-hint" id="apmIdHint"></p>' +
+          '<div class="apm-flinks"><a data-act="findid">아이디찾기</a><i>|</i><a data-act="findpw">비밀번호찾기</a><i>|</i><a data-act="signup">회원가입하기</a></div>' +
         '</form>' +
+      '</div>' +
+      '<div class="apm-div"><span>간편 로그인</span></div>' +
+      '<div class="apm-lm" id="apmLoginMain">' +
+        '<button type="button" class="apm-kakao" data-m="kakao" data-prov="kakao"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" fill-opacity=".9" d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.69 6.75l-.95 3.46c-.08.3.26.54.52.37l4.08-2.7c.55.07 1.09.12 1.66.12 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg> 카카오로 시작하기</button>' +
+        '<button type="button" class="apm-naver" data-m="naver" data-prov="naver"><b>N</b> 네이버로 시작하기</button>' +
+        '<button type="button" class="apm-google" data-m="google" data-prov="google"><b>G</b> Google로 시작하기</button>' +
       '</div>' +
       '<div class="apm-sec" data-m="phone" id="apmPhoneSec">' +
         '<div class="apm-div"><span>휴대폰 번호로 로그인</span></div>' +
@@ -818,7 +820,7 @@ function apmBuildModal() {
       '<div id="apmRecaptcha"></div>' +
     '</div>';
   document.body.appendChild(m);
-  var box = m.querySelector('#apmLoginLinks'), n = 0;
+  var box = m.querySelector('#apmLoginLinks'), n = 0;          // 프로젝트 설정에 따라 보이는 링크 (입점 신청은 메인 전용이라 기본은 없음)
   if (cfg.showRegister) { var a = document.createElement('a'); a.textContent = '무료 입점 신청하기'; a.setAttribute('data-act', 'register'); box.appendChild(a); n++; }
   if (cfg.adminLink)    { var b = document.createElement('a'); b.textContent = '관리자'; b.setAttribute('data-act', 'admin'); box.appendChild(b); n++; }
   if (!n) box.style.display = 'none';
@@ -832,6 +834,7 @@ function apmBuildModal() {
     else if (act === 'phsend') apmPhoneSend();
     else if (act === 'phverify') apmPhoneVerify();
     else if (act === 'pweye') apmTogglePw();
+    else if (act === 'findid' || act === 'findpw' || act === 'signup') apmAccountLink(act);
     else if (act === 'register') { apmCloseLogin(); if (typeof cfg.onRegister === 'function') cfg.onRegister(); else apmGo('register'); }
     else if (act === 'admin') window.open('/admin', '_blank');
   });
@@ -841,12 +844,11 @@ function apmBuildModal() {
     if (e.target.id === 'apmPhoneIn') { e.preventDefault(); apmPhoneSend(); } else if (e.target.id === 'apmCodeIn') { e.preventDefault(); apmPhoneVerify(); }
   });
   var ph = m.querySelector('#apmPhoneIn');
-  ph.addEventListener('input', function () {
+  ph.addEventListener('input', function () {                    // 010-1234-5678 모양으로 자동 정리
     var d = ph.value.replace(/\D/g, '').slice(0, 11);
     ph.value = d.length > 7 ? d.replace(/(\d{3})(\d{3,4})(\d{0,4})/, '$1-$2-$3') : d.length > 3 ? d.replace(/(\d{3})(\d+)/, '$1-$2') : d;
   });
 }
-
 function apmLoginError(msg) {
   var e = document.getElementById('apmLoginErr'); if (!e) return;
   e.textContent = msg || '';
@@ -871,9 +873,7 @@ function apmLoginShow() {                                            // 열 때�
   var eb = document.getElementById('apmPwEye'); if (eb) { eb.classList.remove('on'); eb.setAttribute('aria-pressed', 'false'); eb.setAttribute('aria-label', '비밀번호 보기'); }
 }
 function apmApplyAvailability() {
-  apmAuthConfig().then(function (c) {
-    if (!c) apmLoginError('로그인 설정을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
-  });
+  apmAuthConfig();   // 설정을 미리 받아 두어 클릭 시 바로 팝업이 열리게 함 (모든 로그인 방법은 항상 켜진 모양)
 }
 
 function apmOpenLogin() {
@@ -974,7 +974,7 @@ function apmIdPwLogin(ev) {
   var id = (document.getElementById('apmIdIn').value || '').trim(), pw = document.getElementById('apmPwIn').value || '';
   if (!id || !pw) { apmLoginError('아이디(이메일)와 비밀번호를 입력해 주세요.'); return false; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(id)) { apmLoginError('아이디는 이메일 주소 형식으로 입력해 주세요. (예: name@email.com)'); return false; }
-  if (!apmHook('idpw')) { apmLoginError('아이디(이메일) 로그인은 준비 중입니다. 위의 간편 로그인을 이용해 주세요.'); document.getElementById('apmPwIn').value = ''; return false; }
+  if (!apmHook('idpw')) { apmLoginError('아이디(이메일) 로그인은 준비 중입니다. 아래 간편 로그인을 이용해 주세요.'); document.getElementById('apmPwIn').value = ''; return false; }
   apmRun(window.APM_AUTH.idpw, [id, pw], 'idpw');
   document.getElementById('apmPwIn').value = '';                     // 비밀번호는 전송 직후 입력칸을 비운다
   return false;
@@ -1205,6 +1205,12 @@ window.addEventListener('scroll', function () { closeCats(); }, { passive: true 
 window.addEventListener('resize', function () { closeCats(); });
 document.addEventListener('click', function (e) { if (!e.target.closest('.gcat')) closeCats(); });
 window.addEventListener('load', function () { var bar = document.getElementById('gnbCatBar'); if (bar) updateGnbScrollHint(bar); });
+function apmAccountLink(k) {
+  var h = { findid: 'findId', findpw: 'findPw', signup: 'signup' }[k], A = window.APM_AUTH;
+  if (A && typeof A[h] === 'function') { A[h](); return; }
+  var n = { findid: '아이디 찾기', findpw: '비밀번호 찾기', signup: '회원가입' }[k];
+  apmLoginError(n + '는 메인 서버 연동 후 이용할 수 있습니다. 간편 로그인(카카오·네이버·Google)으로 바로 시작할 수 있습니다.');
+}
 </script>
 <script>
 var $=function(i){return document.getElementById(i)};
@@ -1225,7 +1231,7 @@ var PL=[['Free','무료','',['기본 서비스 탐색','성장로드맵 체험',
 ['Free+','9,900원','/월',['Free의 모든 혜택','챌린지·미션 참여','성장리포트 월 1회','인재 프로필 1건 등록'],'꾸준한 실천 시작'],
 ['PRO','29,000원','/월',['Free+의 모든 혜택','프로젝트 참여·개설','성장리포트 확대','프로필 다건 등록'],'프로젝트와 협업'],
 ['Gold','59,000원','/월',['PRO의 모든 혜택','멘토·전문가 연결 우선','프로필 상단 노출','AI 코칭 확대'],'깊이 있는 성장 지원',1],
-['비즈니스','99,000원~','/월',['구인 사업자 인증','인재 프로필 검색·열람','팀 계정·공고 연계','맞춤 상담'],'기업·사업자·기관']];
+['Premium','99,000원~','/월',['구인 사업자 인증','인재 프로필 검색·열람','팀 계정·공고 연계','맞춤 상담'],'기업·사업자·기관']];
 var CM=[['cm-groups','🙌','모임','관심사·지역·목적별 모임을 둘러봅니다.'],['cm-create','➕','모임 만들기','나만의 성장 모임·스터디를 열어 보세요.'],['cm-recommend','⭐','추천 모임','관심 분야에 맞는 모임 (향후 LifeMap·AI 연계)'],['cm-study','📚','스터디·챌린지팀','함께 배우고 실천하는 팀'],['cm-local','📍','지역 모임','지역 기반 오프라인 교류'],['cm-team','🤝','팀원 모집','프로젝트 협업 팀원을 찾습니다.'],['cm-story','📖','성장 후기','경험과 노하우를 공유합니다.'],['cm-free','💬','자유게시판','자유롭게 이야기를 나눕니다.']];
 var QA=[['qa-all','❓','전체 질문','모든 질문과 답변'],['qa-growth','🧭','성장·진로','성장 방향·진로·학습 질문'],['qa-talent','🧑‍💼','인재매칭','프로필·구인 사업자 인증 질문'],['qa-price','💳','이용료·계정','요금제·로그인·계정 질문'],['qa-use','🛠️','이용 방법','사용법과 오류 문의'],['qa-my','🙋','내 질문','내가 올린 질문']];
 var BD={};CM.concat(QA).forEach(function(b){BD[b[0]]=b});
@@ -1287,7 +1293,7 @@ function gPmSave(){var p={cat:$('pmCat').value,name:$('pmName').value.trim(),job
  if(!p.name||!p.job){gToast('이름과 희망 업무를 입력해 주세요.');return}if(!$('pmOk').checked){gToast('공개 범위 동의가 필요합니다.');return}
  try{var a=JSON.parse(localStorage.getItem('gp_profiles')||'[]');a.push(p);localStorage.setItem('gp_profiles',JSON.stringify(a))}catch(e){}
  gPmClose();gToast('프로필이 임시 등록되었습니다. (MVP: 서버 연동 전)');gRoute(p.cat)}
-var IDX=SV.map(function(s){return[s[2],'svc-'+s[0],s[3]]}).concat(CM.concat(QA).map(function(b){return[b[2],b[0],b[3]]}),TL.map(function(t){return['인재매칭 · '+t[2],t[0],t[3]]}),[['커뮤니티','community','모임 모임 만들기 후기 게시판'],['Q&A','qna','질문 답변 문의'],['인재매칭센터','talent','인재 발굴 공급 프로필'],['이용료','pricing','요금제 Free PRO Gold 비즈니스 가격'],['서비스 소개','intro','소개 정체성']]);
+var IDX=SV.map(function(s){return[s[2],'svc-'+s[0],s[3]]}).concat(CM.concat(QA).map(function(b){return[b[2],b[0],b[3]]}),TL.map(function(t){return['인재매칭 · '+t[2],t[0],t[3]]}),[['커뮤니티','community','모임 모임 만들기 후기 게시판'],['Q&A','qna','질문 답변 문의'],['인재매칭센터','talent','인재 발굴 공급 프로필'],['이용료','pricing','요금제 Free PRO Gold Premium 가격'],['서비스 소개','intro','소개 정체성']]);
 function gFind(q){q=q.toLowerCase();return IDX.filter(function(x){return(x[0]+' '+x[2]).toLowerCase().indexOf(q)>-1})}
 function gMatchHtml(r){return r.map(function(x){return'<a class="g-it" href="#'+x[1]+'" onclick="apmSearchClose()"><span><b>'+esc(x[0])+'</b><small>'+esc(x[2])+'</small></span></a>'}).join('')}
 function gSearchLive(){var q=($('apmSrchInp').value||'').trim(),b=$('gSrRes');if(!b)return;var r=q?gFind(q).slice(0,6):[];b.innerHTML=r.length?'<div class="srch-sec-ttl">🌱 AI성장플랫존 메뉴</div>'+gMatchHtml(r):''}
