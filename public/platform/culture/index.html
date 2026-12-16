@@ -303,6 +303,10 @@ footer{background:linear-gradient(135deg,#2b1a45,#1a1238)!important}.ft-intro{fo
 .c-pn{background:#fff;border:1px solid #e3e0ef;border-radius:12px;overflow:hidden;margin-bottom:12px;padding:8px}
 .c-pn .tx{padding:8px 4px 2px;font-size:.86rem;line-height:1.7}.c-pn .tx b{color:#4a3f9a;margin-right:6px}.c-pn .no{font-size:.7rem;color:#6b6786;padding:2px 4px}
 .c-off{border:2px solid #2b9d8a}
+
+/* 로그인 창: 아이디 찾기 | 비밀번호 찾기 | 회원가입하기 */
+.cl-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.78rem;margin:12px 0 2px;color:#b3b9c2}
+.cl-links a{color:#4a5565;text-decoration:none;padding:3px 2px}.cl-links a:hover{text-decoration:underline}.cl-links a.su{color:#0d1f35;font-weight:800}
 </style>
 </head>
 <body>
@@ -1193,7 +1197,7 @@ var PL=[
 {n:'Free+',p:'9,900원',u:'가볍게 꾸준히 창작하는 분',b:['Free의 모든 기능','AI 제안 이용량 확대','프로젝트 보관 확대']},
 {n:'PRO',p:'29,000원',u:'작품을 자주 만들고 공개하는 창작자',b:['Free+의 모든 기능','다중 스튜디오 활용','전시·포트폴리오 공개 우선 안내'],pop:1},
 {n:'Gold',p:'59,000원',u:'전문 창작과 유통을 함께 하는 창작자',b:['PRO의 모든 기능','고급 제작 기능 우선 이용','유통·이용허락 관리 지원']},
-{n:'비즈니스',p:'99,000원~',u:'팀·기업·기관의 문화예술 콘텐츠 제작',b:['Gold의 모든 기능','팀 프로젝트·권한 관리','기업·기관 맞춤 상담']}];
+{n:'비즈니스 · Premium',p:'99,000원~',u:'팀·기업·기관의 문화예술 콘텐츠 제작',b:['Gold의 모든 기능','팀 프로젝트·권한 관리','기업·기관 맞춤 상담']}];
 var VIEWS=[['home','홈'],['art','🎨 Art'],['music','🎼 Music'],['video','🎬 Video'],['ebook','📚 eBook'],['webtoon','💬 Webtoon'],['spaces','활동 공간'],['community','👥 커뮤니티'],['upload','📤 작품 올리기'],['projects','내 프로젝트'],['price','이용료'],['about','소개']];
 var LT=[['studio','스튜디오'],['space','활동 공간'],['mine','내 프로젝트'],['grp','모임'],['works','내 작품'],['flow','작업 흐름'],['link','바로가기']],RT=[['price','이용료'],['ai','AI·비용'],['right','권리·라이선스'],['help','도움말'],['conn','연결']];
 var $=function(i){return document.getElementById(i)},P=[],cur=null,kind=0,view='home',lt='studio',rt='price',feed=[];
@@ -1508,6 +1512,15 @@ function partial(){var k=rd.k,n=FREE[k],h;
  h=_rv0();if(rd.ch<0){for(var i=n;i<EB.ch.length;i++)h=h.replace('<span class="i">'+(i+1)+'</span>','<span class="i">🔒</span>');h+=payBox()}
  else if(rd.ch===n-1)h+=payBox();return h}
 var _rv0=_rv;V.read=function(){return ACC[rd.k]?_rv0():(loggedIn()?partial():paywall())};
+
+/* ── 로그인 창: 아이디 찾기 · 비밀번호 찾기 · 회원가입하기 ──
+   각 주소를 채우면 그 주소로 이동하고, 비어 있으면 AI플랫마켓 메인으로 안내합니다. (회원 계정은 메인과 공통) */
+var CULTURE_AUTH_URL={findId:'',findPw:'',signup:''};
+function cAuthLink(k){var u=CULTURE_AUTH_URL[k],msg={findId:'아이디 찾기는 AI플랫마켓 메인에서 진행해 주세요.',findPw:'비밀번호 찾기는 AI플랫마켓 메인에서 진행해 주세요.',signup:'회원가입은 AI플랫마켓 메인에서 진행해 주세요. 가입 후 이 화면으로 돌아오면 자동 연결돼요.'};
+ if(!u){toast(msg[k]);u=APM_BASE}window.open(u,'_blank','noopener,noreferrer')}
+var _bm=apmBuildModal;apmBuildModal=function(){var had=!!document.getElementById('apmLoginModal');_bm();if(had)return;var b=document.getElementById('apmIdPwBtn');if(!b||document.getElementById('clLinks'))return;
+ var d=document.createElement('div');d.id='clLinks';d.className='cl-links';d.innerHTML='<a href="#" onclick="cAuthLink(\'findId\');return false">아이디 찾기</a><span aria-hidden="true">|</span><a href="#" onclick="cAuthLink(\'findPw\');return false">비밀번호 찾기</a><span aria-hidden="true">|</span><a class="su" href="#" onclick="cAuthLink(\'signup\');return false">회원가입하기</a>';
+ b.parentNode.insertBefore(d,b.nextSibling)};
 wLoad();load();importLegacy();gLoad();if(HM[location.hash])view=HM[location.hash];drawGnb();drawPanels();render();fit();
 addEventListener('resize',function(){fit();if(!matchMedia('(max-width:900px)').matches)side()});addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 </script>
