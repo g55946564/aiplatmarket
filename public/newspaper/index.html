@@ -877,6 +877,10 @@ body{ overflow-x:clip; }
 .apm-lm button.off,.apm-sec.off,.apm-lf .apm-pri.off{opacity:.92}
 .apm-sm:disabled{opacity:.8}
 .apm-lf input:disabled{background:#f1f3f5;color:#3f4955}
+.apm-acct{ display:flex; justify-content:center; margin:10px 0 4px; font-size:12.5px; }
+.apm-acct a{ color:#3f4955; text-decoration:none; padding:2px 11px; cursor:pointer; }
+.apm-acct a + a{ border-left:1px solid #c3c9d0; }
+.apm-acct a:hover,.apm-acct a:focus-visible{ color:#0d1f35; text-decoration:underline; outline:none; }
 
 </style>
 </head>
@@ -4015,9 +4019,37 @@ window.addEventListener('load', function () { var bar = document.getElementById(
 <script>
 /* 로그인 창이 만들어질 때 제목을 'AIPLATMARKET+국민경제㊉' 로 바꿈 (공통 스크립트는 수정하지 않음) */
 (function(){
-  function deco(){var m=document.getElementById('apmLoginModal');if(!m)return;var l=m.querySelector('.apm-m-logo');
-    if(l&&!l.getAttribute('data-kmk')){l.setAttribute('data-kmk','1');l.innerHTML='AI<em>PLAT</em>MARKET<span class="apm-m-plus">+</span>국민경제<i>㊉</i>'}}
-  new MutationObserver(deco).observe(document.body,{childList:true});deco();
+  /* 아이디찾기 · 비밀번호찾기 · 회원가입하기: 각 이동 주소가 정해지면 아래처럼 지정하세요(미지정이면 안내 메시지).
+     window.APM_ACCOUNT_URLS = { findId: '/주소', findPw: '/주소', join: '/주소' }; */
+  var MSG = {
+    findId: '아이디 찾기는 준비 중입니다. 카카오·네이버·구글·휴대폰 간편 로그인은 별도 아이디가 필요 없습니다.',
+    findPw: '비밀번호 찾기는 준비 중입니다. 간편 로그인은 비밀번호 없이 이용할 수 있습니다.'
+  };
+  function acct(kind){
+    var u = (window.APM_ACCOUNT_URLS || {})[kind];
+    if(u){ location.href = u; return; }
+    if(kind === 'join'){                                   /* 회원가입 화면이 없으면 간편 로그인 영역으로 안내 */
+      var box = document.getElementById('apmLoginMain');
+      if(box){ box.scrollIntoView({ behavior: 'smooth', block: 'center' }); box.style.transition = 'box-shadow .3s'; box.style.boxShadow = '0 0 0 3px rgba(46,125,50,.55)'; setTimeout(function(){ box.style.boxShadow = ''; }, 1400); }
+      if(typeof apmToast === 'function') apmToast('아래 간편 로그인(카카오·네이버·구글·휴대폰)으로 시작해 주세요.');
+      return;
+    }
+    if(typeof apmToast === 'function') apmToast(MSG[kind]);
+  }
+  function deco(){
+    var m = document.getElementById('apmLoginModal'); if(!m) return;
+    var l = m.querySelector('.apm-m-logo');
+    if(l && !l.getAttribute('data-kmk')){ l.setAttribute('data-kmk', '1'); l.innerHTML = 'AI<em>PLAT</em>MARKET<span class="apm-m-plus">+</span>국민경제<i>㊉</i>'; }
+    var sec = m.querySelector('#apmIdPwSec');
+    if(sec && !m.querySelector('.apm-acct')){
+      var row = document.createElement('div'); row.className = 'apm-acct';
+      row.innerHTML = '<a role="button" tabindex="0" data-k="findId">아이디찾기</a><a role="button" tabindex="0" data-k="findPw">비밀번호찾기</a><a role="button" tabindex="0" data-k="join">회원가입하기</a>';
+      row.addEventListener('click', function(e){ var a = e.target.closest('a[data-k]'); if(a){ e.preventDefault(); acct(a.getAttribute('data-k')); } });
+      row.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ var a = e.target.closest('a[data-k]'); if(a){ e.preventDefault(); acct(a.getAttribute('data-k')); } } });
+      sec.insertAdjacentElement('afterend', row);
+    }
+  }
+  new MutationObserver(deco).observe(document.body, { childList: true, subtree: true }); deco();
 })();
 </script>
 <script>
