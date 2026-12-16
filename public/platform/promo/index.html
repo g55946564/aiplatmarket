@@ -167,6 +167,7 @@ footer a{color:inherit}
 .apm-sm{flex:none;border:0;border-radius:6px;padding:0 12px;background:var(--navy,#0d1f35);color:#fff;font-size:.78rem;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
 .apm-sm:disabled{opacity:.5;cursor:not-allowed}
 .apm-lf .apm-hint{font-size:.68rem;color:var(--g4,#8a8f98);margin:5px 0 0;line-height:1.4}
+.apm-lk{display:flex;justify-content:center;align-items:center;gap:10px;margin:10px 0 2px;font-size:.78rem}.apm-lk a{color:var(--navy,#0d1f35);font-weight:700;text-decoration:none}.apm-lk a:hover{text-decoration:underline}.apm-lk a.off{opacity:.55;font-weight:600}.apm-lk i{font-style:normal;color:#c5cad1}
 .apm-sec.off{opacity:.85}
 .apm-lf .apm-pri.off{opacity:.8}
 .apm-lm button:focus-visible,.apm-lf button:focus-visible,.apm-lf input:focus-visible{outline:3px solid #c9a84c;outline-offset:2px}
@@ -407,6 +408,7 @@ window.APM_PROJECT = {
   showRegister: false,         // 로그인 창에 '입점 신청하기'를 넣을지 (입점 신청은 메인 전용이라 기본 false. 필요한 프로젝트만 true)
   layout80: false,              // PC 에서 헤더·푸터 내용을 브라우저 가운데 80% 폭에 맞춤 (기본 true. 전체 폭으로 쓰려면 false)
   showSearch: false,         // 상단 공통 돋보기(통합 검색 팝업) 사용 안 함 — 타이틀 아래 검색바에 병합
+  authLinks: {},               // 로그인 창 보조 링크 주소 { findId: '', findPw: '', signup: '' } — 비어 있으면 「준비 중」 안내
   onNavigate: function (h) { if (h === '#about') showAbout(); else if (h === '#community') switchView('community'); else if (h === '#adcontact') goAdvertiser(); },            // 같은 페이지 안 주소('#…')로 이동할 때 호출할 함수: function (hash) { … }  (없으면 location.hash 변경)
   onSearch: null               // 통합 검색 팝업에서 검색할 때 호출할 함수: function (검색어) { … }  (없으면 메인에서 검색 결과를 새 탭으로 보여 줌)
 };
@@ -1377,6 +1379,7 @@ function apmBuildModal() {
           '<button type="button" class="apm-eye" id="apmPwEye" data-act="pweye" aria-label="비밀번호 보기" aria-pressed="false"><svg class="eh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg><svg class="ev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div>' +
           '<button type="submit" class="apm-pri" id="apmIdPwBtn">로그인</button>' +
           '<p class="apm-hint" id="apmIdHint"></p>' +
+      '<div class="apm-lk">' + apmLk('findId', '아이디 찾기') + '<i>|</i>' + apmLk('findPw', '비밀번호 찾기') + '<i>|</i>' + apmLk('signup', '회원가입하기') + '</div>' +
         '</form>' +
       '</div>' +
       '<div class="apm-div"><span>간편 로그인</span></div>' +
@@ -2364,5 +2367,18 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     });
   });
 })();
+
+/* ── 로그인 창 보조 링크: 아이디 찾기 | 비밀번호 찾기 | 회원가입하기 ──
+   APM_PROJECT.authLinks 에 주소를 넣으면 새 탭으로 열리고, 비어 있으면 「준비 중」으로 안내합니다. */
+function apmLk(k, t) {
+  var u = ((window.APM_PROJECT || {}).authLinks || {})[k];
+  return '<a href="#" class="' + (u ? '' : 'off') + '" data-k="' + k + '" onclick="apmAuthLink(\'' + k + '\',\'' + t + '\');return false">' + t + '</a>';
+}
+function apmAuthLink(k, t) {
+  var u = ((window.APM_PROJECT || {}).authLinks || {})[k];
+  if (u && /^(https?:\/\/|\/)/.test(u)) { window.open(u, '_blank', 'noopener'); return; }
+  var m = t + '은(는) 준비 중입니다. 서버 연동 후 제공됩니다.';
+  if (typeof apmToast === 'function') apmToast(m); else if (typeof toast === 'function') toast(m);
+}
 </script>
 </body></html>
