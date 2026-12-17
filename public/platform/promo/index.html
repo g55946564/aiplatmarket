@@ -2018,7 +2018,7 @@ var FAQ = [
   { q: '광고는 어떻게 신청하나요?', k: ['신청', '광고', '홍보', '접수', '의뢰', '방법', '어떻게'],
     a: '「광고주 서비스」 화면의 신청서를 작성해 제출하면 검토 대기로 접수됩니다. 이후 운영자 검토·승인 → 진행 → 결과 리포트 순서로 진행됩니다.', go: function () { goAdvertiser(); } },
   { q: '이용료(가격)는 얼마인가요?', k: ['이용료', '가격', '요금', '얼마', '비용', '요금제', '포인트', 'ap', '결제'],
-    a: '요금제는 FREE 0원, FREE+ 월 9,900원, PRO 월 29,000원, GOLD 월 59,000원이며 AP로도 이용할 수 있습니다(1 AP=1원). 최종 기준은 ChatDoumi AI Core 중앙 정책이며 우측 「이용료」 메뉴에서 확인할 수 있습니다.', go: function () { openRight('fee'); } },
+    a: '요금제는 FREE 0원, FREE+ 월 9,900원, PRO 월 29,000원, GOLD 월 59,000원, 비즈니스(PREMIUM) 월 99,000원(정책 반영 확인 중)이며 AP로도 이용할 수 있습니다(1 AP=1원). 최종 기준은 ChatDoumi AI Core 중앙 정책이며 우측 「이용료」 메뉴에서 확인할 수 있습니다.', go: function () { openRight('fee'); } },
   { q: '서포터즈는 보상이 있나요?', k: ['서포터즈', '앰버서더', '보상', '활동', '참여', '후기', '공유', '적립'],
     a: '지금은 무보수 자발적 참여이며 활동 기록만 남깁니다. 기록이 쌓이면 향후 공정기여도 · AP 보상과 연결하는 방안을 검토합니다(정산은 아직 구현되지 않았습니다).', go: function () { jumpTo('supporter', 'sup-name'); } },
   { q: '판촉물은 어떤 걸 제작할 수 있나요?', k: ['판촉물', '전단지', '리플렛', '쇼핑백', '현수막', '배너', '간판', '답례품', '인쇄', '명함'],
@@ -2097,7 +2097,7 @@ function searchIndex() {
     { t: '🎁 판촉물', d: '전단지 · 쇼핑백 · 현수막 · 답례품', kw: '판촉물 전단지 리플렛 쇼핑백 현수막 배너 간판 답례품 인쇄', run: function () { switchView('promo'); } },
     { t: '💬 커뮤니티', d: '이용자 게시판', kw: '커뮤니티 게시판 후기 질문', run: function () { switchView('community'); } },
     { t: '🚀 통합 마케팅 전략본부 (예정)', d: 'AEO·SEO · 콘텐츠 · 브랜드 · 광고 · 분석', kw: '전략본부 aeo seo 브랜드 분석 대시보드 로드맵', run: function () { switchView('strategy'); } },
-    { t: '💳 이용료 · 요금제', d: 'FREE · FREE+ · PRO · GOLD · AP', kw: '이용료 가격 요금 요금제 포인트 ap', run: function () { openRight('fee'); } },
+    { t: '💳 이용료 · 요금제', d: 'FREE · FREE+ · PRO · GOLD · 비즈니스 · AP', kw: '이용료 가격 요금 요금제 포인트 ap', run: function () { openRight('fee'); } },
     { t: '🎯 이용안내', d: 'AI통합홍보센터 소개', kw: '이용안내 소개 안내', run: function () { openRight('guide'); } }
   ];
   FAQ.forEach(function (f, i) { items.push({ t: 'Q. ' + f.q, d: f.a.slice(0, 46) + '…', kw: f.k.join(' '), run: function () { showFaqIdx(i); } }); });
@@ -2180,9 +2180,11 @@ function fmtPrice(v) {
   return String(v == null ? '' : v);
 }
 function renderPriceList(plans, isLive) {
+  var has99 = plans.some(function (p) { return /99[,]?000/.test(String(p.price != null ? p.price : p.monthlyPrice)); });
+  var extra = has99 ? '' : '<div class="plan"><em>99,000원/월</em><b>비즈니스 (PREMIUM)</b><span>사업자용 확장 요금제 · 명칭은 프로젝트별로 다를 수 있음 · 정책 반영 확인 중</span></div>';
   var rows = plans.map(function (p) {
     return '<div class="plan"><em>' + escapeHtml(fmtPrice(p.price != null ? p.price : p.monthlyPrice)) + '</em><b>' + escapeHtml(p.name || p.plan || p.id || '') + '</b><span>' + escapeHtml(p.desc || p.description || '') + '</span></div>';
-  }).join('');
+  }).join('') + extra;
   return rows +
     '<div class="help" style="color:' + (isLive ? 'var(--grn2)' : 'var(--g4)') + '">' +
     (isLive ? '✅ 출처: ChatDoumi AI Core 실시간 정책 (GET /api/pricing/plans)' : '⚠️ 출처: /price.md 기준값 (실시간 API 연결 전 폴백)') + '</div>' +
