@@ -1,10 +1,10 @@
 {
   "id": "metazone",
   "group": "platform",
-  "title": "AI메타존",
+  "title": "AI메타플랫존",
   "icon": "🌐",
-  "description": "AI 기반 메타버스/가상공간 플랫폼",
-  "version": "0.0.1",
+  "description": "AI 기반 디지털 트윈 · 메타 문명 플랫폼 (MetaZone·MetaEarth·MetaMarket·AP Economy·AI Society)",
+  "version": "0.1.0",
   "status": "dev",
   "routes": [
     "/metazone",
@@ -15,5 +15,5 @@
   "ai_features": [],
   "owner": "형식",
   "created": "2026-07-18",
-  "updated": "2026-07-19"
+  "updated": "2026-12-17"
 }
