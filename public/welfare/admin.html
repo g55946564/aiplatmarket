@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#163b59">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png"><link rel="shortcut icon" href="icons/favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><title>한국복지신문㊉ 관리자</title>
+
+<style>
+body{margin:0;font:14px "Noto Sans KR",sans-serif;background:#f3f6f8;color:#24313a}
+header{background:#163b59;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center}header b{font:900 18px Georgia,serif}
+header a{color:#c49a50;font-size:12px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:#fff;border-bottom:1px solid #dce4e9}
+nav button{border:1px solid #dce4e9;background:#fff;border-radius:14px;padding:5px 12px;cursor:pointer;white-space:nowrap}nav button.on{background:#163b59;color:#fff}
+main{max-width:1100px;margin:0 auto;padding:14px}.box{background:#fff;border:1px solid #dce4e9;border-radius:6px;padding:12px;margin-bottom:12px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}label{font-size:12px;color:#687985}input,select,textarea{width:100%;box-sizing:border-box;padding:7px;border:1px solid #cfd6dd;border-radius:4px;font:inherit}
+button.p{background:#163b59;color:#fff;border:0;border-radius:4px;padding:8px 14px;cursor:pointer}button.s{border:1px solid #cfd6dd;background:#fff;border-radius:4px;padding:3px 8px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{border:1px solid #dce4e9;padding:5px;text-align:left}th{background:#eef3f6}.tbl{overflow-x:auto}
+.warn{background:#fff3da;border:1px solid #e6c47a;padding:8px 12px;border-radius:6px;font-size:12px;margin-bottom:12px}
+</style></head><body>
+<header><b>한국복지신문㊉ 관리자</b><span><span id="who" style="font-size:12px"></span> <a href="./">← 신문 보기</a></span></header>
+<nav id="nav"></nav>
+<main><div class="warn" id="warn"></div><div class="box"><b id="ttl"></b><form id="f" onsubmit="return add(event)"></form></div>
+<div class="box tbl" id="list"></div>
+<div class="box"><button class="p" onclick="exp()">현재 탭 JSON 내보내기</button> <small>발행호 탭은 <code>data/issues.json</code>으로 저장해 서버에 올리면 신문 화면에 반영됩니다.</small><textarea id="out" rows="5" style="margin-top:8px"></textarea></div></main>
+<script>
+/* ▼ 관리자 이메일 지정(비우면 로그인 확인 없이 열림). 주의: 이 검사는 화면용이며, 실제 보안은 서버(인증·권한)에서 처리해야 합니다. */
+var ADMINS=[];
+var S={
+ issues:{n:'발행호(PDF)',f:[['id','호 ID(예 2026-12)'],['title','제목'],['pdf','PDF 경로(issues/…pdf)'],['pages','면수','number'],['date','발행일','date'],['status','상태',['초안','발행','보관']]]},
+ events:{n:'복지행사',f:[['title','행사명'],['type','유형',['후원행사','장학금 전달식','생필품 전달식','자선공연','체험사업','동행여행']],['date','일시','datetime-local'],['place','장소'],['host','주최'],['flyer','전단 이미지 경로'],['confirmed','주최측 확인',['미확인','확인']],['status','상태',['준비','모집','종료','결과보고']]]},
+ ads:{n:'광고 계약',f:[['client','광고주'],['product','상품',['전면','반면','1/4면','1/8면','PR기사','온라인배너','협찬']],['amount','광고비(원)','number'],['issue','게재 호'],['label','광고·협찬 표시',['표시','미표시']],['status','상태',['협의','계약','게재','정산']]]},
+ donors:{n:'후원자·후원금',f:[['name','후원자'],['kind','구분',['개인','기업','행사협찬','입장·참가비']],['amount','금액(원)','number'],['purpose','후원 목적'],['receipt','영수증 발급 가능 여부 확인',['미확인','확인']],['date','일자','date']]},
+ spend:{n:'집행·결과',f:[['project','복지사업'],['amount','집행액(원)','number'],['item','내용'],['date','일자','date'],['report','결과 보고 링크']]},
+ articles:{n:'기사',f:[['title','제목'],['section','섹션',['종합','아동·청소년','노인복지','장애인','취약계층','정부지원','기업PR','지역복지']],['kind','구분',['편집기사','광고·협찬(PR)']],['date','일자','date'],['body','본문']]}
+};
+var cur='issues',$=function(i){return document.getElementById(i)};
+function load(k){try{return JSON.parse(localStorage.getItem('wkadm:'+k)||'[]')}catch(e){return[]}}
+function save(k,d){try{localStorage.setItem('wkadm:'+k,JSON.stringify(d))}catch(e){alert('저장 실패')}}
+$('nav').innerHTML=Object.keys(S).map(function(k){return '<button data-k="'+k+'" onclick="tab(\''+k+'\')">'+S[k].n+'</button>'}).join('');
+function tab(k){cur=k;document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.k===k)});$('ttl').textContent=S[k].n+' 등록';
+ $('f').innerHTML=S[k].f.map(function(f){var t=f[2];return '<div><label>'+f[1]+'</label>'+(Array.isArray(t)?'<select name="'+f[0]+'">'+t.map(function(o){return '<option>'+o+'</option>'}).join('')+'</select>':(f[0]==='body'?'<textarea name="body" rows="2"></textarea>':'<input name="'+f[0]+'" type="'+(t||'text')+'">'))+'</div>'}).join('')+'<div style="align-self:end"><button class="p">추가</button></div>';render()}
+function add(e){e.preventDefault();var o={},d=load(cur);new FormData($('f')).forEach(function(v,k){o[k]=v});o._id=Date.now();d.unshift(o);save(cur,d);$('f').reset();render();return false}
+function del(id){if(!confirm('삭제할까요?'))return;save(cur,load(cur).filter(function(x){return x._id!==id}));render()}
+function render(){var d=load(cur),f=S[cur].f;$('list').innerHTML=d.length?'<table><tr>'+f.map(function(x){return '<th>'+x[1]+'</th>'}).join('')+'<th></th></tr>'+d.map(function(r){return '<tr>'+f.map(function(x){return '<td>'+String(r[x[0]]||'').replace(/</g,'&lt;')+'</td>'}).join('')+'<td><button class="s" onclick="del('+r._id+')">삭제</button></td></tr>'}).join('')+'</table>':'등록된 항목이 없습니다.';
+ if(cur==='ads'||cur==='donors'||cur==='spend'){var t=d.reduce(function(a,r){return a+(+r.amount||0)},0);$('list').innerHTML+='<p>합계: <b>'+t.toLocaleString()+'원</b> (광고비·후원금·집행은 탭별로 분리 집계)</p>'}$('out').value=''}
+function exp(){$('out').value=JSON.stringify(load(cur).map(function(r){var c=Object.assign({},r);delete c._id;return c}),null,1)}
+(function(){var u=null;try{u=JSON.parse(localStorage.getItem('apm_user')||localStorage.getItem('kakao_user')||'null')}catch(e){}
+ var em=u&&(u.email||u.id);$('who').textContent=em?em:'로그인 없음';
+ if(ADMINS.length&&ADMINS.indexOf(em)<0){document.querySelector('main').innerHTML='<div class="warn">관리자 권한이 없습니다. <a href="./">신문으로 돌아가기</a></div>';return}
+ $('warn').textContent=ADMINS.length?'관리자 인증됨(화면용). 서버 권한 검증 필수.':'관리자 이메일 미설정 상태입니다(임시 열림). 운영 전 ADMINS와 서버 인증을 설정하세요. 데이터는 이 브라우저에만 저장됩니다.';tab('issues')})();
+</script></body></html>
