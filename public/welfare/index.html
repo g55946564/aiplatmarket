@@ -194,7 +194,7 @@ footer{background:#102d44!important}
 html,body{height:100%;margin:0;overflow:hidden}body{display:flex;flex-direction:column}
 #wkTop{flex:none;position:relative;z-index:300}#wkScroll{flex:1;overflow-y:auto;overscroll-behavior:contain}
 /* 헤더 높이 축소 */
-.apm-top{padding:3px 16px!important}.apm-logo{width:26px!important;height:22px!important}.apm-brand{font-size:.85rem!important}
+.apm-top{padding-top:3px!important;padding-bottom:3px!important}.apm-logo{width:26px!important;height:22px!important}.apm-brand{font-size:.85rem!important}
 .apm-tag{flex:none!important;margin-right:auto;text-align:left!important;overflow:visible!important}
 .gnb-cat-bar{min-height:28px!important}.gnb-cat-bar a,.gnb-cat-bar button,.gnb-cat-bar .gnb-item{padding-top:3px!important;padding-bottom:3px!important;font-size:.72rem!important}
 .wk-gnb{background:var(--navy);color:#fff;padding:4px 12px 6px;position:relative}
@@ -214,7 +214,9 @@ html,body{height:100%;margin:0;overflow:hidden}body{display:flex;flex-direction:
 .wk-cats button{white-space:nowrap;background:#ffffff1f;color:#fff;border:0;border-radius:12px;padding:3px 10px;font-size:12px;cursor:pointer}.wk-cats button.on{background:#c49a50;color:#142c3d;font-weight:700}
 .nw li{list-style:none;border-bottom:1px solid var(--line);padding:8px 2px}.nw a{color:var(--ink);font-weight:600;font-size:13.5px;line-height:1.45}.nw a:hover{color:var(--blue)}.nw small{color:var(--mut);font-size:11.5px}.nw{padding:0;margin:0}
 .lk{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.lk a{border:1px solid var(--line);border-radius:14px;padding:4px 11px;font-size:12px;color:var(--navy);background:#fff}.wk-hl{display:flex;gap:8px;overflow-x:scroll;margin-top:5px;padding-bottom:4px;scrollbar-width:thin;scrollbar-color:#c49a50 #ffffff33}.wk-hl::-webkit-scrollbar{height:6px}.wk-hl::-webkit-scrollbar-track{background:#ffffff33;border-radius:3px}.wk-hl::-webkit-scrollbar-thumb{background:#c49a50;border-radius:3px}
-.wk-hl .hl0{flex:none;color:#c49a50;font-weight:700;font-size:12px;line-height:24px}.wk-hl a{flex:none;max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;font-size:12px;background:#ffffff1a;border-radius:4px;padding:2px 9px;line-height:20px}.wk-hl a:hover{background:#ffffff33}</style></head>
+.wk-hl .hl0{flex:none;color:#c49a50;font-weight:700;font-size:12px;line-height:24px}.wk-hl a{flex:none;max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;font-size:12px;background:#ffffff1a;border-radius:4px;padding:2px 9px;line-height:20px}.wk-hl a:hover{background:#ffffff33}.wk-gnb .hb{display:none}.wk-gnb .tr{justify-content:center}.wk-gnb h1 .lg{box-shadow:0 0 0 2px #c49a50;background:#fff}
+@media(min-width:861px){.wk-gnb{padding-left:var(--apm-pad,10%);padding-right:var(--apm-pad,10%)}}
+@media(max-width:860px){.wk-gnb .hb{display:block}.wk-gnb .tr{justify-content:space-between}}.apm-m-sub2{font-size:.68rem;font-weight:700;color:#4a5560;letter-spacing:.3px;margin:1px 0 3px}.apm-m-sub2 em{color:#c49a50;font-style:normal}</style></head>
 <body>
 <div id="wkTop">
 <!-- ══════════ HEADER — 그대로 <body> 최상단에 붙여넣기 ══════════ -->
@@ -557,7 +559,7 @@ window.APM_PROJECT = {
 <!-- ══════════ /HEADER ══════════ -->
 <div class="wk-gnb" id="wkGnb"><div class="tr"><button class="hb" onclick="wkSide('L')" aria-label="뉴스 메뉴">☰</button>
 <h1 onclick="wkHome()" role="link" tabindex="0"><img class="lg" src="icons/icon-192.png" alt="" width="28" height="28">한국복지신문㊉<small>복지 디지털신문</small></h1><button class="hb" onclick="wkSide('R')" aria-label="행사·후원·이용료">☰</button></div>
-<button class="wk-search" onclick="wkSrch()">🔍 복지뉴스·지원사업·행사·후원 검색</button><div class="wk-cats" id="wkCats"></div><div class="wk-hl" id="wkHl"><span class="hl0">📰 헤드라인</span><a href="#" onclick="return false">불러오는 중…</a></div></div>
+<button class="wk-search" onclick="wkSrch()">🔍 복지뉴스·지원사업·행사·후원 검색</button><div class="wk-cats" id="wkCats"></div><div class="wk-hl" id="wkHl" style="display:none"></div></div>
 </div>
 <div class="ov" id="ov" onclick="wkSide()"></div>
 
@@ -792,7 +794,8 @@ function apmBuildModal() {
   m.innerHTML =
     '<div class="apm-modal-box">' +
       '<span class="apm-x" data-act="close" aria-label="닫기">✕</span>' +
-      '<div class="apm-m-logo">AI<em>PLAT</em>MARKET</div>' +
+      '<div class="apm-m-logo">한국복지신문㊉</div>' +
+      '<div class="apm-m-sub2">AI<em>PLAT</em>MARKET+국민경제㊉</div>' +
       '<div class="apm-m-sub">로그인 방법을 선택하세요</div>' +
       '<div class="apm-sec" data-m="idpw" id="apmIdPwSec">' +
         '<form class="apm-lf" id="apmIdPwForm" autocomplete="on">' +
@@ -1247,7 +1250,7 @@ $('plans').innerHTML=PLANS.map(function(p,i){return '<div class="plan'+(i==2?' h
 $('iss').innerHTML=ISSUES.map(function(i){return '<option value="'+i.id+'">'+i.title+'</option>'}).join('');
 function wkTab(t){if(t!=='news'&&typeof setChips==='function')setChips('');document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('on',v.id==='v-'+t)});document.querySelectorAll('#tabs button,#wkCats button[data-t]').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});if(t==='ebook'&&!pdf&&!$('pgL').firstChild)wkIssue(issue.id)}
 function wkHome(){wkSide();wkTab('home');$('wkScroll').scrollTop=0;document.querySelector('.view.on').scrollTop=0}
-function wkSide(s){['pL','pR'].forEach(function(i){$(i).classList.remove('open')});$('ov').classList.remove('on');if(s){var r=document.querySelector('.wk-gnb .tr').getBoundingClientRect();document.documentElement.style.setProperty('--ptop',r.bottom+'px');$('p'+s).classList.add('open');$('ov').classList.add('on')}}
+function wkSide(s){['pL','pR'].forEach(function(i){$(i).classList.remove('open')});$('ov').classList.remove('on');if(s){var r=document.querySelector('.wk-search').getBoundingClientRect();document.documentElement.style.setProperty('--ptop',r.bottom+'px');$('p'+s).classList.add('open');$('ov').classList.add('on')}}
 function wkImg(src){$('popC').innerHTML='<img src="'+src+'">';$('pop').classList.add('on')}
 var T1=['소년소녀가장','독거노인','장애인 자립','취약계층','복지지원금','공모사업','후원 참여','기업 사회공헌'],T2=[['지면보기','ebook'],['복지행사','event'],['스타 콘서트','event'],['광고·PR','ad'],['이용료','fee']],T3=[['복지로','https://www.bokjiro.go.kr'],['보건복지부','https://www.mohw.go.kr'],['AI플랫마켓','https://aiplatmarket.com']],T4=['naver','google','daum','navermap','blog','youtube','newswire'],T4N={naver:'🟢 네이버',google:'🔵 구글',daum:'🟠 다음',navermap:'🗺 지도',blog:'📝 블로그',youtube:'▶ 유튜브',newswire:'📰 뉴스와이어'};
 $('wkT1').innerHTML=T1.map(function(t){return '<span class="srch-tag" onclick="wkKw(\''+t+'\')">'+t+'</span>'}).join('');
@@ -1303,16 +1306,16 @@ function newsGet(q,kw){if(window.WK_NEWS_API)return window.WK_NEWS_API(q,kw);
 function newsHtml(L,n){return L.slice(0,n).map(function(x){var t=new Date(String(x.date).replace(' ','T')+(/Z|\+/.test(x.date)?'':'Z'));return '<li><a href="'+esc(x.link)+'" target="_blank" rel="noopener noreferrer">'+esc(x.title)+'</a><br><small>'+esc(x.source)+(x.date?' · '+ago(t):'')+'</small></li>'}).join('')}
 function portalLinks(kw){var q=encodeURIComponent(kw);return '<a href="https://search.naver.com/search.naver?where=news&query='+q+'" target="_blank" rel="noopener">네이버 뉴스</a><a href="https://news.google.com/search?q='+q+'&hl=ko&gl=KR&ceid=KR:ko" target="_blank" rel="noopener">구글 뉴스</a><a href="https://search.daum.net/search?w=news&q='+q+'" target="_blank" rel="noopener">다음 뉴스</a>'+GOV.map(function(g){return '<a href="'+g[1]+'" target="_blank" rel="noopener">'+g[0]+'</a>'}).join('')}
 function setChips(k){document.querySelectorAll('#wkCats button,#lCats button').forEach(function(b){b.classList.toggle('on',b.dataset.k===k)})}
-function wkNews(key,title,desc){var c=CATS.filter(function(x){return x[0]===key})[0]||CATS[0];nowCat=key;nowQ=null;setChips(key);wkSide();wkTab('news');
+function wkNews(key,title,desc,ck){var c=CATS.filter(function(x){return x[0]===key})[0]||CATS[0];nowCat=key;nowQ=null;setChips(ck||key);wkSide();wkTab('news');
  $('nwT').textContent=title||('복지 뉴스 · '+c[1]);$('nwD').textContent=desc||'';$('nwA').innerHTML=desc?'<div class="lk"><a href="#" onclick="wkTab(\'event\');return false">관련 행사</a><a href="#" onclick="wkTab(\'ad\');return false">후원·광고 안내</a></div><p style="font-size:11.5px;color:var(--mut)">실제 사업 수행 주체·후원금 수령 자격은 확인된 정보에 따라 표시합니다.</p>':'';
  $('nwP').innerHTML=portalLinks(c[3]);load(c[2],c[3])}
 function wkNewsQ(q){nowQ=q;nowCat='';setChips('');wkTab('news');$('nwT').textContent='검색: '+q;$('nwD').textContent='';$('nwA').innerHTML='';$('nwP').innerHTML=portalLinks(q);load(q+' 복지',q)}
 function load(q,kw){$('nwL').innerHTML='<li><small>실시간 뉴스를 불러오는 중…</small></li>';newsGet(q,kw).then(function(L){$('nwL').innerHTML=L.length?newsHtml(L,12):'<li><small>검색된 뉴스가 없습니다. 아래 포털에서 확인해 보세요.</small></li>'}).catch(function(){$('nwL').innerHTML='<li><small>뉴스를 불러오지 못했습니다. 아래 포털·정부 사이트에서 직접 확인해 주세요.</small></li>'})}
 function wkReload(){try{Object.keys(sessionStorage).forEach(function(k){if(k.indexOf('wknews:')===0)sessionStorage.removeItem(k)})}catch(e){}nowQ?wkNewsQ(nowQ):wkNews(nowCat||'all')}
 var chip=function(c){return '<button data-k="'+c[0]+'" onclick="wkNews(\''+c[0]+'\')">'+c[1]+'</button>'};
-$('wkCats').innerHTML=TABS.map(function(t){return '<button data-t="'+t[0]+'" onclick="'+(t[0]==='home'?'wkHome()':'wkTab(\''+t[0]+'\');wkSide()')+'">'+t[1]+'</button>'}).join('')+'<span class="sp"></span>'+CATS.map(chip).join('');$('lCats').innerHTML=CATS.map(chip).join('');
+var tb=function(k,l){return '<button data-t="'+k+'" onclick="'+(k==='home'?'wkHome()':'wkTab(\''+k+'\');wkSide()')+'">'+l+'</button>'};$('wkCats').innerHTML=tb('home','홈')+'<button data-k="hl" onclick="wkNews(\'all\',\'📰 실시간 복지 헤드라인\',\'\',\'hl\')">헤드라인</button>'+tb('event','행사')+tb('ad','광고·후원')+tb('fee','이용료')+tb('spec','구현표')+'<span class="sp"></span>'+CATS.map(chip).join('')+'<span class="sp"></span>'+tb('ebook','지면보기');$('lCats').innerHTML=CATS.map(chip).join('');
 $('biz').innerHTML=BIZ.map(function(b){return '<li><a href="#" onclick="wkNews(\''+b[0]+'\',\''+b[1]+'\',\''+b[2]+'\');return false">▸ '+b[1]+'</a></li>'}).join('');
-newsGet(CATS[0][2],CATS[0][3]).then(function(L){$('news').innerHTML=newsHtml(L,6);$('wkHl').innerHTML='<span class="hl0">📰 헤드라인</span>'+L.slice(0,6).map(function(x){return '<a href="'+esc(x.link)+'" target="_blank" rel="noopener noreferrer" title="'+esc(x.title)+'">'+esc(x.title)+(x.source?' · '+esc(x.source):'')+'</a>'}).join('');wkLay()}).catch(function(){$('news').innerHTML='<li><small>헤드라인을 불러오지 못했습니다.</small></li>';$('wkHl').innerHTML='<span class="hl0">📰 헤드라인</span><a href="#" onclick="wkNews(\'all\');return false">뉴스 메뉴에서 확인</a>'});
+newsGet(CATS[0][2],CATS[0][3]).then(function(L){$('news').innerHTML=newsHtml(L,6);$('wkHl').innerHTML='<span class="hl0">📰 헤드라인</span>'+L.slice(0,6).map(function(x){return '<a href="'+esc(x.link)+'" target="_blank" rel="noopener noreferrer" title="'+esc(x.title)+'">'+esc(x.title)+(x.source?' · '+esc(x.source):'')+'</a>'}).join('');$('wkHl').style.display='flex';wkLay()}).catch(function(){$('news').innerHTML='<li><small>헤드라인을 불러오지 못했습니다.</small></li>';$('wkHl').style.display='none';wkLay()});
 setInterval(function(){if($('v-news').classList.contains('on'))wkReload()},6e5);
 wkDoS=function(){var k=$('wkSq').value.trim();if(!k)return;wkSrchX();if(!wkRoute(k))wkNewsQ(k)};
 
