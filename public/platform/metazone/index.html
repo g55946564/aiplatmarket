@@ -765,6 +765,38 @@ footer{padding-bottom:72px}
 /* 공통 팝업/로그인 글자색 보정 (프로젝트 다크 변수 영향 차단) */
 #apmSrchPop,#apmLoginModal{--text:#0f1c2e;--muted:#6b7a90}
 #apmSrchPop .srch-tag{color:#0f1c2e}
+/* ===== 현실 지구 ===== */
+#rlView canvas,#rlMap,#rlRVbox{position:absolute;inset:0;width:100%;height:100%}
+#rlMap,#rlRVbox{display:none}#rlView.m-map #rlMap,#rlView.m-sky #rlMap,#rlView.m-rv #rlRVbox{display:block}
+#rlView:not(.m-globe) #rlGlobe,#rlView:not(.m-globe) .mzw-gz{display:none}
+#rlStage.full{position:fixed;inset:var(--mzH,150px) 0 0 0;z-index:270;border-radius:0;display:flex;flex-direction:column}#rlStage.full .mzw-view{flex:1;height:auto}
+.rl-poi{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 10px;margin:4px 0;border-radius:10px;background:rgba(255,255,255,.06);cursor:pointer;font-size:.8rem}
+.rl-poi:hover{background:rgba(143,233,255,.16)}.rl-poi small{color:#9fb2c8}
+#rlList{max-height:210px;overflow:auto;margin-top:6px}
+.mzw-badge.g{background:#2e7d57}.mzw-badge.n{background:#6b7280}
+#cOut{font-size:.84rem;line-height:1.8;margin-top:8px;color:#dbe8f7}#cOut b{color:#9af8ff}
+
+/* 타이틀 바 최종: 균일 간격 · 밝은 배경 · 메뉴 박스 색 구분 */
+.mz-gnb{display:flex;flex-direction:column;gap:10px;padding:10px 0 12px!important;background:linear-gradient(135deg,#93dfc4,#a3cbf6)!important;border-bottom:1px solid rgba(255,255,255,.7)}
+.mz-title,.mz-search,.mz-tabs{margin:0!important;padding-top:0!important;padding-bottom:0!important}
+.mz-title{min-height:36px!important;color:#0d2a3f}.mz-title b{font-size:1.08rem}
+.mz-hb{background:#fff;color:#0d2a3f;border:1px solid #b9d3e6}
+.mz-search button{background:#fff;color:#3b5368;border:1px solid #b9d3e6}
+.mz-tabs{gap:6px;padding-left:10px!important;padding-right:10px!important}
+.mz-tabs a{background:#12485a;color:#fff;border:1px solid #0d3a49}
+.mz-tabs a:hover{background:#ffd86b;color:#12304a}
+.mz-tabs a.on{background:#ffd86b!important;color:#12304a!important}
+@media(max-width:960px){.mz-gnb{gap:8px}.mz-title{min-height:32px!important}}
+.mz-gnb{padding-bottom:3px!important}.mz-tabs{padding-bottom:0!important}
+html[data-theme=light] .mz-gnb{background:linear-gradient(135deg,#eaf7f0,#e6f0fc)!important}
+html[data-theme=light] .mz-tabs a{background:#cfe0f0;color:#12304a;border:1px solid #b3cbe0}
+html[data-theme=light] .mz-tabs a.on{background:#ffd86b!important;color:#12304a!important}
+html[data-theme=light] .mz-title b{color:#12304a}
+.rl-poi .tip{font-size:.74rem;font-weight:800;color:#ffd86b;white-space:nowrap;opacity:0;transition:opacity .15s}
+.rl-poi:hover .tip,.rl-poi:focus .tip{opacity:1}
+@media(hover:none){.rl-poi .tip{opacity:1}}
+.rl-tip{background:#0d1f35;color:#fff;border:1px solid #8fe9ff;border-radius:10px;padding:6px 10px;font-size:.76rem;margin-bottom:42px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.45);line-height:1.5}
+.rl-tip b{display:block}.rl-tip a{display:block;color:#ffd86b;font-weight:800;cursor:pointer}.rl-tip a:hover{text-decoration:underline}
 /* ◐ 화면 모드 버튼 */
 .mz-theme{flex:0 0 auto;margin-left:auto;margin-right:8px;width:26px;height:26px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;font-size:15px;line-height:24px;cursor:pointer}
 .mz-theme+.apm-login{margin-left:0!important}
@@ -777,7 +809,7 @@ html[data-theme=light] .mz-scroll{background-color:#0a1630}
 html[data-theme=light] .mz-side{background-color:#0a1930}
 html[data-theme=light] .glass-card,html[data-theme=light] .panel,html[data-theme=light] .worldview{backdrop-filter:none!important}
 .mzw-card button,#mzReset,#mzAssets button{padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#eaf3ff;font-weight:700;font-size:.74rem;cursor:pointer;font-family:inherit;margin-left:4px}
-html[data-theme=light] .mz-scroll :is(img,canvas,video,.leaflet-container,.real-globe,.planet-map,.mzw-av){filter:invert(1) hue-rotate(180deg)}
+html[data-theme=light] .mz-scroll :is(img,canvas,video,.leaflet-container,#rlMap,#rlRVbox,.real-globe,.planet-map,.mzw-av){filter:invert(1) hue-rotate(180deg)}
 html[data-theme=light] .mz-gnb{background:linear-gradient(135deg,#e4f4ec,#e0ecfa)!important;border-bottom:1px solid #c5d6e6}
 html[data-theme=light] .mz-title{color:#12304a}
 html[data-theme=light] .mz-hb{background:#fff;color:#12304a;border-color:#b7c8da}
@@ -1129,14 +1161,62 @@ window.APM_PROJECT = {
 <div class="mz-gnb">
  <div class="mz-title"><button class="mz-hb" onclick="mzPanel('L')" aria-label="좌측 메뉴">☰</button><b class="mz-home" onclick="mzGo('home')" title="홈으로">🌐 AI메타플랫존</b><button class="mz-hb" onclick="mzPanel('R')" aria-label="우측 메뉴">☰</button></div>
  <div class="mz-search"><button onclick="mzSearchOpen()">🔍 <span>세계·Zone·기능·이용료 검색...</span></button></div>
- <div class="mz-tabs"><a href="#home" onclick="mzGo('home');return false">🏠 홈</a><a href="#metazone" onclick="mzGo('metazone');return false">🌐 MetaZone</a><a href="#worldview" onclick="mzGo('worldview');return false">🌌 세계관</a><a href="#metazone-life" onclick="mzGo('metazone-life');return false">🏡 생활 Zone</a><a href="#meta-property" onclick="mzGo('meta-property');return false">🌍 MetaEarth·자산</a><a href="#creator-planet" onclick="mzGo('creator-planet');return false">🪐 Space·Universe</a><a href="#commerce" onclick="mzGo('commerce');return false">🛍️ MetaMarket</a><a href="#economy" onclick="mzGo('economy');return false">💰 AP Economy</a><a href="#society" onclick="mzGo('society');return false">🤖 AI Society</a><a href="#pricing" onclick="mzGo('pricing');return false">💳 이용료</a></div>
+ <div class="mz-tabs"><a href="#home" onclick="mzGo('home');return false">🏠 홈</a><a href="#metazone" onclick="mzGo('metazone');return false">🌐 MetaZone</a><a href="#worldview" onclick="mzGo('worldview');return false">🌏 세계관</a><a href="#metazone-life" onclick="mzGo('metazone-life');return false">🏡 생활 Zone</a><a href="#meta-property" onclick="mzGo('meta-property');return false">🌍 MetaEarth·자산</a><a href="#creator-planet" onclick="mzGo('creator-planet');return false">🪐 Space·Universe</a><a href="#commerce" onclick="mzGo('commerce');return false">🛍️ MetaMarket</a><a href="#economy" onclick="mzGo('economy');return false">💰 AP Economy</a><a href="#society" onclick="mzGo('society');return false">🤖 AI Society</a><a href="#pricing" onclick="mzGo('pricing');return false">💳 이용료</a></div>
 </div>
 </div>
 <div class="mz-app" id="mzApp">
  <aside class="mz-side L" id="mzL"><button class="mz-x" onclick="mzPanel()" aria-label="닫기">✕</button><div class="mz-chips"><a onclick="mzGo('home')">홈</a><a onclick="mzGo('worldview')">세계관</a><a onclick="mzGo('metazone')">MetaZone</a><a onclick="mzGo('meta-property')">MetaEarth</a><a onclick="mzGo('commerce')">MetaMarket</a><a onclick="mzGo('economy')">AP</a><a onclick="mzGo('society')">AI Society</a></div>
- <h4>Reality → Civilization</h4><nav class="mz-list"><a href="#home" onclick="mzGo('home');return false"><span>🏠</span>홈</a><a href="#metazone" onclick="mzGo('metazone');return false"><span>🌐</span>MetaZone</a><a href="#worldview" onclick="mzGo('worldview');return false"><span>🌌</span>세계관</a><a href="#metazone-life" onclick="mzGo('metazone-life');return false"><span>🏡</span>생활 Zone</a><a href="#dashboard" onclick="mzGo('dashboard');return false"><span>🛰️</span>Digital Twin</a><a href="#meta-property" onclick="mzGo('meta-property');return false"><span>🌍</span>MetaEarth·자산</a><a href="#creator-planet" onclick="mzGo('creator-planet');return false"><span>🪐</span>Space·Universe</a><a href="#commerce" onclick="mzGo('commerce');return false"><span>🛍️</span>MetaMarket</a><a href="#economy" onclick="mzGo('economy');return false"><span>💰</span>AP Economy</a><a href="#society" onclick="mzGo('society');return false"><span>🤖</span>AI Society</a><a href="#trust" onclick="mzGo('trust');return false"><span>🤝</span>Trust</a><a href="#boundary" onclick="mzGo('boundary');return false"><span>🧭</span>Boundary</a><a href="#growth" onclick="mzGo('growth');return false"><span>🌱</span>GrowthMap</a><a href="#experience" onclick="mzGo('experience');return false"><span>🎯</span>Experience</a><a href="#strategy" onclick="mzGo('strategy');return false"><span>♟️</span>Strategy Lab</a><a href="#levels" onclick="mzGo('levels');return false"><span>📈</span>Level 1~5</a></nav></aside>
+ <h4>Reality → Civilization</h4><nav class="mz-list"><a href="#home" onclick="mzGo('home');return false"><span>🏠</span>홈</a><a href="#metazone" onclick="mzGo('metazone');return false"><span>🌐</span>MetaZone</a><a href="#worldview" onclick="mzGo('worldview');return false"><span>🌏</span>세계관</a><a href="#metazone-life" onclick="mzGo('metazone-life');return false"><span>🏡</span>생활 Zone</a><a href="#dashboard" onclick="mzGo('dashboard');return false"><span>🛰️</span>Digital Twin</a><a href="#meta-property" onclick="mzGo('meta-property');return false"><span>🌍</span>MetaEarth·자산</a><a href="#creator-planet" onclick="mzGo('creator-planet');return false"><span>🪐</span>Space·Universe</a><a href="#commerce" onclick="mzGo('commerce');return false"><span>🛍️</span>MetaMarket</a><a href="#economy" onclick="mzGo('economy');return false"><span>💰</span>AP Economy</a><a href="#society" onclick="mzGo('society');return false"><span>🤖</span>AI Society</a><a href="#trust" onclick="mzGo('trust');return false"><span>🤝</span>Trust</a><a href="#boundary" onclick="mzGo('boundary');return false"><span>🧭</span>Boundary</a><a href="#growth" onclick="mzGo('growth');return false"><span>🌱</span>GrowthMap</a><a href="#experience" onclick="mzGo('experience');return false"><span>🎯</span>Experience</a><a href="#strategy" onclick="mzGo('strategy');return false"><span>♟️</span>Strategy Lab</a><a href="#levels" onclick="mzGo('levels');return false"><span>📈</span>Level 1~5</a></nav></aside>
  <section class="mz-center"><div class="mz-scroll" id="mzScroll"><main class="page-shell mz-shell">
-    <div class="page-wrap"><section id="metazone" class="col-span-12 panel glass-card" data-modal-title="MetaZone 가상 지구" data-modal-text="현실 지구와 같은 지형·명칭 위에 아무도 소유하지 않은 상태로 시작하는 또 하나의 지구입니다. 현실 부동산과 무관한 메타 자산입니다.">
+    <div class="page-wrap"><section id="reality" class="col-span-12 panel glass-card" data-modal-title="현실 지구 Reality Earth" data-modal-text="현실 지구와 같은 지도·로드뷰를 아바타로 이동하며 매장을 방문하고 쇼핑·교육·할 일을 실행하는 세계입니다.">
+<h2>🌏 현실 지구 — 지구본에서 우리 동네 거리까지</h2>
+<p>지구본에서 지역을 고르면 <b>실제 지도·위성·로드뷰</b>로 확대됩니다. 아바타로 걸어가거나 차·비행으로 이동하며 가게와 시설에 들어가 <b>방문·쇼핑·교육·할 일</b>을 실행하세요. 매장에 웹사이트가 있으면 바로 연결됩니다. <span class="mz-note">(베타: 카카오맵 기준 한국 지역 · 해외는 Google 지도로 연결)</span></p>
+<div class="mzw-tabs" id="rlTabs"><button class="on" data-t="earth">🌍 현실 지구</button><button data-t="flow">🛒 쇼핑·수익 플로우</button><button data-t="manual">📋 운영 매뉴얼</button><button data-t="calc">🧮 수익 계산기</button></div>
+
+<div class="mzw-pane on" data-rt="earth">
+ <div class="mzw-stage" id="rlStage">
+  <div class="mzw-bar"><button data-rm="globe">🌍 지구본</button><button data-rm="map">🗺️ 지도</button><button data-rm="sky">🛰️ 위성</button><button data-rm="rv">🛣️ 로드뷰</button>
+   <select id="rlJump"><option value="">한국 도시</option><option value="37.5665,126.9780">서울</option><option value="35.1796,129.0756">부산</option><option value="37.4563,126.7052">인천</option><option value="35.8714,128.6014">대구</option><option value="36.3504,127.3845">대전</option><option value="35.1595,126.8526">광주</option><option value="33.4996,126.5312">제주</option><option value="37.7519,128.8761">강릉</option></select>
+   <button id="rlFull" title="전체화면">⛶</button></div>
+  <div class="mzw-bar" style="padding-top:0"><input id="rlQ" placeholder="장소·매장 검색 (예: 강남 카페)" style="flex:1;min-width:120px;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:.8rem"><button id="rlGo">검색</button></div>
+  <div class="mzw-view m-globe" id="rlView"><canvas id="rlGlobe"></canvas><div id="rlMap"></div><div id="rlRVbox"></div><div class="mzw-msg" id="rlMsg">지구본을 준비하는 중…</div><div class="mzw-gz" id="rlGZ"><button data-z="1">＋</button><button data-z="-1">－</button></div></div>
+  <div class="mzw-hud" id="rlHud">지구본을 돌려 한국을 누르면 지도로 확대됩니다.</div>
+ </div>
+ <h3>아바타 · 이동 수단 <small class="mz-note">(메타존과 공유)</small></h3><div class="mzw-chips" id="rlAv"></div><div class="mzw-chips" id="rlTr"></div>
+ <h3>주변 둘러보기</h3><div class="mzw-chips" id="rlCats"></div>
+ <div id="rlList"></div><div id="rlCard" class="mzw-lot"><p class="mz-note">지도에서 장소를 누르거나 카테고리를 선택하면 매장 목록이 나타납니다.</p></div>
+ <h3>내 할 일 · 방문 기록</h3><div id="rlTodo"></div>
+</div>
+
+<div class="mzw-pane" data-rt="flow">
+ <h3>온라인 매매가 실제로 일어날 때의 흐름</h3>
+ <div class="mz-pts"><div class="mz-pt"><b>① 방문</b>아바타가 지도·로드뷰로 매장에 도착 → 매장 카드 열기</div><div class="mz-pt"><b>② 실행</b>쇼핑·예약·수강 버튼 → AI메타플랫존 경유 링크(클릭ID 발급)</div><div class="mz-pt"><b>③ 구매</b>(가) AI플랫마켓 결제 / (나) 매장 사이트·제휴몰에서 결제</div><div class="mz-pt"><b>④ 확정</b>주문·배송·환불기간 경과 후 실적 확정</div><div class="mz-pt"><b>⑤ 정산</b>수수료 인식 → 판매자 정산 · 이용자 AP 리워드 · 운영 수익</div></div>
+ <table class="mzw-tb"><tr><th>유형</th><th>결제 위치</th><th>수익 발생</th><th>추적 방법</th></tr>
+ <tr><td>A. 자사 결제</td><td>AI플랫마켓(DB 상품·예약)</td><td>판매 수수료 (카테고리별 약 3~15% 예시)</td><td>주문번호 직접 연결 — 가장 정확</td></tr>
+ <tr><td>B. 제휴 링크</td><td>외부 쇼핑몰·매장 사이트</td><td>제휴 네트워크 성과보수(CPS) — 제휴사가 지급</td><td>클릭ID·서브ID, 제휴 리포트 대사</td></tr>
+ <tr><td>C. 예약·교육</td><td>매장 예약/수강 시스템</td><td>예약·수강 확정 수수료 또는 월 정액</td><td>예약번호 콜백·정산 리포트</td></tr>
+ <tr><td>D. 입점·광고</td><td>—</td><td>입점료·노출 슬롯·브랜드관</td><td>계약 기반</td></tr></table>
+ <p class="mz-note">※ 비율은 예시입니다. 실제 수수료율은 업종·계약·제휴 약관에 따라 정해야 하며, 외부 몰 제휴는 해당 제휴 프로그램의 가입·약관 승인이 먼저 필요합니다.</p>
+</div>
+
+<div class="mzw-pane" data-rt="manual">
+ <h3>A. 매장(판매자) 온보딩</h3>
+ <ol class="mzw-ol"><li><b>입점 신청</b>: 사업자 정보·상호·웹사이트·업종 접수</li><li><b>지도 매핑</b>: 카카오 장소 ID·좌표 연결 (같은 매장 중복 방지)</li><li><b>연동 방식 선택</b>: A 자사 결제 · B 제휴 링크 · C 예약/수강</li><li><b>약관·수수료 동의</b>, 정산 계좌 등록</li><li><b>검수·노출</b>: 「🤝 제휴 매장」 배지, 간판·상호 사용 심의</li></ol>
+ <h3>B. 이용자 구매 플로우 운영</h3>
+ <ol class="mzw-ol"><li>매장 카드의 버튼 클릭 시 <b>클릭ID·시간·매장ID·이용자ID(가명)</b> 기록</li><li>외부 이동 전 안내 문구 표시: <i>“이 링크로 구매하면 AI메타플랫존이 수수료를 받을 수 있습니다.”</i></li><li>주문 완료 신호(콜백/리포트)와 클릭ID를 <b>대사(매칭)</b></li><li>취소·반품 시 수수료·리워드 <b>회수 규칙</b> 적용</li></ol>
+ <h3>C. 정산·분배</h3>
+ <ol class="mzw-ol"><li>구매 확정 + 환불기간 경과 → 수익 <b>확정</b></li><li>월 1회 정산: 판매자(자사 결제) · 이용자 AP 리워드 · 운영 수익 분리 기록(원장)</li><li>세금계산서·수수료 인보이스 발행, 이상 거래 검토</li></ol>
+ <h3>D. 점검 사항 (출시 전 확인)</h3>
+ <ol class="mzw-ol"><li><b>지도 약관</b>: 카카오맵·구글 지도 데이터 저장/재가공 제한, 출처·로고 표기, 로드뷰 화면 캡처·저장 금지</li><li><b>광고·제휴 표시</b> 의무 문구 (추천·보증 관련 지침 확인)</li><li><b>개인정보·위치정보</b> 최소 수집, 동의 절차</li><li><b>어뷰징 방지</b>: 자기클릭·봇, 쿠키 유효기간, 중복 주문</li><li>상호·브랜드 사용 허락, 허위·과장 정보 신고 창구</li></ol>
+</div>
+
+<div class="mzw-pane" data-rt="calc">
+ <h3>수익 계산기 (예시 가정)</h3>
+ <div class="mzw-lot"><div class="row"><select id="cType"><option value="A">A. 자사 결제</option><option value="B">B. 제휴 링크(CPS)</option><option value="C">C. 예약·교육</option></select><input id="cAmt" type="number" value="100000" placeholder="주문 금액(원)" style="width:130px"><input id="cRate" type="number" value="8" step="0.5" style="width:80px" title="수수료율 %"> % 수수료</div>
+ <div class="row"><input id="cPG" type="number" value="3" step="0.1" style="width:80px"> % 결제대행(PG)<input id="cRw" type="number" value="30" style="width:80px"> % 이용자 리워드(운영수익 중)</div><div id="cOut" class="mz-note"></div></div>
+</div>
+</section>
+<section id="metazone" class="col-span-12 panel glass-card" data-modal-title="MetaZone 가상 지구" data-modal-text="현실 지구와 같은 지형·명칭 위에 아무도 소유하지 않은 상태로 시작하는 또 하나의 지구입니다. 현실 부동산과 무관한 메타 자산입니다.">
 <h2>🌐 MetaZone — 또 하나의 지구를 함께 건설합니다</h2>
 <p>현실 지구와 같은 육지·바다·강·길·건물·지명 위에서, <b>아무도 소유하지 않은 상태</b>로 시작합니다. 원하는 땅을 골라 나만의 집·상가·공장·정원을 설계하고, 운영하고, 거래하세요. 현실 부동산 소유권과는 무관한 <b>메타 자산</b>입니다. <span class="mz-note">(프로토타입: 데모 AP · 이 브라우저에만 저장)</span></p>
 <div class="mzw-tabs" id="mzwTabs"><button class="on" data-t="earth">🌍 가상 지구</button><button data-t="avatar">🧑 아바타·로드뷰</button><button data-t="assets">💼 내 자산</button><button data-t="biz">🧭 설계·수익</button><button data-t="space">🚀 우주·Ark Earth</button></div>
@@ -1876,7 +1956,7 @@ window.APM_PROJECT = {
 (function(){
  var SECT=[['home','홈 메인 시작 소개','AI메타플랫존 한눈에 보기'],
  ['metazone','MetaZone 가상 지구 지도 지구본 필지 개척 건설 아바타 로드뷰 이동 비행 우주선 소유 거래 프리미엄 수익 Ark Earth','또 하나의 지구를 함께 건설'],
- ['worldview','세계관 Reality MetaZone MetaEarth Civilization 진화형 문명','현실에서 문명까지, 진화형 디지털 문명'],
+ ['worldview','세계관 현실 지구 Reality Earth 지도 로드뷰 카카오맵 구글 매장 쇼핑 방문 교육 할일 수익 플로우 정산 매뉴얼 제휴 Reality MetaZone MetaEarth Civilization 진화형 문명','현실에서 문명까지, 진화형 디지털 문명'],
  ['metazone-life','MetaZone 생활 My Life Real World 커뮤니티 AI동반자 아바타 집','5개 생활 Zone 체험'],
  ['dashboard','Digital Twin 대시보드 지도 날씨 Reality Sync 위성 교통','현실 연동 대시보드'],
  ['meta-property','Meta Earth 토지 부동산 자산 시세 문명 성장 지역 건물','메타 자산·지역 경제'],
@@ -1892,9 +1972,9 @@ window.APM_PROJECT = {
  ['levels','Level 발전 단계 XR VR AR 로드맵','Level 1~5 발전 구조'],
  ['edu','평생성장 설명회 체험센터 지역 LifeMap 사관학교 온라인 오프라인','온라인 체험→지역 체험센터'],
  ['pricing','이용료 요금 가격 Free PRO Gold 비즈니스 구독','요금제와 시작하기']];
- var ICON={home:'🏠',metazone:'🌐',worldview:'🌌','metazone-life':'🏡',dashboard:'🛰️','meta-property':'🌍','creator-planet':'🪐',commerce:'🛍️',economy:'💰',society:'🤖',trust:'🤝',boundary:'🧭',growth:'🌱',experience:'🎯',strategy:'♟️',levels:'📈',edu:'🎓',pricing:'💳'};
+ var ICON={home:'🏠',metazone:'🌐',worldview:'🌏','metazone-life':'🏡',dashboard:'🛰️','meta-property':'🌍','creator-planet':'🪐',commerce:'🛍️',economy:'💰',society:'🤖',trust:'🤝',boundary:'🧭',growth:'🌱',experience:'🎯',strategy:'♟️',levels:'📈',edu:'🎓',pricing:'💳'};
  var NAME={home:'홈',metazone:'MetaZone','metazone-life':'생활 Zone','meta-property':'MetaEarth·자산','creator-planet':'Space·Universe',commerce:'MetaMarket',economy:'AP Economy',society:'AI Society',strategy:'Strategy Lab',levels:'Level 1~5',edu:'생태계 체험',pricing:'이용료',worldview:'세계관',dashboard:'Digital Twin',trust:'Trust',boundary:'Boundary',growth:'GrowthMap',experience:'Experience'};
- var ALIAS={'strategy-lab':'strategy',productive:'experience',avatar:'commerce',ecosystem:'economy'};
+ var ALIAS={reality:'worldview','strategy-lab':'strategy',productive:'experience',avatar:'commerce',ecosystem:'economy'};
  var V={};SECT.forEach(function(s){V[s[0]]=1});
  var shell=document.querySelector('.mz-shell'),scroller=document.getElementById('mzScroll');
  function toast(t){var e=document.getElementById('toast');if(!e)return;e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show')},2600)}
@@ -1920,6 +2000,7 @@ window.APM_PROJECT = {
   document.querySelectorAll('.mz-list a,.mz-tabs a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+v)});
   shell.setAttribute('data-cur',v);
   if(v==='metazone'&&window.mzWorldShow)mzWorldShow();
+  if(v==='worldview'&&window.mzRealShow)mzRealShow();
  }
  function toTop(){var a=document.getElementById('mzApp'),m=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--mzH'))||0;window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-m),behavior:'auto'})}
  window.mzRight=function(id,quiet){document.querySelectorAll('#mzR .mz-rp').forEach(function(e){e.classList.toggle('on',e.getAttribute('data-rp')===id)});document.querySelectorAll('#mzR .mz-chips a').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-rp')===id)});if(!quiet&&window.innerWidth<=960)mzPanel('R');var R=document.getElementById('mzR');if(R)R.scrollTop=0};
@@ -2106,21 +2187,22 @@ function renderYard(){var el=$('mzYard');if(!el)return;el.innerHTML=YARD.map(fun
  el.querySelectorAll('[data-y]').forEach(function(b){b.onclick=function(){var y=YARD.filter(function(z){return z.k===b.getAttribute('data-y')})[0];if(S.ap<y.cost)return toast('AP가 부족합니다 (내 자산에서 데모 AP 충전)');S.ap-=y.cost;S.rev.build+=y.cost;S.space[y.k]=1;save();renderYard();renderAssets();toast(y.e+' '+y.n+' 건조 완료 (데모)')}});renderArk()}
 function renderArk(){var el=$('mzArk');if(!el)return;var n=Object.keys(S.lots).filter(function(i){return S.lots[i]&&S.lots[i].owner==='me'&&S.lots[i].type}).length,p=Math.min(100,n*5);el.innerHTML='<div class="mzw-bar2"><i style="width:'+p+'%"></i></div><p class="mz-note">건설한 필지 '+n+'개 · 복원율 '+p+'% (데모 기준: 20필지 = 100%). 실제 서비스에서는 지역·문화유산 단위로 산정합니다.</p>'}
 /* ---------- 탭 ---------- */
-function tab(t){[].forEach.call(document.querySelectorAll('#mzwTabs button'),function(b){b.classList.toggle('on',b.getAttribute('data-t')===t)});[].forEach.call(document.querySelectorAll('.mzw-pane'),function(p){p.classList.toggle('on',p.getAttribute('data-t')===t)});if(t==='earth'&&map)setTimeout(function(){map.invalidateSize()},60);if(t==='avatar')drawRV();if(t==='assets')renderAssets();if(t==='space')renderYard()}
-/* ---------- 지구본 (d3, 지연 로드) ---------- */
-function initGlobe(){
- return loadJS('https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js').then(function(){return loadJS('https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js')}).then(function(){return fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json').then(function(r){return r.json()})}).then(function(w){
-  var c=$('mzGlobe'),ctx=c.getContext('2d'),W,Hh,R,proj=d3.geoOrthographic().clipAngle(90),path=d3.geoPath(proj,ctx),rot=[-127,-30,0],sc=1,moved=false,auto=true,land=topojson.feature(w,w.objects.land),grat=d3.geoGraticule10();
+function tab(t){[].forEach.call(document.querySelectorAll('#mzwTabs button'),function(b){b.classList.toggle('on',b.getAttribute('data-t')===t)});[].forEach.call(document.querySelectorAll('.mzw-pane[data-t]'),function(p){p.classList.toggle('on',p.getAttribute('data-t')===t)});if(t==='earth'&&map)setTimeout(function(){map.invalidateSize()},60);if(t==='avatar')drawRV();if(t==='assets')renderAssets();if(t==='space')renderYard()}
+/* ---------- 지구본 (d3, 지연 로드 · 여러 화면에서 재사용) ---------- */
+var landP=null;
+function globeData(){if(!landP)landP=loadJS('https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js').then(function(){return loadJS('https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js')}).then(function(){return fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json').then(function(r){return r.json()})}).then(function(w){return topojson.feature(w,w.objects.land)});return landP}
+function buildGlobe(c,onPick,active,marks){return globeData().then(function(land){
+  var ctx=c.getContext('2d'),W,Hh,R,proj=d3.geoOrthographic().clipAngle(90),path=d3.geoPath(proj,ctx),rot=[-127,-30,0],sc=1,moved=false,auto=true,grat=d3.geoGraticule10();
   function size(){var r=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=r.width*dpr;c.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);W=r.width;Hh=r.height;R=Math.min(W,Hh)/2-10}
   function draw(){if(!W)size();ctx.clearRect(0,0,W,Hh);proj.translate([W/2,Hh/2]).scale(R*sc).rotate(rot);var g=ctx.createRadialGradient(W/2-R*.3,Hh/2-R*.3,R*.1,W/2,Hh/2,R*sc);g.addColorStop(0,'#2b7bd0');g.addColorStop(1,'#0a2a5c');ctx.beginPath();path({type:'Sphere'});ctx.fillStyle=g;ctx.fill();
    ctx.beginPath();path(grat);ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=.5;ctx.stroke();ctx.beginPath();path(land);ctx.fillStyle='#3a9a63';ctx.fill();ctx.strokeStyle='#cdeedc';ctx.lineWidth=.6;ctx.stroke();
-   Object.keys(S.lots).forEach(function(i){var l=S.lots[i];if(l&&l.owner==='me'){var cc=center(i),p=proj([cc.lng,cc.lat]);if(p&&d3.geoDistance([cc.lng,cc.lat],[-rot[0],-rot[1]])<1.5){ctx.fillStyle='#ffd54a';ctx.beginPath();ctx.arc(p[0],p[1],3,0,7);ctx.fill()}}})}
-  size();draw();globe={draw:draw,size:size,zoom:function(k){sc=Math.max(.8,Math.min(6,sc*k));draw()}};
+   (marks?marks():[]).forEach(function(m){var p=proj(m);if(p&&d3.geoDistance(m,[-rot[0],-rot[1]])<1.5){ctx.fillStyle='#ffd54a';ctx.beginPath();ctx.arc(p[0],p[1],3,0,7);ctx.fill()}})}
+  size();draw();var G={draw:draw,size:size,zoom:function(k){sc=Math.max(.8,Math.min(6,sc*k));draw()},focus:function(lat,lng){rot[0]=-lng;rot[1]=-lat;draw()}};
   d3.select(c).call(d3.drag().on('start',function(){auto=false;moved=false}).on('drag',function(e){moved=true;rot[0]+=e.dx*.4/sc;rot[1]=Math.max(-80,Math.min(80,rot[1]-e.dy*.4/sc));draw()}));
-  c.addEventListener('wheel',function(e){e.preventDefault();globe.zoom(e.deltaY<0?1.12:.9)},{passive:false});
-  c.addEventListener('click',function(e){if(moved)return;var r=c.getBoundingClientRect(),p=proj.invert([e.clientX-r.left,e.clientY-r.top]);if(p&&isFinite(p[0])&&d3.geoDistance(p,[-rot[0],-rot[1]])<1.5){goPlace(p[1],p[0],5)}});
-  setInterval(function(){if(auto&&mode==='globe'&&$('mzGlobe').offsetParent){rot[0]+=.35;draw()}},60);window.addEventListener('resize',function(){size();draw()});msg('');
- })}
+  c.addEventListener('wheel',function(e){e.preventDefault();G.zoom(e.deltaY<0?1.12:.9)},{passive:false});
+  c.addEventListener('click',function(e){if(moved)return;var r=c.getBoundingClientRect(),p=proj.invert([e.clientX-r.left,e.clientY-r.top]);if(p&&isFinite(p[0])&&d3.geoDistance(p,[-rot[0],-rot[1]])<1.5)onPick(p[1],p[0])});
+  setInterval(function(){if(auto&&active()&&c.offsetParent){rot[0]+=.35;draw()}},60);window.addEventListener('resize',function(){if(c.offsetParent){size();draw()}});return G})}
+function initGlobe(){return buildGlobe($('mzGlobe'),function(la,ln){goPlace(la,ln,5)},function(){return mode==='globe'},function(){return Object.keys(S.lots).filter(function(i){return S.lots[i]&&S.lots[i].owner==='me'}).map(function(i){var c=center(i);return [c.lng,c.lat]})}).then(function(g){globe=g;msg('')})}
 /* ---------- 초기화 ---------- */
 function init(){if(inited)return;inited=true;
  document.body.appendChild(Object.assign(document.createElement('div'),{id:'mzInt',className:'mzw-int',innerHTML:'<div class="mzw-intbox"></div>'}));
@@ -2137,7 +2219,127 @@ function init(){if(inited)return;inited=true;
  initGlobe().then(function(){setMode('globe')}).catch(function(){msg('지구본 데이터를 불러오지 못해 지도로 시작합니다.');setMode('map')});
  setMode('globe');ensureMap().catch(function(){})}
 window.mzWorldShow=function(){init();var m=$('mzMap');if(map)setTimeout(function(){map.invalidateSize()},80)};
-window.mzW={S:function(){return S},idOf:idOf,lot:lot,claimCost:claimCost,prem:prem,value:value,select:function(la,ln){selectLL(la,ln)},act:act,tab:tab,drawRV:drawRV,rvMove:rvMove,enter:enter};
+window.mzW={AV:AV,TR:TR,save:save,refresh:function(){renderChips();var i=$('mzAvIcon');if(i)i.textContent=AV[S.avatar][0]},buildGlobe:buildGlobe,loadJS:loadJS,S:function(){return S},idOf:idOf,lot:lot,claimCost:claimCost,prem:prem,value:value,select:function(la,ln){selectLL(la,ln)},act:act,tab:tab,drawRV:drawRV,rvMove:rvMove,enter:enter};
+})();
+</script>
+
+<script>
+/* 현실 지구(Reality Earth) — 지구본 → 카카오맵(한국 베타) → 위성/로드뷰, 매장 방문·쇼핑·교육·할 일, 수익 플로우
+   · 카카오 JS 키는 공통 헤더의 /api/config(kakao_js_key)를 그대로 사용합니다. (카카오 개발자 콘솔: 카카오맵 사용 ON + 도메인 등록 필요)
+   · 키를 못 불러오면 데모 매장 + Google 지도 링크로 동작합니다. */
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var KEY='mz_real_v1',RS={todo:[],log:[]};try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)RS=Object.assign(RS,o)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(RS))}catch(e){}}
+function toast(t){var e=$('toast');if(!e)return;e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show')},2600)}
+function won(n){return Math.round(n).toLocaleString('ko-KR')}
+/* 추적 리다이렉트(서버) 주소: 비우면 직접 연결 + 브라우저 로컬 기록만. 예) 'https://aiplatmarket.com/go' */
+var GO_BASE='';
+/* 제휴(입점) 매장 레지스트리: {카카오장소ID:{web:'https://…',type:'shop|edu|booking'}} — 서버에서 주입하세요 */
+var PARTNERS=window.APM_PARTNERS||{};
+var DEMO=[{id:'demo1',name:'서울특별시청',cat:'공공기관',grp:'PO3',addr:'서울 중구 세종대로 110',lat:37.5663,lng:126.9779,url:'https://map.kakao.com/'},
+{id:'demo2',name:'(데모) 플랫마켓 제휴 카페',cat:'음식점 > 카페',grp:'CE7',addr:'서울 중구 태평로1가',lat:37.5651,lng:126.9784,url:'https://map.kakao.com/',partner:1,web:'https://aiplatmarket.com/'},
+{id:'demo3',name:'(데모) 플랫마켓 제휴 마트',cat:'가정,생활 > 대형마트',grp:'MT1',addr:'서울 중구 남대문로',lat:37.5598,lng:126.9754,url:'https://map.kakao.com/',partner:1,web:'https://aiplatmarket.com/'},
+{id:'demo4',name:'(데모) 플랫마켓 제휴 학원',cat:'교육 > 학원',grp:'AC5',addr:'서울 중구 세종대로',lat:37.5675,lng:126.9769,url:'https://map.kakao.com/',partner:1,web:'https://aiplatmarket.com/',type:'edu'}];
+var CATS=[['☕ 카페','CE7'],['🍽️ 음식점','FD6'],['🛒 마트','MT1'],['🏪 편의점','CS2'],['🎓 학원','AC5'],['🏫 학교','SC4'],['🏥 병원','HP8'],['💊 약국','PM9'],['🏨 숙박','AD5'],['🎭 문화시설','CT1'],['🏞️ 관광명소','AT4'],['🏦 은행','BK9']];
+var R={mode:'globe',pos:{lat:37.5665,lng:126.978},kok:null,map:null,rv:null,rvc:null,ps:null,mk:[],av:null,pois:DEMO.slice(),sel:null,inited:false,anim:0,globe:null,cov:false};
+function W(){return window.mzW}
+function msg(t){$('rlMsg').textContent=t||''}
+function hud(t){$('rlHud').textContent=t}
+function inKR(la,ln){return la>=33&&la<=38.7&&ln>=124.5&&ln<=132}
+function gLinks(la,ln){return {map:'https://www.google.com/maps/search/?api=1&query='+la+','+ln,pano:'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+la+','+ln}}
+/* ---------- 카카오 SDK ---------- */
+function kakaoReady(){
+ if(R.kok===true)return Promise.resolve();
+ if(window.kakao&&kakao.maps&&kakao.maps.services){R.kok=true;return Promise.resolve()}
+ var cfg=(typeof apmAuthConfig==='function')?apmAuthConfig():Promise.resolve(null);
+ return cfg.then(function(c){var key=(c&&c.kakaoKey)||window.APM_KAKAO_MAP_KEY;if(!key)throw new Error('nokey');
+  return new Promise(function(res,rej){var s=document.createElement('script');s.src='https://dapi.kakao.com/v2/maps/sdk.js?appkey='+encodeURIComponent(key)+'&libraries=services&autoload=false';s.onload=function(){try{kakao.maps.load(function(){R.kok=true;res()})}catch(e){rej(e)}};s.onerror=function(){rej(new Error('load'))};document.head.appendChild(s)})}).catch(function(e){R.kok=false;throw e})}
+function fallback(){msg('카카오맵을 불러오지 못해 데모 매장으로 표시합니다. (서버 /api/config 의 kakao_js_key · 카카오맵 사용 설정 · 도메인 등록 확인)');renderList();hud('Google 지도 링크로 실제 지도·스트리트뷰를 열 수 있습니다.')}
+/* ---------- 지도 / 로드뷰 ---------- */
+function ensureMap(){
+ if(R.map)return;var ll=new kakao.maps.LatLng(R.pos.lat,R.pos.lng);
+ R.map=new kakao.maps.Map($('rlMap'),{center:ll,level:4});R.map.addControl(new kakao.maps.ZoomControl(),kakao.maps.ControlPosition.RIGHT);R.ps=new kakao.maps.services.Places();
+ kakao.maps.event.addListener(R.map,'click',function(e){clickPoint(e.latLng.getLat(),e.latLng.getLng())});
+ var S=W().S();R.av=new kakao.maps.CustomOverlay({position:ll,content:'<div class="mzw-av" id="rlAvIcon">'+W().AV[S.avatar][0]+'</div>',xAnchor:.5,yAnchor:.5,zIndex:20});R.av.setMap(R.map)}
+function setMode(m){R.mode=m;var v=$('rlView');v.className='mzw-view m-'+m;[].forEach.call(document.querySelectorAll('#rlStage [data-rm]'),function(b){b.classList.toggle('on',b.getAttribute('data-rm')===m)});
+ if(m==='globe'){hud('지구본을 끌어 회전, 휠/＋－로 확대, 한국을 누르면 지도로 확대됩니다.');return}
+ kakaoReady().then(function(){ensureMap();msg('');
+  if(m==='rv'){openRV()}else{R.map.relayout();R.map.setMapTypeId(m==='sky'?kakao.maps.MapTypeId.HYBRID:kakao.maps.MapTypeId.ROADMAP);R.map.setCenter(new kakao.maps.LatLng(R.pos.lat,R.pos.lng));hud('지도를 눌러 이동·주변 검색 · 카테고리 버튼으로 매장 찾기')}}).catch(fallback)}
+function openRV(){var ll=new kakao.maps.LatLng(R.pos.lat,R.pos.lng);if(!R.rv){R.rv=new kakao.maps.Roadview($('rlRVbox'));R.rvc=new kakao.maps.RoadviewClient();kakao.maps.event.addListener(R.rv,'position_changed',function(){var p=R.rv.getPosition();R.pos={lat:p.getLat(),lng:p.getLng()};if(R.av)R.av.setPosition(p)})}
+ R.rvc.getNearestPanoId(ll,100,function(id){if(!id){msg('이 주변에는 로드뷰가 없습니다. 지도 모드에서 다른 길을 선택해 보세요.');return}msg('');R.rv.setPanoId(id,ll);setTimeout(function(){R.rv.relayout()},50);hud('화면을 끌어 둘러보고, 길 위 화살표를 눌러 이동합니다.')})}
+function goPos(la,ln,level){R.pos={lat:la,lng:ln};if(!inKR(la,ln)){setMode('globe');foreign(la,ln);return}
+ setMode('map');kakaoReady().then(function(){ensureMap();var ll=new kakao.maps.LatLng(la,ln);R.map.setLevel(level||4);R.map.setCenter(ll);R.av.setPosition(ll);if(!R.pois.length||R.pois===DEMO)search('cat','CE7')}).catch(fallback)}
+function foreign(la,ln){var g=gLinks(la,ln);$('rlCard').innerHTML='<b>🌐 해외 지역</b><p class="mz-note">베타에서는 카카오맵 기준으로 한국 지역만 지도·로드뷰를 제공합니다. 해외는 Google 지도로 열 수 있습니다.</p><div class="row"><a class="mz-btn pri" target="_blank" rel="noopener" href="'+g.map+'">Google 지도 열기</a><a class="mz-btn" target="_blank" rel="noopener" href="'+g.pano+'">스트리트뷰 열기</a></div>'}
+function clickPoint(la,ln){R.click={lat:la,lng:ln};$('rlCard').innerHTML='<b>📍 선택한 위치</b> <span class="mz-note">'+la.toFixed(5)+', '+ln.toFixed(5)+'</span><div class="row"><button class="pri" data-c="go">🚶 아바타 이동</button><button data-c="rv">🛣️ 로드뷰</button><button data-c="near">🔍 주변 매장</button></div>';
+ $('rlCard').querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){var c=b.getAttribute('data-c');if(c==='go')travel(la,ln);else if(c==='rv'){R.pos={lat:la,lng:ln};setMode('rv')}else{R.map.setCenter(new kakao.maps.LatLng(la,ln));search('cat','CE7')}}})}
+/* ---------- 이동 (메타존 아바타·이동 수단 공유) ---------- */
+function travel(la,ln,done){var S=W().S(),tr=W().TR[S.tr],v=tr.v||30;if(!R.map||!R.av){R.pos={lat:la,lng:ln};done&&done();return}
+ cancelAnimationFrame(R.anim);var f0=R.pos,d=distM(f0.lat,f0.lng,la,ln),sec=d/v;
+ if(sec>8){R.pos={lat:la,lng:ln};var p=new kakao.maps.LatLng(la,ln);R.av.setPosition(p);R.map.setCenter(p);toast(tr.e+' '+tr.n+'로 이동 (장거리는 빠르게 도착)');done&&done();return}
+ var t0=performance.now();(function step(t){var f=Math.min(1,(t-t0)/1000/Math.max(sec,.3)),a=f0.lat+(la-f0.lat)*f,b=f0.lng+(ln-f0.lng)*f,p=new kakao.maps.LatLng(a,b);R.av.setPosition(p);R.map.setCenter(p);if(f<1)R.anim=requestAnimationFrame(step);else{R.pos={lat:la,lng:ln};toast('도착!');done&&done()}})(t0)}
+function distM(a,b,c,d){var R6=6371000,x=(d-b)*Math.PI/180*Math.cos((a+c)/2*Math.PI/180),y=(c-a)*Math.PI/180;return Math.sqrt(x*x+y*y)*R6}
+/* ---------- 검색 / 목록 ---------- */
+function norm(d){return {id:d.id,name:d.place_name,cat:d.category_name,grp:d.category_group_code,addr:d.road_address_name||d.address_name,phone:d.phone,lat:+d.y,lng:+d.x,url:d.place_url,dist:+d.distance}}
+function search(kind,val){if(!R.kok||!R.ps){R.pois=DEMO.slice();renderList();return}
+ var ctr=R.map.getCenter(),opt={location:ctr,radius:1500,sort:kakao.maps.services.SortBy.DISTANCE};
+ var cb=function(data,status){clearMk();if(status===kakao.maps.services.Status.OK){R.pois=data.map(norm);renderList();R.pois.forEach(function(p){var m=new kakao.maps.Marker({map:R.map,position:new kakao.maps.LatLng(p.lat,p.lng)});kakao.maps.event.addListener(m,'mouseover',function(){showTip(p,m)});kakao.maps.event.addListener(m,'mouseout',function(){hideTip()});kakao.maps.event.addListener(m,'click',function(){showTip(p,m);select(p)});R.mk.push(m)})}else{R.pois=[];renderList('검색 결과가 없습니다')}};
+ if(kind==='cat')R.ps.categorySearch(val,cb,opt);else R.ps.keywordSearch(val,cb,{location:ctr,sort:kakao.maps.services.SortBy.DISTANCE})}
+/* 마커에 커서를 올리면(터치는 탭) 「제휴 · 자세히 보기」 라벨이 뜨고, 눌러서 매장 카드를 엽니다 */
+var tipOv=null,tipT=0;
+function hideTip(now){clearTimeout(tipT);if(now){if(tipOv){tipOv.setMap(null);tipOv=null}return}tipT=setTimeout(function(){hideTip(true)},450)}
+function showTip(p,m){hideTip(true);var pt=partnerOf(p),d=document.createElement('div'),n=document.createElement('b'),a=document.createElement('a');d.className='rl-tip';n.textContent=p.name;a.textContent=(pt?'🤝 제휴 · ':'')+'자세히 보기 ›';
+ d.appendChild(n);d.appendChild(a);d.onmouseenter=function(){clearTimeout(tipT)};d.onmouseleave=function(){hideTip()};a.onclick=function(e){e.stopPropagation();select(p);hideTip(true)};
+ tipOv=new kakao.maps.CustomOverlay({position:m.getPosition(),content:d,yAnchor:1,zIndex:30});tipOv.setMap(R.map)}
+function clearMk(){hideTip(true);R.mk.forEach(function(m){m.setMap(null)});R.mk=[]}
+function renderList(t){var el=$('rlList');if(!R.pois.length){el.innerHTML='<p class="mz-note">'+(t||'')+'</p>';return}
+ el.innerHTML=R.pois.slice(0,15).map(function(p,i){var pt=PARTNERS[p.id]||p.partner;return '<div class="rl-poi" data-i="'+i+'"><span>'+(pt?'🤝 ':'')+p.name+'<br><small>'+(p.cat||'').split('>').pop().trim()+(p.dist?' · '+p.dist+'m':'')+'</small></span><span class="tip">'+(pt?'🤝 제휴 · ':'')+'자세히 보기 ›</span></div>'}).join('');
+ el.querySelectorAll('.rl-poi').forEach(function(d){d.onclick=function(){select(R.pois[+d.getAttribute('data-i')])}})}
+/* ---------- 매장 카드 / 링크 ---------- */
+function partnerOf(p){var x=PARTNERS[p.id];if(x)return x;if(p.partner)return {web:p.web,type:p.type||'shop'};return null}
+function select(p){R.sel=p;var pt=partnerOf(p),web=pt&&pt.web,g=gLinks(p.lat,p.lng),edu=(p.grp==='AC5'||p.grp==='SC4'||(pt&&pt.type==='edu'));
+ var h='<b>'+p.name+'</b> '+(pt?'<span class="mzw-badge g">🤝 AI플랫마켓 제휴 · 수익 연동</span>':'<span class="mzw-badge n">일반 매장 · 수익 미연동</span>')+'<br><span class="mz-note">'+(p.cat||'')+'<br>'+(p.addr||'')+(p.phone?' · '+p.phone:'')+'</span>';
+ h+='<div class="row"><button class="pri" data-x="visit">🚶 방문 (아바타 이동)</button><button data-x="rv">🛣️ 로드뷰</button>';
+ h+=web?('<button class="pri" data-x="shop">'+(edu?'🎓 수강·상담':'🛒 쇼핑·예약')+' (매장 사이트)</button>'):(p.url?'<button data-x="place">📍 장소 상세(카카오맵)</button>':'');
+ h+='<button data-x="todo">📝 할 일 추가</button><a class="mz-btn" target="_blank" rel="noopener" href="'+g.map+'">Google 지도</a><a class="mz-btn" target="_blank" rel="noopener" href="'+g.pano+'">스트리트뷰</a></div>';
+ h+=(web?'<div class="mz-note">이 링크로 구매·예약하면 AI메타플랫존이 수수료를 받을 수 있습니다.</div>':'<div class="mz-note">매장 공식 사이트가 등록되지 않았습니다. 매장 사장님이라면 입점 신청 시 웹사이트·쇼핑 연동을 등록할 수 있습니다.</div>');
+ var c=$('rlCard');c.innerHTML=h;c.querySelectorAll('[data-x]').forEach(function(b){b.onclick=function(){act(b.getAttribute('data-x'),p,pt)}})}
+function act(a,p,pt){
+ if(a==='visit'){travel(p.lat,p.lng,function(){RS.log.push({t:Date.now(),id:p.id,name:p.name,type:'visit'});save();renderTodo();toast('🏪 '+p.name+' 앞에 도착했습니다')})}
+ else if(a==='rv'){R.pos={lat:p.lat,lng:p.lng};setMode('rv')}
+ else if(a==='todo'){RS.todo.push({text:p.name+' 방문·구매',id:p.id,done:false});save();renderTodo();toast('할 일에 추가했습니다')}
+ else if(a==='shop'||a==='place'){var dest=a==='shop'?pt.web:p.url,url=dest;if(GO_BASE&&a==='shop')url=GO_BASE+'?src=metazone&sid='+encodeURIComponent(p.id)+'&cid='+Date.now().toString(36)+'&u='+encodeURIComponent(dest);RS.log.push({t:Date.now(),id:p.id,name:p.name,type:a==='shop'?'shop':'place',partner:!!pt});save();renderTodo();window.open(url,'_blank','noopener')}}
+function renderTodo(){var el=$('rlTodo');if(!el)return;var v=RS.log.filter(function(x){return x.type==='visit'}).length,s=RS.log.filter(function(x){return x.type==='shop'}).length;
+ el.innerHTML='<div class="mz-note">방문 '+v+'회 · 매장 사이트 이동 '+s+'회 (이 브라우저 기록 · 서버 연동 시 클릭ID로 대사)</div>'+(RS.todo.length?RS.todo.map(function(t,i){return '<div class="mzw-card"><span>'+(t.done?'✅ ':'⬜ ')+t.text+'</span><span><button data-d="'+i+'">'+(t.done?'취소':'완료')+'</button><button data-r="'+i+'">삭제</button></span></div>'}).join(''):'<p class="mz-note">매장 카드에서 📝 할 일 추가를 눌러 보세요.</p>');
+ el.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){var t=RS.todo[+b.getAttribute('data-d')];t.done=!t.done;save();renderTodo()}});el.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){RS.todo.splice(+b.getAttribute('data-r'),1);save();renderTodo()}})}
+/* ---------- 아바타·이동수단 칩 (메타존과 공유) ---------- */
+function chips(){var M=W(),S=M.S(),av=$('rlAv'),tr=$('rlTr');
+ av.innerHTML=Object.keys(M.AV).map(function(k){return '<button data-a="'+k+'" class="'+(S.avatar===k?'on':'')+'">'+M.AV[k][0]+' '+M.AV[k][1]+'</button>'}).join('');
+ tr.innerHTML=Object.keys(M.TR).map(function(k){var r=M.TR[k];return '<button data-t="'+k+'" class="'+(S.tr===k?'on':'')+'" '+(r.lock?'disabled style="opacity:.5"':'')+'>'+r.e+' '+r.n+(r.v?' · '+r.v+'m/s':'')+'</button>'}).join('');
+ av.querySelectorAll('button').forEach(function(b){b.onclick=function(){S.avatar=b.getAttribute('data-a');M.save();M.refresh();chips();var i=$('rlAvIcon');if(i)i.textContent=M.AV[S.avatar][0]}});
+ tr.querySelectorAll('button').forEach(function(b){b.onclick=function(){S.tr=b.getAttribute('data-t');M.save();M.refresh();chips();toast(M.TR[S.tr].e+' 이동 수단: '+M.TR[S.tr].n)}})}
+/* ---------- 수익 계산기 ---------- */
+var DEF={A:8,B:3,C:10};
+function calc(){var t=$('cType').value,amt=+$('cAmt').value||0,rate=+$('cRate').value||0,pg=+$('cPG').value||0,rw=+$('cRw').value||0;
+ var fee=amt*rate/100,pgf=t==='A'?amt*pg/100:0,net=fee-pgf,reward=Math.max(0,net)*rw/100,op=net-reward,seller=t==='A'?amt-fee:amt;
+ $('cOut').innerHTML='주문 금액 <b>'+won(amt)+'원</b> → 수수료 수익 <b>'+won(fee)+'원</b>'+(t==='A'?' − PG '+won(pgf)+'원':' (제휴사 지급분)')+'<br>플랫폼 순수익 <b>'+won(net)+'원</b> = 이용자 AP 리워드 <b>'+won(reward)+' AP</b> + 운영 수익 <b>'+won(op)+'원</b><br>'+(t==='A'?'판매자 정산 <b>'+won(seller)+'원</b>':'판매자는 매장·제휴몰에서 전액 수령')+'<br><span class="mz-note">※ 수수료율·PG·리워드 비율은 예시 가정입니다. 구매확정·환불기간 후 확정되며 취소 시 회수됩니다.</span>'}
+/* ---------- 초기화 ---------- */
+function init(){if(R.inited)return;R.inited=true;
+ [].forEach.call(document.querySelectorAll('#rlTabs button'),function(b){b.onclick=function(){var t=b.getAttribute('data-t');[].forEach.call(document.querySelectorAll('#rlTabs button'),function(x){x.classList.toggle('on',x===b)});[].forEach.call(document.querySelectorAll('.mzw-pane[data-rt]'),function(p){p.classList.toggle('on',p.getAttribute('data-rt')===t)});if(t==='calc')calc()}});
+ [].forEach.call(document.querySelectorAll('#rlStage [data-rm]'),function(b){b.onclick=function(){setMode(b.getAttribute('data-rm'))}});
+ $('rlJump').onchange=function(){var v=this.value;if(!v)return;var a=v.split(',');goPos(+a[0],+a[1],5);this.value=''};
+ $('rlFull').onclick=function(){$('rlStage').classList.toggle('full');setTimeout(function(){if(R.map)R.map.relayout();if(R.globe){R.globe.size();R.globe.draw()}},80)};
+ $('rlGo').onclick=function(){var q=$('rlQ').value.trim();if(!q)return;setMode(R.mode==='globe'?'map':R.mode==='rv'?'map':R.mode);kakaoReady().then(function(){ensureMap();search('kw',q)}).catch(fallback)};
+ $('rlQ').addEventListener('keydown',function(e){if(e.key==='Enter')$('rlGo').click()});
+ $('rlCats').innerHTML=CATS.map(function(c){return '<button data-c="'+c[1]+'">'+c[0]+'</button>'}).join('');
+ $('rlCats').querySelectorAll('button').forEach(function(b){b.onclick=function(){if(R.mode==='globe'||R.mode==='rv')setMode('map');kakaoReady().then(function(){ensureMap();search('cat',b.getAttribute('data-c'))}).catch(function(){fallback()})}});
+ [].forEach.call(document.querySelectorAll('#rlGZ button'),function(b){b.onclick=function(){if(R.globe)R.globe.zoom(+b.getAttribute('data-z')>0?1.25:.8)}});
+ ['cType','cAmt','cRate','cPG','cRw'].forEach(function(i){$(i).oninput=calc;$(i).onchange=calc});$('cType').onchange=function(){$('cRate').value=DEF[this.value];calc()};
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')$('rlStage').classList.remove('full')});
+ chips();renderTodo();renderList();setMode('globe');
+ W().buildGlobe($('rlGlobe'),function(la,ln){if(inKR(la,ln))goPos(la,ln,5);else{foreign(la,ln)}},function(){return R.mode==='globe'},function(){return [[126.978,37.5665]]}).then(function(g){R.globe=g;msg('')}).catch(function(){msg('지구본 데이터를 불러오지 못했습니다. 위의 한국 도시 버튼을 이용하세요.')})}
+window.mzRealShow=function(){if(!window.mzW)return;init();if(R.map)setTimeout(function(){R.map.relayout()},80)};
 })();
 </script>
 
