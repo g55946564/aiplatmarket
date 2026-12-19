@@ -842,6 +842,22 @@ html[data-theme=light] .mz-scroll{background-color:#050801}
 html[data-theme=light] .mz-side{background-color:#0a1308}
 html[data-theme=light] .mz-ask{background:#010300}
 html[data-theme=light] .mz-scroll .glass-card{background:rgba(0,0,0,.75)!important}
+/* ===== 공지·커뮤니티 ===== */
+.cm-btn{padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#eaf3ff;font-weight:700;font-size:.78rem;cursor:pointer;font-family:inherit;white-space:nowrap}
+.cm-btn.pri{background:linear-gradient(135deg,#8fe9ff,#7e90ff);color:#03111f;border:0}.cm-btn.on{background:linear-gradient(135deg,#8fe9ff,#7e90ff);color:#03111f;border-color:transparent}.cm-btn.warn{border-color:#ff8a8a;color:#ffb3b3}
+.cm-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.cm-in,.cm-ta,.cm-sel{padding:8px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:.82rem;max-width:100%}
+.cm-in.w{flex:1;min-width:120px}.cm-ta{width:100%;min-height:110px;box-sizing:border-box;resize:vertical}.cm-sel option{color:#000}
+.cm-item{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);margin:6px 0}
+.cm-item.click{cursor:pointer}.cm-item.click:hover{background:rgba(143,233,255,.14)}
+.cm-t{font-weight:800;font-size:.88rem;line-height:1.4}.cm-meta{font-size:.72rem;color:#9fb2c8;margin-top:2px}
+.cm-body{white-space:pre-wrap;line-height:1.7;font-size:.84rem;margin:8px 0}
+.cm-badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.68rem;font-weight:800;background:#2e7d57;color:#fff;margin-right:4px}.cm-badge.pin{background:#c9a84c;color:#1b1400}.cm-badge.g{background:#6a3fb0}
+.cm-cmt{padding:6px 10px;margin:4px 0;border-left:3px solid rgba(143,233,255,.5);font-size:.8rem;background:rgba(255,255,255,.04);border-radius:0 8px 8px 0}
+.cm-form{padding:12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(143,233,255,.35);margin:10px 0}
+.cm-form label{display:block;font-size:.74rem;color:#b9cbe0;margin:8px 0 3px}
+.cm-bar{display:flex;gap:8px;align-items:center;padding:8px 12px;margin:10px 0;border-radius:12px;background:rgba(255,216,107,.16);border:1px solid rgba(255,216,107,.5);font-size:.82rem;cursor:pointer}
+.cm-bar:hover{background:rgba(255,216,107,.26)}
 </style>
 </head>
 <body>
@@ -1187,11 +1203,11 @@ window.APM_PROJECT = {
  <div class="mz-title"><button class="mz-hb" onclick="mzPanel('L')" aria-label="좌측 메뉴">☰</button><b class="mz-home" onclick="mzGo('home')" title="홈으로">🌐 AI메타플랫존</b><button class="mz-hb" onclick="mzPanel('R')" aria-label="우측 메뉴">☰</button></div>
  <div class="mz-search"><button onclick="mzSearchOpen()">🔍 <span>세계·Zone·기능·이용료 검색...</span></button></div>
 </div>
-<div class="mz-menubar"><div class="mz-tabs"><a href="#home" onclick="mzGo('home');return false">🏠 홈</a><a href="#metazone" onclick="mzGo('metazone');return false">🌐 MetaZone</a><a href="#worldview" onclick="mzGo('worldview');return false">🌏 세계관</a><a href="#metazone-life" onclick="mzGo('metazone-life');return false">🏡 생활 Zone</a><a href="#meta-property" onclick="mzGo('meta-property');return false">🌍 MetaEarth·자산</a><a href="#creator-planet" onclick="mzGo('creator-planet');return false">🪐 Space·Universe</a><a href="#commerce" onclick="mzGo('commerce');return false">🛍️ MetaMarket</a><a href="#economy" onclick="mzGo('economy');return false">💰 AP Economy</a><a href="#society" onclick="mzGo('society');return false">🤖 AI Society</a><a href="#pricing" onclick="mzGo('pricing');return false">💳 이용료</a></div></div>
+<div class="mz-menubar"><div class="mz-tabs"><a href="#home" onclick="mzGo('home');return false">🏠 홈</a><a href="#metazone" onclick="mzGo('metazone');return false">🌐 MetaZone</a><a href="#worldview" onclick="mzGo('worldview');return false">🌏 세계관</a><a href="#metazone-life" onclick="mzGo('metazone-life');return false">🏡 생활 Zone</a><a href="#meta-property" onclick="mzGo('meta-property');return false">🌍 MetaEarth·자산</a><a href="#creator-planet" onclick="mzGo('creator-planet');return false">🪐 Space·Universe</a><a href="#commerce" onclick="mzGo('commerce');return false">🛍️ MetaMarket</a><a href="#economy" onclick="mzGo('economy');return false">💰 AP Economy</a><a href="#society" onclick="mzGo('society');return false">🤖 AI Society</a><a href="#commu" onclick="mzGo('commu');return false">📢 공지·커뮤니티</a><a href="#pricing" onclick="mzGo('pricing');return false">💳 이용료</a></div></div>
 </div>
 <div class="mz-app" id="mzApp">
  <aside class="mz-side L" id="mzL"><button class="mz-x" onclick="mzPanel()" aria-label="닫기">✕</button><div class="mz-chips"><a onclick="mzGo('home')">홈</a><a onclick="mzGo('worldview')">세계관</a><a onclick="mzGo('metazone')">MetaZone</a><a onclick="mzGo('meta-property')">MetaEarth</a><a onclick="mzGo('commerce')">MetaMarket</a><a onclick="mzGo('economy')">AP</a><a onclick="mzGo('society')">AI Society</a></div>
- <h4>Reality → Civilization</h4><nav class="mz-list"><a href="#home" onclick="mzGo('home');return false"><span>🏠</span>홈</a><a href="#metazone" onclick="mzGo('metazone');return false"><span>🌐</span>MetaZone</a><a href="#worldview" onclick="mzGo('worldview');return false"><span>🌏</span>세계관</a><a href="#metazone-life" onclick="mzGo('metazone-life');return false"><span>🏡</span>생활 Zone</a><a href="#dashboard" onclick="mzGo('dashboard');return false"><span>🛰️</span>Digital Twin</a><a href="#meta-property" onclick="mzGo('meta-property');return false"><span>🌍</span>MetaEarth·자산</a><a href="#creator-planet" onclick="mzGo('creator-planet');return false"><span>🪐</span>Space·Universe</a><a href="#commerce" onclick="mzGo('commerce');return false"><span>🛍️</span>MetaMarket</a><a href="#economy" onclick="mzGo('economy');return false"><span>💰</span>AP Economy</a><a href="#society" onclick="mzGo('society');return false"><span>🤖</span>AI Society</a><a href="#trust" onclick="mzGo('trust');return false"><span>🤝</span>Trust</a><a href="#boundary" onclick="mzGo('boundary');return false"><span>🧭</span>Boundary</a><a href="#growth" onclick="mzGo('growth');return false"><span>🌱</span>GrowthMap</a><a href="#experience" onclick="mzGo('experience');return false"><span>🎯</span>Experience</a><a href="#strategy" onclick="mzGo('strategy');return false"><span>♟️</span>Strategy Lab</a><a href="#levels" onclick="mzGo('levels');return false"><span>📈</span>Level 1~5</a></nav></aside>
+ <h4>Reality → Civilization</h4><nav class="mz-list"><a href="#home" onclick="mzGo('home');return false"><span>🏠</span>홈</a><a href="#metazone" onclick="mzGo('metazone');return false"><span>🌐</span>MetaZone</a><a href="#worldview" onclick="mzGo('worldview');return false"><span>🌏</span>세계관</a><a href="#metazone-life" onclick="mzGo('metazone-life');return false"><span>🏡</span>생활 Zone</a><a href="#dashboard" onclick="mzGo('dashboard');return false"><span>🛰️</span>Digital Twin</a><a href="#meta-property" onclick="mzGo('meta-property');return false"><span>🌍</span>MetaEarth·자산</a><a href="#creator-planet" onclick="mzGo('creator-planet');return false"><span>🪐</span>Space·Universe</a><a href="#commerce" onclick="mzGo('commerce');return false"><span>🛍️</span>MetaMarket</a><a href="#economy" onclick="mzGo('economy');return false"><span>💰</span>AP Economy</a><a href="#society" onclick="mzGo('society');return false"><span>🤖</span>AI Society</a><a href="#commu" onclick="mzGo('commu');return false"><span>📢</span>공지·커뮤니티</a><a href="#trust" onclick="mzGo('trust');return false"><span>🤝</span>Trust</a><a href="#boundary" onclick="mzGo('boundary');return false"><span>🧭</span>Boundary</a><a href="#growth" onclick="mzGo('growth');return false"><span>🌱</span>GrowthMap</a><a href="#experience" onclick="mzGo('experience');return false"><span>🎯</span>Experience</a><a href="#strategy" onclick="mzGo('strategy');return false"><span>♟️</span>Strategy Lab</a><a href="#levels" onclick="mzGo('levels');return false"><span>📈</span>Level 1~5</a></nav></aside>
  <section class="mz-center"><div class="mz-scroll" id="mzScroll"><main class="page-shell mz-shell">
     <div class="page-wrap"><section id="reality" class="col-span-12 panel glass-card" data-modal-title="현실 지구 Reality Earth" data-modal-text="현실 지구와 같은 지도·로드뷰를 아바타로 이동하며 매장을 방문하고 쇼핑·교육·할 일을 실행하는 세계입니다.">
 <h2>🌏 현실 지구 — 지구본에서 우리 동네 거리까지</h2>
@@ -1269,6 +1285,8 @@ window.APM_PROJECT = {
 <div class="mzw-pane" data-t="assets"><div id="mzAssets"></div></div>
 
 <div class="mzw-pane" data-t="biz">
+ <h3>0. 추천 방향 (Claude 제안)</h3>
+ <ol class="mzw-ol"><li><b>핵심 루프 2개만 먼저</b>: ① 현실 지구 방문 → 매장 링크 → 제휴 수익 ② 가상 지구 개척 → 건설 → 방문·거래 → AP 순환. 우주·Ark Earth는 지표 확인 후.</li><li><b>한국 베타 · 시범 지역 한정</b>으로 시작하고, 수요가 확인되면 지역·해외로 확대합니다.</li><li><b>AP 경제는 보수적으로</b>: 환전(출금) 없이 시작, 소진(sink)과 발행(faucet)을 균형 있게, 투기 억제 장치를 처음부터 넣습니다.</li><li><b>AI 호출은 마지막 단계</b>: 규칙 → 자체 데이터·관련 사이트 API → AI-agent-core 순서. 대부분의 응대는 AI 없이 처리합니다.</li><li><b>고지 원칙</b>: 메타 자산은 현실 부동산과 무관, 수익 보장 표현 금지, 제휴 링크 표시, 베타·데모 표시.</li></ol>
  <h3>1. 소유 모델</h3>
  <div class="mz-pts"><div class="mz-pt"><b>🟢 미개척</b>누구의 소유도 아닌 땅. 지도의 지명·길·건물은 현실과 동일하게 보입니다.</div><div class="mz-pt"><b>🟡 개척</b>AP로 개척권을 얻어 점유. 개척 후 일정 기간 내 개발 의무(방치 방지).</div><div class="mz-pt"><b>🏗️ 건설·운영</b>건물·정원·상점을 설계하고 간판을 달아 영업. 다른 이용자가 방문·구매.</div><div class="mz-pt"><b>🔁 거래</b>매매·임대·경매. 주변 개발에 따라 프리미엄이 오르내립니다.</div></div>
  <h3>2. 운영자 수익 구조 (추천)</h3>
@@ -1284,14 +1302,52 @@ window.APM_PROJECT = {
  <ol class="mzw-ol"><li><b>지도·좌표 엔진</b> 결정: Leaflet(MVP) → MapLibre/Cesium(3D 지구)</li><li><b>필지 모델</b>: 격자(H3/S2) 해상도·크기, 육지/수면 마스크, 도로·보호구역 제외</li><li><b>DB</b>: parcels · owners · buildings · listings · transactions · wallets · ledger(복식부기)</li><li><b>AP 원장</b>: 소진(sink)·발행(faucet) 균형, 1인 보유 한도, 거래 쿨다운</li><li><b>실시간 서버</b>: WebSocket 위치·입장·채팅, 동시 편집 충돌 처리</li><li><b>건물 에디터</b>: 템플릿 → 커스텀 → 3D(Three.js/glTF), 간판 심의</li><li><b>로드뷰</b>: 자체 렌더링 → 공개 거리 이미지 연동 검토</li><li><b>법무·정책</b>: 약관, 환금성·사행성, 전자금융·가상자산, 상표·상호 도용, 개인정보(위치)</li><li><b>지도 라이선스</b>: OSM 표기 의무, 상용 트래픽은 별도 타일 서버/제공사 계약</li><li><b>AI Core 연계</b>: 건축가·공인중개·법률·분석 AI(공통 AI Core 사용, 중복 구현 금지)</li></ol>
  <h3>4. 함께 결정할 안건</h3>
  <ol class="mzw-ol"><li>필지 크기(현재 약 30m)와 대도시 가중 방식</li><li>개척은 무료+유지비 vs 유료 개척권</li><li>AP 환전 허용 여부와 시점</li><li>현실 상호·브랜드 간판 허용 범위</li><li>다중 이용자 선점 충돌·분쟁 해결 규칙</li><li>자치(마을·도시) 제도와 세금 사용처</li></ol>
+ <h3>5. 추천 기본 정책값 (베타 제안 · 운영하며 조정)</h3>
+ <table class="mzw-tb"><tr><th>항목</th><th>제안</th><th>이유</th></tr>
+ <tr><td>필지 크기</td><td>약 30m 격자 (시범 지역부터)</td><td>건물·매장 표현과 로드뷰 이동에 적당</td></tr>
+ <tr><td>1인 보유 한도</td><td>10필지 (데모에 적용됨)</td><td>선점·독점 방지</td></tr>
+ <tr><td>개발 의무</td><td>개척 후 30일 내 건설, 미이행 시 경고 → 회수</td><td>빈 땅 방치 방지</td></tr>
+ <tr><td>재매각 쿨다운</td><td>개척 후 24시간</td><td>단기 투기 억제</td></tr>
+ <tr><td>시세 배율</td><td>주변 개발 기반, 상한 ×2~3</td><td>급등 과열 방지</td></tr>
+ <tr><td>거래 수수료</td><td>매도 5% · 매수 3% (데모)</td><td>운영 수익 + AP 소진</td></tr>
+ <tr><td>AP 발행</td><td>체험 지급 + 활동 보상, 유료 충전·환전은 법무 후</td><td>법적 리스크 최소화</td></tr>
+ <tr><td>제휴 수수료</td><td>초기 5~10% 단순 구조, 데이터 확인 후 업종별 차등</td><td>운영 복잡도 최소</td></tr>
+ <tr><td>이용자 리워드</td><td>운영 수익의 약 30%를 AP로 환원</td><td>재방문 유도</td></tr></table>
+ <h3>6. 단계별 로드맵 · 다음 단계 통과 기준</h3>
+ <table class="mzw-tb"><tr><th>단계</th><th>범위</th><th>통과 기준(예시)</th></tr>
+ <tr><td>P0 프로토타입</td><td>현재 화면 · 데모 AP</td><td>테스트 이용자 10명 피드백</td></tr>
+ <tr><td>P1 한국 베타</td><td>현실 지구 + 제휴 매장 5~10곳 + 클릭 추적</td><td>매장 카드→사이트 이동 전환, 정산 대사 1회 성공</td></tr>
+ <tr><td>P2 서버형 가상 지구</td><td>필지 DB · AP 원장 · 소규모 이용자</td><td>개척→건설 전환, 7일 재방문</td></tr>
+ <tr><td>P3 실시간·3D·거래</td><td>경매·임대, 3D 건물, 실시간 방문</td><td>거래 활성도, 법무 검토 완료</td></tr>
+ <tr><td>P4 우주·Ark Earth</td><td>우주선·위성·백업 지구</td><td>P2~P3 지표 충족 후 착수</td></tr></table>
+ <h3>7. 측정 지표 (KPI)</h3>
+ <ol class="mzw-ol"><li>방문자 → 아바타 생성률 · 7일 재방문율</li><li>개척 → 건설 전환율, 건물당 평균 방문 수</li><li>매장 카드 열람 → 사이트 이동율, 제휴 전환·확정 수익</li><li>AP 획득 대비 소진 비율(순환 건전성)</li><li>자체 응답 처리 비율 (AI 호출 최소화 목표 추적), 질문당 AI 비용</li></ol>
+ <h3>8. 이용자 유치·접속 극대화 (이용자 혜택 중심)</h3>
+ <p class="mz-note">원칙: 설명보다 <b>먼저 체험</b>하게 하고, 혜택을 <b>이용자의 말</b>로 보여 주며, 가입은 <b>가치를 느낀 직후</b>에 요청합니다.</p>
+ <table class="mzw-tb"><tr><th>단계</th><th>이용자가 느끼는 혜택</th><th>장치</th><th>지표</th></tr>
+ <tr><td>인지</td><td>“우리 동네가 지구본에 있네”</td><td>지역 콘텐츠(○○동 가상 답사), 카카오톡 공유, 제휴 매장 QR·스티커, 학교·평생교육 체험, 지역 상권·마을 협업</td><td>채널별 유입</td></tr>
+ <tr><td>첫 방문 (무가입)</td><td>가입 없이 5분 안에 내 동네 로드뷰·매장 정보 확인</td><td>지구본→로드뷰 즉시 체험, 모바일 우선, 3초 내 로딩</td><td>첫 행동 도달률</td></tr>
+ <tr><td>가입</td><td>“로그인하면 내 땅·보상이 저장돼요”</td><td>개척·보상 수령 순간에 카카오 1클릭 로그인 안내</td><td>가입 전환율</td></tr>
+ <tr><td>활성화</td><td>해볼수록 AP가 쌓임</td><td>시작 퀘스트 7개(+보너스), 출석, 제휴 매장 혜택 (데모에 적용됨)</td><td>D1 · D7</td></tr>
+ <tr><td>재방문</td><td>“돌아오니 내 가게 수익이 쌓여 있네”</td><td>돌아오면 쌓인 수익 알림(데모), 이웃 방문, 계절 이벤트(봄·여름·가을·겨울 테마)</td><td>주간 활성</td></tr>
+ <tr><td>추천</td><td>친구에게 내 땅 자랑하고 같이 즐김</td><td>내 땅 공유 링크(데모), 친구 초대 AP, 크리에이터 템플릿 수익 배분</td><td>초대 전환</td></tr></table>
+ <h3>9. 대상별 혜택 메시지</h3>
+ <div class="mz-pts"><div class="mz-pt"><b>👨‍👩‍👧 일반 이용자</b>가기 전 미리 가 보고, 매장·혜택을 한곳에서 확인</div><div class="mz-pt"><b>🎓 학생·진로 탐색</b>직업·창업을 부담 없이 체험, AI 평생성장 설명회와 연계</div><div class="mz-pt"><b>🏪 소상공인·창업자</b>내 가게를 먼저 운영해 보고, 제휴 시 지도·링크로 노출</div><div class="mz-pt"><b>🎨 크리에이터</b>건물·아바타 아이템 제작·판매 수익 배분</div><div class="mz-pt"><b>🏘️ 지역·기관</b>우리 지역·마을·관광지를 알리고 체험센터와 연결</div></div>
+ <h3>10. 주의할 점</h3>
+ <ol class="mzw-ol"><li>보상(AP)은 많이 줄수록 가치가 떨어집니다. 실서비스는 <b>제휴·거래 수익 범위 안에서</b> 지급하고 일일 상한을 둡니다. (데모 퀘스트·수익은 체험용 가정)</li><li>과몰입 방지: 사용 시간 안내, 미성년자 보호, 알림은 <b>동의 기반</b>으로만 발송합니다.</li><li>초대 보상은 어뷰징(다계정) 방지 규칙을 함께 설계합니다.</li><li>“돈을 번다”는 식의 과장 표현은 쓰지 않고, 체험·학습·혜택 중심으로 안내합니다.</li></ol>
 </div>
 
 <div class="mzw-pane" data-t="space">
- <h3>확장 로드맵</h3>
+ <h3>확장 로드맵</h3><p class="mz-note">※ 우주·Ark Earth는 P4 단계입니다. 앞 단계(P1~P3) 지표를 확인한 뒤 착수하며, 아래 스페이스 야드는 개념 데모입니다.</p>
  <div class="mz-pts"><div class="mz-pt"><b>A. 가상 지구</b>필지 개척·건설·거래 (현재 MVP)</div><div class="mz-pt"><b>B. 3D 도시</b>건물 에디터, 실시간 방문, 마을→도시 성장</div><div class="mz-pt"><b>C. 우주선·정거장</b>개인·공동 건조, 궤도 정거장, 우주 물류·관광</div><div class="mz-pt"><b>D. 달·화성·위성</b>같은 필지 구조를 천체 좌표계로 확장, 새 위성 개발</div><div class="mz-pt"><b>E. Ark Earth</b>위기 상황을 가정해 지구의 지형·도시·문화유산을 디지털로 보존하고 재건해 보는 또 하나의 지구</div></div>
  <h3>스페이스 야드 (데모)</h3><div id="mzYard"></div>
  <h3>Ark Earth 복원율</h3><div id="mzArk"></div>
 </div>
+</section>
+<section id="commu" class="col-span-12 panel glass-card" data-modal-title="공지·커뮤니티" data-modal-text="공지사항, 게시판, 모임, 모임 만들기, 내 활동을 한곳에서 이용합니다.">
+<h2>📢 공지 · 커뮤니티</h2>
+<p>운영 소식을 확인하고, 이야기를 나누고, 관심사가 맞는 사람들과 <b>모임</b>을 만들어 보세요. 지도·로드뷰 답사, 여행, 창업 체험, 건축 설계 등 무엇이든 좋아요. <span class="mz-note">(프로토타입: 이 브라우저에 저장 · 서비스 연결 시 계정·Firestore로 전환)</span></p>
+<div id="cmBox"></div>
 </section>
 
       <section class="hero">
@@ -1996,9 +2052,10 @@ window.APM_PROJECT = {
  ['strategy','AI Strategy Lab 손자병법 전략 시뮬레이션 협상','상황 분석과 전략 대안'],
  ['levels','Level 발전 단계 XR VR AR 로드맵','Level 1~5 발전 구조'],
  ['edu','평생성장 설명회 체험센터 지역 LifeMap 사관학교 온라인 오프라인','온라인 체험→지역 체험센터'],
+ ['commu','공지 공지사항 커뮤니티 게시판 모임 모임만들기 글쓰기 소통 후기 질문 이벤트','공지·게시판·모임'],
  ['pricing','이용료 요금 가격 Free PRO Gold 비즈니스 구독','요금제와 시작하기']];
- var ICON={home:'🏠',metazone:'🌐',worldview:'🌏','metazone-life':'🏡',dashboard:'🛰️','meta-property':'🌍','creator-planet':'🪐',commerce:'🛍️',economy:'💰',society:'🤖',trust:'🤝',boundary:'🧭',growth:'🌱',experience:'🎯',strategy:'♟️',levels:'📈',edu:'🎓',pricing:'💳'};
- var NAME={home:'홈',metazone:'MetaZone','metazone-life':'생활 Zone','meta-property':'MetaEarth·자산','creator-planet':'Space·Universe',commerce:'MetaMarket',economy:'AP Economy',society:'AI Society',strategy:'Strategy Lab',levels:'Level 1~5',edu:'생태계 체험',pricing:'이용료',worldview:'세계관',dashboard:'Digital Twin',trust:'Trust',boundary:'Boundary',growth:'GrowthMap',experience:'Experience'};
+ var ICON={commu:'📢',home:'🏠',metazone:'🌐',worldview:'🌏','metazone-life':'🏡',dashboard:'🛰️','meta-property':'🌍','creator-planet':'🪐',commerce:'🛍️',economy:'💰',society:'🤖',trust:'🤝',boundary:'🧭',growth:'🌱',experience:'🎯',strategy:'♟️',levels:'📈',edu:'🎓',pricing:'💳'};
+ var NAME={commu:'공지·커뮤니티',home:'홈',metazone:'MetaZone','metazone-life':'생활 Zone','meta-property':'MetaEarth·자산','creator-planet':'Space·Universe',commerce:'MetaMarket',economy:'AP Economy',society:'AI Society',strategy:'Strategy Lab',levels:'Level 1~5',edu:'생태계 체험',pricing:'이용료',worldview:'세계관',dashboard:'Digital Twin',trust:'Trust',boundary:'Boundary',growth:'GrowthMap',experience:'Experience'};
  var ALIAS={reality:'worldview','strategy-lab':'strategy',productive:'experience',avatar:'commerce',ecosystem:'economy'};
  var V={};SECT.forEach(function(s){V[s[0]]=1});
  var shell=document.querySelector('.mz-shell'),scroller=document.getElementById('mzScroll');
@@ -2015,7 +2072,11 @@ window.APM_PROJECT = {
   });
   var h=document.createElement('section');h.id='home';h.className='panel glass-card';h.setAttribute('data-v','home');
   h.innerHTML=`<h2>현실을 이해하고, 미래를 실험하는 디지털 문명 플랫폼</h2><p>AI메타플랫존은 단순한 메타버스가 아니라, AI와 사람이 함께 배우고 만들며 성장하는 진화형 플랫폼입니다.</p>
-  <div class="mz-pts"><div class="mz-pt"><b>🌍 현실과 연결</b>지도·공개 데이터 기반 Digital Twin으로 실제 생활을 이해합니다.</div><div class="mz-pt"><b>🧪 안전한 실험</b>새로운 도시·행성·경제를 체험으로 먼저 검증합니다.</div><div class="mz-pt"><b>🤖 AI와 함께</b>AI 조력자가 학습·전략·협업을 돕습니다.</div><div class="mz-pt"><b>💰 경제로 연결</b>체험이 창작·판매·AP 경제활동으로 이어집니다.</div></div>
+  <div class="mz-btnrow"><button class="mz-btn pri" onclick="mzGo('worldview')">🌏 내 동네 로드뷰 보기 · 로그인 없이 5분 체험</button><button class="mz-btn" onclick="mzGo('metazone')">🌐 내 땅 만들어 보기</button></div>
+  <div id="mzNoticeBar"></div>
+  <h3>이런 점이 좋아요</h3>
+  <div class="mz-pts"><div class="mz-pt"><b>🧭 가기 전에 미리 가 보기</b>여행·이사·방문 전에 로드뷰로 답사하고, 주변 매장 정보를 한곳에서 확인해요.</div><div class="mz-pt"><b>🏗️ 부담 없이 해보는 창업·건축</b>현실 돈 없이 내 집과 내 가게를 설계하고 운영해 보며 감을 익혀요.</div><div class="mz-pt"><b>🎁 할수록 쌓이는 혜택</b>퀘스트·출석·방문으로 AP가 쌓이고, 제휴 매장 혜택도 받을 수 있어요.</div><div class="mz-pt"><b>🤝 함께 즐기기</b>친구에게 내 땅을 구경시켜 주고, 지역 모임·교육과 이어져요.</div></div>
+  <div id="mzQuest"></div>
   <div class="mz-flow"><span>Reality</span>→<span>MetaZone</span>→<span>Meta Earth</span>→<span>Meta Market</span>→<span>AP Economy</span>→<span>AI Society</span>→<span>Civilization</span></div>
   <p class="mz-note">시작: 상단 메뉴에서 영역을 고르고, 좌측 패널에서 세부 항목을, 우측 패널에서 AI 동반자·이용료·체험센터를 확인하세요. 현재는 프로토타입이며 체험기간에는 AI 호출이 없습니다.</p>`;
   var wrap=shell.querySelector('.page-wrap')||shell;wrap.insertBefore(h,wrap.firstChild);
@@ -2025,6 +2086,7 @@ window.APM_PROJECT = {
   document.querySelectorAll('.mz-list a,.mz-tabs a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+v)});
   shell.setAttribute('data-cur',v);
   if(v==='metazone'&&window.mzWorldShow)mzWorldShow();
+  if(v==='commu'&&window.mzCommShow)mzCommShow();
   if(v==='worldview'&&window.mzRealShow)mzRealShow();
  }
  function toTop(){var a=document.getElementById('mzApp'),m=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--mzH'))||0;window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-m),behavior:'auto'})}
@@ -2055,7 +2117,7 @@ window.APM_PROJECT = {
   var body=document.querySelector('#apmSrchPop .srch-pop-body'),inp=document.getElementById('apmSrchInp');if(!body||body.getAttribute('data-mz'))return;
   var orig=body.innerHTML;body.setAttribute('data-mz','1');
   body.innerHTML='<div id="mzRes"></div><div class="srch-sec-ttl">🌐 AI메타플랫존 바로가기</div><div class="srch-tags">'+tags(SECT.map(function(s){return [ICON[s[0]]+' '+NAME[s[0]],s[0]]}))+'</div>'
-  +'<div class="srch-sec-ttl">🔥 자주 찾는 기능</div><div class="srch-tags">'+tags([['손자병법 전략','strategy'],['토지·건물 시세','meta-property'],['달·화성·새 행성','creator-planet'],['가상 지구 건설','metazone'],['로드뷰·아바타','metazone'],['AP 포인트','economy'],['지역 체험센터','edu'],['요금제 비교','pricing'],['Digital Twin','dashboard']])+'</div>'
+  +'<div class="srch-sec-ttl">🔥 자주 찾는 기능</div><div class="srch-tags">'+tags([['손자병법 전략','strategy'],['토지·건물 시세','meta-property'],['달·화성·새 행성','creator-planet'],['가상 지구 건설','metazone'],['로드뷰·아바타','metazone'],['AP 포인트','economy'],['지역 체험센터','edu'],['요금제 비교','pricing'],['모임 만들기','commu'],['공지사항','commu'],['Digital Twin','dashboard']])+'</div>'
   +'<div class="srch-sec-ttl" style="margin-top:12px">🏠 AI플랫마켓 통합 검색 (업체·지역·뉴스)</div>'+orig;
   if(inp){inp.placeholder='메타플랫존 · 기능 · AI플랫마켓 검색...';inp.addEventListener('input',mzResults)}
  }
@@ -2077,13 +2139,13 @@ window.APM_PROJECT = {
 (function(){
 'use strict';
 var $=function(i){return document.getElementById(i)};
-var KEY='mz_world_v1',SL=0.00030,SG=0.00038;
+var DEEP=false,KEY='mz_world_v1',SL=0.00030,SG=0.00038;
 var TYPES=[{k:'hanok',n:'전통가옥',e:'🏯',cost:3000,cat:'home',c:'#8a5a3b'},{k:'house',n:'단독주택',e:'🏡',cost:2000,cat:'home',c:'#c98a4b'},{k:'apt',n:'아파트',e:'🏢',cost:8000,cat:'home',c:'#7a8ca5'},{k:'shop',n:'상가·쇼핑',e:'🏬',cost:5000,cat:'shop',c:'#c0564b'},{k:'cafe',n:'카페·식당',e:'☕',cost:3500,cat:'shop',c:'#a9714b'},{k:'school',n:'학원·교육',e:'🏫',cost:6000,cat:'edu',c:'#4f7fbf'},{k:'factory',n:'공장',e:'🏭',cost:9000,cat:'factory',c:'#6b6f76'},{k:'farm',n:'농장',e:'🌾',cost:2500,cat:'farm',c:'#8fa64a'},{k:'park',n:'공원·조경',e:'🌳',cost:1200,cat:'park',c:'#3f9a55'},{k:'hotel',n:'호텔',e:'🏨',cost:12000,cat:'shop',c:'#8a5fb0'},{k:'lab',n:'연구소',e:'🔬',cost:10000,cat:'lab',c:'#3aa7a0'},{k:'gallery',n:'갤러리·문화',e:'🖼️',cost:4500,cat:'edu',c:'#c07aa0'}];
 var TR={walk:{n:'도보',e:'🚶',v:30},bike:{n:'자전거',e:'🚲',v:70},car:{n:'자동차',e:'🚗',v:220},fly:{n:'비행기',e:'✈️',v:1500},ship:{n:'우주선(준비 중)',e:'🚀',v:0,lock:1}};
 var AV={explorer:['🧑‍🚀','탐험가'],builder:['👷','건축가'],farmer:['🧑‍🌾','농부'],merchant:['🧑‍💼','상인'],scholar:['🧑‍🏫','학자'],artist:['🧑‍🎨','예술가']};
 var NPCN={shop:['행복상회','푸른마트','모아몰'],cafe:['달빛카페','구름다방','숲속식당'],school:['미래학원','별빛교실'],hotel:['하늘호텔'],gallery:['빛갤러리'],lab:['오로라연구소'],factory:['한울공장'],farm:['초록농장'],park:['시민공원'],hanok:['고운한옥'],house:['아늑한집'],apt:['푸른아파트']};
 var YARD=[{k:'shuttle',n:'우주 셔틀',e:'🚀',cost:20000},{k:'station',n:'궤도 정거장',e:'🛰️',cost:60000},{k:'moon',n:'달 기지',e:'🌙',cost:120000},{k:'mars',n:'화성 기지',e:'🔴',cost:250000},{k:'sat',n:'신규 위성(상상)',e:'🪐',cost:400000}];
-function def(){return {v:1,ap:50000,rev:{claim:0,build:0,trade:0,visit:0},avatar:'explorer',tr:'walk',lots:{},pos:{lat:37.5665,lng:126.978},space:{}}}
+function def(){return {v:1,ap:50000,rev:{claim:0,build:0,trade:0,visit:0},avatar:'explorer',tr:'walk',lots:{},pos:{lat:37.5665,lng:126.978},space:{},q:{},ck:null,t:0}}
 var S=def();try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.v===1)S=Object.assign(def(),o)}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function toast(t){var e=$('toast');if(!e)return;e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show')},2600)}
@@ -2099,7 +2161,21 @@ function lot(id){return S.lots[id]||npc(id)}
 function nb(id){var p=parse(id),n=0;for(var a=-1;a<=1;a++)for(var b=-1;b<=1;b++){if(!a&&!b)continue;var l=lot((p.iy+a)+'_'+(p.ix+b));if(l&&l.type)n++}return n}
 function prem(id){return 1+0.12*nb(id)}
 function claimCost(id){return Math.round((300+H(id)%600)*prem(id))}
+var LIMIT=10;function myCount(){return Object.keys(S.lots).filter(function(i){return S.lots[i]&&S.lots[i].owner==='me'}).length}
 function value(id){var l=lot(id);if(!l)return 0;return Math.round(((l.paid||0)+(l.type?TY(l.type).cost:0))*prem(id))}
+/* ---------- 시작 퀘스트 · 출석 · 돌아오면 쌓인 수익 (유치·재방문 장치, 데모 AP) ---------- */
+var QD=[['find','🧭','내 동네·가고 싶은 곳 찾기','worldview'],['claim','🚩','땅 개척하기','metazone'],['build','🏗️','건물 짓기','metazone'],['visit','🚪','매장·건물 방문하기','worldview'],['avatar','🧑','아바타 바꾸기','metazone'],['share','🔗','내 땅 공유 링크 복사','metazone'],['comm','💬','커뮤니티 글쓰기·댓글·모임 참여','commu']],QR=300,QBONUS=1000;
+function quest(k){if(!S.q)S.q={};if(S.q[k])return;S.q[k]=1;S.ap+=QR;var n=Object.keys(S.q).filter(function(x){return x!=='all'}).length;if(n>=QD.length&&!S.q.all){S.q.all=1;S.ap+=QBONUS;toast('🎉 시작 퀘스트 완료! 보너스 +'+won(QBONUS)+' AP')}else toast('🎁 퀘스트 달성 +'+QR+' AP');
+ save();renderQuest();updAP()}
+function today(){return new Date().toISOString().slice(0,10)}
+function checkin(){var t=today();if(S.ck&&S.ck.d===t)return toast('오늘은 이미 출석했어요');var y=new Date(Date.now()-864e5).toISOString().slice(0,10),n=(S.ck&&S.ck.d===y)?S.ck.n+1:1;S.ck={d:t,n:n};var r=Math.min(300,100+20*n);S.ap+=r;save();toast('📅 출석 '+n+'일째 +'+r+' AP');renderQuest();updAP()}
+function renderQuest(){var el=$('mzQuest');if(!el)return;var done=QD.filter(function(d){return S.q&&S.q[d[0]]}).length,u=null;try{u=(typeof apmUser==='function')?apmUser():null}catch(e){}
+ var ck=S.ck&&S.ck.d===today();
+ el.innerHTML='<h3>🎁 시작 퀘스트 '+done+'/'+QD.length+' <small class="mz-note">달성할 때마다 +'+QR+' AP · 모두 완료 시 +'+won(QBONUS)+' AP (데모)</small></h3><div class="mzw-bar2"><i style="width:'+Math.round(done/QD.length*100)+'%"></i></div>'+QD.map(function(d){var ok=S.q&&S.q[d[0]];return '<div class="mzw-card"><span>'+(ok?'✅':'⬜')+' '+d[1]+' '+d[2]+'</span>'+(ok?'':'<button data-q="'+d[3]+'">하러 가기</button>')+'</div>'}).join('')
+  +'<div class="mzw-card"><span>📅 출석 '+(S.ck?S.ck.n:0)+'일 연속 · 연속할수록 보상이 커져요</span><button id="mzCk" '+(ck?'disabled':'')+'>'+(ck?'오늘 완료':'출석하기')+'</button></div>'+(u?'':'<div class="mz-note">로그인하면 내 땅·퀘스트 보상이 계정에 저장돼요 <button id="mzLG">로그인</button></div>');
+ el.querySelectorAll('[data-q]').forEach(function(b){b.onclick=function(){mzGo(b.getAttribute('data-q'))}});var c=$('mzCk');if(c)c.onclick=checkin;var l=$('mzLG');if(l)l.onclick=function(){if(typeof apmOpenLogin==='function')apmOpenLogin()}}
+function offlineIncome(){var now=Date.now(),open=Object.keys(S.lots).filter(function(i){var l=S.lots[i];return l&&l.owner==='me'&&l.type&&l.open});if(S.t&&open.length){var h=Math.min(24,(now-S.t)/36e5);if(h>=0.1){var g=0;open.forEach(function(i){g+=TY(S.lots[i].type).cost/400*h});g=Math.round(g);if(g>0){S.ap+=g;setTimeout(function(){toast('🏪 돌아오셨네요! 내 매장 수익 +'+won(g)+' AP (데모: 실제는 방문자 소비로 발생)')},1200)}}}S.t=now;save()}
+function copyShare(id){var c=center(id),u=location.href.split('#')[0]+'#mz='+c.lat.toFixed(5)+','+c.lng.toFixed(5)+',18';var ok=function(){toast('🔗 공유 링크를 복사했어요. 친구에게 내 땅을 구경시켜 보세요')};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,function(){prompt('링크를 복사하세요',u)});else prompt('링크를 복사하세요',u);quest('share')}
 /* ---------- 라이브러리 로더 ---------- */
 function loadJS(u){return new Promise(function(res,rej){var s=document.createElement('script');s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
 function loadCSS(u){var l=document.createElement('link');l.rel='stylesheet';l.href=u;document.head.appendChild(l)}
@@ -2131,7 +2207,7 @@ function ensureMap(){
 function setMode(m){mode=m;var v=document.querySelector('.mzw-view');v.classList.toggle('map',m==='map');[].forEach.call(document.querySelectorAll('.mzw-bar [data-m]'),function(b){b.classList.toggle('on',b.getAttribute('data-m')===m)});
  if(m==='map'){ensureMap().then(function(){setTimeout(function(){map.invalidateSize();hud()},60);msg('')}).catch(function(){msg('지도 라이브러리를 불러오지 못했습니다. 네트워크 확인 후 다시 시도해 주세요. (필지 기능은 도시 바로가기로 사용 가능)')})}
  else{$('mzHud').textContent='지구본을 끌어 회전, 휠/＋－로 확대, 원하는 곳을 누르면 지도로 확대됩니다.'}}
-function goPlace(lat,lng,z){S.pos={lat:lat,lng:lng};save();setMode('map');ensureMap().then(function(){map.setView([lat,lng],z||16);avatar.setLatLng([lat,lng]);selectLL(lat,lng)}).catch(function(){selectLL(lat,lng)})}
+function goPlace(lat,lng,z){quest('find');S.pos={lat:lat,lng:lng};save();setMode('map');ensureMap().then(function(){map.setView([lat,lng],z||16);avatar.setLatLng([lat,lng]);selectLL(lat,lng)}).catch(function(){selectLL(lat,lng)})}
 window.mzGoPlace=goPlace;
 /* ---------- 필지 선택 / 패널 ---------- */
 function selectLL(lat,lng){selId=idOf(lat,lng);if(map){var p=parse(selId);if(selRect)map.removeLayer(selRect);selRect=L.rectangle([[p.iy*SL,p.ix*SG],[(p.iy+1)*SL,(p.ix+1)*SG]],{color:'#ffd54a',weight:3,fill:false}).addTo(map)}renderLot()}
@@ -2139,24 +2215,25 @@ function badge(l){if(!l)return '<span class="mzw-badge">🟢 미개척 · 무소
 function renderLot(){
  var el=$('mzLot');if(!selId){return}var l=lot(selId),c=center(selId),pr=prem(selId),h='';
  h+='<b>필지 '+selId+'</b> · '+c.lat.toFixed(5)+', '+c.lng.toFixed(5)+' · '+badge(l)+'<br><span class="mz-note">주변 개발 '+nb(selId)+'필지 → 시세 배율 ×'+pr.toFixed(2)+' · 지도의 지명·길·건물 명칭은 현실과 같습니다</span>';
- if(!l){var cc=claimCost(selId);h+='<div class="row"><button class="pri" data-a="claim">🚩 개척하기 ('+won(cc)+' AP)</button><button data-a="rv">🔭 로드뷰</button><button data-a="go">🚶 아바타 이동</button></div><div class="mz-note">개척하면 이 땅은 내 소유(메타 자산)가 됩니다. 건설·운영·매각이 가능합니다.</div>'}
+ if(!l){var cc=claimCost(selId);h+='<div class="row"><button class="pri" data-a="claim">🚩 개척하기 ('+won(cc)+' AP)</button><button data-a="rv">🔭 로드뷰</button><button data-a="go">🚶 아바타 이동</button></div><div class="mz-note">개척하면 이 땅은 내 소유(메타 자산)가 됩니다. 내 보유 '+myCount()+'/'+LIMIT+'필지 · 개척 후 30일 내 건설을 권장합니다(베타 정책).</div>'}
  else if(l.owner==='me'&&!l.type){h+='<div>건물 종류를 선택해 설계하세요.</div><div class="mzw-types">'+TYPES.map(function(t,i){return '<button data-t="'+t.k+'" class="'+(i===0?'on':'')+'">'+t.e+' '+t.n+'<small>'+won(t.cost)+' AP</small></button>'}).join('')+'</div><div class="row"><input id="mzBN" placeholder="이름 (예: 나의 카페)" maxlength="14"><input id="mzBS" placeholder="간판 문구" maxlength="14"></div><div class="row"><button class="pri" data-a="build">🏗️ 건설하기</button><button data-a="sellnow">땅 매각 (시세 ×0.9)</button></div>'}
- else if(l.owner==='me'){var T=TY(l.type),v=value(selId);h+='<div>'+T.e+' <b>'+l.name+'</b> · 간판 「'+l.sign+'」 · '+(l.open?'🟢 영업중':'⚪ 휴업')+'<br>평가 가치 '+won(v)+' AP'+(l.sale?' · 매물가 '+won(l.sale)+' AP':'')+'</div><div class="row"><button data-a="toggle">'+(l.open?'휴업으로 전환':'영업 시작')+'</button><button data-a="enter">🚪 들어가기</button><button data-a="rv">🔭 로드뷰</button><input id="mzSP" type="number" placeholder="매물가 AP" value="'+(l.sale||Math.round(v*1.1))+'" style="width:110px"><button data-a="list">매물 등록</button><button data-a="sellnow">즉시 매각 (×0.9)</button></div>'}
+ else if(l.owner==='me'){var T=TY(l.type),v=value(selId);h+='<div>'+T.e+' <b>'+l.name+'</b> · 간판 「'+l.sign+'」 · '+(l.open?'🟢 영업중':'⚪ 휴업')+'<br>평가 가치 '+won(v)+' AP'+(l.sale?' · 매물가 '+won(l.sale)+' AP':'')+'</div><div class="row"><button data-a="share">🔗 공유 링크</button><button data-a="toggle">'+(l.open?'휴업으로 전환':'영업 시작')+'</button><button data-a="enter">🚪 들어가기</button><button data-a="rv">🔭 로드뷰</button><input id="mzSP" type="number" placeholder="매물가 AP" value="'+(l.sale||Math.round(v*1.1))+'" style="width:110px"><button data-a="list">매물 등록</button><button data-a="sellnow">즉시 매각 (×0.9)</button></div>'}
  else{var T2=TY(l.type);h+='<div>'+T2.e+' <b>'+l.name+'</b> · 간판 「'+l.sign+'」 · 운영자 '+(l.seed?'이용자-'+(H(selId)%900+100):'다른 이용자')+'</div><div class="row"><button class="pri" data-a="enter">🚪 문 열고 들어가기</button><button data-a="rv">🔭 로드뷰</button>'+(l.sale?'<button data-a="buy">💰 매입 ('+won(l.sale*prem(selId))+' AP +수수료3%)</button>':'')+'</div>'}
  el.innerHTML=h;var sel='k';var tb=el.querySelectorAll('[data-t]');tb.forEach(function(b){b.onclick=function(){tb.forEach(function(x){x.classList.remove('on')});b.classList.add('on')}});
  el.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){act(b.getAttribute('data-a'))}});updAP()}
 function updAP(){var e=$('mzAP');if(e)e.textContent='💰 '+won(S.ap)+' AP (데모)'}
 function act(a){var id=selId,l=lot(id);
- if(a==='claim'){var c=claimCost(id);if(S.ap<c)return toast('AP가 부족합니다');S.ap-=c;S.rev.claim+=c;S.lots[id]={owner:'me',type:null,paid:c,t:Date.now()};toast('🚩 개척 완료! 이제 이 땅은 내 메타 자산입니다')}
+ if(a==='claim'){var c=claimCost(id);if(myCount()>=LIMIT)return toast('베타 보유 한도('+LIMIT+'필지)에 도달했습니다. 건설·매각 후 다시 개척하세요');if(S.ap<c)return toast('AP가 부족합니다');S.ap-=c;S.rev.claim+=c;S.lots[id]={owner:'me',type:null,paid:c,t:Date.now()};toast('🚩 개척 완료! 이제 이 땅은 내 메타 자산입니다')}
  else if(a==='build'){var t=document.querySelector('#mzLot [data-t].on'),T=TY(t.getAttribute('data-t'));if(S.ap<T.cost)return toast('AP가 부족합니다');var nm=($('mzBN').value||'').trim()||('나의 '+T.n),sg=($('mzBS').value||'').trim()||nm;S.ap-=T.cost;S.rev.build+=T.cost;Object.assign(S.lots[id],{type:T.k,name:nm,sign:sg,open:true});toast(T.e+' '+nm+' 건설 완료!')}
  else if(a==='toggle'){l.open=!l.open;S.lots[id]=l}
  else if(a==='list'){var p=+$('mzSP').value;if(!(p>0))return toast('매물가를 입력하세요');S.lots[id].sale=Math.round(p);toast('매물로 등록되었습니다 (데모: 다른 이용자 연결 전)')}
  else if(a==='sellnow'){var v=Math.round(value(id)*.9),fee=Math.round(v*.05);S.ap+=v-fee;S.rev.trade+=fee;var o2=S.lots[id];S.lots[id]=o2.type?{owner:'npc',type:o2.type,name:o2.name,sign:o2.sign,open:true,paid:o2.paid}:null;if(!S.lots[id])delete S.lots[id];toast('매각 완료 · 수수료 '+won(fee)+' AP')}
  else if(a==='buy'){var pr=Math.round(l.sale*prem(id)),fee2=Math.round(pr*.03);if(S.ap<pr+fee2)return toast('AP가 부족합니다');S.ap-=pr+fee2;S.rev.trade+=fee2;S.lots[id]={owner:'me',type:l.type,name:l.name,sign:l.sign,open:true,paid:pr};toast('매입 완료!')}
  else if(a==='enter'){return enter(id)}
+ else if(a==='share'){return copyShare(id)}
  else if(a==='rv'){S.pos=center(id);save();return openRV()}
  else if(a==='go'){return travelTo(center(id))}
- save();refreshGrid();renderLot();renderAssets()}
+ if(a==='claim')quest('claim');if(a==='build')quest('build');save();refreshGrid();renderLot();renderAssets()}
 /* ---------- 이동 ---------- */
 function travelTo(c){if(!map){S.pos=c;save();return toast('지도를 불러오면 이동 연출이 표시됩니다')}
  var from=avatar.getLatLng(),to=L.latLng(c.lat,c.lng),d=from.distanceTo(to),v=TR[S.tr].v||30,sec=d/v;cancelAnimationFrame(anim);
@@ -2167,7 +2244,7 @@ function keyMove(e){var k=e.key,dx=0,dy=0;if(k==='ArrowUp'||k==='w')dy=1;else if
 /* ---------- 아바타 / 이동수단 UI ---------- */
 function renderChips(){var a=$('mzAv'),t=$('mzTr');a.innerHTML=Object.keys(AV).map(function(k){return '<button data-av="'+k+'" class="'+(S.avatar===k?'on':'')+'">'+AV[k][0]+' '+AV[k][1]+'</button>'}).join('');
  t.innerHTML=Object.keys(TR).map(function(k){var r=TR[k];return '<button data-tr="'+k+'" class="'+(S.tr===k?'on':'')+'" '+(r.lock?'disabled style="opacity:.5"':'')+'>'+r.e+' '+r.n+(r.v?' · '+r.v+'m/s':'')+'</button>'}).join('');
- a.querySelectorAll('button').forEach(function(b){b.onclick=function(){S.avatar=b.getAttribute('data-av');save();renderChips();var i=$('mzAvIcon');if(i)i.textContent=AV[S.avatar][0];toast('아바타: '+AV[S.avatar][1])}});
+ a.querySelectorAll('button').forEach(function(b){b.onclick=function(){S.avatar=b.getAttribute('data-av');quest('avatar');save();renderChips();var i=$('mzAvIcon');if(i)i.textContent=AV[S.avatar][0];toast('아바타: '+AV[S.avatar][1])}});
  t.querySelectorAll('button').forEach(function(b){b.onclick=function(){S.tr=b.getAttribute('data-tr');save();renderChips();toast(TR[S.tr].e+' 이동 수단: '+TR[S.tr].n)}})}
 /* ---------- 로드뷰 (자체 렌더링 프로토타입) ---------- */
 var RH=0,DIRS=[[0,1],[1,0],[0,-1],[-1,0]];
@@ -2194,13 +2271,13 @@ function rvMove(dir){var f=DIRS[RH],c=center(idOf(S.pos.lat,S.pos.lng)),p=parse(
 function rvEnter(side){var f=DIRS[RH],me=parse(idOf(S.pos.lat,S.pos.lng)),v=side==='L'?[-f[1],f[0]]:[f[1],-f[0]],id=(me.iy+f[1]+v[1])+'_'+(me.ix+f[0]+v[0]),l=lot(id);if(!l||!l.type)return toast('이 땅은 비어 있습니다. 지도에서 개척해 보세요');selId=id;enter(id)}
 /* ---------- 건물 내부 ---------- */
 var SHOPS={shop:[['지역 특산물 세트',500],['프리미엄 커피 원두',200],['아바타 의상',300]],cafe:[['시그니처 커피',60],['디저트 세트',120],['브런치',180]],school:[['AI 기초 수업',150],['창업 특강',300],['손자병법 전략 워크숍',250]],gallery:[['디지털 작품 감상권',50],['작가 굿즈',200]],hotel:[['1박 체험',400],['조식 패키지',100]],farm:[['수확 체험',100],['제철 과일 상자',350]],factory:[['제품 주문(소량)',800],['공장 견학',50]],lab:[['연구 프로젝트 참여',300],['리포트 열람',150]],park:[['산책',0],['피크닉 세트',80]],hanok:[['한옥 체험',200],['다도 수업',120]],house:[['집 둘러보기',0]],apt:[['모델하우스 방문',0]]};
-function enter(id){var l=lot(id);if(!l||!l.type)return;if(!l.open&&l.owner!=='me')return toast('문이 닫혀 있습니다 (휴업)');var T=TY(l.type),items=SHOPS[l.type]||[['방문',0]],b=$('mzInt');
+function enter(id){quest('visit');var l=lot(id);if(!l||!l.type)return;if(!l.open&&l.owner!=='me')return toast('문이 닫혀 있습니다 (휴업)');var T=TY(l.type),items=SHOPS[l.type]||[['방문',0]],b=$('mzInt');
  b.querySelector('.mzw-intbox').innerHTML='<h3>'+T.e+' '+l.name+'</h3><div class="mz-note">간판 「'+l.sign+'」 · 운영자 '+(l.owner==='me'?'나':'다른 이용자')+'</div>'+items.map(function(it,i){return '<div class="mzw-card"><span>'+it[0]+' · '+(it[1]?won(it[1])+' AP':'무료')+'</span><button data-i="'+i+'" class="pri">'+(it[1]?'구매':'이용')+'</button></div>'}).join('')+'<div class="row"><button id="mzIntX">나가기</button></div>';
  b.classList.add('on');$('mzIntX').onclick=function(){b.classList.remove('on')};
  b.querySelectorAll('[data-i]').forEach(function(bt){bt.onclick=function(){var it=items[+bt.getAttribute('data-i')];if(S.ap<it[1])return toast('AP가 부족합니다');var fee=Math.round(it[1]*.03);S.ap-=it[1];S.rev.visit+=fee;if(l.owner==='me'){S.ap+=it[1]-fee;toast('내 매장 매출 '+won(it[1]-fee)+' AP (수수료 '+won(fee)+')')}else toast(it[0]+' 이용 완료');save();updAP();renderAssets()}})}
 /* ---------- 내 자산 ---------- */
 function renderAssets(){var el=$('mzAssets');if(!el)return;var ids=Object.keys(S.lots).filter(function(i){return S.lots[i]&&S.lots[i].owner==='me'}),tot=0;
- var h='<div class="mzw-card"><b>💰 지갑 '+won(S.ap)+' AP (데모)</b><button id="mzTop">데모 AP +50,000</button></div>';
+ var h='<div class="mzw-card"><b>💰 지갑 '+won(S.ap)+' AP (데모)</b><button id="mzTop">데모 AP +50,000</button></div>'+'<p class="mz-note">데모 AP는 현금 가치가 없고 환전되지 않습니다. 메타 자산은 현실 부동산 소유권과 무관하며, 수익을 보장하지 않습니다.</p>';
  h+=ids.length?ids.map(function(i){var l=S.lots[i],v=value(i);tot+=v;return '<div class="mzw-card"><span>'+(l.type?TY(l.type).e+' '+l.name:'🚩 빈 땅')+' · '+i+'<br><small>가치 '+won(v)+' AP · ×'+prem(i).toFixed(2)+(l.sale?' · 매물 '+won(l.sale):'')+'</small></span><span><button data-go="'+i+'">지도</button>'+(l.type?'<button data-sim="'+i+'">손님 10명</button>':'')+'</span></div>'}).join(''):'<p class="mz-note">아직 개척한 땅이 없습니다. 🌍 가상 지구에서 땅을 개척해 보세요.</p>';
  h+='<div class="mzw-card"><b>📊 총 자산 가치 '+won(tot)+' AP</b></div><h3>운영자 수익 미리보기 (이 브라우저 데모)</h3><table class="mzw-tb"><tr><th>개척</th><th>건설</th><th>거래 수수료</th><th>방문 수수료</th><th>합계</th></tr><tr><td>'+won(S.rev.claim)+'</td><td>'+won(S.rev.build)+'</td><td>'+won(S.rev.trade)+'</td><td>'+won(S.rev.visit)+'</td><td><b>'+won(S.rev.claim+S.rev.build+S.rev.trade+S.rev.visit)+' AP</b></td></tr></table><button id="mzReset">데모 초기화</button>';
  el.innerHTML=h;updAP();renderArk();
@@ -2241,10 +2318,12 @@ function init(){if(inited)return;inited=true;
  $('mzRV').addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowUp')rvMove(1);else if(k==='ArrowDown')rvMove(-1);else if(k==='ArrowLeft')RH=(RH+3)%4;else if(k==='ArrowRight')RH=(RH+1)%4;else return;e.preventDefault();drawRV()});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'){$('mzStage').classList.remove('full');$('mzInt').classList.remove('on')}});
  renderChips();renderAssets();renderYard();updAP();
- initGlobe().then(function(){setMode('globe')}).catch(function(){msg('지구본 데이터를 불러오지 못해 지도로 시작합니다.');setMode('map')});
+ initGlobe().then(function(){if(!DEEP)setMode('globe')}).catch(function(){msg('지구본 데이터를 불러오지 못해 지도로 시작합니다.');setMode('map')});
  setMode('globe');ensureMap().catch(function(){})}
 window.mzWorldShow=function(){init();var m=$('mzMap');if(map)setTimeout(function(){map.invalidateSize()},80)};
-window.mzW={AV:AV,TR:TR,save:save,refresh:function(){renderChips();var i=$('mzAvIcon');if(i)i.textContent=AV[S.avatar][0]},buildGlobe:buildGlobe,loadJS:loadJS,S:function(){return S},idOf:idOf,lot:lot,claimCost:claimCost,prem:prem,value:value,select:function(la,ln){selectLL(la,ln)},act:act,tab:tab,drawRV:drawRV,rvMove:rvMove,enter:enter};
+(function(){var m=location.hash.match(/^#mz=(-?[\d.]+),(-?[\d.]+),?(\d+)?/);if(m){DEEP=true;setTimeout(function(){mzGo('metazone');goPlace(+m[1],+m[2],+m[3]||18)},500)}})();
+offlineIncome();renderQuest();
+window.mzW={quest:quest,AV:AV,TR:TR,save:save,refresh:function(){renderChips();var i=$('mzAvIcon');if(i)i.textContent=AV[S.avatar][0]},buildGlobe:buildGlobe,loadJS:loadJS,S:function(){return S},idOf:idOf,lot:lot,claimCost:claimCost,prem:prem,value:value,select:function(la,ln){selectLL(la,ln)},act:act,tab:tab,drawRV:drawRV,rvMove:rvMove,enter:enter};
 })();
 </script>
 
@@ -2294,7 +2373,7 @@ function setMode(m){R.mode=m;var v=$('rlView');v.className='mzw-view m-'+m;[].fo
   if(m==='rv'){openRV()}else{R.map.relayout();R.map.setMapTypeId(m==='sky'?kakao.maps.MapTypeId.HYBRID:kakao.maps.MapTypeId.ROADMAP);R.map.setCenter(new kakao.maps.LatLng(R.pos.lat,R.pos.lng));hud('지도를 눌러 이동·주변 검색 · 카테고리 버튼으로 매장 찾기')}}).catch(fallback)}
 function openRV(){var ll=new kakao.maps.LatLng(R.pos.lat,R.pos.lng);if(!R.rv){R.rv=new kakao.maps.Roadview($('rlRVbox'));R.rvc=new kakao.maps.RoadviewClient();kakao.maps.event.addListener(R.rv,'position_changed',function(){var p=R.rv.getPosition();R.pos={lat:p.getLat(),lng:p.getLng()};if(R.av)R.av.setPosition(p)})}
  R.rvc.getNearestPanoId(ll,100,function(id){if(!id){msg('이 주변에는 로드뷰가 없습니다. 지도 모드에서 다른 길을 선택해 보세요.');return}msg('');R.rv.setPanoId(id,ll);setTimeout(function(){R.rv.relayout()},50);hud('화면을 끌어 둘러보고, 길 위 화살표를 눌러 이동합니다.')})}
-function goPos(la,ln,level){R.pos={lat:la,lng:ln};if(!inKR(la,ln)){setMode('globe');foreign(la,ln);return}
+function goPos(la,ln,level){if(W().quest)W().quest('find');R.pos={lat:la,lng:ln};if(!inKR(la,ln)){setMode('globe');foreign(la,ln);return}
  setMode('map');kakaoReady().then(function(){ensureMap();var ll=new kakao.maps.LatLng(la,ln);R.map.setLevel(level||4);R.map.setCenter(ll);R.av.setPosition(ll);if(!R.pois.length||R.pois===DEMO)search('cat','CE7')}).catch(fallback)}
 function foreign(la,ln){var g=gLinks(la,ln);$('rlCard').innerHTML='<b>🌐 해외 지역</b><p class="mz-note">베타에서는 카카오맵 기준으로 한국 지역만 지도·로드뷰를 제공합니다. 해외는 Google 지도로 열 수 있습니다.</p><div class="row"><a class="mz-btn pri" target="_blank" rel="noopener" href="'+g.map+'">Google 지도 열기</a><a class="mz-btn" target="_blank" rel="noopener" href="'+g.pano+'">스트리트뷰 열기</a></div>'}
 function clickPoint(la,ln){R.click={lat:la,lng:ln};$('rlCard').innerHTML='<b>📍 선택한 위치</b> <span class="mz-note">'+la.toFixed(5)+', '+ln.toFixed(5)+'</span><div class="row"><button class="pri" data-c="go">🚶 아바타 이동</button><button data-c="rv">🛣️ 로드뷰</button><button data-c="near">🔍 주변 매장</button></div>';
@@ -2331,7 +2410,7 @@ function select(p){R.sel=p;var pt=partnerOf(p),web=pt&&pt.web,g=gLinks(p.lat,p.l
  h+=(web?'<div class="mz-note">이 링크로 구매·예약하면 AI메타플랫존이 수수료를 받을 수 있습니다.</div>':'<div class="mz-note">매장 공식 사이트가 등록되지 않았습니다. 매장 사장님이라면 입점 신청 시 웹사이트·쇼핑 연동을 등록할 수 있습니다.</div>');
  var c=$('rlCard');c.innerHTML=h;c.querySelectorAll('[data-x]').forEach(function(b){b.onclick=function(){act(b.getAttribute('data-x'),p,pt)}})}
 function act(a,p,pt){
- if(a==='visit'){travel(p.lat,p.lng,function(){RS.log.push({t:Date.now(),id:p.id,name:p.name,type:'visit'});save();renderTodo();toast('🏪 '+p.name+' 앞에 도착했습니다')})}
+ if(a==='visit'){travel(p.lat,p.lng,function(){RS.log.push({t:Date.now(),id:p.id,name:p.name,type:'visit'});save();if(W().quest)W().quest('visit');renderTodo();toast('🏪 '+p.name+' 앞에 도착했습니다')})}
  else if(a==='rv'){R.pos={lat:p.lat,lng:p.lng};setMode('rv')}
  else if(a==='todo'){RS.todo.push({text:p.name+' 방문·구매',id:p.id,done:false});save();renderTodo();toast('할 일에 추가했습니다')}
  else if(a==='shop'||a==='place'){var dest=a==='shop'?pt.web:p.url,url=dest;if(GO_BASE&&a==='shop')url=GO_BASE+'?src=metazone&sid='+encodeURIComponent(p.id)+'&cid='+Date.now().toString(36)+'&u='+encodeURIComponent(dest);RS.log.push({t:Date.now(),id:p.id,name:p.name,type:a==='shop'?'shop':'place',partner:!!pt});save();renderTodo();window.open(url,'_blank','noopener')}}
@@ -2365,6 +2444,135 @@ function init(){if(R.inited)return;R.inited=true;
  chips();renderTodo();renderList();setMode('globe');
  W().buildGlobe($('rlGlobe'),function(la,ln){if(inKR(la,ln))goPos(la,ln,5);else{foreign(la,ln)}},function(){return R.mode==='globe'},function(){return [[126.978,37.5665]]}).then(function(g){R.globe=g;msg('')}).catch(function(){msg('지구본 데이터를 불러오지 못했습니다. 위의 한국 도시 버튼을 이용하세요.')})}
 window.mzRealShow=function(){if(!window.mzW)return;init();if(R.map)setTimeout(function(){R.map.relayout()},80)};
+})();
+</script>
+
+<script>
+/* 공지·커뮤니티 — 공지사항 · 게시판 · 모임 · 모임 만들기 · 내 활동 (+각 글쓰기)
+   프로토타입은 localStorage(이 브라우저)에 저장합니다. 서비스 연결 시 Firestore(메인 경유 API)로 교체하세요.
+   컬렉션 제안: metazone_notices / metazone_posts / metazone_groups / metazone_group_posts */
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var KEY='mz_comm_v1',NK='mz_nick';
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(t){var e=$('toast');if(!e)return;e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show')},2600)}
+function fmt(ts){var d=new Date(ts),p=function(n){return ('0'+n).slice(-2)};return d.getFullYear()+'.'+p(d.getMonth()+1)+'.'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}
+function uid(){return Math.random().toString(36).slice(2,9)}
+var nick='';try{nick=localStorage.getItem(NK)||''}catch(e){}if(!nick){nick='이용자'+(100+Math.floor(Math.random()*900));try{localStorage.setItem(NK,nick)}catch(e){}}
+var CATS=[['free','자유'],['qna','질문'],['tip','후기·팁'],['show','땅 자랑'],['shop','매장 소식']],CN={};CATS.forEach(function(c){CN[c[0]]=c[1]});
+var REG=['온라인','서울','부산','인천','대구','대전','광주','제주','강원','기타'],TOP=['로드뷰 답사','여행','창업·상점','건축·설계','교육·진로','전략 스터디','기타'];
+function seed(){var n=Date.now(),H=36e5;return {admin:false,
+ notices:[{id:'n1',title:'AI메타플랫존 베타 오픈 안내',body:'AI메타플랫존에 오신 것을 환영합니다.\n현재는 프로토타입 단계이며 지도·로드뷰는 한국 지역부터 제공합니다.\n사용 중 불편한 점은 게시판 「질문」에 남겨 주세요.',pin:true,ts:n-5*H,author:'운영팀'},
+ {id:'n2',title:'메타 자산과 AP 이용 원칙',body:'• 메타 자산은 현실 부동산 소유권과 무관합니다.\n• 데모 AP는 현금 가치가 없고 환전되지 않습니다.\n• 수익을 보장하지 않습니다.',pin:true,ts:n-4*H,author:'운영팀'},
+ {id:'n3',title:'시작 퀘스트 · 출석 이벤트',body:'홈 화면의 시작 퀘스트를 달성하고 매일 출석하면 AP가 쌓여요. (데모)',pin:false,ts:n-3*H,author:'운영팀'},
+ {id:'n4',title:'지도 베타 안내 (한국 지역)',body:'카카오맵 기준으로 한국 지역의 지도·로드뷰·매장 검색을 제공합니다. 해외는 Google 지도 링크로 연결됩니다.',pin:false,ts:n-2*H,author:'운영팀'}],
+ posts:[{id:'p1',cat:'free',title:'처음 왔어요! 우리 동네 로드뷰 신기하네요',body:'지구본에서 한국을 누르니 바로 지도가 열려서 놀랐어요.\n이사 가려는 동네를 미리 걸어볼 수 있어서 좋네요.',author:'탐험가민',ts:n-3*H,likes:[],comments:[{a:'건축러',b:'환영합니다! 저도 동네 먼저 찾아봤어요.',ts:n-2*H}]},
+ {id:'p2',cat:'tip',title:'로드뷰로 이사 전 동네 미리 보는 법',body:'1) 지도에서 주소를 검색하고\n2) 로드뷰로 전환해 골목을 둘러보고\n3) 주변 카페·마트를 카테고리 버튼으로 찾아보세요.',author:'꼼꼼이',ts:n-2*H,likes:['건축러'],comments:[]},
+ {id:'p3',cat:'show',title:'제 첫 카페 건물 자랑합니다 ☕',body:'가상 지구에서 개척해서 카페를 지었어요. 간판 이름은 「달빛카페」!',author:'달빛',ts:n-H,likes:[],comments:[]}],
+ groups:[{id:'g1',name:'서울 로드뷰 답사단',region:'서울',topic:'로드뷰 답사',desc:'서울의 골목과 명소를 로드뷰로 함께 걸어 보는 모임입니다. 주 1회 온라인 답사 후 후기를 나눠요.',max:30,owner:'탐험가민',members:['탐험가민','꼼꼼이'],ts:n-6*H,posts:[{id:'gp1',title:'이번 주 답사 코스: 종로~광화문',body:'토요일 저녁에 같이 걸어요. 댓글로 가고 싶은 곳도 알려 주세요!',author:'탐험가민',ts:n-H}]},
+ {id:'g2',name:'제주 여행 미리 가기',region:'제주',topic:'여행',desc:'여행 전에 로드뷰로 숙소·맛집 주변을 미리 보고 일정을 짜는 모임이에요.',max:20,owner:'꼼꼼이',members:['꼼꼼이'],ts:n-5*H,posts:[]},
+ {id:'g3',name:'창업 체험 스터디',region:'온라인',topic:'창업·상점',desc:'가상 지구에 가게를 열어 보며 입지·간판·메뉴를 연구하는 스터디입니다.',max:50,owner:'달빛',members:['달빛','건축러'],ts:n-4*H,posts:[]}]}}
+var D;try{D=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}if(!D||!D.notices)D=seed();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+var U={tab:'notice',cat:'all',q:'',open:null,gid:null,gr:'all',gt:'all',gm:false,form:null};
+function quest(){if(window.mzW&&mzW.quest)mzW.quest('comm')}
+function joined(g){return g.members.indexOf(nick)>-1}
+function myLots(){var r=[];try{var S=mzW.S();Object.keys(S.lots).forEach(function(i){var l=S.lots[i];if(l&&l.owner==='me'&&l.type){var c=i.split('_'),la=(+c[0]+.5)*0.0003,ln=(+c[1]+.5)*0.00038;r.push({id:i,name:l.name,la:la,ln:ln})}})}catch(e){}return r}
+/* ---------- 화면 ---------- */
+var TABS=[['notice','📢 공지사항'],['board','💬 게시판'],['groups','🤝 모임'],['gnew','➕ 모임 만들기'],['mine','🙋 내 활동']];
+function render(){var box=$('cmBox');if(!box)return;
+ var h='<div class="cm-row"><span class="cm-meta">내 닉네임</span><input class="cm-in" id="cmNick" value="'+esc(nick)+'" maxlength="12" style="width:130px"><button class="cm-btn" data-act="nick">변경</button><label class="cm-meta" style="margin-left:auto"><input type="checkbox" id="cmAdmin" '+(D.admin?'checked':'')+'> 운영자 모드(데모)</label></div>';
+ h+='<div class="mzw-tabs">'+TABS.map(function(t){return '<button data-act="tab" data-t="'+t[0]+'" class="'+(U.tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>';
+ h+=({notice:vNotice,board:vBoard,groups:vGroups,gnew:vGnew,mine:vMine}[U.tab])();
+ box.innerHTML=h;
+ var a=$('cmAdmin');if(a)a.onchange=function(){D.admin=a.checked;save();render()};
+ box.querySelectorAll('input.cm-in,textarea').forEach(function(i){i.addEventListener('keydown',function(e){e.stopPropagation()})});
+ renderBar()}
+function vNotice(){var l=D.notices.slice().sort(function(a,b){return (b.pin?1:0)-(a.pin?1:0)||b.ts-a.ts}),h='';
+ h+='<div class="cm-row"><span class="cm-meta">'+(D.admin?'운영자 모드: 공지를 작성·삭제할 수 있어요.':'공지는 운영자만 작성할 수 있어요. (데모: 위의 운영자 모드를 켜서 체험)')+'</span>'+(D.admin?'<button class="cm-btn pri" data-act="nform" style="margin-left:auto">✍️ 공지 글쓰기</button>':'')+'</div>';
+ if(U.form==='notice'&&D.admin)h+='<div class="cm-form"><label>제목</label><input class="cm-in" id="fT" maxlength="60" style="width:100%;box-sizing:border-box"><label>내용</label><textarea class="cm-ta" id="fB" maxlength="2000"></textarea><div class="cm-row"><label class="cm-meta"><input type="checkbox" id="fP"> 상단 고정</label><button class="cm-btn pri" data-act="nsave" style="margin-left:auto">등록</button><button class="cm-btn" data-act="fcancel">취소</button></div></div>';
+ h+=l.map(function(n){var o=U.open===n.id;return '<div class="cm-item click" data-act="nopen" data-id="'+n.id+'"><div class="cm-t">'+(n.pin?'<span class="cm-badge pin">📌 고정</span>':'<span class="cm-badge">공지</span>')+esc(n.title)+'</div><div class="cm-meta">'+esc(n.author)+' · '+fmt(n.ts)+'</div>'+(o?'<div class="cm-body">'+esc(n.body)+'</div>'+(D.admin?'<button class="cm-btn warn" data-act="ndel" data-id="'+n.id+'">삭제</button>':''):'')+'</div>'}).join('');
+ return h}
+function vBoard(){var h='<div class="mzw-chips" style="display:flex;gap:6px;flex-wrap:wrap">'+[['all','전체']].concat(CATS).map(function(c){return '<button class="cm-btn '+(U.cat===c[0]?'on':'')+'" data-act="cat" data-c="'+c[0]+'">'+c[1]+'</button>'}).join('')+'</div>';
+ h+='<div class="cm-row"><input class="cm-in w" id="cmQ" placeholder="제목·내용 검색" value="'+esc(U.q)+'"><button class="cm-btn" data-act="search">검색</button><button class="cm-btn pri" data-act="pform">✍️ 글쓰기</button></div>';
+ if(U.form==='post'){var ls=myLots();h+='<div class="cm-form"><label>분류</label><select class="cm-sel" id="fC">'+CATS.map(function(c){return '<option value="'+c[0]+'">'+c[1]+'</option>'}).join('')+'</select><label>제목</label><input class="cm-in" id="fT" maxlength="60" style="width:100%;box-sizing:border-box"><label>내용</label><textarea class="cm-ta" id="fB" maxlength="2000"></textarea>'+(ls.length?'<label>내 건물 첨부 (선택)</label><select class="cm-sel" id="fA"><option value="">첨부 안 함</option>'+ls.map(function(x){return '<option value="'+x.id+'">'+esc(x.name)+'</option>'}).join('')+'</select>':'')+'<div class="cm-row"><button class="cm-btn pri" data-act="psave">등록</button><button class="cm-btn" data-act="fcancel">취소</button></div></div>'}
+ var q=U.q.toLowerCase(),l=D.posts.filter(function(p){return (U.cat==='all'||p.cat===U.cat)&&(!q||(p.title+p.body).toLowerCase().indexOf(q)>-1)}).sort(function(a,b){return b.ts-a.ts});
+ if(!l.length)h+='<p class="mz-note">글이 없습니다. 첫 글을 남겨 보세요!</p>';
+ h+=l.map(function(p){var o=U.open===p.id;return '<div class="cm-item click" data-act="popen" data-id="'+p.id+'"><div class="cm-t"><span class="cm-badge">'+CN[p.cat]+'</span>'+esc(p.title)+'</div><div class="cm-meta">'+esc(p.author)+' · '+fmt(p.ts)+' · ♥ '+p.likes.length+' · 💬 '+p.comments.length+'</div>'+(o?postDetail(p):'')+'</div>'}).join('');
+ return h}
+function postDetail(p){var h='<div class="cm-body">'+esc(p.body)+'</div>';
+ if(p.att)h+='<div class="cm-meta">🏗️ 첨부 건물: <b>'+esc(p.att.name)+'</b> <button class="cm-btn" data-act="viewlot" data-la="'+p.att.la+'" data-ln="'+p.att.ln+'">지도에서 보기</button></div>';
+ h+='<div class="cm-row"><button class="cm-btn" data-act="like" data-id="'+p.id+'">'+(p.likes.indexOf(nick)>-1?'♥ 좋아요 취소':'♡ 좋아요')+'</button><button class="cm-btn" data-act="report">🚩 신고</button>'+((p.author===nick||D.admin)?'<button class="cm-btn warn" data-act="pdel" data-id="'+p.id+'">삭제</button>':'')+'</div>';
+ h+=p.comments.map(function(c){return '<div class="cm-cmt"><b>'+esc(c.a)+'</b> · <span class="cm-meta">'+fmt(c.ts)+'</span><br>'+esc(c.b)+'</div>'}).join('');
+ h+='<div class="cm-row"><input class="cm-in w" id="cmC" maxlength="200" placeholder="댓글을 입력하세요"><button class="cm-btn pri" data-act="cadd" data-id="'+p.id+'">댓글 등록</button></div>';return h}
+function vGroups(){if(U.gid)return vGroupDetail();
+ var h='<div class="cm-row"><select class="cm-sel" id="gR"><option value="all">지역 전체</option>'+REG.map(function(r){return '<option '+(U.gr===r?'selected':'')+'>'+r+'</option>'}).join('')+'</select><select class="cm-sel" id="gT"><option value="all">주제 전체</option>'+TOP.map(function(r){return '<option '+(U.gt===r?'selected':'')+'>'+r+'</option>'}).join('')+'</select><button class="cm-btn '+(U.gm?'on':'')+'" data-act="gmine">내 모임만</button><button class="cm-btn pri" data-act="tab" data-t="gnew" style="margin-left:auto">➕ 모임 만들기</button></div>';
+ var l=D.groups.filter(function(g){return (U.gr==='all'||g.region===U.gr)&&(U.gt==='all'||g.topic===U.gt)&&(!U.gm||joined(g))}).sort(function(a,b){return b.ts-a.ts});
+ if(!l.length)h+='<p class="mz-note">조건에 맞는 모임이 없어요. 직접 만들어 보세요!</p>';
+ h+=l.map(function(g){var j=joined(g);return '<div class="cm-item"><div class="cm-t"><span class="cm-badge g">'+esc(g.topic)+'</span>'+esc(g.name)+'</div><div class="cm-meta">📍 '+esc(g.region)+' · 👥 '+g.members.length+'/'+g.max+' · 모임장 '+esc(g.owner)+'</div><div class="cm-body" style="margin:6px 0">'+esc(g.desc.length>90?g.desc.slice(0,90)+'…':g.desc)+'</div><div class="cm-row"><button class="cm-btn pri" data-act="gopen" data-id="'+g.id+'">상세 보기</button>'+(j?(g.owner===nick?'':'<button class="cm-btn" data-act="gleave" data-id="'+g.id+'">탈퇴</button>'):'<button class="cm-btn" data-act="gjoin" data-id="'+g.id+'" '+(g.members.length>=g.max?'disabled':'')+'>참여하기</button>')+'</div></div>'}).join('');
+ return h}
+function vGroupDetail(){var g=D.groups.filter(function(x){return x.id===U.gid})[0];if(!g){U.gid=null;return vGroups()}var j=joined(g);
+ var h='<button class="cm-btn" data-act="gback">‹ 모임 목록</button><div class="cm-item"><div class="cm-t"><span class="cm-badge g">'+esc(g.topic)+'</span>'+esc(g.name)+'</div><div class="cm-meta">📍 '+esc(g.region)+' · 👥 '+g.members.length+'/'+g.max+' · 모임장 '+esc(g.owner)+' · 개설 '+fmt(g.ts)+'</div><div class="cm-body">'+esc(g.desc)+'</div><div class="cm-meta">멤버: '+g.members.map(esc).join(', ')+'</div><div class="cm-row">'+(j?(g.owner===nick?'<button class="cm-btn warn" data-act="gdel" data-id="'+g.id+'">모임 삭제</button>':'<button class="cm-btn" data-act="gleave" data-id="'+g.id+'">탈퇴</button>'):'<button class="cm-btn pri" data-act="gjoin" data-id="'+g.id+'">참여하기</button>')+'</div></div>';
+ h+='<h3>모임 게시판</h3><div class="cm-row"><span class="cm-meta">'+(j?'멤버만 글을 쓸 수 있어요.':'참여하면 모임 글쓰기가 열려요.')+'</span>'+(j?'<button class="cm-btn pri" data-act="gpform" style="margin-left:auto">✍️ 모임 글쓰기</button>':'')+'</div>';
+ if(U.form==='gpost'&&j)h+='<div class="cm-form"><label>제목</label><input class="cm-in" id="fT" maxlength="60" style="width:100%;box-sizing:border-box"><label>내용</label><textarea class="cm-ta" id="fB" maxlength="2000"></textarea><div class="cm-row"><button class="cm-btn pri" data-act="gpsave" data-id="'+g.id+'">등록</button><button class="cm-btn" data-act="fcancel">취소</button></div></div>';
+ if(!g.posts.length)h+='<p class="mz-note">아직 글이 없어요. 첫 글로 인사해 보세요!</p>';
+ h+=g.posts.slice().sort(function(a,b){return b.ts-a.ts}).map(function(p){var o=U.open===p.id;return '<div class="cm-item click" data-act="gpopen" data-id="'+p.id+'"><div class="cm-t">'+esc(p.title)+'</div><div class="cm-meta">'+esc(p.author)+' · '+fmt(p.ts)+'</div>'+(o?'<div class="cm-body">'+esc(p.body)+'</div>'+((p.author===nick||g.owner===nick)?'<button class="cm-btn warn" data-act="gpdel" data-id="'+p.id+'" data-g="'+g.id+'">삭제</button>':''):'')+'</div>'}).join('');
+ return h}
+function vGnew(){return '<div class="cm-form"><b>➕ 새 모임 만들기</b><label>모임 이름 (최대 30자)</label><input class="cm-in" id="nN" maxlength="30" style="width:100%;box-sizing:border-box" placeholder="예) 부산 맛집 로드뷰 투어">'
+ +'<div class="cm-row"><div><label>지역</label><select class="cm-sel" id="nR">'+REG.map(function(r){return '<option>'+r+'</option>'}).join('')+'</select></div><div><label>주제</label><select class="cm-sel" id="nT">'+TOP.map(function(r){return '<option>'+r+'</option>'}).join('')+'</select></div><div><label>최대 인원</label><input class="cm-in" id="nM" type="number" min="3" max="100" value="20" style="width:80px"></div></div>'
+ +'<label>모임 소개</label><textarea class="cm-ta" id="nD" maxlength="500" placeholder="어떤 활동을 하는 모임인가요? 활동 주기와 규칙을 적어 주세요."></textarea><div class="cm-row"><button class="cm-btn pri" data-act="gcreate">모임 만들기</button></div><p class="cm-meta">모임장이 되면 모임 글 관리와 모임 삭제 권한이 생겨요. 서로 존중하는 대화를 부탁드려요.</p></div>'}
+function vMine(){var mp=D.posts.filter(function(p){return p.author===nick}),mg=D.groups.filter(joined);
+ var h='<h3>내 글 ('+mp.length+')</h3>'+(mp.length?mp.map(function(p){return '<div class="cm-item click" data-act="gotopost" data-id="'+p.id+'"><div class="cm-t">'+esc(p.title)+'</div><div class="cm-meta">'+CN[p.cat]+' · '+fmt(p.ts)+' · ♥ '+p.likes.length+' · 💬 '+p.comments.length+'</div></div>'}).join(''):'<p class="mz-note">아직 쓴 글이 없어요.</p>');
+ h+='<h3>내 모임 ('+mg.length+')</h3>'+(mg.length?mg.map(function(g){return '<div class="cm-item click" data-act="gopen" data-id="'+g.id+'"><div class="cm-t">'+esc(g.name)+'</div><div class="cm-meta">'+esc(g.region)+' · '+esc(g.topic)+' · 👥 '+g.members.length+'/'+g.max+(g.owner===nick?' · 모임장':'')+'</div></div>'}).join(''):'<p class="mz-note">참여 중인 모임이 없어요. 모임 메뉴에서 찾아보세요.</p>');return h}
+/* ---------- 이벤트 ---------- */
+function val(i){var e=$(i);return e?e.value.trim():''}
+function act(a,d,el){
+ if(a==='tab'){U.tab=d.t;U.open=null;U.form=null;U.gid=null;render();return}
+ if(a==='nick'){var v=val('cmNick');if(!v)return toast('닉네임을 입력하세요');nick=v.slice(0,12);try{localStorage.setItem(NK,nick)}catch(e){}toast('닉네임을 변경했어요');render();return}
+ if(a==='nform'){U.form='notice';render();return}
+ if(a==='fcancel'){U.form=null;render();return}
+ if(a==='nsave'){var t=val('fT'),b=val('fB');if(!t||!b)return toast('제목과 내용을 입력하세요');D.notices.push({id:'n'+uid(),title:t,body:b,pin:$('fP').checked,ts:Date.now(),author:'운영팀'});save();U.form=null;toast('공지를 등록했어요');render();return}
+ if(a==='nopen'){U.open=(U.open===d.id?null:d.id);render();return}
+ if(a==='ndel'){if(confirm('이 공지를 삭제할까요?')){D.notices=D.notices.filter(function(n){return n.id!==d.id});save();U.open=null;render()}return}
+ if(a==='cat'){U.cat=d.c;U.open=null;render();return}
+ if(a==='search'){U.q=val('cmQ');render();return}
+ if(a==='pform'){U.form='post';render();return}
+ if(a==='psave'){var t2=val('fT'),b2=val('fB');if(!t2||!b2)return toast('제목과 내용을 입력하세요');var p={id:'p'+uid(),cat:val('fC')||'free',title:t2,body:b2,author:nick,ts:Date.now(),likes:[],comments:[]},aid=val('fA');if(aid){var x=myLots().filter(function(l){return l.id===aid})[0];if(x)p.att={name:x.name,la:x.la,ln:x.ln}}D.posts.push(p);save();U.form=null;U.open=p.id;quest();toast('글을 등록했어요');render();return}
+ if(a==='popen'){if(el&&el.closest&&(d.target==='inner'))return;U.open=(U.open===d.id?null:d.id);render();return}
+ if(a==='like'){var pp=D.posts.filter(function(x){return x.id===d.id})[0];var i=pp.likes.indexOf(nick);if(i>-1)pp.likes.splice(i,1);else pp.likes.push(nick);save();render();return}
+ if(a==='report'){toast('신고가 접수되었어요. 운영팀이 확인합니다 (데모)');return}
+ if(a==='pdel'){if(confirm('이 글을 삭제할까요?')){D.posts=D.posts.filter(function(x){return x.id!==d.id});save();U.open=null;render()}return}
+ if(a==='cadd'){var c=val('cmC');if(!c)return toast('댓글을 입력하세요');D.posts.filter(function(x){return x.id===d.id})[0].comments.push({a:nick,b:c,ts:Date.now()});save();quest();render();return}
+ if(a==='viewlot'){mzGo('metazone');if(window.mzGoPlace)mzGoPlace(+d.la,+d.ln,18);return}
+ if(a==='gmine'){U.gm=!U.gm;render();return}
+ if(a==='gopen'){U.tab='groups';U.gid=d.id;U.open=null;U.form=null;render();return}
+ if(a==='gback'){U.gid=null;U.form=null;render();return}
+ if(a==='gjoin'){var g=gget(d.id);if(g.members.length>=g.max)return toast('정원이 가득 찼어요');g.members.push(nick);save();quest();toast('모임에 참여했어요 🎉');render();return}
+ if(a==='gleave'){var g2=gget(d.id);g2.members=g2.members.filter(function(m){return m!==nick});save();toast('모임에서 탈퇴했어요');render();return}
+ if(a==='gdel'){if(confirm('모임을 삭제할까요? 모임 글도 함께 삭제됩니다.')){D.groups=D.groups.filter(function(x){return x.id!==d.id});save();U.gid=null;render()}return}
+ if(a==='gcreate'){var n=val('nN'),ds=val('nD');if(!n||!ds)return toast('모임 이름과 소개를 입력하세요');var mx=Math.max(3,Math.min(100,+val('nM')||20));var g3={id:'g'+uid(),name:n,region:val('nR'),topic:val('nT'),desc:ds,max:mx,owner:nick,members:[nick],ts:Date.now(),posts:[]};D.groups.push(g3);save();quest();toast('모임을 만들었어요! 🎉');U.tab='groups';U.gid=g3.id;render();return}
+ if(a==='gpform'){U.form='gpost';render();return}
+ if(a==='gpsave'){var t3=val('fT'),b3=val('fB');if(!t3||!b3)return toast('제목과 내용을 입력하세요');gget(d.id).posts.push({id:'gp'+uid(),title:t3,body:b3,author:nick,ts:Date.now()});save();U.form=null;quest();toast('모임 글을 등록했어요');render();return}
+ if(a==='gpopen'){U.open=(U.open===d.id?null:d.id);render();return}
+ if(a==='gpdel'){var g4=gget(d.g);g4.posts=g4.posts.filter(function(x){return x.id!==d.id});save();render();return}
+ if(a==='gotopost'){U.tab='board';U.cat='all';U.q='';U.open=d.id;render();return}
+}
+function gget(id){return D.groups.filter(function(x){return x.id===id})[0]}
+function bind(){var box=$('cmBox');if(!box||box._b)return;box._b=1;
+ box.addEventListener('click',function(e){var t=e.target.closest('[data-act]');if(!t||!box.contains(t))return;
+  var inner=e.target.closest('button,input,select,textarea,a');var act2=t.getAttribute('data-act');
+  /* 글 카드를 눌러 펼치는 동작은, 카드 안의 버튼·입력창을 누른 경우엔 실행하지 않음 */
+  if((act2==='popen'||act2==='nopen'||act2==='gpopen')&&inner&&inner!==t)return;
+  var d={};[].forEach.call(t.attributes,function(a){if(a.name.indexOf('data-')===0)d[a.name.slice(5)]=a.value});act(act2,d,t)});
+ box.addEventListener('change',function(e){var t=e.target;if(t.id==='gR'){U.gr=t.value;render()}else if(t.id==='gT'){U.gt=t.value;render()}});
+ box.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='cmQ'){U.q=e.target.value.trim();render()}})}
+/* ---------- 홈 공지 한 줄 ---------- */
+function renderBar(){var el=$('mzNoticeBar');if(!el)return;var l=D.notices.slice().sort(function(a,b){return (b.pin?1:0)-(a.pin?1:0)||b.ts-a.ts})[0];if(!l){el.innerHTML='';return}
+ el.innerHTML='<div class="cm-bar" id="cmBarGo">📢 <b>공지</b> <span>'+esc(l.title)+'</span> <span style="margin-left:auto">›</span></div>';$('cmBarGo').onclick=function(){U.tab='notice';U.open=l.id;U.form=null;U.gid=null;mzGo('commu')}}
+window.mzCommShow=function(){bind();render()};
+window.mzComm={open:function(t){U.tab=t||'notice';mzGo('commu')}};
+renderBar();
 })();
 </script>
 
