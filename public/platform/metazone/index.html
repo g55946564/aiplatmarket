@@ -858,6 +858,32 @@ html[data-theme=light] .mz-scroll .glass-card{background:rgba(0,0,0,.75)!importa
 .cm-form label{display:block;font-size:.74rem;color:#b9cbe0;margin:8px 0 3px}
 .cm-bar{display:flex;gap:8px;align-items:center;padding:8px 12px;margin:10px 0;border-radius:12px;background:rgba(255,216,107,.16);border:1px solid rgba(255,216,107,.5);font-size:.82rem;cursor:pointer}
 .cm-bar:hover{background:rgba(255,216,107,.26)}
+/* ===== 헌법·복지·거꾸로 경제 ===== */
+.cv-tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:6px 0}
+.cv-tabs button{flex:0 0 auto;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#eaf3ff;font-weight:700;font-size:.78rem;cursor:pointer;font-family:inherit;white-space:nowrap}
+.cv-tabs button.on{background:linear-gradient(135deg,#8fe9ff,#7e90ff);color:#03111f;border-color:transparent}
+.cv-pane{display:none}.cv-pane.on{display:block}
+.cv-art{margin:6px 0;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:0 12px}
+.cv-art summary{cursor:pointer;padding:10px 0;font-weight:800;font-size:.88rem}.cv-art p{margin:0 0 12px;font-size:.84rem;line-height:1.75}
+.cv-vote{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.rl-tip .rl-mini{font-size:.7rem;color:#cfe;margin-top:3px}.rl-tip .rl-mini a{display:inline;color:#8fe9ff;font-weight:700}
+/* ===== 동적 배경 ===== */
+.mz-gnb{position:relative;overflow:hidden}
+#mzBgT{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.mz-gnb>*:not(canvas){position:relative;z-index:1}
+#mzBgF{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;display:none}
+#mzFx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:235}
+.mz-menubar{display:flex;align-items:center;gap:8px}.mz-menubar .mz-tabs{flex:1;min-width:0}
+.mz-bgbtn{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1px solid #c5ddcf;background:#fff;cursor:pointer;font-size:15px;padding:0;line-height:28px}
+.mz-wx{flex:0 0 auto;font-size:.78rem;font-weight:800;color:#eaf6f0;white-space:nowrap}
+html[data-theme=light] .mz-wx{color:#1c3b32}
+html:not([data-theme=light]) .mz-bgbtn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff}
+html[data-bgtone=dark] .mz-gnb .mz-title,html[data-bgtone=dark] .mz-gnb .mz-title b{color:#fff!important;text-shadow:0 1px 4px rgba(0,0,0,.65)}
+html.mz-bgfull .mz-gnb{background:transparent!important}
+html.mz-bgfull .mz-app{background:transparent!important}
+html.mz-bgfull .mz-scroll{background-color:rgba(6,17,31,.72)}
+html[data-theme=light].mz-bgfull .mz-scroll{background-color:rgba(5,8,1,.80)!important}
+html[data-theme=light].mz-bgfull .mz-side{background-color:rgba(10,19,8,.82)!important}
 </style>
 </head>
 <body>
@@ -1203,11 +1229,11 @@ window.APM_PROJECT = {
  <div class="mz-title"><button class="mz-hb" onclick="mzPanel('L')" aria-label="좌측 메뉴">☰</button><b class="mz-home" onclick="mzGo('home')" title="홈으로">🌐 AI메타플랫존</b><button class="mz-hb" onclick="mzPanel('R')" aria-label="우측 메뉴">☰</button></div>
  <div class="mz-search"><button onclick="mzSearchOpen()">🔍 <span>세계·Zone·기능·이용료 검색...</span></button></div>
 </div>
-<div class="mz-menubar"><div class="mz-tabs"><a href="#home" onclick="mzGo('home');return false">🏠 홈</a><a href="#metazone" onclick="mzGo('metazone');return false">🌐 MetaZone</a><a href="#worldview" onclick="mzGo('worldview');return false">🌏 세계관</a><a href="#metazone-life" onclick="mzGo('metazone-life');return false">🏡 생활 Zone</a><a href="#meta-property" onclick="mzGo('meta-property');return false">🌍 MetaEarth·자산</a><a href="#creator-planet" onclick="mzGo('creator-planet');return false">🪐 Space·Universe</a><a href="#commerce" onclick="mzGo('commerce');return false">🛍️ MetaMarket</a><a href="#economy" onclick="mzGo('economy');return false">💰 AP Economy</a><a href="#society" onclick="mzGo('society');return false">🤖 AI Society</a><a href="#commu" onclick="mzGo('commu');return false">📢 공지·커뮤니티</a><a href="#pricing" onclick="mzGo('pricing');return false">💳 이용료</a></div></div>
+<div class="mz-menubar"><div class="mz-tabs"><a href="#home" onclick="mzGo('home');return false">🏠 홈</a><a href="#metazone" onclick="mzGo('metazone');return false">🌐 MetaZone</a><a href="#worldview" onclick="mzGo('worldview');return false">🌏 세계관</a><a href="#metazone-life" onclick="mzGo('metazone-life');return false">🏡 생활 Zone</a><a href="#meta-property" onclick="mzGo('meta-property');return false">🌍 MetaEarth·자산</a><a href="#creator-planet" onclick="mzGo('creator-planet');return false">🪐 Space·Universe</a><a href="#commerce" onclick="mzGo('commerce');return false">🛍️ MetaMarket</a><a href="#economy" onclick="mzGo('economy');return false">💰 AP Economy</a><a href="#society" onclick="mzGo('society');return false">🤖 AI Society</a><a href="#commu" onclick="mzGo('commu');return false">📢 공지·커뮤니티</a><a href="#law" onclick="mzGo('law');return false">📜 헌법·법률</a><a href="#welfare" onclick="mzGo('welfare');return false">🕊️ 미래경제복지</a><a href="#reverse" onclick="mzGo('reverse');return false">🔄 거꾸로 경제</a><a href="#pricing" onclick="mzGo('pricing');return false">💳 이용료</a></div></div>
 </div>
 <div class="mz-app" id="mzApp">
  <aside class="mz-side L" id="mzL"><button class="mz-x" onclick="mzPanel()" aria-label="닫기">✕</button><div class="mz-chips"><a onclick="mzGo('home')">홈</a><a onclick="mzGo('worldview')">세계관</a><a onclick="mzGo('metazone')">MetaZone</a><a onclick="mzGo('meta-property')">MetaEarth</a><a onclick="mzGo('commerce')">MetaMarket</a><a onclick="mzGo('economy')">AP</a><a onclick="mzGo('society')">AI Society</a></div>
- <h4>Reality → Civilization</h4><nav class="mz-list"><a href="#home" onclick="mzGo('home');return false"><span>🏠</span>홈</a><a href="#metazone" onclick="mzGo('metazone');return false"><span>🌐</span>MetaZone</a><a href="#worldview" onclick="mzGo('worldview');return false"><span>🌏</span>세계관</a><a href="#metazone-life" onclick="mzGo('metazone-life');return false"><span>🏡</span>생활 Zone</a><a href="#dashboard" onclick="mzGo('dashboard');return false"><span>🛰️</span>Digital Twin</a><a href="#meta-property" onclick="mzGo('meta-property');return false"><span>🌍</span>MetaEarth·자산</a><a href="#creator-planet" onclick="mzGo('creator-planet');return false"><span>🪐</span>Space·Universe</a><a href="#commerce" onclick="mzGo('commerce');return false"><span>🛍️</span>MetaMarket</a><a href="#economy" onclick="mzGo('economy');return false"><span>💰</span>AP Economy</a><a href="#society" onclick="mzGo('society');return false"><span>🤖</span>AI Society</a><a href="#commu" onclick="mzGo('commu');return false"><span>📢</span>공지·커뮤니티</a><a href="#trust" onclick="mzGo('trust');return false"><span>🤝</span>Trust</a><a href="#boundary" onclick="mzGo('boundary');return false"><span>🧭</span>Boundary</a><a href="#growth" onclick="mzGo('growth');return false"><span>🌱</span>GrowthMap</a><a href="#experience" onclick="mzGo('experience');return false"><span>🎯</span>Experience</a><a href="#strategy" onclick="mzGo('strategy');return false"><span>♟️</span>Strategy Lab</a><a href="#levels" onclick="mzGo('levels');return false"><span>📈</span>Level 1~5</a></nav></aside>
+ <h4>Reality → Civilization</h4><nav class="mz-list"><a href="#home" onclick="mzGo('home');return false"><span>🏠</span>홈</a><a href="#metazone" onclick="mzGo('metazone');return false"><span>🌐</span>MetaZone</a><a href="#worldview" onclick="mzGo('worldview');return false"><span>🌏</span>세계관</a><a href="#metazone-life" onclick="mzGo('metazone-life');return false"><span>🏡</span>생활 Zone</a><a href="#dashboard" onclick="mzGo('dashboard');return false"><span>🛰️</span>Digital Twin</a><a href="#meta-property" onclick="mzGo('meta-property');return false"><span>🌍</span>MetaEarth·자산</a><a href="#creator-planet" onclick="mzGo('creator-planet');return false"><span>🪐</span>Space·Universe</a><a href="#commerce" onclick="mzGo('commerce');return false"><span>🛍️</span>MetaMarket</a><a href="#economy" onclick="mzGo('economy');return false"><span>💰</span>AP Economy</a><a href="#society" onclick="mzGo('society');return false"><span>🤖</span>AI Society</a><a href="#commu" onclick="mzGo('commu');return false"><span>📢</span>공지·커뮤니티</a><a href="#law" onclick="mzGo('law');return false"><span>📜</span>헌법·법률</a><a href="#welfare" onclick="mzGo('welfare');return false"><span>🕊️</span>미래경제복지</a><a href="#reverse" onclick="mzGo('reverse');return false"><span>🔄</span>거꾸로 경제</a><a href="#trust" onclick="mzGo('trust');return false"><span>🤝</span>Trust</a><a href="#boundary" onclick="mzGo('boundary');return false"><span>🧭</span>Boundary</a><a href="#growth" onclick="mzGo('growth');return false"><span>🌱</span>GrowthMap</a><a href="#experience" onclick="mzGo('experience');return false"><span>🎯</span>Experience</a><a href="#strategy" onclick="mzGo('strategy');return false"><span>♟️</span>Strategy Lab</a><a href="#levels" onclick="mzGo('levels');return false"><span>📈</span>Level 1~5</a></nav></aside>
  <section class="mz-center"><div class="mz-scroll" id="mzScroll"><main class="page-shell mz-shell">
     <div class="page-wrap"><section id="reality" class="col-span-12 panel glass-card" data-modal-title="현실 지구 Reality Earth" data-modal-text="현실 지구와 같은 지도·로드뷰를 아바타로 이동하며 매장을 방문하고 쇼핑·교육·할 일을 실행하는 세계입니다.">
 <h2>🌏 현실 지구 — 지구본에서 우리 동네 거리까지</h2>
@@ -1348,6 +1374,94 @@ window.APM_PROJECT = {
 <h2>📢 공지 · 커뮤니티</h2>
 <p>운영 소식을 확인하고, 이야기를 나누고, 관심사가 맞는 사람들과 <b>모임</b>을 만들어 보세요. 지도·로드뷰 답사, 여행, 창업 체험, 건축 설계 등 무엇이든 좋아요. <span class="mz-note">(프로토타입: 이 브라우저에 저장 · 서비스 연결 시 계정·Firestore로 전환)</span></p>
 <div id="cmBox"></div>
+</section>
+<section id="law" class="col-span-12 panel glass-card" data-modal-title="헌법·법률" data-modal-text="메타존 안에서 통용되는 규범입니다. 현실 법령을 대체하지 않으며, 이용자의 참여로 개정됩니다.">
+<h2>📜 메타존 헌법 · 법률 <small class="mz-note">초안 v0.1 · 참여로 개정되는 진화형 규범</small></h2>
+<p>메타존은 현실을 배우고 미래를 실험하는 세계입니다. 이 규범은 <b>메타존 안의 약속</b>이며 현실의 법령과 서비스 약관을 대체하지 않습니다. 충돌할 때는 <b>현실 법령 → 서비스 약관 → 메타존 규범</b> 순서로 적용됩니다.</p>
+<div class="cv-tabs" data-g="law"><button class="on" data-t="const">🏛️ 헌법</button><button data-t="acts">⚖️ 법률</button><button data-t="ops">🛡️ 시행·제재</button><button data-t="prop">🗳️ 개정 제안·투표</button></div>
+<div class="cv-pane on" data-g="law" data-t="const">
+ <div class="cm-item"><div class="cm-t">전문</div><div class="cm-body">우리는 현실을 이해하고 더 나은 선택을 미리 연습하기 위해 메타존을 세운다. 자유와 공정, 안전과 협력, 그리고 끊임없는 진화를 원칙으로 삼아, 사람과 AI가 함께 배우고 만들며 나누는 세계를 지향한다.</div></div>
+ <details class="cv-art" open><summary>제1조 (목적)</summary><p>이 헌법은 메타존 이용자의 권리와 책임, 공동의 규칙과 개정 절차를 정하여 안전하고 공정한 체험 세계를 유지함을 목적으로 한다.</p></details>
+ <details class="cv-art"><summary>제2조 (현실 우선의 원칙)</summary><p>① 현실의 법령과 서비스 약관은 이 헌법보다 우선한다. ② 메타 자산은 현실의 부동산·재산권과 무관하며, 현실의 소유권·시세를 주장하거나 보증하지 않는다.</p></details>
+ <details class="cv-art"><summary>제3조 (이용자의 기본권)</summary><p>이용자는 ① 안전하게 체험할 권리 ② 개인정보와 위치정보를 보호받을 권리 ③ 타인의 권리를 침해하지 않는 범위에서 표현할 권리 ④ 차별 없이 접근할 권리 ⑤ 신고·이의신청을 할 권리를 가진다.</p></details>
+ <details class="cv-art"><summary>제4조 (개척과 점유)</summary><p>① 미개척지는 누구의 소유도 아니다. ② 개척은 먼저 신청한 이용자에게 이용권을 부여하는 것이며, 보유 한도와 개발 의무를 따른다. ③ 개척권은 방치하거나 독점하는 수단으로 쓸 수 없다.</p></details>
+ <details class="cv-art"><summary>제5조 (공정한 거래)</summary><p>수수료와 시세 산정 기준은 공개한다. 시세 조작, 허위 매물, 자전거래(자기 거래)를 금한다.</p></details>
+ <details class="cv-art"><summary>제6조 (공공 영역)</summary><p>도로·광장·공원·보호구역 등 공공 영역은 모두의 것이며 개인이 점유하거나 간판으로 가릴 수 없다. 현실의 문화유산과 랜드마크는 훼손하지 않는다.</p></details>
+ <details class="cv-art"><summary>제7조 (AI의 지위)</summary><p>AI는 이용자를 돕는 조력자이며 권리의 주체가 아니다. AI임을 알리고, 최종 판단은 이용자가 한다. 법률·의료·투자 등 전문 영역은 일반 정보 제공에 그치고 전문가 상담을 권한다.</p></details>
+ <details class="cv-art"><summary>제8조 (기회와 복지)</summary><p>거래 수수료의 일부로 복지기금을 조성하여, 신규·취약 이용자의 정착과 성장을 돕는다. 기금의 사용 내역은 투명하게 공개한다.</p></details>
+ <details class="cv-art"><summary>제9조 (지속가능성)</summary><p>과밀·방치·남용을 막고 자연 지역을 보호한다. 경제는 소진과 발행의 균형을 유지하고, 과도한 보상으로 가치를 훼손하지 않는다.</p></details>
+ <details class="cv-art"><summary>제10조 (참여와 개정)</summary><p>이용자는 규범의 개정을 제안하고 투표할 수 있다. 운영자는 법령 준수와 안전을 위해 필요한 경우 임시 조치를 할 수 있으며, 사유를 공개하고 이후 이용자 의견을 수렴한다.</p></details>
+ <details class="cv-art"><summary>제11조 (분쟁 해결)</summary><p>당사자 협의 → 중재 요청 → 운영위원회 심의 → 현실 법령·약관에 따른 절차의 순서로 해결한다.</p></details>
+ <details class="cv-art"><summary>제12조 (한계)</summary><p>메타존의 규범은 가상 세계 안의 약속이다. 민사·형사 책임과 현실의 거래는 현실 법령에 따른다.</p></details>
+</div>
+<div class="cv-pane" data-g="law" data-t="acts">
+ <details class="cv-art" open><summary>① 메타 부동산법 (개척·점유·거래)</summary><p>• 1인 보유 한도(베타 10필지) • 개척 후 30일 내 개발 의무, 미이행 시 경고 후 회수 • 개척 후 24시간 재매각 제한 • 시세 배율 상한 ×2~3 • 경계 분쟁은 지도 좌표를 기준으로 판단</p></details>
+ <details class="cv-art"><summary>② 건축·개발법</summary><p>• 용도 지역(주거·상업·공공·보호) 구분 • 보호구역·공공 도로 위 건축 금지 • 간판 크기·밝기·내용 기준(타인 시야 방해 금지) • 현실 랜드마크 모방은 허락·출처 표시 • 불법 구조물은 철거 후 비용 환급 없음</p></details>
+ <details class="cv-art"><summary>③ 상거래·광고법</summary><p>• 허위·과장 광고 금지, 광고·제휴·후원은 표시 • 가격·수수료 표시, 디지털 상품 환불 규정 • 현실 상호·브랜드는 허락받은 경우에만 사용 • 리뷰·추천 조작 금지 • 보상(리워드)형 거래는 조건을 사전에 고지</p></details>
+ <details class="cv-art"><summary>④ 이용자 보호법</summary><p>• 개인정보·위치정보 최소 수집, 동의 기반 • 미성년자 보호와 과몰입 방지 안내 • 괴롭힘·혐오·사칭 금지 • 신고 접수 후 처리 결과 통지 • 계정·자산 도용 시 복구 절차</p></details>
+ <details class="cv-art"><summary>⑤ 경제·AP법</summary><p>• AP 발행·소진 균형 관리, 일일 보상 상한 • 베타 기간 환전(출금) 금지 • 이상 거래·자금세탁 징후 모니터링 • 수수료의 일정 비율을 복지기금으로 적립(초안 10%) • 데모 AP는 현금 가치 없음</p></details>
+ <details class="cv-art"><summary>⑥ AI 이용법</summary><p>• AI 응답임을 표시, 자체 데이터·관련 사이트 API 우선, AI 호출 최소화 • 이용자 데이터는 서비스 개선 범위 내에서만 사용 • AI의 조언은 참고용이며 책임은 이용자의 최종 판단에 따름</p></details>
+ <details class="cv-art"><summary>⑦ 자치·선거법 (후속 입법)</summary><p>마을·도시가 성장하면 주민 자치회를 구성하고, 활동 기반 투표권·임기·예산 사용 규칙을 정한다. (추후 이용자 제안으로 확정)</p></details>
+</div>
+<div class="cv-pane" data-g="law" data-t="ops">
+ <h3>제재 단계 (예시)</h3>
+ <div class="mz-flow"><span>안내</span>→<span>경고</span>→<span>기능 제한</span>→<span>자산 동결</span>→<span>이용 정지·퇴출</span></div>
+ <ol class="mzw-ol"><li>모든 제재는 <b>사유 통지 · 이의신청</b> 기회를 함께 제공합니다.</li><li>운영위원회: 운영자 + 이용자 대표 + 외부 전문가(법률·교육)로 구성 (구성 방식은 개정 대상)</li><li>신고 처리: 접수 → 사실 확인 → 조치 → 결과 통지 → 사례 공개(비식별)</li><li>투명성 보고서: 분기별 신고·제재·개정 현황 공개</li></ol>
+</div>
+<div class="cv-pane" data-g="law" data-t="prop"><div id="lawProps"></div></div>
+</section>
+
+<section id="welfare" class="col-span-12 panel glass-card" data-modal-title="미래경제복지" data-modal-text="거래 수수료로 조성한 복지기금으로 신규·취약 이용자의 성장을 돕는 설계입니다.">
+<h2>🕊️ 미래경제복지 <small class="mz-note">초안 v0.1 · 계속 수정·보완</small></h2>
+<p>모두가 같은 출발선에서 시작할 수는 없습니다. 메타존은 거래가 늘어날수록 <b>복지기금</b>이 쌓이고, 그 기금이 새로 온 이용자·배우는 이용자·창업하는 이용자를 돕는 선순환을 지향합니다. (데모 AP 기준)</p>
+<div class="cv-tabs" data-g="wf"><button class="on" data-t="fund">💰 기금 현황</button><button data-t="prog">🎁 지원 프로그램</button><button data-t="sim">🧮 시뮬레이터</button><button data-t="road">🗺️ 로드맵·의견</button></div>
+<div class="cv-pane on" data-g="wf" data-t="fund"><div id="wfFund"></div></div>
+<div class="cv-pane" data-g="wf" data-t="prog">
+ <div class="mz-pts"><div class="mz-pt"><b>🌱 신규 정착 지원</b>처음 온 이용자에게 시작 AP 지급 (1회)</div><div class="mz-pt"><b>🎓 교육 바우처</b>강의·체험 수강에 쓰는 AP 지원</div><div class="mz-pt"><b>🏗️ 건설 시드</b>첫 건물을 짓는 이용자의 건설비 일부 지원(무이자 대여 검토)</div><div class="mz-pt"><b>♿ 접근성 지원</b>고령·장애·저사양 환경 이용자를 위한 화면·조작 지원</div><div class="mz-pt"><b>🏘️ 지역 균형 지원</b>이용이 적은 지역·마을의 개발과 홍보를 지원</div><div class="mz-pt"><b>🌪️ 회복 지원</b>사고·오류·재난성 손실에 대한 복구 지원</div></div>
+ <div id="wfClaim"></div>
+</div>
+<div class="cv-pane" data-g="wf" data-t="sim">
+ <div class="mzw-lot"><div class="row"><label class="cm-meta">월 활성 이용자</label><input id="wsU" type="number" value="1000" style="width:100px"><label class="cm-meta">월 거래액(AP)</label><input id="wsV" type="number" value="50000000" style="width:130px"></div>
+ <div class="row"><label class="cm-meta">수수료율 %</label><input id="wsF" type="number" value="5" style="width:70px"><label class="cm-meta">복지 적립 %</label><input id="wsW" type="number" value="10" style="width:70px"><label class="cm-meta">수혜 비율 %</label><input id="wsR" type="number" value="20" style="width:70px"></div>
+ <div id="wsOut" class="mz-note"></div></div>
+</div>
+<div class="cv-pane" data-g="wf" data-t="road">
+ <ol class="mzw-ol"><li><b>1단계</b> 신규 정착 지원 · 투명한 기금 대시보드</li><li><b>2단계</b> 교육 바우처 · 건설 시드 · 이용자 투표로 사용처 결정</li><li><b>3단계</b> 활동 기반 기본 보상 · 접근성·지역 균형 프로그램</li><li><b>4단계</b> 현실 공공·교육기관 파트너십으로 연계(자격·법령 검토 후)</li></ol>
+ <p class="mz-note">이 설계는 초안입니다. 아래 버튼으로 의견을 남기면 게시판에 모아 다음 버전에 반영합니다.</p><button class="cm-btn pri" onclick="mzComm&&mzComm.open('board')">💬 게시판에 의견 남기기</button>
+ <h3>변경 이력</h3><div class="cm-item"><div class="cm-t">v0.1 초안</div><div class="cm-meta">프로그램 6종 · 기금 시뮬레이터 · 투표 데모 · 이후 이용자 의견으로 보완</div></div>
+</div>
+</section>
+
+<section id="reverse" class="col-span-12 panel glass-card" data-modal-title="거꾸로 경제" data-modal-text="배우고, 사고, 방문하는 활동에 스폰서가 비용을 이용자에게 환원하는 시범 경제 실험입니다.">
+<h2>🔄 거꾸로 경제 <small class="mz-note">1차 시범 · 개인 일상 상행위 한정 · 데모 AP</small></h2>
+<p>보통은 <b>내가 돈을 내고</b> 배우고 삽니다. 여기서는 거꾸로, 사업자·기관이 <b>고객을 만나고 인재를 찾는 비용</b>을 사용하는 이용자에게 돌려줍니다. 배우면 받고, 사면 받고, 팔아도 함께 줍니다. 단, <b>재원은 스폰서가 미리 넣은 예산</b>이고, 예산이 다하면 멈춥니다.</p>
+<div class="cv-tabs" data-g="rv"><button class="on" data-t="sc">🎭 시나리오</button><button data-t="try">🧪 시범 체험</button><button data-t="ind">🏭 산업 확대</button><button data-t="rule">🛡️ 안전 규칙</button></div>
+<div class="cv-pane on" data-g="rv" data-t="sc">
+ <div class="mz-pts">
+ <div class="mz-pt"><b>📚 배우고 받기</b>수업을 이수하면 스폰서(기업·기관)가 장학 AP를 지급. 스폰서는 인재 후보를 만납니다.</div>
+ <div class="mz-pt"><b>🎓 가르치고 주기</b>강사가 신규 수강생에게 첫 수업 지원금을 지급. 강사는 수강생과 평판을 얻습니다.</div>
+ <div class="mz-pt"><b>🛒 사고 받기</b>매장·쇼핑 구매 시 판매자의 마케팅 예산에서 캐시백 AP를 받습니다.</div>
+ <div class="mz-pt"><b>🏪 팔고 주기</b>판매자가 구매자에게 리워드를 얹어 주고, 재구매·후기·추천을 얻습니다.</div></div>
+ <div class="mz-flow"><span>스폰서 예산 예치</span>→<span>이용자 활동(학습·구매·방문)</span>→<span>확정(환불기간 후)</span>→<span>이용자 AP 지급</span>→<span>수수료·정산</span></div>
+</div>
+<div class="cv-pane" data-g="rv" data-t="try">
+ <div class="mzw-lot"><div class="row"><select class="cm-sel" id="rvS"><option value="learn">📚 배우고 받기 (이수 보상)</option><option value="teach">🎓 가르치고 주기 (첫 수업 지원)</option><option value="shop">🛒 사고 받기 (캐시백)</option><option value="sell">🏪 팔고 주기 (구매 리워드)</option></select><input id="rvA" type="number" value="30000" style="width:110px"> 원 상당<input id="rvR" type="number" value="10" step="0.5" style="width:70px"> %</div>
+ <div id="rvOut" class="mz-note"></div><div class="row"><button class="cm-btn pri" id="rvGo">🧪 시범 실행 (+AP)</button><span class="mz-note" id="rvCap"></span></div></div>
+ <div id="rvHist"></div>
+ <p class="mz-note">1차 시범은 <b>데모 AP</b>만 지급하며 현실 현금이 오가지 않습니다. 하루 5회까지 체험할 수 있습니다.</p>
+</div>
+<div class="cv-pane" data-g="rv" data-t="ind">
+ <table class="mzw-tb"><tr><th>산업</th><th>1차 범위</th><th>상태</th><th>전제·주의</th></tr>
+ <tr><td>🛒 쇼핑</td><td>제휴 몰·매장 구매 캐시백</td><td>✅ 시범</td><td>광고·제휴 표시, 환불 시 회수</td></tr>
+ <tr><td>🏪 제휴 매장</td><td>방문·구매·후기 리워드</td><td>✅ 시범</td><td>매장 동의·예산 예치, 어뷰징 방지</td></tr>
+ <tr><td>🎓 교육</td><td>이수 보상·첫 수업 지원</td><td>✅ 시범</td><td>이수 기준 명확화, 스폰서 목적 고지</td></tr>
+ <tr><td>🏢 사업체</td><td>사업체 간 거래·인재 매칭</td><td>🔶 검토</td><td>B2B 계약·세무 검토</td></tr>
+ <tr><td>🚌 대중교통</td><td>이용 인센티브(데이터 기반)</td><td>🔶 협의 필요</td><td>운영기관 협력, 요금 제도와 충돌 여부</td></tr>
+ <tr><td>🏥 의료</td><td>정보·예약 체험 한정</td><td>⚠️ 법 검토 우선</td><td>환자 유인·광고 규제 — 금전 인센티브는 검토 전 제외</td></tr></table>
+</div>
+<div class="cv-pane" data-g="rv" data-t="rule">
+ <ol class="mzw-ol"><li><b>재원 분리</b>: 스폰서가 예치한 예산 안에서만 지급, 소진되면 자동 중단</li><li><b>상한</b>: 이용자·일·월 지급 상한, 건당 상한</li><li><b>확정 후 지급</b>: 환불·취소 기간 경과 후 확정, 취소 시 회수</li><li><b>어뷰징 방지</b>: 자기 거래·반복·다계정 탐지, 의심 시 보류</li><li><b>표시 의무</b>: 스폰서·보상 조건을 사전에 고지(광고·경품 관련 규정 확인)</li><li><b>세금·환전</b>: 현실 현금화는 법무·세무 검토 후 별도 단계로 진행</li><li><b>의료·교통·금융</b>: 분야별 규제 확인 전에는 금전 보상 제외</li></ol>
+</div>
 </section>
 
       <section class="hero">
@@ -2053,9 +2167,12 @@ window.APM_PROJECT = {
  ['levels','Level 발전 단계 XR VR AR 로드맵','Level 1~5 발전 구조'],
  ['edu','평생성장 설명회 체험센터 지역 LifeMap 사관학교 온라인 오프라인','온라인 체험→지역 체험센터'],
  ['commu','공지 공지사항 커뮤니티 게시판 모임 모임만들기 글쓰기 소통 후기 질문 이벤트','공지·게시판·모임'],
+ ['law','헌법 법률 규범 메타존 헌법 조항 개정 제안 투표 제재 이의신청 부동산법 건축법 상거래','메타존의 규범과 개정'],
+ ['welfare','복지 미래경제복지 기금 지원 바우처 정착 기본소득 접근성 시뮬레이터','기금과 지원 프로그램'],
+ ['reverse','거꾸로 경제 역발상 가상경제 배우고 받기 사고 받기 팔고 주기 가르치고 주기 캐시백 스폰서 쇼핑 의료 교육 대중교통','돈을 받는 시범 경제'],
  ['pricing','이용료 요금 가격 Free PRO Gold 비즈니스 구독','요금제와 시작하기']];
- var ICON={commu:'📢',home:'🏠',metazone:'🌐',worldview:'🌏','metazone-life':'🏡',dashboard:'🛰️','meta-property':'🌍','creator-planet':'🪐',commerce:'🛍️',economy:'💰',society:'🤖',trust:'🤝',boundary:'🧭',growth:'🌱',experience:'🎯',strategy:'♟️',levels:'📈',edu:'🎓',pricing:'💳'};
- var NAME={commu:'공지·커뮤니티',home:'홈',metazone:'MetaZone','metazone-life':'생활 Zone','meta-property':'MetaEarth·자산','creator-planet':'Space·Universe',commerce:'MetaMarket',economy:'AP Economy',society:'AI Society',strategy:'Strategy Lab',levels:'Level 1~5',edu:'생태계 체험',pricing:'이용료',worldview:'세계관',dashboard:'Digital Twin',trust:'Trust',boundary:'Boundary',growth:'GrowthMap',experience:'Experience'};
+ var ICON={law:'📜',welfare:'🕊️',reverse:'🔄',commu:'📢',home:'🏠',metazone:'🌐',worldview:'🌏','metazone-life':'🏡',dashboard:'🛰️','meta-property':'🌍','creator-planet':'🪐',commerce:'🛍️',economy:'💰',society:'🤖',trust:'🤝',boundary:'🧭',growth:'🌱',experience:'🎯',strategy:'♟️',levels:'📈',edu:'🎓',pricing:'💳'};
+ var NAME={law:'헌법·법률',welfare:'미래경제복지',reverse:'거꾸로 경제',commu:'공지·커뮤니티',home:'홈',metazone:'MetaZone','metazone-life':'생활 Zone','meta-property':'MetaEarth·자산','creator-planet':'Space·Universe',commerce:'MetaMarket',economy:'AP Economy',society:'AI Society',strategy:'Strategy Lab',levels:'Level 1~5',edu:'생태계 체험',pricing:'이용료',worldview:'세계관',dashboard:'Digital Twin',trust:'Trust',boundary:'Boundary',growth:'GrowthMap',experience:'Experience'};
  var ALIAS={reality:'worldview','strategy-lab':'strategy',productive:'experience',avatar:'commerce',ecosystem:'economy'};
  var V={};SECT.forEach(function(s){V[s[0]]=1});
  var shell=document.querySelector('.mz-shell'),scroller=document.getElementById('mzScroll');
@@ -2323,7 +2440,7 @@ function init(){if(inited)return;inited=true;
 window.mzWorldShow=function(){init();var m=$('mzMap');if(map)setTimeout(function(){map.invalidateSize()},80)};
 (function(){var m=location.hash.match(/^#mz=(-?[\d.]+),(-?[\d.]+),?(\d+)?/);if(m){DEEP=true;setTimeout(function(){mzGo('metazone');goPlace(+m[1],+m[2],+m[3]||18)},500)}})();
 offlineIncome();renderQuest();
-window.mzW={quest:quest,AV:AV,TR:TR,save:save,refresh:function(){renderChips();var i=$('mzAvIcon');if(i)i.textContent=AV[S.avatar][0]},buildGlobe:buildGlobe,loadJS:loadJS,S:function(){return S},idOf:idOf,lot:lot,claimCost:claimCost,prem:prem,value:value,select:function(la,ln){selectLL(la,ln)},act:act,tab:tab,drawRV:drawRV,rvMove:rvMove,enter:enter};
+window.mzW={earn:function(n){S.ap+=n;save();updAP();renderQuest()},quest:quest,AV:AV,TR:TR,save:save,refresh:function(){renderChips();var i=$('mzAvIcon');if(i)i.textContent=AV[S.avatar][0]},buildGlobe:buildGlobe,loadJS:loadJS,S:function(){return S},idOf:idOf,lot:lot,claimCost:claimCost,prem:prem,value:value,select:function(la,ln){selectLL(la,ln)},act:act,tab:tab,drawRV:drawRV,rvMove:rvMove,enter:enter};
 })();
 </script>
 
@@ -2334,7 +2451,7 @@ window.mzW={quest:quest,AV:AV,TR:TR,save:save,refresh:function(){renderChips();v
 (function(){
 'use strict';
 var $=function(i){return document.getElementById(i)};
-var KEY='mz_real_v1',RS={todo:[],log:[]};try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)RS=Object.assign(RS,o)}catch(e){}
+var KEY='mz_real_v1',RS={todo:[],log:[],mine:{},promos:{},helped:{},reviews:[]};try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)RS=Object.assign(RS,o)}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(RS))}catch(e){}}
 function toast(t){var e=$('toast');if(!e)return;e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show')},2600)}
 function won(n){return Math.round(n).toLocaleString('ko-KR')}
@@ -2394,29 +2511,47 @@ function search(kind,val){if(!R.kok||!R.ps){R.pois=DEMO.slice();renderList();ret
 var tipOv=null,tipT=0;
 function hideTip(now){clearTimeout(tipT);if(now){if(tipOv){tipOv.setMap(null);tipOv=null}return}tipT=setTimeout(function(){hideTip(true)},450)}
 function showTip(p,m){hideTip(true);var pt=partnerOf(p),d=document.createElement('div'),n=document.createElement('b'),a=document.createElement('a');d.className='rl-tip';n.textContent=p.name;a.textContent=(pt?'🤝 제휴 · ':'')+'자세히 보기 ›';
- d.appendChild(n);d.appendChild(a);d.onmouseenter=function(){clearTimeout(tipT)};d.onmouseleave=function(){hideTip()};a.onclick=function(e){e.stopPropagation();select(p);hideTip(true)};
+ d.appendChild(n);d.appendChild(a);var s2=document.createElement('div');s2.className='rl-mini';var a1=document.createElement('a'),a2=document.createElement('a');a1.textContent='📣 사업 홍보';a2.textContent='🙌 홍보해주기';s2.appendChild(a1);s2.appendChild(document.createTextNode(' · '));s2.appendChild(a2);d.appendChild(s2);a1.onclick=function(e){e.stopPropagation();select(p);hideTip(true);setTimeout(function(){openPromo(p)},30)};a2.onclick=function(e){e.stopPropagation();select(p);hideTip(true);setTimeout(function(){openHelp(p)},30)};d.onmouseenter=function(){clearTimeout(tipT)};d.onmouseleave=function(){hideTip()};a.onclick=function(e){e.stopPropagation();select(p);hideTip(true)};
  tipOv=new kakao.maps.CustomOverlay({position:m.getPosition(),content:d,yAnchor:1,zIndex:30});tipOv.setMap(R.map)}
 function clearMk(){hideTip(true);R.mk.forEach(function(m){m.setMap(null)});R.mk=[]}
 function renderList(t){var el=$('rlList');if(!R.pois.length){el.innerHTML='<p class="mz-note">'+(t||'')+'</p>';return}
- el.innerHTML=R.pois.slice(0,15).map(function(p,i){var pt=PARTNERS[p.id]||p.partner;return '<div class="rl-poi" data-i="'+i+'"><span>'+(pt?'🤝 ':'')+p.name+'<br><small>'+(p.cat||'').split('>').pop().trim()+(p.dist?' · '+p.dist+'m':'')+'</small></span><span class="tip">'+(pt?'🤝 제휴 · ':'')+'자세히 보기 ›</span></div>'}).join('');
+ el.innerHTML=R.pois.slice(0,15).map(function(p,i){var pt=PARTNERS[p.id]||p.partner;return '<div class="rl-poi" data-i="'+i+'"><span>'+(pt?'🤝 ':'')+(promoOf(p)?'📣 ':'')+p.name+'<br><small>'+(p.cat||'').split('>').pop().trim()+(p.dist?' · '+p.dist+'m':'')+'</small></span><span class="tip">'+(pt?'🤝 제휴 · ':'')+'자세히 보기 ›</span></div>'}).join('');
  el.querySelectorAll('.rl-poi').forEach(function(d){d.onclick=function(){select(R.pois[+d.getAttribute('data-i')])}})}
 /* ---------- 매장 카드 / 링크 ---------- */
 function partnerOf(p){var x=PARTNERS[p.id];if(x)return x;if(p.partner)return {web:p.web,type:p.type||'shop'};return null}
 function select(p){R.sel=p;var pt=partnerOf(p),web=pt&&pt.web,g=gLinks(p.lat,p.lng),edu=(p.grp==='AC5'||p.grp==='SC4'||(pt&&pt.type==='edu'));
- var h='<b>'+p.name+'</b> '+(pt?'<span class="mzw-badge g">🤝 AI플랫마켓 제휴 · 수익 연동</span>':'<span class="mzw-badge n">일반 매장 · 수익 미연동</span>')+'<br><span class="mz-note">'+(p.cat||'')+'<br>'+(p.addr||'')+(p.phone?' · '+p.phone:'')+'</span>';
+ var pm=promoOf(p);var h='<b>'+p.name+'</b> '+(pm?'<span class="mzw-badge y">📣 홍보 중 · '+esc(pm.title)+'</span> ':'')+(RS.mine&&RS.mine[p.id]?'<span class="mzw-badge b">🏪 내 가게</span> ':'')+(pt?'<span class="mzw-badge g">🤝 AI플랫마켓 제휴 · 수익 연동</span>':'<span class="mzw-badge n">일반 매장 · 수익 미연동</span>')+'<br><span class="mz-note">'+(p.cat||'')+'<br>'+(p.addr||'')+(p.phone?' · '+p.phone:'')+'</span>';
  h+='<div class="row"><button class="pri" data-x="visit">🚶 방문 (아바타 이동)</button><button data-x="rv">🛣️ 로드뷰</button>';
  h+=web?('<button class="pri" data-x="shop">'+(edu?'🎓 수강·상담':'🛒 쇼핑·예약')+' (매장 사이트)</button>'):(p.url?'<button data-x="place">📍 장소 상세(카카오맵)</button>':'');
- h+='<button data-x="todo">📝 할 일 추가</button><a class="mz-btn" target="_blank" rel="noopener" href="'+g.map+'">Google 지도</a><a class="mz-btn" target="_blank" rel="noopener" href="'+g.pano+'">스트리트뷰</a></div>';
+ var own=RS.mine&&RS.mine[p.id];h+=own?'<button class="pri" data-x="promote">📣 사업 홍보하기</button>':'<button data-x="own">🏪 내 가게 등록·입점</button>';h+='<button data-x="help">🙌 홍보해주기</button>';h+='<button data-x="todo">📝 할 일 추가</button><a class="mz-btn" target="_blank" rel="noopener" href="'+g.map+'">Google 지도</a><a class="mz-btn" target="_blank" rel="noopener" href="'+g.pano+'">스트리트뷰</a></div>';
  h+=(web?'<div class="mz-note">이 링크로 구매·예약하면 AI메타플랫존이 수수료를 받을 수 있습니다.</div>':'<div class="mz-note">매장 공식 사이트가 등록되지 않았습니다. 매장 사장님이라면 입점 신청 시 웹사이트·쇼핑 연동을 등록할 수 있습니다.</div>');
- var c=$('rlCard');c.innerHTML=h;c.querySelectorAll('[data-x]').forEach(function(b){b.onclick=function(){act(b.getAttribute('data-x'),p,pt)}})}
+ h+=(pm?'<div class="mz-note">📣 광고 · '+esc(pm.benefit)+' (~'+fmtD(pm.until)+')</div>':'')+'<div id="rlForm"></div>';var c=$('rlCard');c.innerHTML=h;c.querySelectorAll('[data-x]').forEach(function(b){b.onclick=function(){act(b.getAttribute('data-x'),p,pt)}})}
 function act(a,p,pt){
  if(a==='visit'){travel(p.lat,p.lng,function(){RS.log.push({t:Date.now(),id:p.id,name:p.name,type:'visit'});save();if(W().quest)W().quest('visit');renderTodo();toast('🏪 '+p.name+' 앞에 도착했습니다')})}
  else if(a==='rv'){R.pos={lat:p.lat,lng:p.lng};setMode('rv')}
+ else if(a==='own'){openOwn(p)}else if(a==='promote'){openPromo(p)}else if(a==='help'){openHelp(p)}
  else if(a==='todo'){RS.todo.push({text:p.name+' 방문·구매',id:p.id,done:false});save();renderTodo();toast('할 일에 추가했습니다')}
  else if(a==='shop'||a==='place'){var dest=a==='shop'?pt.web:p.url,url=dest;if(GO_BASE&&a==='shop')url=GO_BASE+'?src=metazone&sid='+encodeURIComponent(p.id)+'&cid='+Date.now().toString(36)+'&u='+encodeURIComponent(dest);RS.log.push({t:Date.now(),id:p.id,name:p.name,type:a==='shop'?'shop':'place',partner:!!pt});save();renderTodo();window.open(url,'_blank','noopener')}}
 function renderTodo(){var el=$('rlTodo');if(!el)return;var v=RS.log.filter(function(x){return x.type==='visit'}).length,s=RS.log.filter(function(x){return x.type==='shop'}).length;
  el.innerHTML='<div class="mz-note">방문 '+v+'회 · 매장 사이트 이동 '+s+'회 (이 브라우저 기록 · 서버 연동 시 클릭ID로 대사)</div>'+(RS.todo.length?RS.todo.map(function(t,i){return '<div class="mzw-card"><span>'+(t.done?'✅ ':'⬜ ')+t.text+'</span><span><button data-d="'+i+'">'+(t.done?'취소':'완료')+'</button><button data-r="'+i+'">삭제</button></span></div>'}).join(''):'<p class="mz-note">매장 카드에서 📝 할 일 추가를 눌러 보세요.</p>');
  el.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){var t=RS.todo[+b.getAttribute('data-d')];t.done=!t.done;save();renderTodo()}});el.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){RS.todo.splice(+b.getAttribute('data-r'),1);save();renderTodo()}})}
+
+/* ---------- 내 가게 등록 · 사업 홍보 · 홍보해주기 (데모: 이 브라우저 저장 / 서비스 연결 시 서버·검수) ---------- */
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fmtD(ts){var d=new Date(ts);return (d.getMonth()+1)+'/'+d.getDate()}
+function promoOf(p){var x=RS.promos&&RS.promos[p.id];return (x&&x.until>Date.now())?x:null}
+function formBox(h){var f=$('rlForm');if(f){f.innerHTML='<div class="cm-form">'+h+'</div>';f.scrollIntoView({block:'nearest',behavior:'smooth'});f.querySelectorAll('input,textarea').forEach(function(i){i.addEventListener('keydown',function(e){e.stopPropagation()})})}return f}
+function openOwn(p){formBox('<b>🏪 내 가게 등록·입점 신청</b><label>상호</label><input class="cm-in" id="oN" value="'+esc(p.name)+'" maxlength="40" style="width:100%;box-sizing:border-box"><label>업종</label><select class="cm-sel" id="oT"><option>카페·음식점</option><option>마트·쇼핑</option><option>교육·학원</option><option>숙박</option><option>문화·여가</option><option>기타</option></select><label>웹사이트(있으면)</label><input class="cm-in" id="oW" placeholder="https://" style="width:100%;box-sizing:border-box"><label>연락처</label><input class="cm-in" id="oP" value="'+esc(p.phone||'')+'" style="width:100%;box-sizing:border-box"><label class="cm-meta"><input type="checkbox" id="oC"> 사업자 본인이며 입력한 정보가 사실입니다</label><div class="cm-row"><button class="cm-btn pri" id="oGo">신청</button></div><div class="cm-meta">검수 후 🤝 제휴 배지와 매장 사이트 연결·정산 연동이 활성화됩니다. (데모)</div>');
+ $('oGo').onclick=function(){if(!$('oC').checked)return toast('사업자 확인에 체크해 주세요');var w=$('oW').value.trim();if(w&&!/^https?:\/\//i.test(w))return toast('웹사이트는 https:// 로 시작해야 해요');RS.mine[p.id]={name:$('oN').value.trim()||p.name,type:$('oT').value,web:w,phone:$('oP').value.trim(),ts:Date.now(),status:'검수 대기'};save();toast('🏪 입점 신청을 접수했어요 (검수 대기)');select(p)}}
+function openPromo(p){var m=RS.mine&&RS.mine[p.id];if(!m){toast('먼저 내 가게로 등록해 주세요');return openOwn(p)}
+ formBox('<b>📣 사업 홍보하기</b><label>홍보 제목</label><input class="cm-in" id="pT" maxlength="30" placeholder="예) 첫 방문 환영 이벤트" style="width:100%;box-sizing:border-box"><label>혜택 내용</label><input class="cm-in" id="pB" maxlength="60" placeholder="예) 메타플랫존에서 오셨다면 아메리카노 1,000원 할인" style="width:100%;box-sizing:border-box"><label>기간</label><select class="cm-sel" id="pD"><option value="7">7일</option><option value="14">14일</option><option value="30">30일</option></select><label class="cm-meta"><input type="checkbox" id="pW" checked> 게시판 「매장 소식」에도 올리기</label><div class="cm-row"><button class="cm-btn pri" id="pGo">홍보 시작</button></div><div class="cm-meta">홍보는 <b>광고</b>로 표시됩니다. 베타 기간 무료이며 이후 노출 슬롯은 유료가 될 수 있어요. 허위·과장 내용은 제재 대상입니다.</div>');
+ $('pGo').onclick=function(){var t=$('pT').value.trim(),b=$('pB').value.trim();if(!t||!b)return toast('제목과 혜택 내용을 입력하세요');RS.promos[p.id]={title:t,benefit:b,until:Date.now()+(+$('pD').value)*864e5,ts:Date.now()};save();
+  if($('pW').checked&&window.mzComm&&mzComm.post)mzComm.post({cat:'shop',title:'[광고] '+p.name+' · '+t,body:b+'\n\n📍 '+(p.addr||'')+'\n(이 글은 사업자 홍보입니다)',author:m.name+' (사업자)'});
+  toast('📣 홍보를 시작했어요');select(p);renderList()}}
+function openHelp(p){var got=RS.helped&&RS.helped[p.id]||{};
+ formBox('<b>🙌 이 매장 홍보해주기</b><p class="cm-meta">좋은 곳은 이웃에게 알려 주세요. 링크로 방문·구매가 확정되면 리워드를 받아요. (데모는 아래 활동에 소액 AP 지급)</p><div class="cm-row"><button class="cm-btn pri" id="hL" '+(got.link?'disabled':'')+'>🔗 홍보 링크 복사 '+(got.link?'(완료)':'+50 AP')+'</button></div><label>추천 한마디 (최대 80자)</label><input class="cm-in" id="hR" maxlength="80" placeholder="예) 라떼가 맛있고 조용해서 공부하기 좋아요" style="width:100%;box-sizing:border-box"><div class="cm-row"><button class="cm-btn" id="hRg" '+(got.review?'disabled':'')+'>⭐ 추천 남기기 '+(got.review?'(완료)':'+100 AP')+'</button></div><div class="cm-meta">실서비스: 링크 클릭ID로 실제 방문·구매를 확인해 지급하며, 자기 홍보·반복 어뷰징은 제외됩니다. 제휴·보상을 받은 추천임을 표시합니다.</div>');
+ $('hL').onclick=function(){var u=location.href.split('#')[0]+'#st='+p.lat.toFixed(5)+','+p.lng.toFixed(5)+','+encodeURIComponent(p.name),ok=function(){RS.helped[p.id]=Object.assign(RS.helped[p.id]||{},{link:1});save();if(W().earn)W().earn(50);toast('🔗 링크를 복사했어요 +50 AP (데모)');openHelp(p)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,function(){prompt('링크를 복사하세요',u);ok()});else{prompt('링크를 복사하세요',u);ok()}};
+ $('hRg').onclick=function(){var t=$('hR').value.trim();if(!t)return toast('추천 한마디를 입력하세요');RS.reviews.push({id:p.id,name:p.name,t:t,ts:Date.now()});RS.helped[p.id]=Object.assign(RS.helped[p.id]||{},{review:1});save();if(window.mzComm&&mzComm.post)mzComm.post({cat:'tip',title:'[추천] '+p.name,body:t+'\n\n📍 '+(p.addr||'')+'\n(제휴·보상 프로그램 참여 추천)'});if(W().earn)W().earn(100);toast('⭐ 추천을 남겼어요 +100 AP (데모)');openHelp(p)}}
 /* ---------- 아바타·이동수단 칩 (메타존과 공유) ---------- */
 function chips(){var M=W(),S=M.S(),av=$('rlAv'),tr=$('rlTr');
  av.innerHTML=Object.keys(M.AV).map(function(k){return '<button data-a="'+k+'" class="'+(S.avatar===k?'on':'')+'">'+M.AV[k][0]+' '+M.AV[k][1]+'</button>'}).join('');
@@ -2441,8 +2576,9 @@ function init(){if(R.inited)return;R.inited=true;
  [].forEach.call(document.querySelectorAll('#rlGZ button'),function(b){b.onclick=function(){if(R.globe)R.globe.zoom(+b.getAttribute('data-z')>0?1.25:.8)}});
  ['cType','cAmt','cRate','cPG','cRw'].forEach(function(i){$(i).oninput=calc;$(i).onchange=calc});$('cType').onchange=function(){$('cRate').value=DEF[this.value];calc()};
  document.addEventListener('keydown',function(e){if(e.key==='Escape')$('rlStage').classList.remove('full')});
- chips();renderTodo();renderList();setMode('globe');
+ chips();renderTodo();renderList();setMode('globe');if(R.deep){goPos(R.deep.lat,R.deep.lng,3);kakaoReady().then(function(){ensureMap();search('kw',R.deep.name)}).catch(fallback)}
  W().buildGlobe($('rlGlobe'),function(la,ln){if(inKR(la,ln))goPos(la,ln,5);else{foreign(la,ln)}},function(){return R.mode==='globe'},function(){return [[126.978,37.5665]]}).then(function(g){R.globe=g;msg('')}).catch(function(){msg('지구본 데이터를 불러오지 못했습니다. 위의 한국 도시 버튼을 이용하세요.')})}
+var dm=location.hash.match(/^#st=(-?[\d.]+),(-?[\d.]+),(.*)$/);if(dm){R.deep={lat:+dm[1],lng:+dm[2],name:decodeURIComponent(dm[3])};setTimeout(function(){mzGo('worldview')},600)}
 window.mzRealShow=function(){if(!window.mzW)return;init();if(R.map)setTimeout(function(){R.map.relayout()},80)};
 })();
 </script>
@@ -2571,8 +2707,199 @@ function bind(){var box=$('cmBox');if(!box||box._b)return;box._b=1;
 function renderBar(){var el=$('mzNoticeBar');if(!el)return;var l=D.notices.slice().sort(function(a,b){return (b.pin?1:0)-(a.pin?1:0)||b.ts-a.ts})[0];if(!l){el.innerHTML='';return}
  el.innerHTML='<div class="cm-bar" id="cmBarGo">📢 <b>공지</b> <span>'+esc(l.title)+'</span> <span style="margin-left:auto">›</span></div>';$('cmBarGo').onclick=function(){U.tab='notice';U.open=l.id;U.form=null;U.gid=null;mzGo('commu')}}
 window.mzCommShow=function(){bind();render()};
-window.mzComm={open:function(t){U.tab=t||'notice';mzGo('commu')}};
+window.mzComm={open:function(t){U.tab=t||'notice';mzGo('commu')},post:function(o){D.posts.push({id:'p'+uid(),cat:o.cat||'shop',title:o.title,body:o.body,author:o.author||nick,ts:Date.now(),likes:[],comments:[]});save()}};
 renderBar();
+})();
+</script>
+
+<script>
+/* 헌법·법률 개정 제안/투표 · 미래경제복지(기금·신청·투표·시뮬레이터) · 거꾸로 경제(시범 체험) — 데모(localStorage) */
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(t){var e=$('toast');if(!e)return;e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show')},2600)}
+function won(n){return Math.round(n).toLocaleString('ko-KR')}
+function fmt(ts){var d=new Date(ts),p=function(n){return ('0'+n).slice(-2)};return d.getFullYear()+'.'+p(d.getMonth()+1)+'.'+p(d.getDate())}
+function nick(){try{return localStorage.getItem('mz_nick')||'이용자'}catch(e){return '이용자'}}
+function load(k,def){try{var o=JSON.parse(localStorage.getItem(k)||'null');if(o)return o}catch(e){}return def}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function earn(n){if(window.mzW&&mzW.earn)mzW.earn(n)}
+/* ---------- 공통 탭 ---------- */
+document.addEventListener('click',function(e){var b=e.target.closest('.cv-tabs button');if(!b)return;var g=b.parentNode.getAttribute('data-g'),t=b.getAttribute('data-t');
+ [].forEach.call(b.parentNode.children,function(x){x.classList.toggle('on',x===b)});[].forEach.call(document.querySelectorAll('.cv-pane[data-g="'+g+'"]'),function(p){p.classList.toggle('on',p.getAttribute('data-t')===t)});
+ if(g==='wf'&&t==='sim')wsCalc();if(g==='rv'&&t==='try')rvCalc()});
+/* ---------- 헌법·법률 개정 제안 ---------- */
+var ARTS=['헌법 제1조 목적','헌법 제2조 현실 우선','헌법 제3조 기본권','헌법 제4조 개척·점유','헌법 제5조 공정 거래','헌법 제6조 공공 영역','헌법 제7조 AI의 지위','헌법 제8조 기회·복지','헌법 제9조 지속가능성','헌법 제10조 참여·개정','헌법 제11조 분쟁 해결','법률 ① 메타 부동산법','법률 ② 건축·개발법','법률 ③ 상거래·광고법','법률 ④ 이용자 보호법','법률 ⑤ 경제·AP법','법률 ⑥ AI 이용법','법률 ⑦ 자치·선거법','신규 조항 제안'];
+var LK='mz_law_v1',L=load(LK,null);if(!L){var n=Date.now();L={props:[{id:'l1',art:'법률 ① 메타 부동산법',title:'개발 의무 기간을 30일에서 45일로 연장',body:'처음 시작하는 이용자는 설계에 시간이 걸립니다. 신규 이용자는 45일로 완화하면 좋겠습니다.',author:'꼼꼼이',ts:n-864e5*2,yes:['꼼꼼이','달빛','건축러'],no:['탐험가민']},{id:'l2',art:'법률 ③ 상거래·광고법',title:'제휴·후원 표시를 매장 카드 상단에 항상 노출',body:'제휴 매장은 카드 상단에 배지를 크게 표시하고, 수수료를 받는 링크임을 명확히 안내해 주세요.',author:'건축러',ts:n-864e5,yes:['건축러','탐험가민'],no:[]}]};save(LK,L)}
+var PASS={min:5,rate:.6};
+function status(p){var t=p.yes.length+p.no.length;if(t<PASS.min)return ['논의 중','#c9a84c'];return (p.yes.length/t>=PASS.rate)?['가결(운영 반영 검토)','#2e7d57']:['부결','#a33']}
+function renderLaw(){var el=$('lawProps');if(!el)return;var me=nick();
+ var h='<p class="mz-note">누구나 규범 개정을 제안하고 투표할 수 있어요. 데모 기준: 투표 '+PASS.min+'표 이상 · 찬성 '+Math.round(PASS.rate*100)+'% 이상이면 가결되어 운영위원회가 반영을 검토합니다.</p>';
+ h+='<div class="cm-form"><b>✍️ 개정 제안하기</b><label>대상 조문</label><select class="cm-sel" id="lpA">'+ARTS.map(function(a){return '<option>'+a+'</option>'}).join('')+'</select><label>제목</label><input class="cm-in" id="lpT" maxlength="60" style="width:100%;box-sizing:border-box"><label>내용(이유와 바라는 개정안)</label><textarea class="cm-ta" id="lpB" maxlength="800"></textarea><div class="cm-row"><button class="cm-btn pri" id="lpGo">제안 등록</button></div></div>';
+ h+=L.props.slice().sort(function(a,b){return b.ts-a.ts}).map(function(p){var s=status(p),mine=p.yes.indexOf(me)>-1?'yes':p.no.indexOf(me)>-1?'no':'',t=p.yes.length+p.no.length,pc=t?Math.round(p.yes.length/t*100):0;
+  return '<div class="cm-item"><div class="cm-t"><span class="cm-badge g">'+esc(p.art)+'</span>'+esc(p.title)+'</div><div class="cm-meta">'+esc(p.author)+' · '+fmt(p.ts)+' · <b style="color:'+s[1]+'">'+s[0]+'</b></div><div class="cm-body">'+esc(p.body)+'</div><div class="mzw-bar2"><i style="width:'+pc+'%"></i></div><div class="cv-vote"><span class="cm-meta">찬성 '+p.yes.length+' · 반대 '+p.no.length+'</span><button class="cm-btn '+(mine==='yes'?'on':'')+'" data-v="yes" data-id="'+p.id+'">👍 찬성</button><button class="cm-btn '+(mine==='no'?'on':'')+'" data-v="no" data-id="'+p.id+'">👎 반대</button></div></div>'}).join('');
+ el.innerHTML=h;$('lpGo').onclick=function(){var t=$('lpT').value.trim(),b=$('lpB').value.trim();if(!t||!b)return toast('제목과 내용을 입력하세요');L.props.push({id:'l'+Math.random().toString(36).slice(2,8),art:$('lpA').value,title:t,body:b,author:me,ts:Date.now(),yes:[me],no:[]});save(LK,L);toast('개정 제안을 등록했어요');if(window.mzW&&mzW.quest)mzW.quest('comm');renderLaw()};
+ el.querySelectorAll('[data-v]').forEach(function(bt){bt.onclick=function(){var p=L.props.filter(function(x){return x.id===bt.getAttribute('data-id')})[0];p.yes=p.yes.filter(function(x){return x!==me});p.no=p.no.filter(function(x){return x!==me});(bt.getAttribute('data-v')==='yes'?p.yes:p.no).push(me);save(LK,L);renderLaw()}});
+ el.querySelectorAll('input,textarea').forEach(function(i){i.addEventListener('keydown',function(e){e.stopPropagation()})})}
+/* ---------- 미래경제복지 ---------- */
+var WK='mz_welfare_v1',W=load(WK,null);if(!W){W={fund:1250000,inc:84000,out:31000,claims:{},poll:{my:null,v:[12,9,7]}};save(WK,W)}
+var POLL=['🎓 교육 바우처 확대','🏗️ 건설 시드(첫 건물 지원)','♿ 접근성 지원'];
+function renderFund(){var el=$('wfFund');if(!el)return;var tot=W.poll.v.reduce(function(a,b){return a+b},0)||1;
+ el.innerHTML='<div class="mz-pts"><div class="mz-pt"><b>💰 기금 잔액</b>'+won(W.fund)+' AP</div><div class="mz-pt"><b>📥 이번 달 적립</b>+'+won(W.inc)+' AP<br><small class="mz-note">거래 수수료의 일부(초안 10%)</small></div><div class="mz-pt"><b>📤 이번 달 지출</b>−'+won(W.out)+' AP</div></div><p class="mz-note">※ 데모 수치입니다. 실제 서비스에서는 거래 데이터에서 자동 집계되어 공개됩니다.</p>'
+ +'<h3>🗳️ 다음 분기 기금 우선 사용처 투표</h3>'+POLL.map(function(o,i){var pc=Math.round(W.poll.v[i]/tot*100);return '<div class="cm-item"><div class="cm-t">'+o+'</div><div class="mzw-bar2"><i style="width:'+pc+'%"></i></div><div class="cv-vote"><span class="cm-meta">'+W.poll.v[i]+'표 ('+pc+'%)</span><button class="cm-btn '+(W.poll.my===i?'on':'')+'" data-p="'+i+'" '+(W.poll.my!==null?'disabled':'')+'>투표</button></div></div>'}).join('');
+ el.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){var i=+b.getAttribute('data-p');W.poll.my=i;W.poll.v[i]++;save(WK,W);toast('투표했어요. 기금 사용처에 반영됩니다');renderFund()}})}
+function renderClaim(){var el=$('wfClaim');if(!el)return;var c=W.claims,wk=Math.floor(Date.now()/6048e5);
+ el.innerHTML='<div class="mzw-card"><span>🌱 신규 정착 지원 · +1,000 AP (1회)</span><button data-c="settle" '+(c.settle?'disabled':'')+'>'+(c.settle?'수령 완료':'신청하기')+'</button></div><div class="mzw-card"><span>🎓 교육 바우처 · +500 AP (주 1회)</span><button data-c="voucher" '+(c.voucher===wk?'disabled':'')+'>'+(c.voucher===wk?'이번 주 완료':'신청하기')+'</button></div><p class="mz-note">신청 시 기금에서 차감되며, 실서비스에서는 자격 확인과 심사 기준이 적용됩니다.</p>';
+ el.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-c'),a=k==='settle'?1000:500;if(W.fund<a)return toast('기금이 부족합니다');W.fund-=a;W.out+=a;c[k]=(k==='settle')?1:wk;save(WK,W);earn(a);toast('🎁 +'+won(a)+' AP 지원을 받았어요 (데모)');renderClaim();renderFund()}})}
+function wsCalc(){var U=+$('wsU').value||0,V=+$('wsV').value||0,F=+$('wsF').value||0,Wp=+$('wsW').value||0,R=+$('wsR').value||0,fee=V*F/100,fund=fee*Wp/100,ben=U*R/100,per=ben?fund/ben:0;
+ $('wsOut').innerHTML='수수료 수입 <b>'+won(fee)+' AP</b> → 월 복지기금 <b>'+won(fund)+' AP</b><br>수혜 이용자 약 <b>'+won(ben)+'명</b> → 1인당 월 <b>'+won(per)+' AP</b><br><span class="mz-note">※ 이용자 수·거래액이 커져야 지원 규모가 커지는 구조입니다. 수치는 예시이며 정책으로 확정하세요.</span>'}
+/* ---------- 거꾸로 경제 ---------- */
+var RK='mz_rev_v1',RV=load(RK,{day:'',n:0,hist:[]}),SC={learn:['📚 배우고 받기',10,'스폰서(기업·기관)'],teach:['🎓 가르치고 주기',10,'강사'],shop:['🛒 사고 받기',5,'판매자 마케팅 예산'],sell:['🏪 팔고 주기',3,'판매자']};
+function today(){return new Date().toISOString().slice(0,10)}
+function rvCalc(){var s=$('rvS').value,a=+$('rvA').value||0,r=+$('rvR').value||0,get=Math.round(a*r/100),fee=Math.round(get*.1);
+ $('rvOut').innerHTML='이용자 수령 <b>'+won(get)+' AP</b> · 재원: '+SC[s][2]+' 예산 <b>'+won(get+fee)+' AP</b> (플랫폼 수수료 '+won(fee)+' AP 포함)<br><span class="mz-note">조건: 환불·취소 기간이 지나 확정되면 지급, 취소 시 회수</span>';
+ var left=Math.max(0,5-(RV.day===today()?RV.n:0));$('rvCap').textContent='오늘 남은 체험 '+left+'회';$('rvGo').disabled=left<=0}
+function rvHist(){var el=$('rvHist');if(!el)return;el.innerHTML=RV.hist.length?'<h3>체험 기록</h3>'+RV.hist.slice(-5).reverse().map(function(h){return '<div class="mzw-card"><span>'+h.t+' · '+won(h.a)+'원 상당</span><b>+'+won(h.g)+' AP</b></div>'}).join(''):''}
+function bindRV(){var s=$('rvS');if(!s)return;s.onchange=function(){$('rvR').value=SC[s.value][1];rvCalc()};['rvA','rvR'].forEach(function(i){$(i).oninput=rvCalc});
+ $('rvGo').onclick=function(){if(RV.day!==today()){RV.day=today();RV.n=0}if(RV.n>=5)return toast('오늘 체험 횟수를 모두 사용했어요');var k=s.value,a=+$('rvA').value||0,g=Math.round(a*(+$('rvR').value||0)/100);RV.n++;RV.hist.push({t:SC[k][0],a:a,g:g});save(RK,RV);earn(g);toast('🔄 '+SC[k][0]+' +'+won(g)+' AP (데모)');rvCalc();rvHist()};
+ ['wsU','wsV','wsF','wsW','wsR'].forEach(function(i){var e=$(i);if(e)e.oninput=wsCalc});[].forEach.call(document.querySelectorAll('#law input,#law textarea,#reverse input,#welfare input'),function(i){i.addEventListener('keydown',function(e){e.stopPropagation()})});
+ rvCalc();rvHist()}
+renderLaw();renderFund();renderClaim();bindRV();wsCalc();
+})();
+</script>
+
+<script>
+/* 동적 배경 엔진 — 하루 1회(가끔 여러 번) 바뀌는 타이틀 바/전체 배경 + 날씨 자동 반영 + 가끔 나타나는 희미한 효과
+   · 기본은 코드로 그리는 애니메이션(우주·전원·산천초목·미래도시·가상세계). 실제 영상이 있으면 window.APM_BG_VIDEOS=[{src:'…mp4'}] 로 주입(희미한 오버레이로 가끔 재생)
+   · 날씨: Open-Meteo(키 불필요) · 모드: 타이틀 바 / 전체 / 끄기 · 움직임 줄이기 설정을 존중합니다 */
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var TH=[['space','🌌 우주'],['country','🌾 전원'],['mountain','⛰️ 산천초목'],['future','🏙️ 미래도시'],['virtual','🧊 가상 세계']],TN={};TH.forEach(function(t){TN[t[0]]=t[1]});
+var KEY='mz_bg_v1',WK='mz_wx_v1';
+function load(k,d){try{var o=JSON.parse(localStorage.getItem(k)||'null');if(o)return o}catch(e){}return d}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function toast(t){var e=$('toast');if(!e)return;e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show')},2800)}
+function today(){return new Date().toISOString().slice(0,10)}
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){var s=seed>>>0;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var B=load(KEY,{mode:'title',theme:null,date:'',ts:0});
+var WX={k:'clear',l:'맑음',i:'☀️',day:null,t:null};
+/* ---------- 오늘의 배경 선택 ---------- */
+function other(cur){var l=TH.map(function(t){return t[0]}).filter(function(x){return x!==cur});return l[Math.floor(Math.random()*l.length)]}
+function pick(force){var d=today(),n=Date.now(),ch=false;
+ if(force){B.theme=other(B.theme);ch=true}
+ else if(B.date!==d||!B.theme){B.theme=TH[hash(d)%TH.length][0];ch=true}
+ else if(n-B.ts>2*36e5&&Math.random()<.35){B.theme=other(B.theme);ch=true}
+ if(ch){B.date=d;B.ts=n;save(KEY,B)}return ch}
+/* ---------- 날씨 ---------- */
+function wxInfo(c){if(c===0)return {k:'clear',l:'맑음',i:'☀️'};if(c<=2)return {k:'clear',l:'구름 조금',i:'🌤️'};if(c===3)return {k:'cloud',l:'흐림',i:'☁️'};if(c===45||c===48)return {k:'fog',l:'안개',i:'🌫️'};if((c>=51&&c<=67)||(c>=80&&c<=82))return {k:'rain',l:'비',i:'🌧️'};if((c>=71&&c<=77)||c===85||c===86)return {k:'snow',l:'눈',i:'❄️'};if(c>=95)return {k:'thunder',l:'뇌우',i:'⛈️'};return {k:'clear',l:'맑음',i:'☀️'}}
+function setWx(o){var w=wxInfo(o.code);WX={k:w.k,l:w.l,i:w.i,day:o.day,t:o.t};chip();setTone()}
+function wxLoad(){var c=load(WK,null),n=Date.now();if(c&&n-c.ts<18e5){setWx(c);return}
+ var p={lat:37.57,lng:126.98};try{if(window.mzW&&mzW.S().pos)p=mzW.S().pos}catch(e){}
+ fetch('https://api.open-meteo.com/v1/forecast?latitude='+p.lat.toFixed(2)+'&longitude='+p.lng.toFixed(2)+'&current=weather_code,is_day,temperature_2m&timezone=auto').then(function(r){return r.json()}).then(function(j){var cu=j.current;if(!cu)return;var o={code:cu.weather_code,day:!!cu.is_day,t:Math.round(cu.temperature_2m),ts:n};save(WK,o);setWx(o)}).catch(function(){})}
+function isDay(){if(WX.day!==null)return WX.day;var h=new Date().getHours();return h>=6&&h<19}
+function chip(){var e=$('mzWx');if(e)e.textContent=WX.i+(WX.t!=null?' '+WX.t+'°':'');var b=$('mzBgMode');if(b)b.title='배경: '+TN[B.theme]+' · '+WX.l}
+function setTone(){var dark=(B.theme==='space'||B.theme==='virtual'||!isDay())&&B.mode!=='off';document.documentElement.setAttribute('data-bgtone',dark?'dark':'light')}
+/* ---------- 캔버스 장면 ---------- */
+function mk(cv){return {cv:cv,c:cv.getContext('2d'),W:0,H:0,st:null,prev:null,fade:0,key:''}}
+function size(S,w,h){w=Math.max(2,Math.round(w));h=Math.max(2,Math.round(h));if(S.cv.width!==w||S.cv.height!==h){S.cv.width=w;S.cv.height=h;S.W=w;S.H=h;S.st=null}}
+function build(S){var W=S.W,H=S.H,r=rng(hash(B.theme+W)),st={drops:[],flakes:[],stars:[],clouds:[],b1:[],b2:[],drones:[],trees:[],cubes:[],cols:[],flash:0,birds:[]},i;
+ for(i=0;i<Math.floor(W*H/2800);i++)st.stars.push({x:r()*W,y:r()*H*.8,r:r()*1.3+.3,p:r()*6.28});
+ for(i=0;i<5;i++)st.clouds.push({x:r()*W,y:H*(.08+r()*.3),s:H*(.12+r()*.12),v:6+r()*10});
+ for(i=0;i<Math.min(180,W/5);i++){st.drops.push({x:r()*W,y:r()*H,l:8+r()*10,v:380+r()*200});st.flakes.push({x:r()*W,y:r()*H,r:1+r()*2.2,v:20+r()*30,p:r()*6.28})}
+ for(var x=0;x<W+40;x+=18+r()*22)st.b1.push({x:x,w:16+r()*28,h:H*(.25+r()*.35),s:Math.floor(r()*100)});
+ for(x=0;x<W+40;x+=26+r()*30)st.b2.push({x:x,w:22+r()*34,h:H*(.15+r()*.28),s:Math.floor(r()*100)});
+ for(i=0;i<5;i++)st.drones.push({y:H*(.15+r()*.4),v:30+r()*50,o:r()*W,p:r()*6});
+ for(x=0;x<W;x+=14+r()*16)st.trees.push({x:x,h:H*(.06+r()*.09)});
+ for(i=0;i<6;i++)st.cubes.push({x:r()*W,y:H*(.12+r()*.35),s:H*(.05+r()*.07),p:r()*6.28});
+ for(x=0;x<W;x+=12)st.cols.push({x:x,y:r()*H,v:60+r()*120,l:10+r()*30});
+ for(i=0;i<3;i++)st.birds.push({y:H*(.15+r()*.25),v:25+r()*20,o:r()*W});
+ return st}
+function grad(c,W,H,a,b){var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,a);g.addColorStop(1,b);c.fillStyle=g;c.fillRect(0,0,W,H)}
+function cloudDraw(c,x,y,s,a,col){c.fillStyle=col||'rgba(255,255,255,'+a+')';c.beginPath();c.ellipse(x,y,s*1.1,s*.38,0,0,7);c.ellipse(x-s*.6,y+s*.08,s*.65,s*.3,0,0,7);c.ellipse(x+s*.65,y+s*.1,s*.7,s*.3,0,0,7);c.ellipse(x+s*.1,y-s*.22,s*.6,s*.32,0,0,7);c.fill()}
+function body(S,t,day,hr){var c=S.c,W=S.W,H=S.H,st=S.st,th=B.theme,bad=(WX.k==='rain'||WX.k==='thunder'||WX.k==='cloud'||WX.k==='snow'),i;
+ var P={space:['#070b24','#1d2c66'],virtual:['#0a0f2b','#2b1552'],future:day?['#8fc4f0','#e3eefc']:['#0b1033','#3a2766'],country:day?['#a9dcff','#eaf6e2']:['#122244','#2b4466'],mountain:day?['#b8dcf5','#eef5ee']:['#101f3d','#2c3f5e']}[th];
+ grad(c,W,H,P[0],P[1]);
+ var night=!day||th==='space'||th==='virtual';
+ if(night)st.stars.forEach(function(s){c.globalAlpha=(.5+.5*Math.sin(t*1.6+s.p))*(bad?.35:1);c.fillStyle='#fff';c.fillRect(s.x,s.y,s.r,s.r)});c.globalAlpha=1;
+ if(th!=='space'&&th!=='virtual'){var f=(hr-6)/13;if(day&&f>=0&&f<=1){var sx=f*W,sy=H*(.78-.62*Math.sin(f*Math.PI)),g=c.createRadialGradient(sx,sy,2,sx,sy,H*.5);g.addColorStop(0,'rgba(255,240,180,.95)');g.addColorStop(.12,'rgba(255,220,120,.55)');g.addColorStop(1,'rgba(255,220,120,0)');c.fillStyle=g;c.fillRect(0,0,W,H)}
+  else if(!day){c.fillStyle='rgba(255,252,230,.92)';c.beginPath();c.arc(W*.78,H*.26,H*.09,0,7);c.fill();c.fillStyle=P[0];c.beginPath();c.arc(W*.78+H*.04,H*.26-H*.015,H*.085,0,7);c.fill()}}
+ if(th==='space'){for(i=0;i<3;i++){var nx=W*(.2+.3*i)+Math.sin(t*.08+i)*30,ny=H*(.35+.1*Math.sin(t*.05+i*2)),g2=c.createRadialGradient(nx,ny,2,nx,ny,H*.9);g2.addColorStop(0,['rgba(120,90,255,.30)','rgba(60,170,255,.24)','rgba(255,100,180,.2)'][i]);g2.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g2;c.fillRect(0,0,W,H)}
+  var px=W*.82,py=H*.45,pr=H*.26,gp=c.createRadialGradient(px-pr*.3,py-pr*.3,pr*.1,px,py,pr);gp.addColorStop(0,'#7fd3ff');gp.addColorStop(1,'#1d4f9a');c.fillStyle=gp;c.beginPath();c.arc(px,py,pr,0,7);c.fill();c.strokeStyle='rgba(255,216,107,.8)';c.lineWidth=2.2;c.beginPath();c.ellipse(px,py,pr*1.7,pr*.4,-.35,0,7);c.stroke();
+  var m=(t%9)/9;if(m<.18){var mx=W*(1.05-m*6),my=H*(.05+m*2.4);var gm=c.createLinearGradient(mx,my,mx+90,my-50);gm.addColorStop(0,'rgba(255,255,255,.95)');gm.addColorStop(1,'rgba(255,255,255,0)');c.strokeStyle=gm;c.lineWidth=2;c.beginPath();c.moveTo(mx,my);c.lineTo(mx+90,my-50);c.stroke()}}
+ if(th==='country'||th==='mountain'||th==='future'){st.clouds.forEach(function(k){k.x+=k.v*.033;if(k.x>W+k.s*2)k.x=-k.s*2;cloudDraw(c,k.x,k.y,k.s,night?.14:(bad?.55:.8),bad?(night?'rgba(70,80,100,.6)':'rgba(150,160,175,.7)'):null)})}
+ if(th==='country'){var cols=day?['#a6d98f','#82c47f','#5da56a']:['#1f4a45','#173b3b','#10302f'];for(var l=0;l<3;l++){c.fillStyle=cols[l];c.beginPath();c.moveTo(0,H);var by=H*(.62+.1*l),am=H*(.09-.017*l);for(var x=0;x<=W;x+=6)c.lineTo(x,by+Math.sin(x*.006*(1+l*.4)+l*2+t*.03*(l+1))*am+Math.sin(x*.013+l+t*.04)*am*.4);c.lineTo(W,H);c.fill()}
+  c.strokeStyle=day?'rgba(60,120,60,.5)':'rgba(120,200,160,.25)';c.lineWidth=1;for(x=0;x<W;x+=9){var gy=H*.97;c.beginPath();c.moveTo(x,H);c.lineTo(x+Math.sin(t*1.5+x)*3,gy);c.stroke()}
+  if(day)st.birds.forEach(function(b){var bx=(t*b.v+b.o)%(W+60)-30,fl=Math.sin(t*9+b.o)*4;c.strokeStyle='rgba(40,50,60,.7)';c.lineWidth=1.3;c.beginPath();c.moveTo(bx-6,b.y+fl);c.lineTo(bx,b.y);c.lineTo(bx+6,b.y+fl);c.stroke()})}
+ if(th==='mountain'){var mc=day?['#9bbfd0','#78a3b6','#55879a']:['#1d3050','#162744','#101e38'];for(l=0;l<3;l++){c.fillStyle=mc[l];c.beginPath();c.moveTo(0,H);for(x=0;x<=W;x+=5)c.lineTo(x,H*(.8-.11*l)-H*(.34-.05*l)*(.5+.5*Math.sin(x*(.005+.002*l)+l*2.1+Math.sin(x*.011+l)*.8)));c.lineTo(W,H);c.fill();
+   var mg=c.createLinearGradient(0,H*.45,0,H*.85);mg.addColorStop(0,'rgba(255,255,255,0)');mg.addColorStop(1,night?'rgba(120,140,180,.18)':'rgba(255,255,255,.35)');c.fillStyle=mg;c.fillRect(Math.sin(t*.05+l)*40-40,H*.45,W+80,H*.4)}
+  c.fillStyle=day?'#2f6f52':'#10352f';st.trees.forEach(function(k){c.beginPath();c.moveTo(k.x,H*.93);c.lineTo(k.x-k.h*.3,H*.93);c.lineTo(k.x,H*.93-k.h);c.lineTo(k.x+k.h*.3,H*.93);c.fill()});
+  c.fillStyle=day?'rgba(120,190,230,.8)':'rgba(40,80,140,.8)';c.fillRect(0,H*.93,W,H*.07);c.strokeStyle='rgba(255,255,255,.5)';for(i=0;i<8;i++){var rx=((i*97+t*20)%W);c.beginPath();c.moveTo(rx,H*(.94+(i%3)*.015));c.lineTo(rx+14,H*(.94+(i%3)*.015));c.stroke()}}
+ if(th==='future'){[st.b2,st.b1].forEach(function(arr,li){var fc=day?(li?'#a9b9cf':'#c4d0e0'):(li?'#10163a':'#1a2150');arr.forEach(function(b,bi){var top=H-b.h*(li?1:.8);c.fillStyle=fc;c.fillRect(b.x,top,b.w,H-top);for(var wy=top+5,j=0;wy<H-4;wy+=7,j++)for(var wx=b.x+3,k=0;wx<b.x+b.w-3;wx+=6,k++){var lit=((b.s+j*7+k*13+Math.floor(t/(2+li)))%9)<(night?4:1);if(lit){c.fillStyle=night?(((j+k)%3)?'rgba(255,230,150,.9)':'rgba(120,230,255,.95)'):'rgba(255,255,255,.7)';c.fillRect(wx,wy,2.6,3.4)}}})});
+  var ng=c.createLinearGradient(0,H*.7,0,H);ng.addColorStop(0,'rgba(0,0,0,0)');ng.addColorStop(1,night?'rgba(255,70,200,.28)':'rgba(120,160,255,.18)');c.fillStyle=ng;c.fillRect(0,H*.7,W,H*.3);
+  st.drones.forEach(function(d){var dx=(t*d.v+d.o)%(W+80)-40,dy=d.y+Math.sin(t+d.p)*5;c.fillStyle=night?'#ffd86b':'#ff6a6a';c.fillRect(dx,dy,3,2);var tg=c.createLinearGradient(dx,dy,dx-30,dy);tg.addColorStop(0,night?'rgba(255,216,107,.6)':'rgba(255,106,106,.5)');tg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=tg;c.fillRect(dx-30,dy,30,1.5)});
+  var mx2=((t*180)%(W+300))-150;var mg2=c.createLinearGradient(mx2,0,mx2+150,0);mg2.addColorStop(0,'rgba(120,230,255,0)');mg2.addColorStop(.5,'rgba(120,230,255,.9)');mg2.addColorStop(1,'rgba(120,230,255,0)');c.fillStyle=mg2;c.fillRect(mx2,H*.62,150,2)}
+ if(th==='virtual'){var hz=H*.52,off=(t*.35)%1;c.strokeStyle='rgba(120,230,255,.55)';c.lineWidth=1;for(i=-14;i<=14;i++){c.beginPath();c.moveTo(W/2+i*W*.02,hz);c.lineTo(W/2+i*W*.16,H);c.stroke()}for(i=0;i<9;i++){var yy=hz+Math.pow((i+off)/9,2.2)*(H-hz);c.beginPath();c.moveTo(0,yy);c.lineTo(W,yy);c.stroke()}
+  var hg=c.createLinearGradient(0,hz-18,0,hz+18);hg.addColorStop(0,'rgba(255,90,200,0)');hg.addColorStop(.5,'rgba(255,90,200,.45)');hg.addColorStop(1,'rgba(255,90,200,0)');c.fillStyle=hg;c.fillRect(0,hz-18,W,36);
+  st.cubes.forEach(function(k){var x=k.x+Math.sin(t*.4+k.p)*14,y=k.y+Math.sin(t*.7+k.p)*8,s=k.s,a=t*.6+k.p;c.strokeStyle='rgba(255,216,107,.8)';c.lineWidth=1.3;c.beginPath();for(var q=0;q<4;q++){var an=a+q*Math.PI/2;c.lineTo(x+Math.cos(an)*s,y+Math.sin(an)*s*.5)}c.closePath();c.stroke();c.beginPath();c.moveTo(x,y-s*.8);for(q=0;q<4;q++){an=a+q*Math.PI/2;c.lineTo(x+Math.cos(an)*s,y+Math.sin(an)*s*.5)}c.stroke()});
+  c.fillStyle='rgba(120,255,200,.7)';st.cols.forEach(function(k){k.y+=k.v*.033;if(k.y>H)k.y=-k.l;c.fillRect(k.x,k.y,1.3,k.l)})}
+}
+function weather(S,dt,day){var c=S.c,W=S.W,H=S.H,st=S.st,k=WX.k,i;
+ if(k==='rain'||k==='thunder'){c.strokeStyle='rgba(190,215,255,.55)';c.lineWidth=1;c.beginPath();st.drops.forEach(function(d){d.y+=d.v*dt;d.x-=60*dt;if(d.y>H){d.y=-d.l;d.x=Math.random()*(W+80)}c.moveTo(d.x,d.y);c.lineTo(d.x+d.l*.18,d.y+d.l)});c.stroke();c.fillStyle='rgba(60,75,100,.18)';c.fillRect(0,0,W,H)}
+ if(k==='snow'){c.fillStyle='rgba(255,255,255,.9)';st.flakes.forEach(function(f){f.y+=f.v*dt;f.x+=Math.sin(f.p+f.y*.02)*12*dt;if(f.y>H){f.y=-4;f.x=Math.random()*W}c.beginPath();c.arc(f.x,f.y,f.r,0,7);c.fill()})}
+ if(k==='fog'||k==='cloud'){for(i=0;i<3;i++){var fx=((S.t*8*(i+1))%(W*1.4))-W*.2,fg=c.createLinearGradient(0,H*(.3+.2*i),0,H*(.6+.2*i));fg.addColorStop(0,'rgba(235,240,245,0)');fg.addColorStop(.5,'rgba(235,240,245,'+(k==='fog'?.38:.2)+')');fg.addColorStop(1,'rgba(235,240,245,0)');c.fillStyle=fg;c.fillRect(fx-W*.2,H*(.3+.2*i),W*1.2,H*.4)}if(k==='cloud'){c.fillStyle='rgba(120,130,145,.18)';c.fillRect(0,0,W,H)}}
+ if(k==='thunder'){if(st.flash<=0&&Math.random()<.006)st.flash=1;if(st.flash>0){c.fillStyle='rgba(255,255,255,'+(st.flash*.45)+')';c.fillRect(0,0,W,H);st.flash-=dt*3}}
+ if(k==='clear'&&day&&B.theme!=='space'&&B.theme!=='virtual'){var rg=c.createLinearGradient(0,0,W,H);rg.addColorStop(0,'rgba(255,240,190,.16)');rg.addColorStop(1,'rgba(255,240,190,0)');c.fillStyle=rg;c.fillRect(0,0,W,H)}}
+function frame(S,t,dt){if(!S.W)return;var key=B.theme+'|'+S.W;if(!S.st||S.key!==key){S.st=build(S);S.key=key}S.t=t;var d=new Date(),hr=d.getHours()+d.getMinutes()/60,day=isDay();
+ body(S,t,day,hr);weather(S,dt,day);
+ if(S.fade>0&&S.prev){S.c.globalAlpha=S.fade;S.c.drawImage(S.prev,0,0,S.W,S.H);S.c.globalAlpha=1;S.fade-=dt/1.2}}
+function snap(S){if(!S.W)return;var p=document.createElement('canvas');p.width=S.W;p.height=S.H;p.getContext('2d').drawImage(S.cv,0,0);S.prev=p;S.fade=1}
+/* ---------- 가끔 나타나는 희미한 효과 (본문 전체/일부 위로) ---------- */
+var FX={on:false,t0:0,dur:0,kind:'',rect:null,seed:1,next:0,vid:null};
+var FXK={space:['meteor','aurora'],country:['petals','fireflies','clouds'],mountain:['clouds','fireflies','aurora'],future:['digital','meteor'],virtual:['digital','aurora']};
+function fxStart(){var ks=FXK[B.theme]||['meteor'],W=innerWidth,H=innerHeight,full=Math.random()<.45,r;
+ if(full)r={x:0,y:0,w:W,h:H};else{var cs=document.querySelector('.mz-scroll'),b=cs?cs.getBoundingClientRect():{left:W*.3,top:H*.2,width:W*.4,height:H*.6};r=Math.random()<.5?{x:b.left,y:Math.max(0,b.top),w:b.width,h:Math.min(H,b.height)}:{x:Math.random()*W*.5,y:Math.random()*H*.4,w:W*.5,h:H*.5}}
+ FX={on:true,t0:performance.now(),dur:7000+Math.random()*4500,kind:ks[Math.floor(Math.random()*ks.length)],rect:r,seed:Math.floor(Math.random()*1e6),next:0,vid:FX.vid};
+ var V=window.APM_BG_VIDEOS;if(V&&V.length&&Math.random()<.5)fxVideo(V[Math.floor(Math.random()*V.length)],r,FX.dur)}
+function fxVideo(v,r,dur){var e=document.createElement('video');e.src=v.src;e.muted=true;e.playsInline=true;e.loop=true;e.style.cssText='position:fixed;left:'+r.x+'px;top:'+r.y+'px;width:'+r.w+'px;height:'+r.h+'px;object-fit:cover;pointer-events:none;z-index:236;opacity:0;transition:opacity 1.6s;mix-blend-mode:screen';document.body.appendChild(e);e.play().catch(function(){});setTimeout(function(){e.style.opacity='.2'},50);setTimeout(function(){e.style.opacity='0'},dur-1700);setTimeout(function(){e.remove()},dur+200)}
+function fxDraw(c,W,H,t){var p=(performance.now()-FX.t0)/FX.dur;if(p>=1){FX.on=false;FX.next=performance.now()+(120+Math.random()*180)*1000;c.clearRect(0,0,W,H);return}
+ var a=.24*Math.pow(Math.sin(Math.PI*p),1.4),r=rng(FX.seed),R=FX.rect;c.clearRect(0,0,W,H);c.save();c.beginPath();c.rect(R.x,R.y,R.w,R.h);c.clip();c.globalAlpha=a;var i;
+ if(FX.kind==='meteor'){c.lineWidth=2;for(i=0;i<7;i++){var s=((t*.35+i*.37)%1),x=R.x+R.w*(1.05-s*1.2)-r()*R.w*.3,y=R.y+R.h*(s*1.1-.1)*(.4+r()*.5)+r()*R.h*.2,g=c.createLinearGradient(x,y,x+110,y-60);g.addColorStop(0,'#fff');g.addColorStop(1,'rgba(255,255,255,0)');c.strokeStyle=g;c.beginPath();c.moveTo(x,y);c.lineTo(x+110,y-60);c.stroke()}}
+ else if(FX.kind==='aurora'){for(i=0;i<3;i++){var gr=c.createLinearGradient(0,R.y,0,R.y+R.h*.6);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.5,['rgba(80,255,190,.8)','rgba(120,160,255,.7)','rgba(220,120,255,.6)'][i]);gr.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=gr;c.beginPath();c.moveTo(R.x,R.y+R.h*.65);for(var x2=0;x2<=R.w;x2+=10)c.lineTo(R.x+x2,R.y+R.h*(.22+.07*i)+Math.sin(x2*.011+t*.8+i*2)*R.h*.07);c.lineTo(R.x+R.w,R.y+R.h*.65);c.fill()}}
+ else if(FX.kind==='fireflies'){for(i=0;i<46;i++){var fx=R.x+r()*R.w+Math.sin(t*.7+i)*20,fy=R.y+R.h-((r()*R.h+t*18*(.4+r()))%R.h),gg=c.createRadialGradient(fx,fy,0,fx,fy,9);gg.addColorStop(0,'rgba(220,255,140,1)');gg.addColorStop(1,'rgba(220,255,140,0)');c.fillStyle=gg;c.beginPath();c.arc(fx,fy,9,0,7);c.fill()}}
+ else if(FX.kind==='digital'){c.fillStyle='#6dffd0';for(i=0;i<Math.floor(R.w/14);i++){var cx=R.x+i*14,sp=40+r()*140,ly=((r()*R.h+t*sp)%(R.h+60))-30;c.fillRect(cx,R.y+ly,1.6,10+r()*26)}}
+ else if(FX.kind==='petals'){c.fillStyle='#ffc2d9';for(i=0;i<34;i++){var px=R.x+((r()*R.w+t*26*(.5+r())+Math.sin(t+i)*16)%R.w),py=R.y+((r()*R.h+t*40*(.4+r()))%R.h);c.beginPath();c.ellipse(px,py,5,2.6,t+i,0,7);c.fill()}}
+ else{for(i=0;i<3;i++){var cx2=R.x+((t*22*(i+1)+i*R.w*.4)%(R.w*1.4))-R.w*.2;cloudDraw(c,cx2,R.y+R.h*(.25+.22*i),R.h*.28,1,'rgba(255,255,255,1)')}}
+ c.restore();c.globalAlpha=1}
+/* ---------- 루프 ---------- */
+var T=null,F=null,X=null,last=0,t0=performance.now();
+function ensure(){var g=document.querySelector('.mz-gnb');if(g&&!T){var cv=document.createElement('canvas');cv.id='mzBgT';g.insertBefore(cv,g.firstChild);T=mk(cv)}
+ if(!F){var cf=document.createElement('canvas');cf.id='mzBgF';document.body.appendChild(cf);F=mk(cf)}
+ if(!X){var cx=document.createElement('canvas');cx.id='mzFx';document.body.appendChild(cx);X=mk(cx)}}
+function layout(){var m=B.mode;document.documentElement.classList.toggle('mz-bgfull',m==='full');document.documentElement.setAttribute('data-bg',m);
+ if(T)T.cv.style.display=(m==='title')?'block':'none';if(F)F.cv.style.display=(m==='full')?'block':'none';if(X)X.cv.style.display=(m==='off'||RM)?'none':'block';setTone()}
+function tick(now){requestAnimationFrame(tick);if(document.hidden||now-last<33)return;var dt=Math.min(.1,(now-last)/1000);last=now;var t=(now-t0)/1000;
+ if(B.mode==='title'&&T){var g=T.cv.parentNode;size(T,g.clientWidth*.6,g.clientHeight*.6);frame(T,t,dt)}
+ else if(B.mode==='full'&&F){size(F,innerWidth*.5,innerHeight*.5);frame(F,t,dt)}
+ if(B.mode!=='off'&&!RM&&X){size(X,innerWidth*.5,innerHeight*.5);var sx=X.cv;sx.style.width='100%';sx.style.height='100%';
+  if(FX.on){var k=.5;var c=X.c;c.save();c.scale(k,k);fxDraw(c,innerWidth,innerHeight,t);c.restore()}
+  else if(!FX.next)FX.next=performance.now()+(30+Math.random()*50)*1000;
+  else if(performance.now()>FX.next&&!document.querySelector('.mzw-stage.full,#rlStage.full')){if(Math.random()<.7)fxStart();else FX.next=performance.now()+90000}}}
+function change(force){if(pick(force)){var S=B.mode==='full'?F:T;if(S)snap(S);setTone();chip()}}
+function bind(){var mb=document.querySelector('.mz-menubar');if(!mb||$('mzBgMode'))return;
+ var w=document.createElement('span');w.id='mzWx';w.className='mz-wx';var b1=document.createElement('button'),b2=document.createElement('button');b1.id='mzBgMode';b1.className='mz-bgbtn';b1.type='button';b1.textContent='🎬';b2.id='mzBgNext';b2.className='mz-bgbtn';b2.type='button';b2.textContent='🎲';b2.title='다른 배경 보기';
+ mb.appendChild(w);mb.appendChild(b2);mb.appendChild(b1);
+ b1.onclick=function(){B.mode=B.mode==='title'?'full':B.mode==='full'?'off':'title';save(KEY,B);layout();toast(B.mode==='off'?'🎬 배경 애니메이션을 껐어요':'🎬 '+(B.mode==='full'?'전체 배경':'타이틀 바')+' · '+TN[B.theme]+' · '+WX.i+' '+WX.l)};
+ b2.onclick=function(){change(true);if(B.mode==='off'){B.mode='title';save(KEY,B);layout()}toast('🎲 '+TN[B.theme]+' · '+WX.i+' '+WX.l)}}
+function start(){ensure();bind();pick(false);layout();wxLoad();chip();
+ if(RM){setTimeout(function(){var S=B.mode==='full'?F:T;if(S){var g=S.cv.parentNode;size(S,(S===T?g.clientWidth:innerWidth)*.6,(S===T?g.clientHeight:innerHeight)*.6);frame(S,5,.03)}},300)}
+ else requestAnimationFrame(tick);
+ setInterval(function(){if(!document.hidden&&Date.now()-B.ts>36e5&&Math.random()<.2)change(false)},20*6e4);setInterval(wxLoad,30*6e4)}
+window.mzBg={force:function(th,k,day){B.theme=th;WX.k=k||'clear';WX.day=day===undefined?true:day;WX.i='';setTone();layout();if(T)T.st=null;if(F)F.st=null},fx:function(k){FX.kind=k;fxStart();FX.kind=k},state:function(){return {B:B,WX:WX}}};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
 
