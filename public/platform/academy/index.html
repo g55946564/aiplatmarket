@@ -567,6 +567,14 @@ body>.acd-app{flex:1 1 auto;min-height:0}
 .apm-ul{background:none;border:0;color:#5b6b78;cursor:pointer;font:inherit;padding:4px 2px}
 .apm-ul:hover{color:var(--navy,#0d1f35);text-decoration:underline}
 .apm-ul:focus-visible{outline:3px solid #c9a84c;outline-offset:2px;border-radius:4px}
+/* PC: 초록 메뉴 줄의 내용이 좁은 창(F12 개발자 도구를 열었을 때 등)에서도 본문 80% 폭 밖으로 나가지 않게
+   — 안쪽 여백(padding) 대신 바깥 여백(margin)으로 80% 폭을 만들어, 넘치는 메뉴는 그 폭 안에서 스크롤되게 함 */
+@media(min-width:1001px){
+  body:not(.apm-full) .gnb-cat-bar-wrap{background:linear-gradient(135deg,var(--gnb-grn),var(--gnb-grn2))}   /* 초록 띠는 전체 폭 유지 */
+  body:not(.apm-full) .gnb-cat-bar{background:none;padding-left:0;padding-right:0;margin-left:var(--apm-pad);margin-right:var(--apm-pad)}
+  body:not(.apm-full) .gnb-scroll-hint{right:var(--apm-pad)}
+  body:not(.apm-full) .gnb-scroll-hint.left{left:var(--apm-pad);right:auto}
+}
 /* 메인 프레임워크 적용 후 보정 */
 .apm-top .apm-search{display:none}   /* 사관학교는 타이틀 아래 자체 검색 바(돋보기 → 통합 검색 팝업)를 사용 */
 .acd-ftw footer{margin:0}
