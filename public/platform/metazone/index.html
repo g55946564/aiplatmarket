@@ -1464,7 +1464,7 @@ window.APM_PROJECT = {
 <section id="reverse" class="col-span-12 panel glass-card" data-modal-title="거꾸로 경제" data-modal-text="배우고, 사고, 방문하는 활동에 스폰서가 비용을 이용자에게 환원하는 시범 경제 실험입니다.">
 <h2>🔄 거꾸로 경제 <small class="mz-note">1차 시범 · 개인 일상 상행위 한정 · 데모 AP</small></h2>
 <p>보통은 <b>내가 돈을 내고</b> 배우고 삽니다. 여기서는 거꾸로, 사업자·기관이 <b>고객을 만나고 인재를 찾는 비용</b>을 사용하는 이용자에게 돌려줍니다. 배우면 받고, 사면 받고, 팔아도 함께 줍니다. 단, <b>재원은 스폰서가 미리 넣은 예산</b>이고, 예산이 다하면 멈춥니다.</p>
-<div class="cv-tabs" data-g="rv"><button class="on" data-t="sc">🎭 시나리오</button><button data-t="try">🧪 시범 체험</button><button data-t="ind">🏭 산업 확대</button><button data-t="rule">🛡️ 안전 규칙</button></div>
+<div class="cv-tabs" data-g="rv"><button class="on" data-t="sc">🎭 시나리오</button><button data-t="free">🆓 무료</button><button data-t="try">🧪 시범 체험</button><button data-t="ind">🏭 산업 확대</button><button data-t="rule">🛡️ 안전 규칙</button></div>
 <div class="cv-pane on" data-g="rv" data-t="sc">
  <div class="mz-pts">
  <div class="mz-pt"><b>📚 배우고 받기</b>수업을 이수하면 스폰서(기업·기관)가 장학 AP를 지급. 스폰서는 인재 후보를 만납니다.</div>
@@ -1473,10 +1473,26 @@ window.APM_PROJECT = {
  <div class="mz-pt"><b>🏪 팔고 주기</b>판매자가 구매자에게 리워드를 얹어 주고, 재구매·후기·추천을 얻습니다.</div></div>
  <div class="mz-flow"><span>스폰서 예산 예치</span>→<span>이용자 활동(학습·구매·방문)</span>→<span>확정(환불기간 후)</span>→<span>이용자 AP 지급</span>→<span>수수료·정산</span></div>
 </div>
+<div class="cv-pane" data-g="rv" data-t="free">
+ <p><b>무료</b>는 “공짜”가 아니라 <b>이용자는 0원, 재원은 스폰서·광고·나눔 기금이 부담</b>하는 방식입니다. 사고·팔고·배우고·나누고·보내는 일상 행동을 무료로 해 볼 수 있어요. (1차 시범 · 데모)</p>
+ <div class="mz-pts">
+ <div class="mz-pt"><b>🛒 사고 무료</b>샘플·체험 상품을 0원으로 받아요. 상품·배송비는 스폰서가 부담하고, 이용자는 후기·간단한 설문으로 보답해요.</div>
+ <div class="mz-pt"><b>🏪 팔고 무료</b>판매자는 입점·판매 수수료 0원(시범)으로 팔아요. 대신 노출·후기·재구매로 성과를 만들고, 재원은 광고 슬롯·스폰서가 맡아요.</div>
+ <div class="mz-pt"><b>📚 배우고 무료</b>스폰서 장학으로 수강료 0원. 이수하면 인증서를 받고, 스폰서는 인재 후보를 만나요.</div>
+ <div class="mz-pt"><b>🤲 나누고 무료</b>쓰지 않는 물건·재능을 이웃과 나눠요. 나눔 리워드(AP)와 나눔 배지·지수를 받아요.</div>
+ <div class="mz-pt"><b>📦 보내고 무료</b>무료 배송 쿠폰, 선물 보내기, 메시지·파일 전송 무료. 배송·전송 비용은 스폰서가 부담해요. (송금·금융 서비스는 제외)</div></div>
+ <table class="mzw-tb"><tr><th>무료 유형</th><th>이용자</th><th>재원</th><th>조건·주의</th></tr>
+ <tr><td>사고</td><td>0원 수령</td><td>스폰서 상품 예산</td><td>수량·1인 한도, 경품·광고 표시, 반품 시 회수</td></tr>
+ <tr><td>팔고</td><td>수수료 0원</td><td>광고 슬롯·스폰서</td><td>기간·건수 한정, 허위·과장 금지</td></tr>
+ <tr><td>배우고</td><td>수강료 0원</td><td>스폰서 장학</td><td>이수 기준·스폰서 목적 사전 고지</td></tr>
+ <tr><td>나누고</td><td>나눔 리워드(AP)</td><td>나눔 기금(복지기금 연계)</td><td>불법·위험 물품 금지, 안전 거래 안내</td></tr>
+ <tr><td>보내고</td><td>배송·전송비 0원</td><td>스폰서 배송 예산</td><td>배송 안전·분실 책임, 금융(송금) 서비스 제외</td></tr></table>
+ <button class="cm-btn pri" onclick="document.querySelector('[data-g=rv] button[data-t=try]').click()">🧪 무료 시범 체험하러 가기</button>
+</div>
 <div class="cv-pane" data-g="rv" data-t="try">
- <div class="mzw-lot"><div class="row"><select class="cm-sel" id="rvS"><option value="learn">📚 배우고 받기 (이수 보상)</option><option value="teach">🎓 가르치고 주기 (첫 수업 지원)</option><option value="shop">🛒 사고 받기 (캐시백)</option><option value="sell">🏪 팔고 주기 (구매 리워드)</option></select><input id="rvA" type="number" value="30000" style="width:110px"> 원 상당<input id="rvR" type="number" value="10" step="0.5" style="width:70px"> %</div>
+ <div class="mzw-lot"><div class="row"><select class="cm-sel" id="rvS"><option value="learn">📚 배우고 받기 (이수 보상)</option><option value="teach">🎓 가르치고 주기 (첫 수업 지원)</option><option value="shop">🛒 사고 받기 (캐시백)</option><option value="sell">🏪 팔고 주기 (구매 리워드)</option><optgroup label="🆓 무료"><option value="fbuy">🆓 사고 무료 (샘플·체험 상품)</option><option value="fsell">🆓 팔고 무료 (수수료 면제)</option><option value="flearn">🆓 배우고 무료 (스폰서 장학)</option><option value="fshare">🆓 나누고 (나눔 리워드)</option><option value="fsend">🆓 보내고 무료 (배송·선물)</option></optgroup></select><input id="rvA" type="number" value="30000" style="width:110px"> 원 상당<input id="rvR" type="number" value="10" step="0.5" style="width:70px"> % <span class="cm-meta" id="rvRL">보상률</span></div>
  <div id="rvOut" class="mz-note"></div><div class="row"><button class="cm-btn pri" id="rvGo">🧪 시범 실행 (+AP)</button><span class="mz-note" id="rvCap"></span></div></div>
- <div id="rvHist"></div>
+ <div id="rvSaved" class="mz-note"></div><div id="rvHist"></div>
  <p class="mz-note">1차 시범은 <b>데모 AP</b>만 지급하며 현실 현금이 오가지 않습니다. 하루 체험 횟수와 적립 한도는 이용 등급에 따라 달라요(내 자산 · 내 현황에서 확인).</p>
 </div>
 <div class="cv-pane" data-g="rv" data-t="ind">
@@ -1489,7 +1505,7 @@ window.APM_PROJECT = {
  <tr><td>🏥 의료</td><td>정보·예약 체험 한정</td><td>⚠️ 법 검토 우선</td><td>환자 유인·광고 규제 — 금전 인센티브는 검토 전 제외</td></tr></table>
 </div>
 <div class="cv-pane" data-g="rv" data-t="rule">
- <ol class="mzw-ol"><li><b>재원 분리</b>: 스폰서가 예치한 예산 안에서만 지급, 소진되면 자동 중단</li><li><b>상한</b>: 이용자·일·월 지급 상한, 건당 상한</li><li><b>확정 후 지급</b>: 환불·취소 기간 경과 후 확정, 취소 시 회수</li><li><b>어뷰징 방지</b>: 자기 거래·반복·다계정 탐지, 의심 시 보류</li><li><b>표시 의무</b>: 스폰서·보상 조건을 사전에 고지(광고·경품 관련 규정 확인)</li><li><b>세금·환전</b>: 현실 현금화는 법무·세무 검토 후 별도 단계로 진행</li><li><b>의료·교통·금융</b>: 분야별 규제 확인 전에는 금전 보상 제외</li></ol>
+ <ol class="mzw-ol"><li><b>재원 분리</b>: 스폰서가 예치한 예산 안에서만 지급, 소진되면 자동 중단</li><li><b>상한</b>: 이용자·일·월 지급 상한, 건당 상한</li><li><b>확정 후 지급</b>: 환불·취소 기간 경과 후 확정, 취소 시 회수</li><li><b>어뷰징 방지</b>: 자기 거래·반복·다계정 탐지, 의심 시 보류</li><li><b>표시 의무</b>: 스폰서·보상 조건을 사전에 고지(광고·경품 관련 규정 확인)</li><li><b>세금·환전</b>: 현실 현금화는 법무·세무 검토 후 별도 단계로 진행</li><li><b>무료 제공</b>: 무료 조건·재원(스폰서)·수량 한도를 사전에 고지하고, 경품·광고 관련 규정을 확인합니다. 송금·금융 서비스는 무료 시범에서 제외합니다</li><li><b>의료·교통·금융</b>: 분야별 규제 확인 전에는 금전 보상 제외</li></ol>
 </div>
 </section>
 <section id="ocean" class="col-span-12 panel glass-card" data-modal-title="해양 도시" data-modal-text="해수면의 부유 도시부터 해저 연구기지·호텔·터널까지, 바다를 새로운 개척지로 삼는 해양 도시 개발 메뉴입니다.">
@@ -2927,14 +2943,27 @@ function renderClaim(){var el=$('wfClaim');if(!el)return;var c=W.claims,wk=Math.
 function wsCalc(){var U=+$('wsU').value||0,V=+$('wsV').value||0,F=+$('wsF').value||0,Wp=+$('wsW').value||0,R=+$('wsR').value||0,fee=V*F/100,fund=fee*Wp/100,ben=U*R/100,per=ben?fund/ben:0;
  $('wsOut').innerHTML='수수료 수입 <b>'+won(fee)+' AP</b> → 월 복지기금 <b>'+won(fund)+' AP</b><br>수혜 이용자 약 <b>'+won(ben)+'명</b> → 1인당 월 <b>'+won(per)+' AP</b><br><span class="mz-note">※ 이용자 수·거래액이 커져야 지원 규모가 커지는 구조입니다. 수치는 예시이며 정책으로 확정하세요.</span>'}
 /* ---------- 거꾸로 경제 ---------- */
-var RK='mz_rev_v1',RV=load(RK,{day:'',n:0,hist:[]}),SC={learn:['📚 배우고 받기',10,'스폰서(기업·기관)'],teach:['🎓 가르치고 주기',10,'강사'],shop:['🛒 사고 받기',5,'판매자 마케팅 예산'],sell:['🏪 팔고 주기',3,'판매자']};
+var RK='mz_rev_v1',RV=load(RK,{day:'',n:0,hist:[]}),SC={learn:['📚 배우고 받기',10,'스폰서(기업·기관)'],teach:['🎓 가르치고 주기',10,'강사'],shop:['🛒 사고 받기',5,'판매자 마케팅 예산'],sell:['🏪 팔고 주기',3,'판매자'],
+ fbuy:['🆓 사고 무료',100,'스폰서 상품 예산','free','지원'],fsell:['🆓 팔고 무료(수수료 면제)',100,'광고 슬롯·스폰서','free','면제'],flearn:['🆓 배우고 무료',100,'스폰서 장학','free','지원'],fshare:['🆓 나누고(나눔)',5,'나눔 기금','free','리워드'],fsend:['🆓 보내고 무료(배송·선물)',100,'스폰서 배송 예산','free','지원']};
 function today(){return new Date().toISOString().slice(0,10)}
-function rvCalc(){var s=$('rvS').value,a=+$('rvA').value||0,r=+$('rvR').value||0,get=Math.round(a*r/100),fee=Math.round(get*.1);
- $('rvOut').innerHTML='이용자 수령 <b>'+won(get)+' AP</b> · 재원: '+SC[s][2]+' 예산 <b>'+won(get+fee)+' AP</b> (플랫폼 수수료 '+won(fee)+' AP 포함)<br><span class="mz-note">조건: 환불·취소 기간이 지나 확정되면 지급, 취소 시 회수</span>';
- var left=Math.max(0,tier().rev-(RV.day===today()?RV.n:0));$('rvCap').textContent='오늘 남은 체험 '+left+'회';$('rvGo').disabled=left<=0}
-function rvHist(){var el=$('rvHist');if(!el)return;el.innerHTML=RV.hist.length?'<h3>체험 기록</h3>'+RV.hist.slice(-5).reverse().map(function(h){return '<div class="mzw-card"><span>'+h.t+' · '+won(h.a)+'원 상당</span><b>+'+won(h.g)+' AP</b></div>'}).join(''):''}
+function rvInfo(){var s=$('rvS').value,a=+$('rvA').value||0,r=+$('rvR').value||0,d=SC[s],o={s:s,a:a,r:r,free:d[3]==='free',get:0,save:0,pay:a,sponsor:0};
+ if(!o.free){o.get=Math.round(a*r/100);o.sponsor=o.get+Math.round(o.get*.1)}
+ else if(s==='fshare'){o.pay=0;o.get=Math.round(a*r/100);o.sponsor=o.get}
+ else if(s==='fsell'){o.save=Math.round(a*.08*Math.min(1,r/100));o.sponsor=o.save+Math.round(o.save*.1)}
+ else{o.pay=Math.round(a*(1-Math.min(100,r)/100));o.save=a-o.pay;o.sponsor=o.save+Math.round(o.save*.1)}
+ return o}
+function rvCalc(){var o=rvInfo(),d=SC[o.s];$('rvRL').textContent=d[3]==='free'?(d[4]==='리워드'?'나눔 리워드율':d[4]==='면제'?'면제율':'지원율'):'보상률';
+ if(!o.free)$('rvOut').innerHTML='이용자 수령 <b>'+won(o.get)+' AP</b> · 재원: '+d[2]+' 예산 <b>'+won(o.sponsor)+' AP</b> (플랫폼 수수료 '+won(o.sponsor-o.get)+' AP 포함)<br><span class="mz-note">조건: 환불·취소 기간이 지나 확정되면 지급, 취소 시 회수</span>';
+ else if(o.s==='fshare')$('rvOut').innerHTML='나눔 물품·재능 가치 <b>'+won(o.a)+'원</b> → 받는 이웃 부담 <b>0원</b> · 나누는 이용자 나눔 리워드 <b>'+won(o.get)+' AP</b><br><span class="mz-note">재원: '+d[2]+' · 안전 거래·금지 물품 규정 적용</span>';
+ else if(o.s==='fsell')$('rvOut').innerHTML='판매액 <b>'+won(o.a)+'원</b> → 판매 수수료 <b>0원</b>(시범 면제) · 절약 <b>'+won(o.save)+'원</b><br><span class="mz-note">재원: '+d[2]+' · 면제 기간·건수 한정, 허위·과장 금지</span>';
+ else $('rvOut').innerHTML='정가 <b>'+won(o.a)+'원</b> → 이용자 지불 <b>'+won(o.pay)+'원</b> · 절약 <b>'+won(o.save)+'원</b><br><span class="mz-note">재원: '+d[2]+' · 지원 규모 '+won(o.sponsor)+'원(수수료 포함) · 조건·수량 한도 사전 고지</span>';
+ var left=Math.max(0,tier().rev-(RV.day===today()?RV.n:0));$('rvCap').textContent='오늘 남은 체험 '+left+'회';$('rvGo').disabled=left<=0;var sv=$('rvSaved');if(sv)sv.textContent=RV.saved?'🆓 지금까지 무료 체험으로 절약한 금액 '+won(RV.saved)+'원 (데모)':''}
+function rvHist(){var el=$('rvHist');if(!el)return;el.innerHTML=RV.hist.length?'<h3>체험 기록</h3>'+RV.hist.slice(-5).reverse().map(function(h){return '<div class="mzw-card"><span>'+h.t+' · '+won(h.a)+'원 상당</span><b>'+(h.s?'절약 '+won(h.s)+'원':'+'+won(h.g)+' AP')+'</b></div>'}).join(''):''}
 function bindRV(){var s=$('rvS');if(!s)return;s.onchange=function(){$('rvR').value=SC[s.value][1];rvCalc()};['rvA','rvR'].forEach(function(i){$(i).oninput=rvCalc});
- $('rvGo').onclick=function(){if(RV.day!==today()){RV.day=today();RV.n=0}if(RV.n>=tier().rev)return toast('오늘 체험 횟수('+tier().rev+'회)를 모두 사용했어요. 등급에 따라 횟수가 달라요');var k=s.value,a=+$('rvA').value||0,g=Math.round(a*(+$('rvR').value||0)/100),got=earn(g,'reverse');if(!got)return;RV.n++;RV.hist.push({t:SC[k][0],a:a,g:got});save(RK,RV);toast('🔄 '+SC[k][0]+' +'+won(got)+' AP (데모)');rvCalc();rvHist()};
+ $('rvGo').onclick=function(){if(RV.day!==today()){RV.day=today();RV.n=0}if(RV.n>=tier().rev)return toast('오늘 체험 횟수('+tier().rev+'회)를 모두 사용했어요. 등급에 따라 횟수가 달라요');var o=rvInfo(),d=SC[o.s],got=0;
+  if(o.get>0){got=earn(o.get,'reverse');if(!got)return}
+  RV.n++;if(o.save>0)RV.saved=(RV.saved||0)+o.save;RV.hist.push({t:d[0],a:o.a,g:got,s:o.save});save(RK,RV);
+  toast(o.free&&!got?'🆓 '+d[0]+' · 절약 '+won(o.save)+'원 (데모)':'🔄 '+d[0]+' +'+won(got)+' AP (데모)');rvCalc();rvHist()};
  ['wsU','wsV','wsF','wsW','wsR'].forEach(function(i){var e=$(i);if(e)e.oninput=wsCalc});[].forEach.call(document.querySelectorAll('#law input,#law textarea,#reverse input,#welfare input'),function(i){i.addEventListener('keydown',function(e){e.stopPropagation()})});
  rvCalc();rvHist()}
 renderLaw();renderFund();renderClaim();bindRV();wsCalc();
