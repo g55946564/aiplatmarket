@@ -880,7 +880,6 @@ html[data-theme=light] .mz-scroll .glass-card{background:rgba(0,0,0,.75)!importa
 html[data-theme=light] .mz-wx{color:#1c3b32}
 html:not([data-theme=light]) .mz-bgbtn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff}
 html[data-bgtone=dark] .mz-gnb .mz-title,html[data-bgtone=dark] .mz-gnb .mz-title b{color:#fff!important;text-shadow:0 1px 4px rgba(0,0,0,.65)}
-html.mz-bgfull .mz-gnb{background:transparent!important}
 html.mz-bgfull .mz-app{background:transparent!important}
 html.mz-bgfull .mz-scroll{background-color:rgba(6,17,31,.72)}
 html[data-theme=light].mz-bgfull .mz-scroll{background-color:rgba(5,8,1,.80)!important}
@@ -900,6 +899,10 @@ html[data-theme=light].mz-bgfull .mz-side{background-color:rgba(10,19,8,.82)!imp
 .ap-box{padding:12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);margin-bottom:10px;font-size:.82rem}
 .ap-box .mz-note{margin:5px 0 2px}.ap-box .row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .ap-box button{padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#eaf3ff;font-weight:700;font-size:.76rem;cursor:pointer;font-family:inherit}.ap-box button.pri{background:linear-gradient(135deg,#8fe9ff,#7e90ff);color:#03111f;border:0}
+
+/* 스크롤 시 본문이 타이틀 바 앞으로 보이지 않도록: 고정 영역은 불투명 바탕 + 지도·스테이지는 독립 레이어 */
+.mz-sticky{background:#0d1f35}
+.mzw-stage,.mzw-view,#rlView,.leaflet-container{isolation:isolate;z-index:0}
 </style>
 </head>
 <body>
@@ -1964,7 +1967,7 @@ window.APM_PROJECT = {
     const modal = document.getElementById('detailModal');
     const modalTitle = document.getElementById('modalTitle');
     const modalText = document.getElementById('modalText');
-    const cards = Array.from(document.querySelectorAll(clickableCardSelectors));
+    const cards = Array.from(document.querySelectorAll(clickableCardSelectors)).filter((el) => el.tagName !== 'SECTION');
     const zoneMarkers = Array.from(document.querySelectorAll('.zone-marker, .planet-marker'));
     const toast = document.getElementById('toast');
     const focusLabel = document.getElementById('focusLabel');
@@ -3099,10 +3102,10 @@ function ensure(){var g=document.querySelector('.mz-gnb');if(g&&!T){var cv=docum
  if(!F){var cf=document.createElement('canvas');cf.id='mzBgF';document.body.appendChild(cf);F=mk(cf)}
  if(!X){var cx=document.createElement('canvas');cx.id='mzFx';document.body.appendChild(cx);X=mk(cx)}}
 function layout(){var m=B.mode;document.documentElement.classList.toggle('mz-bgfull',m==='full');document.documentElement.setAttribute('data-bg',m);
- if(T)T.cv.style.display=(m==='title')?'block':'none';if(F)F.cv.style.display=(m==='full')?'block':'none';if(X)X.cv.style.display=(m==='off'||RM)?'none':'block';setTone()}
+ if(T)T.cv.style.display=(m==='off')?'none':'block';if(F)F.cv.style.display=(m==='full')?'block':'none';if(X)X.cv.style.display=(m==='off'||RM)?'none':'block';setTone()}
 function tick(now){requestAnimationFrame(tick);if(document.hidden||now-last<33)return;var dt=Math.min(.1,(now-last)/1000);last=now;var t=(now-t0)/1000;
- if(B.mode==='title'&&T){var g=T.cv.parentNode;size(T,g.clientWidth*.6,g.clientHeight*.6);frame(T,t,dt)}
- else if(B.mode==='full'&&F){size(F,innerWidth*.5,innerHeight*.5);frame(F,t,dt)}
+ if((B.mode==='title'||B.mode==='full')&&T){var g=T.cv.parentNode;size(T,g.clientWidth*.6,g.clientHeight*.6);frame(T,t,dt)}
+ if(B.mode==='full'&&F){size(F,innerWidth*.5,innerHeight*.5);frame(F,t,dt)}
  if(B.mode!=='off'&&B.fx!==false&&!RM&&X){size(X,innerWidth*.5,innerHeight*.5);var sx=X.cv;sx.style.width='100%';sx.style.height='100%';
   if(FX.on){var k=.5;var c=X.c;c.save();c.scale(k,k);fxDraw(c,innerWidth,innerHeight,t);c.restore()}
   else if(!FX.next)FX.next=performance.now()+(30+Math.random()*50)*1000;
