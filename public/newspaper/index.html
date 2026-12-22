@@ -1328,6 +1328,7 @@ window.APM_PROJECT = {
     <button data-tab="store">상생 스토어</button>
     <button data-tab="benefit">소비자 혜택</button>
     <button data-tab="welfare">사회·복지</button>
+    <button data-tab="nanum">나눔 경제</button>
     <button data-tab="local">내고장뉴스</button>
     <button data-tab="education">교육·특강</button>
     <button data-tab="culture">문화예술·뮤직</button>
@@ -2544,6 +2545,8 @@ let currentTab = 'headline';
 
 function switchTab(tab){
   if(tab === 'archive'){ location.href = '/paper'; return; }  // 지면보기는 별도 페이지(aiplatmarket.com/paper)
+  if(tab === 'welfare'){ location.href = '/welfare'; return; }  // 사회·복지는 준독립 「디지털 복지신문」(aiplatmarket.com/welfare)
+  if(tab === 'nanum'){ location.href = '/welfare#nanum'; return; }  // 나눔 경제
   document.querySelectorAll('#sectionBar button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
 
   // 그룹 드롭다운 메뉴는 선택 후 항상 닫고, 그 안에 활성 항목이 있으면 상위 그룹 버튼도 강조
@@ -4179,20 +4182,27 @@ window.addEventListener('load', function () { var bar = document.getElementById(
       body: ['아직 수집된 ' + MARKET[k] + ' 뉴스가 없습니다.', '연결 전까지는 임의의 시황이나 시세를 표시하지 않습니다.'], subs: []
     };
   });
-  async function loadMarketNews(){
+  /* 메뉴별 최신 뉴스 자동 반영 — 서버(/api/paper/category-news)가 수집한 제목·출처·원문 링크를 받아 각 메뉴 기사로 표시.
+     서버가 연결되기 전에는 기존 화면(예시 기사)을 그대로 유지하고, 10분마다 다시 확인합니다. */
+  async function loadCategoryNews(){
     try{
-      const d = await getJSON('/api/paper/market-news', 10000);
-      if(!d || !d.articles) return;
-      Object.keys(MARKET).forEach(k => {
+      const d = await getJSON('/api/paper/category-news', 25000);
+      if(!d || !d.articles || typeof ARTICLES === 'undefined') return;
+      let n = 0;
+      Object.keys(d.articles).forEach(k => {
         const a = d.articles[k]; if(!a || !a.title) return;
-        a.external = true; a.pullQuote = a.pullQuote || DISCLAIMER; a.subs = a.subs || []; a.body = a.body && a.body.length ? a.body : [DISCLAIMER, DISCLAIMER];
-        ARTICLES[k] = a;
+        if(!ARTICLES[k] && !MARKET[k]) return;                      // 화면에 없는 메뉴 키는 무시
+        a.external = true; a.subs = Array.isArray(a.subs) ? a.subs : [];
+        a.body = Array.isArray(a.body) && a.body.length ? a.body : ['제목을 누르면 해당 언론사의 원문으로 이동합니다.'];
+        if(!a.pullQuote) a.pullQuote = MARKET[k] ? DISCLAIMER : '제목을 누르면 해당 언론사의 원문으로 이동합니다.';
+        ARTICLES[k] = a; n++;
       });
+      if(!n) return;
       if(typeof buildHeadlineTicker === 'function') buildHeadlineTicker();
-      if(typeof currentTab !== 'undefined' && MARKET[currentTab]) renderArticle(currentTab);
-    }catch(e){ console.warn('[금융 뉴스] 수집 서버 연결 전이거나 응답 실패 — 안내 화면 유지', e); }
+      if(typeof currentTab !== 'undefined' && ARTICLES[currentTab] && ARTICLES[currentTab].auto) renderArticle(currentTab);
+    }catch(e){ console.warn('[메뉴 뉴스] 수집 서버 연결 전이거나 응답 실패 — 기존 화면 유지', e); }
   }
-  loadMarketNews(); setInterval(loadMarketNews, 10 * 60 * 1000);
+  loadCategoryNews(); setInterval(loadCategoryNews, 10 * 60 * 1000);
 
   /* 5) 좌측 패널 '오늘의 날씨' 메뉴(펼침) */
   const wt = $('navWxToggle');
