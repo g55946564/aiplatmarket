@@ -780,6 +780,12 @@ body{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
 /* 푸터 색상: 신문 기존 푸터(진녹색) 유지 — 공통 푸터 구조는 그대로 */
 footer{ background:#0f2e1a; color:#e6d8bd; }
 
+/* 기사 제목 링크(원문) · 복지신문 바로가기 */
+#leadTitle a{ color:inherit; text-decoration:none; } #leadTitle a:hover{ text-decoration:underline; }
+.portal-link{ color:var(--acc-deep); font-weight:700; text-decoration:none; } .portal-link:hover{ text-decoration:underline; }
+.brief-item .t-link{ color:inherit; text-decoration:none; } .brief-item .t-link:hover{ text-decoration:underline; }
+.src-line{ margin:4px 0 0; font-size:12px; }
+
 /* ── 닫기(✕) 위치: 좌측 = 로그인/회원가입 줄 오른쪽 / 우측 = 탭 메뉴 바 맨 오른쪽 ── */
 .nav-login-row{ cursor:default; gap:8px; }
 .nav-login-hit{ flex:1; cursor:pointer; }
@@ -1327,8 +1333,27 @@ window.APM_PROJECT = {
     <button data-tab="headline" class="active">오늘의 헤드라인</button>
     <button data-tab="store">상생 스토어</button>
     <button data-tab="benefit">소비자 혜택</button>
-    <button data-tab="welfare">사회·복지</button>
-    <button data-tab="nanum">나눔 경제</button>
+    <div class="tab-dropdown-wrap">
+      <button class="tab-dropdown-btn" onclick="toggleTabDropdown(event,'grp-welfare')">🤝 사회·복지 ▾</button>
+      <div class="tab-dropdown-menu" id="grp-welfare">
+        <button data-tab="welfare" onclick="switchTab('welfare')">복지뉴스</button>
+        <button data-tab="welfare_child" onclick="switchTab('welfare_child')">아동·청소년</button>
+        <button data-tab="welfare_senior" onclick="switchTab('welfare_senior')">노인복지</button>
+        <button data-tab="welfare_disabled" onclick="switchTab('welfare_disabled')">장애인복지</button>
+        <button data-tab="welfare_vulnerable" onclick="switchTab('welfare_vulnerable')">취약계층</button>
+        <button data-tab="welfare_gov" onclick="switchTab('welfare_gov')">정부지원정보</button>
+        <button data-tab="welfare_private" onclick="switchTab('welfare_private')">민간복지·후원</button>
+      </div>
+    </div>
+    <div class="tab-dropdown-wrap">
+      <button class="tab-dropdown-btn" onclick="toggleTabDropdown(event,'grp-nanum')">🌱 나눔 경제 ▾</button>
+      <div class="tab-dropdown-menu" id="grp-nanum">
+        <button data-tab="nanum" onclick="switchTab('nanum')">거꾸로 경제 소개</button>
+        <button data-tab="nanum_sponsor" onclick="switchTab('nanum_sponsor')">스폰서 기사</button>
+        <button data-tab="nanum_adv" onclick="switchTab('nanum_adv')">광고주 기사</button>
+        <button data-tab="nanum_biz" onclick="switchTab('nanum_biz')">사업주 기사</button>
+      </div>
+    </div>
     <button data-tab="local">내고장뉴스</button>
     <button data-tab="education">교육·특강</button>
     <button data-tab="culture">문화예술·뮤직</button>
@@ -2149,13 +2174,21 @@ function renderLeadFigure(key){
 /* HTML 이스케이프 — 외부(서버·RSS)에서 받은 문자열을 화면에 넣을 때 사용 */
 function _h(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
+/* 링크 안전 검사: http(s) 외부 주소 또는 이 사이트 안의 경로(/로 시작)만 허용 */
+function _u(u){ u = String(u || ''); return (/^https?:\/\//i.test(u) || /^\/(?!\/)/.test(u)) ? u : ''; }
+/* 사회·복지 · 나눔 경제 메뉴의 모든 기사: 「원출처 보기」 → 한국복지신문㊉ (/welfare) 해당 메뉴 */
+const SRC_SITE = { welfare:'news', welfare_child:'child', welfare_senior:'senior', welfare_disabled:'disabled', welfare_vulnerable:'vulnerable', welfare_gov:'gov', welfare_private:'private', nanum:'nanum', nanum_sponsor:'nanum', nanum_adv:'nanum', nanum_biz:'nanum' };
+function srcHref(key, item){ if(!SRC_SITE[key]) return ''; return _u(item && item.src) || ('/welfare#' + SRC_SITE[key]); }
+
 function renderArticle(key){
   const a = ARTICLES[key];
   const mainCol = document.querySelector('#view-home .col-headline');
   if(mainCol){ mainCol.style.transition = 'none'; mainCol.style.opacity = '0'; }
 
   document.getElementById('leadKicker').textContent = a.kicker;
-  document.getElementById('leadTitle').textContent = a.title;
+  const _lt = document.getElementById('leadTitle');
+  if(_u(a.url)){ _lt.textContent = ''; const _a = document.createElement('a'); _a.href = _u(a.url); _a.textContent = a.title; if(/^https?:/i.test(a.url)){ _a.target = '_blank'; _a.rel = 'noopener noreferrer'; } _lt.appendChild(_a); }
+  else _lt.textContent = a.title;
   document.getElementById('leadDek').textContent = a.dek;
   document.getElementById('leadByline').textContent = a.byline;
   document.getElementById('leadFigcaption').textContent = a.figcaption;
@@ -2180,17 +2213,21 @@ function renderArticle(key){
   subsEl.innerHTML = a.subs.map(s => {
     const ext = a.external || s.url;                                   // 외부에서 수집한 뉴스는 HTML 로 해석하지 않음(보안)
     const k = ext ? _e(s.kicker) : s.kicker, t = ext ? _e(s.title) : s.title, b = ext ? _e(s.body) : s.body;
-    const h = (s.url && /^https?:\/\//i.test(s.url)) ? `<a href="${_e(s.url)}" target="_blank" rel="noopener noreferrer">${t}</a>` : t;
+    const h = _u(s.url) ? `<a href="${_e(_u(s.url))}"${/^https?:/i.test(s.url) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${t}</a>` : t;
     return `
     <div class="sub-story">
       <div class="kicker">${k}</div>
       <h3>${h}</h3>
-      <p>${b}</p>
+      <p>${b}</p>${SRC_SITE[key] ? `<p class="src-line"><a class="portal-link" href="${_e(srcHref(key, s))}">원출처 보기(한국복지신문㊉) ↗</a></p>` : ''}
     </div>
   `;}).join('');
-  if(a.url && /^https?:\/\//i.test(a.url)){
-    const lk = document.createElement('a'); lk.href = a.url; lk.target = '_blank'; lk.rel = 'noopener noreferrer'; lk.textContent = ' · 원문 보기 ↗';
+  if(_u(a.url)){
+    const lk = document.createElement('a'); lk.href = _u(a.url); if(/^https?:/i.test(a.url)){ lk.target = '_blank'; lk.rel = 'noopener noreferrer'; } lk.textContent = /^https?:/i.test(a.url) ? ' · 원문 보기 ↗' : ' · 기사 보기 ↗';
     document.getElementById('leadByline').appendChild(lk);
+  }
+  if(SRC_SITE[key]){
+    const pk = document.createElement('a'); pk.href = srcHref(key, a); pk.className = 'portal-link'; pk.textContent = ' · 원출처 보기(한국복지신문㊉) ↗';
+    document.getElementById('leadByline').appendChild(pk);
   }
 
   // 카테고리를 바꿀 때마다 "세부내용 더보기"는 항상 접힌 상태로 초기화
@@ -2284,13 +2321,19 @@ function renderCategoryBriefs(key){
   // 1행: [카테고리 서브기사1] [카테고리 서브기사2] [무관 단신] [무관 단신]
   // 2행: [무관 단신] [무관 단신] [무관 단신] [무관 단신]
   const items = [];
-  subs.forEach(s => items.push((a.external || s.url) ? { title:_h(s.title), summary:_h(s.body), source:_h(s.kicker), expandable:true } : { title:s.title, summary:s.body, source:s.kicker, expandable:true }));
+  subs.forEach(s => items.push((a.external || s.url) ? { title:_h(s.title), summary:_h(s.body), source:_h(s.kicker), url:_u(s.url), src: SRC_SITE[key] ? srcHref(key, s) : '', expandable:true } : { title:s.title, summary:s.body, source:s.kicker, expandable:true }));
   while(items.length < 8){
     const pr = rotatedPR[items.length % rotatedPR.length];
     items.push({ title:pr.title, summary:pr.summary, source:pr.source, expandable:true });
   }
 
-  el.innerHTML = items.slice(0, 8).map((it, i) => `
+  el.innerHTML = items.slice(0, 8).map((it, i) => it.url ? `
+    <div class="brief-item">
+      <div class="brief-text">
+        <div class="b-title"><a class="t-link" href="${_h(it.url)}"${/^https?:/i.test(it.url) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${it.title}</a></div>
+        <div class="b-source">${it.source}${it.summary ? ' · ' + it.summary : ''}${it.src ? ` · <a class="portal-link" href="${_h(it.src)}">원출처 보기 ↗</a>` : ` · <a class="portal-link" href="${_h(it.url)}"${/^https?:/i.test(it.url) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${/^https?:/i.test(it.url) ? '원문 ↗' : '기사 ↗'}</a>`}</div>
+      </div>
+    </div>` : `
     <div class="brief-item" style="cursor:pointer;" onclick="toggleCategoryBrief(${i})">
       <div class="brief-text">
         <div class="b-title">${it.title}</div>
@@ -2545,8 +2588,6 @@ let currentTab = 'headline';
 
 function switchTab(tab){
   if(tab === 'archive'){ location.href = '/paper'; return; }  // 지면보기는 별도 페이지(aiplatmarket.com/paper)
-  if(tab === 'welfare'){ location.href = '/welfare'; return; }  // 사회·복지는 준독립 「디지털 복지신문」(aiplatmarket.com/welfare)
-  if(tab === 'nanum'){ location.href = '/welfare#nanum'; return; }  // 나눔 경제
   document.querySelectorAll('#sectionBar button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
 
   // 그룹 드롭다운 메뉴는 선택 후 항상 닫고, 그 안에 활성 항목이 있으면 상위 그룹 버튼도 강조
@@ -4182,6 +4223,49 @@ window.addEventListener('load', function () { var bar = document.getElementById(
       body: ['아직 수집된 ' + MARKET[k] + ' 뉴스가 없습니다.', '연결 전까지는 임의의 시황이나 시세를 표시하지 않습니다.'], subs: []
     };
   });
+  /* 사회·복지 하위 메뉴: 서버 수집 전에는 안내 화면(임의 기사 없음). 연결되면 최신 뉴스로 자동 교체 */
+  [['welfare_child', '아동·청소년 복지'], ['welfare_senior', '노인복지'], ['welfare_disabled', '장애인복지'], ['welfare_vulnerable', '취약계층 복지'], ['welfare_gov', '정부지원정보'], ['welfare_private', '민간복지·후원']].forEach(function(r){
+    if(typeof ARTICLES === 'undefined' || ARTICLES[r[0]]) return;
+    ARTICLES[r[0]] = { placeholder: true, kicker: r[1], title: r[1] + ' 뉴스 — 수집 연결 준비 중', dek: '뉴스 수집 서버가 연결되면 최신 뉴스 제목과 출처 링크가 이곳에 자동으로 표시됩니다.',
+      byline: '국민경제㊉ 편집부', figcaption: '', pullQuote: '복지 소식은 한국복지신문㊉에서 분야별로 확인할 수 있습니다.', body: ['아직 수집된 ' + r[1] + ' 뉴스가 없습니다.', '연결 전까지는 임의의 기사를 표시하지 않습니다.'], subs: [] };
+  });
+
+  /* 나눔 경제 메뉴(기사형): 「거꾸로 경제」 개념 기사 + 가상 사례 기사. 각 기사의 「원출처 보기」는 한국복지신문㊉ /welfare#nanum:번호 상세 기사.
+     ※ 사례의 업체·상품·조건은 서비스 설명을 위한 가상의 예시입니다. 실제 참여가 등록되면(준비 중) 같은 형식으로 등록 순서대로 반영됩니다. */
+  (function(){
+    if(typeof ARTICLES === 'undefined' || ARTICLES.nanum) return;
+    const MODE = { A: '돈 받고 사고·배우기', B: '돈 주고 팔고·가르치기', C: '나눔으로 받고·배우기' };
+    const SHIP = { free: '배송비 무료', disc: '할인', collect: '착불(자부담)', pickup: '현장 직접 수령 시 무료' };
+    const HEAD = { A: '구매·수강 지원', B: '판매·강의 참여', C: '나눔 실시' };
+    const VERB = { A: '참여해 구매·수강자에게 지원을 제공하기로 했다', B: '참여해 판매·강의의 기회를 얻기로 했다', C: '나눔으로 제공하기로 했다' };
+    const DISC = { '스폰서': '이 기사는 스폰서 참여 사례를 소개하는 협찬 콘텐츠입니다.', '광고주': '이 기사는 광고주 참여 사례를 소개하는 광고 콘텐츠입니다.', '사업주': '이 기사는 참여 사업주가 제공한 정보를 바탕으로 한 소개 콘텐츠입니다.' };
+    const S = [   // [번호, 등록시각, 주체, 방식, 이름, 지역, 품목, 배송]  — 최신순
+      ['s8', '2026-12-04T13:10', '사업주', 'C', '가상 공방 아', '부산 해운대구', '목공 클래스 나눔 수강', ''],
+      ['s7', '2026-12-04T09:40', '광고주', 'A', '가상 문구점 사', '대전 서구', '개학 준비 학용품 구매 지원', 'disc'],
+      ['s6', '2026-12-03T15:20', '사업주', 'A', '가상 농장 바', '충남 서산시', '지역 농산물 꾸러미 구매 지원', 'collect'],
+      ['s5', '2026-12-03T11:00', '스폰서', 'C', '가상 병원 마', '인천 서구', '어르신 건강 상담 나눔', ''],
+      ['s4', '2026-12-02T16:00', '사업주', 'B', '가상 학원 라', '경기 부천시', '소상공인 마케팅 강의 개설', ''],
+      ['s3', '2026-12-02T10:30', '사업주', 'C', '가상 빵집 다', '인천 계양구', '당일 생산 빵 20세트 나눔', 'pickup'],
+      ['s2', '2026-12-01T14:00', '광고주', 'B', '가상 도시락 나', '서울 마포구', '수제 도시락 판매 홍보', 'disc'],
+      ['s1', '2026-12-01T09:00', '스폰서', 'A', '가상 스폰서 가', '인천 부평구', '지역 소상공인 제품 구매 지원 행사', 'free']
+    ];
+    const href = r => '/welfare#nanum:' + r[0];
+    const sub = r => ({ kicker: '[' + r[2] + '] 가상 사례', title: r[4] + ', ' + r[6] + ' — ' + HEAD[r[3]], body: r[5] + ' · ' + MODE[r[3]] + (r[7] ? ' · ' + SHIP[r[7]] : ''), url: href(r), src: href(r) });
+    const lead = r => ({ sample: true, kicker: '[' + r[2] + '] 가상 사례', title: r[4] + ', ' + r[6] + ' — ' + HEAD[r[3]], dek: r[5] + ' · ' + MODE[r[3]] + (r[7] ? ' · ' + SHIP[r[7]] : ''),
+      byline: '국민경제㊉ 편집부 · 가상 사례', figcaption: '가상 사례 · 광고·협찬은 표시 후 게재', pullQuote: DISC[r[2]], src: href(r),
+      body: [r[5] + '의 ' + r[4] + '이(가) \'' + r[6] + '\'에 ' + VERB[r[3]] + '.', r[7] ? '배송·수령 조건은 ' + SHIP[r[7]] + '이다.' : '배송 없이 현장 또는 온라인으로 진행된다.', DISC[r[2]]] });
+    ARTICLES.nanum = { sample: true, kicker: '나눔 경제', title: '거꾸로 경제, 사고 배우고 팔고 가르치고 나누다', dek: '스폰서·광고주·사업주의 참여 사례를 기사로 소개합니다 (가상 사례로 시작)',
+      byline: '국민경제㊉ 편집부', figcaption: '가상 사례 포함 · 광고·협찬은 표시 후 게재', pullQuote: '광고·협찬 콘텐츠는 표시를 붙여 일반 기사와 구분합니다.', src: '/welfare#nanum',
+      body: ['나눔 경제는 스폰서·광고주·사업주가 사고 배우고, 팔고 가르치고, 나누는 과정을 기사로 소개하는 국민경제㊉의 새 코너다. 일반 거래와 방향을 거꾸로 바라본다는 뜻에서 「거꾸로 경제」라고도 부른다.',
+             '참여 방식은 세 가지다. 돈 받고 사고·배우기, 돈 주고 팔고·가르치기, 나눔으로 받고·배우기. 배송은 배송비 무료, 할인, 착불(자부담), 현장 직접 수령 시 무료 가운데에서 정한다.',
+             '앞으로 참여가 등록되는 순서대로 기사에 반영되도록 준비 중이다. 지금 소개하는 업체와 상품은 서비스 설명을 위해 만든 가상 사례다.'],
+      subs: S.map(sub) };
+    [['nanum_sponsor', '스폰서'], ['nanum_adv', '광고주'], ['nanum_biz', '사업주']].forEach(function(t){
+      const rows = S.filter(r => r[2] === t[1]);
+      if(rows.length) ARTICLES[t[0]] = Object.assign(lead(rows[0]), { subs: rows.slice(1).map(sub) });
+    });
+  })();
+
   /* 메뉴별 최신 뉴스 자동 반영 — 서버(/api/paper/category-news)가 수집한 제목·출처·원문 링크를 받아 각 메뉴 기사로 표시.
      서버가 연결되기 전에는 기존 화면(예시 기사)을 그대로 유지하고, 10분마다 다시 확인합니다. */
   async function loadCategoryNews(){
