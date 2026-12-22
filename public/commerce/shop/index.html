@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>더착한쇼핑 | AI가 연결하는 대한민국 생활경제 플랫폼</title>
+<title>더착한쇼핑(몰) | AI가 연결하는 대한민국 생활경제 플랫폼</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%20width%3D%22512%22%20height%3D%22512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%230d1f35%22%2F%3E%3Cg%20transform%3D%22translate%28256%20256%29%20scale%281.12%29%20translate%28-256%20-271%29%22%3E%3Cpath%20d%3D%22M150%20196h212l18%20214a22%2022%200%200%201-22%2024H154a22%2022%200%200%201-22-24z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M194%20196v-26a62%2062%200%200%201%20124%200v26%22%20fill%3D%22none%22%20stroke%3D%22%23c9a84c%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M256%20388c-52-36-72-64-72-90%200-22%2017-38%2038-38%2014%200%2027%208%2034%2020%207-12%2020-20%2034-20%2021%200%2038%2016%2038%2038%200%2026-20%2054-72%2090z%22%20fill%3D%22%231a7a4a%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="/commerce/shop/icons/apple-touch-icon.png">
+<link rel="manifest" href="/commerce/shop/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="더착한쇼핑">
 <meta name="description" content="생산자·상품·가게·소비자·AI를 연결하는 대한민국 생활경제 상생 플랫폼">
 <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -99,7 +105,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-s
 .sh-search{flex:1;position:relative;min-width:0}
 .sh-search input{width:100%;border:2px solid var(--g2);border-radius:22px;padding:8px 40px 8px 14px;font-size:.86rem;font-family:var(--fn);outline:none;background:var(--g1);transition:border-color .2s}
 .sh-search input:focus{border-color:var(--grn);background:#fff}
-.sh-search button{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:1rem;color:var(--navy)}
+.sh-sbtn{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:1rem;color:var(--navy)}
 .sh-icons{display:flex;align-items:center;gap:3px;flex-shrink:0}
 .sh-btn{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:.57rem;color:var(--g4);padding:4px 7px;border-radius:6px;cursor:pointer;transition:color .2s;white-space:nowrap}
 .sh-btn:hover{color:var(--navy);background:var(--g1)}
@@ -212,8 +218,8 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-s
 ══════════════════════════════════════════════════════════════ */
 .g2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 var(--pad) 12px}
 .g3{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 var(--pad) 12px}
-@media(min-width:640px){.g3{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:960px){.g2{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(4,1fr)}}
+@container main (min-width:600px){.g3{grid-template-columns:repeat(3,1fr)}}
+@container main (min-width:900px){.g2{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(4,1fr)}}
 
 /* ══════════════════════════════════════════════════════════════
    11. 더착한 스토리 카드
@@ -311,7 +317,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-s
    16. 판매자 요금제 (Settlement Engine)
 ══════════════════════════════════════════════════════════════ */
 .plan-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:var(--pad);margin:0 auto}
-@media(min-width:768px){.plan-grid{grid-template-columns:repeat(4,1fr)}}
+@container main (min-width:720px){.plan-grid{grid-template-columns:repeat(4,1fr)}}
 .plan-card{border-radius:var(--cr);overflow:hidden;border:2px solid var(--g2);transition:all .2s;cursor:pointer}
 .plan-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(13,31,53,.12)}
 .plan-card.best{border-color:var(--gold)}
@@ -345,7 +351,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-s
 .fcs-lv.on{background:var(--navy);color:#fff}
 .fcs-lv-ico{display:block;font-size:1rem;margin-bottom:3px}
 .fcs-items{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:0 var(--pad) 16px;margin:0 auto}
-@media(min-width:640px){.fcs-items{grid-template-columns:repeat(3,1fr)}}
+@container main (min-width:600px){.fcs-items{grid-template-columns:repeat(3,1fr)}}
 .fcs-item{background:#fff;border:var(--bd);border-radius:10px;padding:12px;text-align:center;cursor:pointer;transition:all .2s}
 .fcs-item:hover{border-color:var(--gold);background:rgba(201,168,76,.05)}
 .fcs-item-ico{font-size:1.4rem;margin-bottom:4px}
@@ -470,8 +476,8 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-s
 .pcar-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .pcar-track::-webkit-scrollbar{display:none}
 .pcar-card{flex:0 0 86%;min-width:0;scroll-snap-align:start;position:relative;overflow:hidden;border-radius:var(--cr);color:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:22px 20px;min-height:250px}
-@media(min-width:640px){.pcar-card{flex-basis:calc((100% - 12px)/2)}}
-@media(min-width:1100px){.pcar-card{flex-basis:calc((100% - 24px)/3)}}
+@container main (min-width:520px){.pcar-card{flex-basis:calc((100% - 12px)/2)}}
+@container main (min-width:900px){.pcar-card{flex-basis:calc((100% - 24px)/3)}}
 .pcar-card.hero{cursor:default;justify-content:flex-start}
 .pcar-card.hero .h-title{font-size:1.3rem;margin-bottom:6px}
 .pcar-card.hero .h-sub{font-size:.76rem;line-height:1.6;margin-bottom:10px}
@@ -548,9 +554,116 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-s
   .shop-cats::-webkit-scrollbar-track{background:rgba(255,255,255,.14)}
   .shop-cats::-webkit-scrollbar-thumb{background:rgba(201,168,76,.9);border-radius:5px}
 }
+
+/* ═ v1.5 : 로고 · 서브헤더(타이틀 중앙) · 사이드바 · 통합검색 · 로그인 시안 · 거꾸로/나눔쇼핑 ═ */
+html.fs-lg{font-size:112.5%}
+.logo-ic{width:1.5em;height:1.5em;vertical-align:-.35em;flex-shrink:0}
+.logo-ic.big{width:2.2rem;height:2.2rem}
+.shop-subhdr{position:relative}
+.shop-subhdr-in{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;grid-template-areas:"hl brand hr" "hl search hr";gap:4px 6px;align-items:center;padding:8px 8px}
+.hb{width:40px;height:40px;border-radius:10px;font-size:1.3rem;color:var(--navy);background:var(--g1);display:flex;align-items:center;justify-content:center}
+.hb.l{grid-area:hl}.hb.r{grid-area:hr}
+.sh-brand{grid-area:brand;justify-self:center;display:flex;align-items:center;gap:8px;cursor:pointer}
+.sh-brand-main small{font-size:.62em;font-weight:700;color:var(--g4);margin-left:2px}
+.sh-search{grid-area:search;justify-self:center;width:100%;max-width:560px;position:static;min-width:0}
+.sh-sbox{position:relative}
+.sh-icons{display:none;grid-area:icons}
+.shop-body{display:flex;align-items:flex-start;flex:1;min-width:0}
+.main-col{container:main/inline-size}
+.side{background:#fff;display:flex;flex-direction:column;font-size:.8rem}
+.side-l,.side-r{position:fixed;top:0;bottom:0;width:min(84vw,300px);z-index:1200;overflow:hidden;box-shadow:0 0 30px rgba(0,0,0,.3);transition:transform .28s ease}
+.side-l{left:0;transform:translateX(-105%)}.side-r{right:0;transform:translateX(105%)}
+.side.open{transform:none}
+.side-ov{display:none;position:fixed;inset:0;background:rgba(13,31,53,.5);z-index:1100}.side-ov.on{display:block}
+.side-hd{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:var(--bd);font-weight:800;font-size:.86rem;color:var(--navy);flex-shrink:0}
+.side-x{margin-left:auto;font-size:1.1rem;color:var(--g4)}
+.side-acct{display:flex;gap:6px;padding:10px 12px;border-bottom:var(--bd);flex-shrink:0}
+.side-acct button{flex:1;background:var(--g1);border-radius:8px;padding:9px 4px;font-size:.74rem;font-weight:700;color:var(--navy)}
+.side-menu{flex:1;min-height:0;overflow-y:auto;padding:6px 0}
+.side-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 16px;font-size:.84rem;color:var(--text);text-align:left;border-left:3px solid transparent}
+.side-item:hover{background:var(--g1)}
+.side-item.on{background:rgba(26,122,74,.08);border-left-color:var(--grn);color:var(--grn);font-weight:800}
+.side-item .si{width:1.4em;text-align:center;flex-shrink:0}
+.side-ft{border-top:var(--bd);padding:6px 0;flex-shrink:0}
+.info-list{flex:1;min-height:0;overflow-y:auto}
+.info-item{border-bottom:var(--bd)}
+.info-hd{display:flex;align-items:center;gap:8px;width:100%;padding:11px 14px;font-size:.82rem;font-weight:700;color:var(--navy);text-align:left}
+.info-hd .car{margin-left:auto;color:var(--g4);transition:transform .2s}
+.info-item.open .info-hd{background:var(--g1)}.info-item.open .car{transform:rotate(180deg)}
+.info-cards{display:none;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 12px 12px;scrollbar-width:thin}
+.info-item.open .info-cards{display:flex}
+.info-card{flex:0 0 78%;scroll-snap-align:start;background:var(--g1);border:var(--bd);border-radius:10px;padding:10px;cursor:pointer}
+.info-card b{display:block;font-size:.78rem;color:var(--navy);margin-bottom:3px}
+.info-card span{display:block;font-size:.7rem;color:var(--g4);line-height:1.5}
+.info-card em{display:block;font-style:normal;font-size:.64rem;font-weight:700;color:var(--grn);margin-top:5px}
+@media(min-width:1280px){
+  .hb{display:none}
+  .shop-subhdr-in{grid-template-columns:1fr minmax(0,560px) 1fr;grid-template-areas:". brand icons" ". search .";padding:10px var(--pad)}
+  .sh-icons{display:flex;justify-self:end;align-self:center}
+  .side-l,.side-r{position:sticky;top:var(--hdr-h,180px);left:auto;right:auto;bottom:auto;transform:none;box-shadow:none;z-index:1;height:calc(100vh - var(--hdr-h,180px));flex:0 0 200px;width:200px;align-self:flex-start;transition:none}
+  .side-r{flex-basis:250px;width:250px;border-left:var(--bd)}.side-l{border-right:var(--bd)}
+  .side-x,.side-acct{display:none}
+  .side-ov{display:none!important}
+}
+.search-panel{left:50%;right:auto;top:100%;transform:translateX(-50%);width:min(96vw,720px);max-height:min(72vh,600px);overflow-y:auto;padding:0 14px 12px;border-radius:0 0 12px 12px;box-shadow:0 14px 36px rgba(13,31,53,.25);z-index:60}
+.sp-hd{position:sticky;top:0;background:#fff;display:flex;align-items:center;padding:10px 0 4px;font-size:.84rem;color:var(--navy);z-index:2}
+.sp-x{margin-left:auto;font-size:1rem;color:var(--g4)}
+.sp-sec{display:flex;align-items:center;gap:6px;font-size:.7rem;font-weight:800;color:var(--g4);margin:12px 0 6px}
+.sp-sec small{font-weight:500}
+.sp-clr{margin-left:auto;font-size:.66rem;color:var(--g4);text-decoration:underline}
+.sp-tags{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.sp-tag{flex:0 0 auto;white-space:nowrap}
+.sp-empty{font-size:.74rem;color:var(--g4)}
+.sp-row{display:flex;gap:7px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.sp-mall{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:86px;padding:9px 10px;border:var(--bd);border-radius:10px;font-size:.72rem;color:var(--text);text-align:center;cursor:pointer}
+.sp-mall .ico{font-size:1.4rem;line-height:1;display:flex;height:1.6rem;align-items:center}
+.sp-mall .logo-ic{width:1.6rem;height:1.6rem}
+.sp-mall b{font-size:.74rem}.sp-mall small{font-size:.6rem;color:var(--g4)}
+.sp-mall:hover{background:var(--g1)}
+.sp-mall.hi{border-color:var(--navy);background:rgba(13,31,53,.05)}
+.sp-sep{flex:0 0 auto;align-self:center;font-size:.6rem;font-weight:800;color:var(--g4);text-align:center;padding:0 6px;border-left:1px dashed var(--g3);line-height:1.3}
+.lg-box{position:relative}
+.lg-box div[data-m]{display:flex;flex-direction:column;gap:8px}
+.lg-x{position:absolute;right:12px;top:10px;font-size:1.2rem;color:var(--g4)}
+.lg-brand{display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--fs);font-size:1.25rem;font-weight:900;color:var(--navy);margin-top:4px}
+.lg-brand b{color:var(--grn)}
+.lg-mini{text-align:center;font-size:.6rem;letter-spacing:.2em;color:var(--g4);margin:2px 0 4px}
+.lg-lb{font-size:.74rem;font-weight:800;color:var(--navy);margin-bottom:-2px}
+.lg-pwrap{position:relative}.lg-pwrap .lg-in{padding-right:42px}
+.lg-eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:1.05rem;opacity:.6}
+.lg-link{font-size:.76rem;color:var(--g4);padding:2px}.lg-link b{color:var(--grn)}
+.lg-sns{display:flex;flex-direction:column;gap:8px}
+.lg-sns button{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:8px;font-size:.9rem;font-weight:800}
+.lg-naver{background:#03C75A;color:#fff}
+.lg-google{background:#fff;color:#3c4043;border:1px solid #dadce0}
+.lg-ic{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;font-size:.85rem;font-weight:900;line-height:1}
+.lg-google .lg-ic{color:#4285F4}
+.lg-or{display:flex;align-items:center;gap:8px;margin:12px 0 10px;color:var(--g4);font-size:.72rem}
+.lg-or::before,.lg-or::after{content:'';flex:1;height:1px;background:var(--g2)}
+.lg-foot{border-top:var(--bd);margin-top:12px;padding-top:10px;text-align:center}
+.lg-foot button{font-size:.8rem;font-weight:800;color:var(--navy)}
+.lg-hide{display:none!important}
+.lg-none{text-align:center;font-size:.8rem;color:var(--g4);padding:10px 0}
+.ap-modal.center .ap-box{max-height:92vh;overflow:auto}
+.st-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:var(--bd);font-size:.84rem;cursor:pointer}
+.st-row small{display:block;color:var(--g4);font-size:.68rem;margin-top:1px}
+.st-row input{margin-left:auto;width:20px;height:20px;accent-color:var(--grn);flex-shrink:0}
+.rv-flow{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:var(--pad)}
+@container main (min-width:640px){.rv-flow{grid-template-columns:repeat(4,1fr)}}
+.rv-box{border-radius:10px;padding:12px;color:#fff;display:flex;flex-direction:column;gap:3px}
+.rv-box.get{background:linear-gradient(135deg,var(--grn2),var(--grn))}.rv-box.give{background:linear-gradient(135deg,#7a5a10,var(--gold))}
+.rv-box b{font-size:.92rem}.rv-box em{font-style:normal;font-size:1.15rem;font-weight:900}.rv-box span{font-size:.7rem;opacity:.92;line-height:1.5}
+.rv-note{margin:0 var(--pad);background:var(--g1);border-radius:10px;padding:12px 14px;font-size:.78rem;line-height:1.7;color:var(--navy)}
+.rv-sec{padding:16px var(--pad) 8px;font-size:.9rem;font-weight:800;color:var(--navy)}.rv-sec small{font-size:.7rem;font-weight:500;color:var(--g4)}
+.rv-ship{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;padding:0 var(--pad) 8px}
+.rv-sh{border:1px solid;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:3px;font-size:.7rem;line-height:1.5}
+.rv-sh b{font-size:.78rem}
+.rv-foot{font-size:.68rem;color:var(--g4);padding:0 var(--pad) 16px;line-height:1.6}
+.ship-row{margin-top:5px}.ship-b{display:inline-block;font-size:.62rem;font-weight:700;padding:2px 7px;border-radius:8px}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="shopLogo" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0d1f35"/><g transform="translate(256 256) scale(1.12) translate(-256 -271)"><path d="M150 196h212l18 214a22 22 0 0 1-22 24H154a22 22 0 0 1-22-24z" fill="#fff"/><path d="M194 196v-26a62 62 0 0 1 124 0v26" fill="none" stroke="#c9a84c" stroke-width="22" stroke-linecap="round"/><path d="M256 388c-52-36-72-64-72-90 0-22 17-38 38-38 14 0 27 8 34 20 7-12 20-20 34-20 21 0 38 16 38 38 0 26-20 54-72 90z" fill="#1a7a4a"/></g></symbol></svg>
 
 <!-- ══════════════════════════════════════════════════════════════
      전체 헤더 STICKY WRAPPER
@@ -616,6 +729,8 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-s
         <div class="gcdrop" id="gcdrop-comm">
           <div class="gcdrop-list">
             <a class="gcdi" href="/shop" target="_blank" rel="noopener" onclick="closeCats()">🛍️ AI더착한쇼핑(몰) <span class="gcdi-badge">독립</span></a>
+            <a class="gcdi" href="/shop#reverse" onclick="closeCats();showV('reverse');return false">🔄 거꾸로쇼핑 <span class="gcdi-badge">NEW</span></a>
+            <a class="gcdi" href="/shop#share" onclick="closeCats();showV('share');return false">🤝 나눔쇼핑 <span class="gcdi-badge">NEW</span></a>
             <a class="gcdi" onclick="showPage('local-products');closeCats()">🌾 지역특산품관</a>
             <a class="gcdi" onclick="showPage('good');closeCats()">💚 더착한가게</a>
             <a class="gcdi" onclick="showPage('newprod');closeCats()">🆕 더착한상품</a>
@@ -721,30 +836,28 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-s
     <div class="gnb-scroll-hint" id="gnbScrollHint">›</div>
     </div><!-- /gnb-cat-bar-wrap -->
 
-  <!-- ③ 더착한쇼핑 서브헤더 (검색 + AP + 장바구니 + 로그인) -->
+  <!-- ③ 더착한쇼핑(몰) 서브헤더 : 타이틀 중앙 + 아래 검색바 (모바일: 좌우 햄버거 사이) -->
   <div class="shop-subhdr">
     <div class="shop-subhdr-in">
-      <div class="sh-brand" onclick="showV('home')">
-        <span class="sh-brand-sub">AI PLATMARKET</span>
-        <span class="sh-brand-main">더<b>착</b>한쇼핑</span>
-      </div>
-      <div class="sh-search" style="position:relative">
-        <input type="search" id="q" placeholder="상품·가게·생산자·스토리 검색..."
-               onfocus="showSearchPanel()" onblur="setTimeout(hideSearchPanel,200)"
-               onkeydown="if(event.key==='Enter')doSearch()">
-        <button onclick="doSearch()">🔍</button>
-        <!-- AI 검색 패널 -->
+      <button class="hb l" onclick="toggleSide('l')" aria-label="바로가기 메뉴 열기">☰</button>
+      <div class="sh-brand" onclick="showV('home')"><svg class="logo-ic"><use href="#shopLogo"/></svg><span class="sh-brand-main">더<b>착</b>한쇼핑<small>(몰)</small></span></div>
+      <div class="sh-search" id="shSearch">
+        <div class="sh-sbox"><input type="search" id="q" placeholder="상품·가게·생산자·스토리 검색..." autocomplete="off" onfocus="showSearchPanel()" onclick="showSearchPanel()" onkeydown="if(event.key==='Enter')doSearch()"><button class="sh-sbtn" onclick="doSearch()" aria-label="검색">🔍</button></div>
         <div class="search-panel" id="searchPanel">
-          <div class="sp-title">🔥 인기 검색어</div>
-          <div class="sp-tags" id="popularSearches"></div>
-          <div class="sp-title">🕐 최근 검색</div>
-          <div class="sp-tags" id="recentSearches"></div>
+          <div class="sp-hd"><b>🔍 통합 검색</b><button class="sp-x" onclick="hideSearchPanel()" aria-label="닫기">✕</button></div>
+          <div class="sp-sec">🔥 인기 검색어</div><div class="sp-tags" id="spPop"></div>
+          <div class="sp-sec">🕐 최근 검색 <button class="sp-clr" onclick="clearRecent()">지우기</button></div><div class="sp-tags" id="spRec"></div>
+          <div class="sp-sec">📂 카테고리 빠른 검색</div><div class="sp-tags" id="spCat"></div>
+          <div class="sp-sec">🛒 쇼핑몰 링크 모음 <small>검색어를 입력하면 해당 쇼핑몰에서 바로 찾습니다</small></div><div class="sp-row" id="spMall"></div>
+          <div class="sp-sec">🔎 포털 · 지도 · 영상</div><div class="sp-row" id="spPortal"></div>
+          <div class="sp-sec">🤖 AI 쇼핑 도우미</div><div class="sp-row" id="spAI"></div>
         </div>
       </div>
       <div class="sh-icons">
         <div class="sh-btn ap" onclick="openApModal()"><span class="ico">💎</span><span id="ap-hdr">AP 0P</span></div>
         <div class="sh-btn" onclick="toast('장바구니 기능 준비 중')"><span class="ico">🛒</span><span>장바구니</span></div>
       </div>
+      <button class="hb r" onclick="toggleSide('r')" aria-label="생활·쇼핑 정보 열기">☰</button>
     </div>
   </div>
 
@@ -753,6 +866,8 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-s
     <div class="sc-inner" id="shopCats">
       <div class="sctab on"  data-v="home"     onclick="showV('home')">🏠 홈</div>
       <div class="sctab"     data-v="products"  onclick="showV('products')">🛍 더착한상품</div>
+      <div class="sctab"     data-v="reverse"   onclick="showV('reverse')">🔄 거꾸로쇼핑</div>
+      <div class="sctab"     data-v="share"     onclick="showV('share')">🤝 나눔쇼핑</div>
       <div class="sctab"     data-v="ai"        onclick="showV('ai')">⭐ AI추천</div>
       <div class="sctab"     data-v="stores"    onclick="showV('stores')">🏪 더착한가게</div>
       <div class="sctab"     data-v="stories"   onclick="showV('stories')">📖 더착한스토리</div>
@@ -780,7 +895,18 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-s
 <!-- ══════════════════════════════════════════════════════════════
      메인 콘텐츠 (max-width 1280px 중앙 정렬)
 ══════════════════════════════════════════════════════════════ -->
-<div class="shop-content">
+<div class="shop-body">
+<aside class="side side-l" id="sideL" aria-label="바로가기 메뉴">
+  <div class="side-hd"><svg class="logo-ic"><use href="#shopLogo"/></svg><span>바로가기</span><button class="side-x" onclick="closeSides()" aria-label="닫기">✕</button></div>
+  <div class="side-acct"><button onclick="closeSides();openApModal()">💎 <span id="ap-side">AP 0P</span></button><button onclick="toast('장바구니 기능 준비 중')">🛒 장바구니</button></div>
+  <nav class="side-menu" id="sideMenu"></nav>
+  <div class="side-ft">
+    <button class="side-item" onclick="openSettings()"><span class="si">⚙️</span>설정</button>
+    <button class="side-item" onclick="window.open('https://aiplatmarket.com/','_blank')"><span class="si">🏠</span>AI플랫마켓 홈</button>
+    <button class="side-item" id="sideLogin" onclick="ShopAuth.u?ShopAuth.logout():ShopAuth.open()"><span class="si">👤</span>로그인</button>
+  </div>
+</aside>
+<div class="shop-content main-col">
 <main>
 
 <!-- ─────────────────── VIEW: HOME ─────────────────── -->
@@ -955,6 +1081,41 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-s
 
 
 <!-- ─────────────────── VIEW: 준비중 (지역특산품·국산관·글로벌관·렌탈) ─────────────────── -->
+<!-- ─── VIEW: 거꾸로 쇼핑 ─── -->
+<div id="v-reverse" class="view">
+  <div class="vhd" style="background:linear-gradient(135deg,#7a5a10,var(--grn))"><div class="vhd-ti">🔄 거꾸로 쇼핑</div><div class="vhd-sb">사고·배우면 받고, 팔고·가르치면 스폰서로 참여합니다 — 스폰서 재원으로 운영</div></div>
+  <div class="rv-flow">
+    <div class="rv-box get"><b>🛍 사면</b><em>받아요</em><span>스폰서 지원 리워드(캐시백·AP·쿠폰)</span></div>
+    <div class="rv-box get"><b>📚 배우면</b><em>받아요</em><span>수강·이수 시 스폰서 지원 리워드</span></div>
+    <div class="rv-box give"><b>🏷 팔면</b><em>내요</em><span>판매자는 스폰서 후원·수수료로 참여</span></div>
+    <div class="rv-box give"><b>🎓 가르치면</b><em>내요</em><span>강사는 후원으로 노출·수강생 모집</span></div>
+  </div>
+  <div class="rv-note"><b>💰 운영 재원 = 스폰서</b><br>스폰서(기업·기관·브랜드)의 후원이 리워드와 배송비 지원의 재원이 되며, 사용 내역은 투명하게 공개합니다.</div>
+  <div class="rv-sec">🚚 배송비 — 스폰서 지원 상황에 따라 3가지</div>
+  <div class="rv-ship" id="rvShip"></div>
+  <div class="rv-sec">🔄 거꾸로 쇼핑 상품 <small>(샘플)</small></div>
+  <div class="g2" id="rvGrid"></div>
+  <div class="rec-banner" onclick="showV('apply')"><div class="rb-lb">스폰서 · 셀러 · 강사 참여 모집</div><div class="rb-ti">거꾸로 쇼핑에 함께하세요</div><div class="rb-sb">후원사·판매자·강사 신청은 입점신청에서 받습니다</div></div>
+  <p class="rv-foot">※ 리워드의 종류·금액·현금성 지급 여부는 운영정책과 관련 법령에 따라 확정됩니다. 화면의 내용은 설계 예시입니다.</p>
+</div>
+
+<!-- ─── VIEW: 나눔쇼핑 ─── -->
+<div id="v-share" class="view">
+  <div class="vhd" style="background:linear-gradient(135deg,var(--grn2),#22a05a)"><div class="vhd-ti">🤝 나눔쇼핑</div><div class="vhd-sb">나누고 싶은 물건을 필요한 이웃에게 — 스폰서 후원으로 배송까지</div></div>
+  <div class="filter-bar"><button class="fbtn on">전체</button><button class="fbtn">🎁 무료나눔</button><button class="fbtn">📦 재고나눔</button><button class="fbtn">💚 기부·후원</button><button class="fbtn">🏘 지역나눔</button></div>
+  <div class="rv-sec">🚚 배송비 — 스폰서 지원 상황에 따라 3가지</div>
+  <div class="rv-ship" id="shShip"></div>
+  <div class="rv-sec">🤝 나눔 상품 <small>(샘플)</small></div>
+  <div class="g2" id="shGrid"></div>
+  <div class="rec-banner" onclick="showV('apply')"><div class="rb-lb">나눔 등록 · 스폰서 참여</div><div class="rb-ti">나눔쇼핑에 물건과 마음을 보태세요</div><div class="rb-sb">셀러·생산자·후원사 누구나 신청할 수 있습니다</div></div>
+</div>
+
+<!-- ─── VIEW: 검색 결과 ─── -->
+<div id="v-search" class="view">
+  <div class="vhd navy"><div class="vhd-ti" id="srTitle">🔍 검색 결과</div><div class="vhd-sb">더착한쇼핑(몰) 안의 상품·가게·스토리</div></div>
+  <div id="srBody"></div>
+</div>
+
 <!-- ─── VIEW: 판촉물 ─── -->
 <div id="v-promo" class="view">
   <div class="vhd gold"><div class="vhd-ti">🎁 판촉물</div><div class="vhd-sb">인쇄물 · 포장재 · 사인물 · 기념품(답례품) — 맞춤 제작 · 견적 문의</div></div>
@@ -1130,6 +1291,12 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-s
 
 </main>
 </div><!-- /shop-content -->
+<aside class="side side-r" id="sideR" aria-label="생활·쇼핑 정보">
+  <div class="side-hd"><span>📌 생활 · 쇼핑 정보</span><button class="side-x" onclick="closeSides()" aria-label="닫기">✕</button></div>
+  <div class="info-list" id="infoList"></div>
+</aside>
+</div><!-- /shop-body -->
+<div class="side-ov" id="sideOv" onclick="closeSides()"></div>
 
 
 <!-- ══════════════════════════════════════════════════════════════
@@ -1140,11 +1307,11 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-s
     <div class="ft">
 <!-- 좌: 브랜드 + 사업자 정보 -->
     <div style="min-width:240px">
-      <div class="ft-logo">AI PLATMARKET · 월간 국민경제㊉</div>
-      <div class="ft-copy" style="color:rgba(255,255,255,.5);margin:2px 0 8px">소상공인+소비자 상생 플랫폼</div>
+      <div class="ft-logo">AIPLATMARKET · 더착한쇼핑(몰)</div>
+      <div class="ft-copy" style="color:rgba(255,255,255,.5);margin:2px 0 8px">AI가 연결하는 대한민국 생활경제 플랫폼 · 생산자·가게·소비자가 함께 성장합니다</div>
       <div style="font-size:.7rem;line-height:2;color:rgba(255,255,255,.45)">
         © 2026 <strong style="color:rgba(255,255,255,.65)">22세기대한</strong>. All rights reserved.<br>
-        대표: 김형식 &nbsp;|&nbsp; 발행인 겸 편집인: 김형식 &nbsp;|&nbsp; 월간지 등록번호:부평, 라00025<br>
+        대표: 김형식 &nbsp;|&nbsp; 통신판매중개업자 (개별 거래의 책임은 판매자에게 있습니다)<br>
         사업자등록번호: 227-18-34338<br>
         주소: 인천광역시 부평구 항동로 33번길 36-11 1층<br>
         TEL: 0505-505-9000<br>
@@ -1220,27 +1387,54 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-s
 </div>
 
 <!-- 토스트 -->
-<!-- ══ 자체 로그인 모달 (카카오 · 휴대폰 · 관리자) ══ -->
+<!-- ══ 자체 로그인 모달 (시안: 이메일 → 간편 로그인 → 휴대폰) ══ -->
 <div class="ap-modal center" id="lg-modal" onclick="if(event.target===this)ShopAuth.close()">
-  <div class="ap-box">
-    <div class="lg-t">AI플랫마켓 로그인</div>
-    <div class="lg-s">하나의 계정으로 더착한쇼핑과 모든 모듈을 이용하세요</div>
-    <div class="lg-tabs">
-      <button class="lg-tab on" data-t="kakao" onclick="ShopAuth.tab('kakao')">카카오</button>
-      <button class="lg-tab" data-t="phone" onclick="ShopAuth.tab('phone')">휴대폰</button>
+  <div class="ap-box lg-box">
+    <button class="lg-x" onclick="ShopAuth.close()" aria-label="닫기">✕</button>
+    <div class="lg-brand"><svg class="logo-ic big"><use href="#shopLogo"/></svg><span>더<b>착</b>한쇼핑(몰)</span></div>
+    <div class="lg-mini">AIPLATMARKET</div>
+    <div class="lg-s">로그인 방법을 선택하세요</div>
+    <div data-m="email">
+      <label class="lg-lb" for="lg-id">아이디(이메일)</label>
+      <input class="lg-in" id="lg-id" placeholder="이메일 주소" autocomplete="username">
+      <input class="lg-in lg-hide" id="lg-em-name" maxlength="20" placeholder="이름 (회원가입 시)">
+      <label class="lg-lb" for="lg-pw">비밀번호</label>
+      <div class="lg-pwrap"><input class="lg-in" id="lg-pw" type="password" maxlength="100" placeholder="비밀번호" autocomplete="current-password" onkeydown="if(event.key==='Enter')ShopAuth.email()"><button class="lg-eye" onclick="ShopAuth.eye()" aria-label="비밀번호 보기">👁</button></div>
+      <button class="lg-btn" id="lg-em-go" onclick="ShopAuth.email()">로그인</button>
+      <button class="lg-link" id="lg-em-sw" onclick="ShopAuth.emailMode(ShopAuth.mode==='signup'?'login':'signup')">처음이신가요? <b>회원가입</b></button>
     </div>
-    <div class="lg-pane on" id="lg-p-kakao">
-      <button class="lg-kakao" onclick="ShopAuth.kakao()">💬 카카오로 3초 만에 시작</button>
-      <div class="lg-note">카카오 계정으로 간편하게 로그인합니다.<br>비밀번호는 저장하지 않습니다.</div>
+    <div class="lg-or" id="lg-or-soc"><span>간편 로그인</span></div>
+    <div class="lg-sns">
+      <button class="lg-kakao" data-m="kakao" onclick="ShopAuth.oauth('kakao')">💬 카카오로 시작하기</button>
+      <button class="lg-naver" data-m="naver" onclick="ShopAuth.oauth('naver')"><b class="lg-ic">N</b> 네이버로 시작하기</button>
+      <button class="lg-google" data-m="google" onclick="ShopAuth.oauth('google')"><b class="lg-ic g">G</b> Google로 시작하기</button>
     </div>
-    <div class="lg-pane" id="lg-p-phone">
-      <div class="lg-row"><input class="lg-in" id="lg-phone" type="tel" inputmode="numeric" maxlength="13" placeholder="휴대폰 번호 (숫자만)" autocomplete="tel"><button class="lg-btn sub" id="lg-send" onclick="ShopAuth.sendCode()">인증번호 받기</button></div>
-      <input class="lg-in" id="lg-code" inputmode="numeric" maxlength="6" placeholder="인증번호 6자리" autocomplete="one-time-code">
-      <input class="lg-in" id="lg-name" maxlength="20" placeholder="이름 (선택, 처음 가입 시)">
-      <button class="lg-btn" onclick="ShopAuth.verify()">휴대폰으로 로그인</button>
+    <div data-m="phone">
+      <div class="lg-or"><span>휴대폰 번호로 로그인</span></div>
+      <label class="lg-lb" for="lg-phone">휴대폰 번호</label>
+      <div class="lg-row"><input class="lg-in" id="lg-phone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000" autocomplete="tel"><button class="lg-btn sub" id="lg-send" onclick="ShopAuth.sendCode()">인증번호 받기</button></div>
+      <div id="lg-ph2" class="lg-hide">
+        <input class="lg-in" id="lg-code" inputmode="numeric" maxlength="6" placeholder="인증번호 6자리" autocomplete="one-time-code">
+        <input class="lg-in" id="lg-name" maxlength="20" placeholder="이름 (처음 가입 시, 선택)">
+        <button class="lg-btn" onclick="ShopAuth.verify()">휴대폰으로 로그인</button>
+      </div>
+      <div class="lg-note">입력하신 번호는 본인 확인 용도로만 사용됩니다.</div>
     </div>
+    <div class="lg-none lg-hide" id="lg-none">현재 사용할 수 있는 로그인 방식이 없습니다.</div>
     <div class="lg-err" id="lg-err"></div>
-    <div class="lg-note" style="margin-top:6px">로그인 시 이용약관·개인정보처리방침에 동의한 것으로 봅니다.</div>
+    <div class="lg-foot"><button onclick="ShopAuth.close();showV('apply')">무료 입점 신청하기</button></div>
+  </div>
+</div>
+
+<!-- ══ 설정 ══ -->
+<div class="ap-modal center" id="st-modal" onclick="if(event.target===this)closeSettings()">
+  <div class="ap-box">
+    <div class="lg-t">⚙️ 설정</div><div class="lg-s">이 브라우저에 저장됩니다</div>
+    <label class="st-row"><span>자동 슬라이드<small>홈의 안내 카드를 자동으로 넘깁니다</small></span><input type="checkbox" id="st-auto" onchange="ShopSet.set('auto',this.checked)"></label>
+    <label class="st-row"><span>글자 크게 보기<small>화면 글자를 크게 키웁니다</small></span><input type="checkbox" id="st-big" onchange="ShopSet.set('big',this.checked)"></label>
+    <label class="st-row"><span>내 주변 추천 (위치 정보 사용 동의)<small>동의하신 경우에만 주변 가게·상품을 추천합니다</small></span><input type="checkbox" id="st-geo" onchange="ShopSet.set('geo',this.checked)"></label>
+    <label class="st-row"><span>혜택·이벤트 알림 받기<small>스폰서 혜택과 이벤트 소식</small></span><input type="checkbox" id="st-push" onchange="ShopSet.set('push',this.checked)"></label>
+    <button class="lg-btn" style="width:100%;margin-top:14px" onclick="closeSettings()">확인</button>
   </div>
 </div>
 
@@ -1279,7 +1473,7 @@ const AP = {
   balance: 0,
   updateUI(){
     const v = this.balance.toLocaleString()+'P';
-    ['ap-hdr','fcs-bal'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='AP '+v});
+    ['ap-hdr','ap-side','fcs-bal'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='AP '+v});
     const mb=document.getElementById('ap-modal-bal');if(mb)mb.textContent=this.balance.toLocaleString()+' P';
   }
 };
@@ -1384,6 +1578,7 @@ function rPG(p){ // product grid
       <div class="pg-nm">${p.name}</div>
       <div class="pg-pr"><span class="pg-p">${p.price.toLocaleString()}원</span>${p.dc>0?`<span class="pg-o">${p.orig.toLocaleString()}원</span><span class="pg-d">${p.dc}%↓</span>`:''}</div>
       <div class="ap-chip">예상 적립 +${p.apR.toLocaleString()} AP</div>
+      ${typeof shipBadge==='function'?shipBadge(p):''}
       ${p.ai&&p.reason?`<div class="pg-reason">⭐ ${p.reason}</div>`:''}
     </div>
   </div>`;
@@ -1439,7 +1634,7 @@ function showV(id){
   document.querySelectorAll('.sctab').forEach(t=>t.classList.remove('on'));
   const v=document.getElementById('v-'+id);if(v)v.classList.add('on');
   const t=document.querySelector(`[data-v="${id}"]`);if(t){t.classList.add('on');t.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});}
-  window.scrollTo({top:0,behavior:'smooth'}); if(window.pcarSync)pcarSync(id);
+  window.scrollTo({top:0,behavior:'smooth'}); if(window.pcarSync)pcarSync(id); if(window.sideSync)sideSync(id);
 }
 
 /* ── 검색 패널 ── */
@@ -1662,6 +1857,8 @@ function openPromo(n){showV('promo');renderPromo(n==='답례품'?'기념품':(PR
 const PCARDS=[ // [이동뷰, 아이콘, 태그, 제목, 설명, 버튼, 배경그라데이션]
  ['apply','📢','오픈 기념','더착한쇼핑 오픈 기념 — 입점 셀러 모집 중','생산자·소상공인·창작자 누구나 셀러로 입점하세요. AI 사전검증 후 승인됩니다.','입점신청 →','#0d5c36,#1a7a4a'],
  ['products','🛍','더착한상품','국산 생활상품 · 지역 특산품','생산자 이야기가 담긴 믿을 수 있는 상품을 만나보세요.','상품 보기 →','#1a3556,#0d1f35'],
+ ['reverse','🔄','거꾸로쇼핑','사고·배우면 받는 쇼핑','스폰서가 리워드와 배송비를 지원하는 새로운 쇼핑 방식입니다.','거꾸로쇼핑 →','#7a5a10,#1a7a4a'],
+ ['share','🤝','나눔쇼핑','나누면 이웃이 웃어요','무료나눔·재고나눔·기부를 스폰서 후원으로 배송까지 연결합니다.','나눔쇼핑 →','#0d5c36,#22a05a'],
  ['ai','⭐','AI추천','AI가 골라드리는 오늘의 추천','제철·인증·지역 직거래를 종합해 큐레이션합니다.','추천 보기 →','#7a5a10,#c9a84c'],
  ['stores','🏪','더착한가게','우리 동네 착한가게 찾기','맛집·카페·생활서비스·전통시장까지 한 곳에서 확인하세요.','가게 보기 →','#0d5c36,#15603e'],
  ['stories','📖','더착한스토리','당신의 이야기가 플랫폼의 자산이 됩니다','생산자·가게·소비자 이야기를 남기면 AP가 적립됩니다.','스토리 보기 →','#6b3f1d,#a8703a'],
@@ -1699,22 +1896,131 @@ function initPromoCar(){
   ['mouseleave','touchend','focusout'].forEach(e=>car.addEventListener(e,()=>{pcarPause=false;},{passive:true}));
   window.addEventListener('resize',pcarDots);
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-    setInterval(()=>{if(!pcarPause&&!document.hidden&&tr.clientWidth)pcarTo(pcarI+1);},4000);
+    setInterval(()=>{if(!pcarPause&&!document.hidden&&tr.clientWidth&&(window.ShopSet?ShopSet.auto:true))pcarTo(pcarI+1);},4000);
 }
 renderPromo('전체');
 initPromoCar();
 </script>
 
 <script>
-/* ═ 더착한쇼핑 자체 로그인 — 카카오 · 휴대폰 · 관리자 (서버: /api/shop/auth, Render 환경변수 사용) ═
-   · 메인 사이트와 같은 저장키(kakao_user / apm_user / apm_admin_logged)를 읽고 써서 로그인 상태가 서로 공유됩니다. */
+/* ═ 더착한쇼핑(몰) v1.5 — 사이드바 · 통합검색 · 설정 · 거꾸로쇼핑 · 나눔쇼핑 ═ */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* 설정 (이 브라우저에 저장) */
+const ShopSet={auto:true,big:false,geo:false,push:false,
+  load(){try{Object.assign(this,JSON.parse(localStorage.getItem('shop_settings')||'{}'));}catch(e){}this.apply();},
+  set(k,v){this[k]=v;try{localStorage.setItem('shop_settings',JSON.stringify({auto:this.auto,big:this.big,geo:this.geo,push:this.push}));}catch(e){}this.apply();if(k==='geo'&&v)toast('위치 정보는 동의하신 경우에만 내 주변 추천에 사용됩니다');},
+  apply(){document.documentElement.classList.toggle('fs-lg',!!this.big);}};
+function openSettings(){closeSides();['auto','big','geo','push'].forEach(k=>{$('st-'+k).checked=!!ShopSet[k];});$('st-modal').classList.add('on');document.body.style.overflow='hidden';}
+function closeSettings(){$('st-modal').classList.remove('on');document.body.style.overflow='';}
+ShopSet.load();
+
+/* 사이드바 (PC: 좌우 고정 · 모바일/태블릿: 햄버거로 펼침) */
+const SIDE_MENU=[['home','🏠','홈'],['products','🛍','더착한상품'],['reverse','🔄','거꾸로쇼핑'],['share','🤝','나눔쇼핑'],['ai','⭐','AI추천'],['stores','🏪','더착한가게'],['stories','📖','더착한스토리'],['live','🎥','라이브홈쇼핑'],['promo','🎁','판촉물'],['cat','📂','전체카테고리'],['local','🌾','지역특산품관'],['korea','🇰🇷','국산관'],['global','🌍','글로벌관'],['rental','🚚','렌탈'],['cert','🏅','더착한인증'],['plans','📋','판매자 요금제'],['fcs','💎','AP 시스템'],['seller','🛒','셀러센터'],['apply','📢','입점신청']];
+$('sideMenu').innerHTML=SIDE_MENU.map(m=>`<button class="side-item${m[0]==='home'?' on':''}" data-sv="${m[0]}" onclick="showV('${m[0]}')"><span class="si">${m[1]}</span>${m[2]}</button>`).join('');
+function sideSync(id){document.querySelectorAll('.side-item[data-sv]').forEach(b=>b.classList.toggle('on',b.dataset.sv===id));closeSides();}
+function toggleSide(w){const me=$(w==='l'?'sideL':'sideR'),other=$(w==='l'?'sideR':'sideL');other.classList.remove('open');me.classList.toggle('open');const on=me.classList.contains('open');$('sideOv').classList.toggle('on',on);document.body.style.overflow=on?'hidden':'';}
+function closeSides(){['sideL','sideR'].forEach(i=>$(i).classList.remove('open'));$('sideOv').classList.remove('on');document.body.style.overflow='';}
+matchMedia('(min-width:1280px)').addEventListener('change',e=>{if(e.matches)closeSides();});
+function setHdrH(){const h=$('all-hdr');if(h)document.documentElement.style.setProperty('--hdr-h',h.offsetHeight+'px');}
+setHdrH();addEventListener('resize',setHdrH);addEventListener('load',setHdrH);
+if(window.ResizeObserver)new ResizeObserver(setHdrH).observe($('all-hdr'));
+
+/* 우측 생활·쇼핑 정보 : 메뉴를 열면 내용 카드가 가로 스크롤로 펼쳐짐 */
+const INFO=[
+ ['news','📰','생활경제 뉴스',[['지역 소상공인 소식','우리 동네 가게와 생산자 이야기','전체 보기 →','https://aiplatmarket.com/#news'],['직거래·제철 먹거리 동향','시즌별 인기 먹거리 흐름','샘플'],['AI 쇼핑 큐레이션 소식','추천 방식 업데이트 안내','샘플']]],
+ ['benefit','🎁','오늘의 혜택',[['가입 즉시 AP 1,000P','회원가입만 해도 적립','AP 알아보기 →','fcs'],['스폰서 배송 지원','무료·착불 할인·현장수령 무료','거꾸로쇼핑 →','reverse'],['스토리 작성 +50 AP','이야기를 남기면 AP 적립','스토리 →','stories']]],
+ ['notice','📢','공지 · 이벤트',[['더착한쇼핑(몰) 오픈 안내','입점 셀러를 모집합니다','입점신청 →','apply'],['스폰서 모집','거꾸로쇼핑·나눔쇼핑 후원','자세히 →','reverse']]],
+ ['ship','🚚','배송 안내',[['🚚 무료배송','스폰서가 배송비를 지원'],['📦 착불 할인배송','지원금만큼 할인된 착불'],['🏬 현장 직접수령','받으러 오시면 배송비 무료']]],
+ ['guide','🧭','이용 가이드',[['구매하기','검색 → 상품 선택 → 주문 (준비 중)'],['셀러 시작하기','입점신청 → AI 검증 → 승인','입점신청 →','apply'],['AP 사용법','구매·후기·스토리로 적립','AP 시스템 →','fcs']]],
+ ['life','🌤','날씨 · 시세 (연동 예정)',[['오늘의 날씨','기상 정보 연동 예정'],['환율 · 시세','시세 정보 연동 예정']]],
+ ['cs','☎','고객센터',[['문의하기','페이지 맨 아래 "이메일 문의"를 이용해 주세요'],['제휴 · 광고 문의','스폰서·광고 문의를 환영합니다'],['자주 묻는 질문','준비 중입니다']]]
+];
+function renderInfo(){$('infoList').innerHTML=INFO.map((g,i)=>`<div class="info-item${i?'':' open'}" id="in-${g[0]}"><button class="info-hd" onclick="infoOpen('${g[0]}')"><span>${g[1]}</span>${g[2]}<span class="car">▾</span></button><div class="info-cards">${g[3].map(c=>`<div class="info-card" onclick="infoGo('${esc(c[3]||'')}')"><b>${c[0]}</b><span>${c[1]}</span>${c[2]?`<em>${c[2]}</em>`:''}</div>`).join('')}</div></div>`).join('');}
+function infoOpen(id){document.querySelectorAll('.info-item').forEach(e=>e.classList.toggle('open',e.id==='in-'+id&&!e.classList.contains('open')));}
+function infoGo(t){if(!t)return;if(/^https?:/.test(t))window.open(t,'_blank','noopener');else if($('v-'+t)){closeSides();showV(t);}else toast('준비 중입니다');}
+
+/* 배송비 정책 — 스폰서 지원 상황에 따라 (데이터 설계)
+   products/{id}.ship = { mode:'free'|'cod'|'pickup', sponsorId, supportRate(0~1) }
+   sponsors/{id} = { name, pool, status } · rewards/{id} = { userId, type:'buy'|'learn', amount, unit:'AP'|'coupon'|'cashback', sponsorId } */
+const SHIP={free:['🚚','무료배송','스폰서가 배송비 전액 지원','#e8f5e9','#2e7d32'],cod:['📦','착불 할인배송','스폰서 지원금만큼 할인된 착불 배송비','#fff3e0','#e65100'],pickup:['🏬','현장 직접수령 무료','매장·행사장에서 직접 받으면 배송비 무료','#e8f0fe','#1a56a0']};
+const shipBadge=p=>{const s=SHIP[p.ship];return s?`<div class="ship-row"><span class="ship-b" style="background:${s[3]};color:${s[4]}">${s[0]} ${s[1]}</span></div>`:'';};
+const shipCards=()=>Object.values(SHIP).map(s=>`<div class="rv-sh" style="border-color:${s[4]}55;background:${s[3]}"><b style="color:${s[4]}">${s[0]} ${s[1]}</b><span>${s[2]}</span></div>`).join('');
+DEMO.products.forEach((p,i)=>{p.ship=['free','cod','pickup','free','cod','free','pickup','free'][i%8];});
+const RV=[['🍊','제주 감귤 체험 키트','한라봉농원',19900,'free','+2,000 AP'],['🫙','전통 장 담그기 클래스','전통장인',35000,'pickup','수강 시 +3,000 AP'],['🎋','친환경 수세미 세트','그린라이프',9900,'cod','+1,000 AP'],['🥬','로컬푸드 꾸러미','황금들판',24900,'free','+2,500 AP'],['🍵','차 블렌딩 원데이 클래스','경주도예공방',29000,'pickup','수강 시 +2,500 AP'],['🧺','제철 과일 선물 세트','행복농장',32000,'cod','+3,000 AP']];
+const SH=[['🥕','못난이 채소 나눔','황금들판','무료나눔','free'],['📦','포장 불량 재고 나눔','그린라이프','재고나눔','cod'],['🍚','쌀 기부 후원','황금들판','기부·후원','pickup'],['🧣','지역 나눔 장터 꾸러미','고흥군 청년회','지역나눔','free']];
+const rvCard=x=>`<div class="pg" onclick="toast('상세 페이지를 준비 중입니다')"><div class="pg-th">${x.e}${x.tag?`<span class="badge-ai" style="position:absolute;top:6px;right:6px">${x.tag}</span>`:''}</div><div class="pg-bd"><div class="pg-meta">${x.sel}</div><div class="pg-nm">${x.t}</div><div class="pg-pr"><span class="pg-p">${x.price}</span></div>${x.reward?`<div class="ap-chip">${x.reward}</div>`:''}${shipBadge(x)}</div></div>`;
+function renderRvSh(){
+  $('rvShip').innerHTML=$('shShip').innerHTML=shipCards();
+  $('rvGrid').innerHTML=RV.map(r=>rvCard({e:r[0],t:r[1],sel:r[2],price:r[3].toLocaleString()+'원',ship:r[4],reward:'리워드 '+r[5]})).join('');
+  $('shGrid').innerHTML=SH.map(r=>rvCard({e:r[0],t:r[1],sel:r[2],price:'0원 · 나눔',tag:r[3],ship:r[4]})).join('');
+}
+
+/* 통합 검색 : 공통 헤더의 검색 돋보기 팝업 내용을 쇼핑몰용으로 재구성 */
+const MALLS=[
+ {n:'더착한쇼핑(몰)',s:'현재 쇼핑몰',logo:1,go:'home'},
+ {n:'더 우리샵',s:'khs.worishop.com',e:'🏬',u:'https://khs.worishop.com'},
+ {n:'네이버쇼핑',e:'🟢',u:'https://shopping.naver.com',q:'https://search.shopping.naver.com/search/all?query='},
+ {n:'쿠팡',e:'🚀',u:'https://www.coupang.com',q:'https://www.coupang.com/np/search?q='},
+ {n:'11번가',e:'🔴',u:'https://www.11st.co.kr'},
+ {n:'G마켓',e:'🟩',u:'https://www.gmarket.co.kr',q:'https://browse.gmarket.co.kr/search?keyword='},
+ {n:'옥션',e:'🔷',u:'https://www.auction.co.kr',q:'https://browse.auction.co.kr/search?keyword='},
+ {n:'SSG닷컴',e:'🛍',u:'https://www.ssg.com',q:'https://www.ssg.com/search.ssg?query='},
+ {n:'롯데ON',e:'🏢',u:'https://www.lotteon.com'},
+ {n:'마켓컬리',e:'🥬',u:'https://www.kurly.com',q:'https://www.kurly.com/search?sword='},
+ {n:'우체국쇼핑',s:'지역특산',e:'📮',u:'https://mall.epost.go.kr'},
+ {n:'농협몰',s:'농산물',e:'🌾',u:'https://www.nonghyupmall.com'}];
+const PORTALS=[['네이버','🟢','https://search.naver.com/search.naver?query='],['구글','🔵','https://www.google.co.kr/search?q='],['다음','🟠','https://search.daum.net/search?q='],['네이버지도','🗺','https://map.naver.com/v5/search/'],['블로그','📝','https://blog.naver.com/search/search.naver?query='],['유튜브','▶️','https://www.youtube.com/results?search_query=']];
+const AIS=[['챗도우미','🤖','https://chatdoumi.com',1],['ChatGPT','💬','https://chat.openai.com'],['Claude','🧠','https://claude.ai'],['Gemini','✨','https://gemini.google.com'],['Perplexity','🔮','https://www.perplexity.ai']];
+const mallHtml=()=>MALLS.map((m,i)=>(i===2?'<span class="sp-sep">추천<br>쇼핑몰</span>':'')+`<a class="sp-mall${i<2?' hi':''}" href="#" onclick="mallGo(${i});return false"><span class="ico">${m.logo?'<svg class="logo-ic"><use href="#shopLogo"/></svg>':m.e}</span><b>${m.n}</b>${m.s?`<small>${m.s}</small>`:''}</a>`).join('');
+const curQ=()=>($('q').value||'').trim();
+function mallGo(i){const m=MALLS[i];hideSearchPanel();if(m.go){showV(m.go);return;}const q=curQ();window.open(m.q&&q?m.q+encodeURIComponent(q):m.u,'_blank','noopener');}
+function portalGo(i){window.open(PORTALS[i][2]+encodeURIComponent(curQ()),'_blank','noopener');}
+const getRecent=()=>{try{return JSON.parse(localStorage.getItem('shop_recent')||'[]');}catch(e){return[];}};
+function saveRecent(q){try{localStorage.setItem('shop_recent',JSON.stringify([q,...getRecent().filter(x=>x!==q)].slice(0,8)));}catch(e){}}
+function clearRecent(){try{localStorage.removeItem('shop_recent');}catch(e){}renderSearchPanel();}
+function renderSearchPanel(){
+  const tag=t=>`<button class="sp-tag" data-k="${esc(t)}">${esc(t)}</button>`;
+  $('spPop').innerHTML=DEMO.popular.map(tag).join('');
+  const r=getRecent();$('spRec').innerHTML=r.length?r.map(tag).join(''):'<span class="sp-empty">최근 검색 기록이 없습니다</span>';
+  $('spCat').innerHTML=CATS.map(c=>`<button class="sp-tag" data-k="${esc(c.label)}">${c.emoji} ${esc(c.label)}</button>`).join('');
+  $('spMall').innerHTML=mallHtml();
+  $('spPortal').innerHTML=PORTALS.map((p,i)=>`<a class="sp-mall" href="#" onclick="portalGo(${i});return false"><span class="ico">${p[1]}</span><b>${p[0]}</b></a>`).join('');
+  $('spAI').innerHTML=AIS.map(a=>`<a class="sp-mall${a[3]?' hi':''}" href="${a[2]}" target="_blank" rel="noopener"><span class="ico">${a[1]}</span><b>${a[0]}</b></a>`).join('');
+}
+$('searchPanel').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)doSearch(b.dataset.k);});
+function showSearchPanel(){renderSearchPanel();$('searchPanel').classList.add('on');}
+function hideSearchPanel(){$('searchPanel').classList.remove('on');}
+document.addEventListener('click',e=>{if(!e.target.closest('#shSearch'))hideSearchPanel();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){hideSearchPanel();closeSides();closeSettings();}});
+function doSearch(q){
+  q=(typeof q==='string'?q:$('q').value).trim();
+  if(!q){showSearchPanel();return;}
+  $('q').value=q;hideSearchPanel();saveRecent(q);
+  const k=q.toLowerCase(),m=v=>String(v).toLowerCase().includes(k);
+  const P=DEMO.products.filter(p=>[p.name,p.seller,p.region].some(m)),S=DEMO.stores.filter(x=>[x.name,x.cat,x.region].some(m)),T=DEMO.stories.filter(x=>[x.title,x.excerpt,x.author].some(m));
+  const sec=(t,n,h)=>n?`<div class="rv-sec">${t} <small>${n}건</small></div>${h}`:'';
+  $('srTitle').textContent='🔍 “'+q+'” 검색 결과';
+  const body=sec('🛍 상품',P.length,`<div class="g2">${P.map(rPG).join('')}</div>`)+sec('🏪 가게',S.length,`<div class="g3">${S.map(rSTC).join('')}</div>`)+sec('📖 스토리',T.length,`<div style="padding:0 var(--pad)">${T.map(rSF).join('')}</div>`);
+  $('srBody').innerHTML=(body||'<div class="upg"><div class="upg-ico">🔎</div><p class="upg-txt">더착한쇼핑(몰)에서 일치하는 결과가 없습니다.<br>아래 다른 쇼핑몰에서 찾아보세요.</p></div>')+`<div class="rv-sec">🛒 다른 쇼핑몰에서도 찾기</div><div class="sp-row" style="padding:0 var(--pad) 16px">${mallHtml()}</div>`;
+  showV('search');
+  ShopDB.logClick('search',q);
+}
+renderInfo();renderRvSh();
+</script>
+<script>
+/* ═ 더착한쇼핑(몰) 자체 로그인 v2 — 아이디(이메일) · 카카오 · 네이버 · 구글 · 휴대폰 ═
+   · 서버 계약: GET /config · GET /me · POST /logout · GET /{kakao|naver|google}/start · POST /phone/* · POST /email/*
+   · 메인 통합 서버(프레임워크 공통 로그인)로 교체할 때는 API 값(window.SHOP_AUTH_API)만 바꾸면 됩니다.
+   · 메인 사이트와 같은 저장키(kakao_user / apm_user / apm_admin_logged)를 읽고 써서 로그인 상태가 공유됩니다. */
 const ShopAuth={
-  API:'/api/shop/auth',u:null,cfg:null,
+  API:window.SHOP_AUTH_API||'/api/shop/auth',u:null,cfg:null,mode:'login',
   $(id){return document.getElementById(id);},
   read(){
     try{const s=JSON.parse(localStorage.getItem('shop_session')||'null');if(s&&s.name)return s;}catch(e){}
     try{if(localStorage.getItem('apm_admin_logged')==='true')return{id:'admin',name:'관리자',role:'admin',provider:'admin'};}catch(e){}
-    for(const k of['kakao_user','apm_user']){try{const m=JSON.parse(localStorage.getItem(k)||'null');if(m&&(m.id||m.name))return{id:String(m.id||''),name:m.name||'회원',role:'user',provider:k==='kakao_user'?'kakao':'phone'};}catch(e){}}
+    for(const k of['kakao_user','apm_user']){try{const m=JSON.parse(localStorage.getItem(k)||'null');if(m&&(m.id||m.name))return{id:String(m.id||''),name:m.name||'회원',role:'user',provider:k==='kakao_user'?'kakao':(m.provider||'member')};}catch(e){}}
     return null;
   },
   async api(path,body){
@@ -1728,53 +2034,83 @@ const ShopAuth={
     this.u=u;
     try{
       localStorage.setItem('shop_session',JSON.stringify(u));
-      if(u.provider==='kakao')localStorage.setItem('kakao_user',JSON.stringify({id:u.id,name:u.name,email:u.email||''}));
-      if(u.provider==='phone')localStorage.setItem('apm_user',JSON.stringify({id:u.id,name:u.name,phone:u.phone||''}));
-      if(u.role==='admin')localStorage.setItem('apm_admin_logged','true');
+      if(u.provider==='kakao'){localStorage.setItem('kakao_user',JSON.stringify({id:u.id,name:u.name,email:u.email||''}));localStorage.removeItem('apm_user');}
+      else{localStorage.setItem('apm_user',JSON.stringify({id:u.id,name:u.name,email:u.email||'',phone:u.phone||'',provider:u.provider}));localStorage.removeItem('kakao_user');}
+      if(u.role==='admin')localStorage.setItem('apm_admin_logged','true');else localStorage.removeItem('apm_admin_logged');
     }catch(e){}
     this.paint();
     if(typeof AP!=='undefined')ShopDB.getApBalance(u.id).then(v=>{AP.balance=v;AP.updateUI();});
   },
   paint(){
-    const b=this.$('tbLogin'),m=this.$('tbMenu'),u=this.u;if(!b)return;
-    b.textContent=u?(u.role==='admin'?'⚙️ 관리자':'👤 '+u.name):'👤 로그인';
+    const u=this.u,b=this.$('tbLogin'),m=this.$('tbMenu'),sl=this.$('sideLogin');
+    if(b)b.textContent=u?(u.role==='admin'?'⚙️ 관리자':'👤 '+u.name):'👤 로그인';
+    if(sl)sl.innerHTML=u?'<span class="si">🚪</span>로그아웃':'<span class="si">👤</span>로그인';
     if(m)m.innerHTML=u?'<button onclick="ShopAuth.menu(false);openApModal()">💎 내 AP</button>'+(u.role==='admin'?'<a href="/admin" target="_blank" rel="noopener">⚙️ 관리자 대시보드</a>':'')+'<button onclick="ShopAuth.logout()">로그아웃</button>':'';
   },
-  open(t){this.$('lg-modal').classList.add('on');document.body.style.overflow='hidden';this.tab(t||'kakao');},
+  open(){if(typeof closeSides==='function')closeSides();this.$('lg-modal').classList.add('on');document.body.style.overflow='hidden';this.err('');},
   close(){this.$('lg-modal').classList.remove('on');document.body.style.overflow='';},
-  tab(t){document.querySelectorAll('.lg-tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('.lg-pane').forEach(p=>p.classList.toggle('on',p.id==='lg-p-'+t));this.err('');},
   err(m){const e=this.$('lg-err');if(e)e.textContent=m||'';},
   menu(f){const m=this.$('tbMenu');if(m)m.classList.toggle('on',f);},
-  kakao(){
-    if(this.cfg&&!this.cfg.kakao)return this.err('카카오 로그인 설정(REST API 키)이 서버에 없습니다');
-    location.href=this.API+'/kakao/start?return='+encodeURIComponent(location.pathname);
+  eye(){const i=this.$('lg-pw');i.type=i.type==='password'?'text':'password';},
+  oauth(p){
+    if(this.cfg&&this.cfg[p]===false)return this.err('이 로그인 방식은 아직 서버에 설정되지 않았습니다');
+    const u=this.API+'/'+p+'/start?return='+encodeURIComponent(location.pathname);
+    const w=window.open(u+'&popup=1','shopLogin','width=480,height=680');
+    if(!w)location.href=u;
+  },
+  async onLogin(d){
+    if(!d||!d.ok){this.err((d&&d.error)||'로그인에 실패했습니다');return;}
+    try{const r=await this.api('/me');if(r.user){this.set(r.user);this.close();toast('✅ '+r.user.name+'님 환영합니다');}}catch(e){this.err(e.message);}
   },
   cool(n){const b=this.$('lg-send');b.disabled=true;const t=setInterval(()=>{n--;if(n<=0){clearInterval(t);b.disabled=false;b.textContent='재전송';}else b.textContent=n+'초';},1000);},
   async sendCode(){
     const p=this.$('lg-phone').value.replace(/\D/g,'');
     if(!/^01[016789]\d{7,8}$/.test(p))return this.err('휴대폰 번호를 정확히 입력하세요');
-    try{this.err('');const d=await this.api('/phone/send',{phone:p});this.$('lg-code').focus();toast(d.dev?'개발모드 인증번호: '+d.dev:'인증번호를 문자로 보냈습니다');this.cool(60);}catch(e){this.err(e.message);}
+    try{this.err('');const d=await this.api('/phone/send',{phone:p});this.$('lg-ph2').classList.remove('lg-hide');this.$('lg-code').focus();toast(d.dev?'개발모드 인증번호: '+d.dev:'인증번호를 문자로 보냈습니다');this.cool(60);}catch(e){this.err(e.message);}
   },
   async verify(){
     const phone=this.$('lg-phone').value.replace(/\D/g,''),code=this.$('lg-code').value.trim(),name=this.$('lg-name').value.trim();
     if(!phone||code.length<4)return this.err('휴대폰 번호와 인증번호를 입력하세요');
     try{const d=await this.api('/phone/verify',{phone,code,name});this.set(d.user);this.close();toast('✅ '+d.user.name+'님 환영합니다');}catch(e){this.err(e.message);}
   },
+  emailMode(m){
+    this.mode=m;const su=m==='signup';
+    this.$('lg-em-name').classList.toggle('lg-hide',!su);
+    this.$('lg-em-go').textContent=su?'회원가입':'로그인';
+    this.$('lg-pw').autocomplete=su?'new-password':'current-password';
+    this.$('lg-em-sw').innerHTML=su?'이미 계정이 있나요? <b>로그인</b>':'처음이신가요? <b>회원가입</b>';
+    this.err('');
+  },
+  async email(){
+    const id=this.$('lg-id').value.trim(),pw=this.$('lg-pw').value,name=this.$('lg-em-name').value.trim(),su=this.mode==='signup';
+    if(!id||!pw)return this.err('아이디(이메일)와 비밀번호를 입력하세요');
+    if(su&&pw.length<8)return this.err('비밀번호는 8자 이상이어야 합니다');
+    try{const d=await this.api(su?'/email/signup':'/email/login',{id,pw,name});this.$('lg-pw').value='';this.set(d.user);this.close();toast('✅ '+d.user.name+'님 '+(su?'가입을 환영합니다':'환영합니다'));}catch(e){this.err(e.message);}
+  },
   async logout(){
     try{await this.api('/logout',{});}catch(e){}
     ['shop_session','kakao_user','apm_user','apm_admin_logged'].forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});
     this.u=null;this.menu(false);this.paint();
     if(typeof AP!=='undefined'){AP.balance=0;AP.updateUI();}
+    if(typeof closeSides==='function')closeSides();
     toast('로그아웃되었습니다');
+  },
+  applyCfg(){
+    const c=this.cfg;if(!c)return;
+    document.querySelectorAll('#lg-modal [data-m]').forEach(el=>el.classList.toggle('lg-hide',c[el.dataset.m]===false));
+    this.$('lg-or-soc').classList.toggle('lg-hide',!['kakao','naver','google'].some(m=>c[m]!==false));
+    this.$('lg-none').classList.toggle('lg-hide',['kakao','naver','google','phone','email'].some(m=>c[m]!==false));
   },
   async init(){
     const q=new URLSearchParams(location.search);
     if(q.has('login')||q.has('login_error')){const e=q.get('login_error');history.replaceState(null,'',location.pathname+location.hash);if(e)setTimeout(()=>toast('로그인 실패: '+e),400);}
     this.u=this.read();this.paint();
-    try{this.cfg=await this.api('/config');}catch(e){}
+    try{this.cfg=await this.api('/config');this.applyCfg();}catch(e){}
     try{const d=await this.api('/me');if(d.user)this.set(d.user);else if(localStorage.getItem('shop_session')){localStorage.removeItem('shop_session');this.u=this.read();this.paint();}}catch(e){}
   }
 };
+window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.type==='shop-login')ShopAuth.onLogin(e.data);});
+window.addEventListener('storage',e=>{if(e.key==='shop_login_evt'&&e.newValue){try{ShopAuth.onLogin(JSON.parse(e.newValue));}catch(_){}}});
 document.addEventListener('click',e=>{if(!e.target.closest('.tb-user'))ShopAuth.menu(false);});
 ShopAuth.init();
 </script>
