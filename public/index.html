@@ -1,4 +1,4 @@
-<!-- 최종 수정: 2026.12.04 08:27 (KST) -->
+<!-- 최종 수정: 2026.12.23 19:13 (KST) -->
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -11,11 +11,10 @@
 <meta property="og:title" content="AI PLATMARKET | 국민경제㊉">
 <meta property="og:description" content="소상공인+소비자 상생 플랫폼. 우리 동네 소식을 AI로 더 빠르게.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://aiplatmarket.kr">
+<meta property="og:url" content="https://aiplatmarket.com/">
+<link rel="canonical" href="https://aiplatmarket.com/">
 <meta name="theme-color" content="#0d1f35">
 <!-- PWA -->
-<link rel="manifest" href="data:application/json,{%22name%22:%22AI플랫마켓%22,%22short_name%22:%22AIplatmarket%22,%22display%22:%22standalone%22,%22theme_color%22:%22%230d1f35%22,%22background_color%22:%22%23ffffff%22}">
-<link rel="apple-touch-icon" href="/icon-192.png">
 <!-- 외부 연결 사전 확보 -->
 <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -545,9 +544,9 @@ nav.gnb{background:#fff;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px r
 .apm-modal-box{position:relative;background:#fff;border-radius:14px;max-width:380px;width:100%;padding:20px 20px 12px;text-align:center;font-family:var(--fs,inherit);max-height:92vh;overflow:auto}
 .apm-modal [hidden]{display:none !important}
 .apm-x{position:absolute;top:10px;right:14px;cursor:pointer;color:var(--g4,#8a8f98);font-size:1rem}
-.apm-m-logo{font-weight:900;font-size:1.05rem;color:var(--navy,#0d1f35)}
-.apm-m-logo em{color:var(--gold,#c9a84c);font-style:normal}
-.apm-m-sub{font-size:.76rem;color:var(--g4,#8a8f98);line-height:1.5;margin:2px 0 8px}
+.apm-m-ico{font-size:1.6rem;line-height:1.2}
+.apm-m-ttl{font-size:1.02rem;font-weight:900;color:var(--navy,#0d1f35);margin:4px 0 4px}
+.apm-m-sub{font-size:.76rem;color:var(--g4,#8a8f98);line-height:1.6;margin:0 0 12px}
 .apm-lm{display:grid;gap:6px}
 .apm-lm button{width:100%;border:0;padding:10px;border-radius:6px;font-size:.88rem;font-weight:800;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px}
 .apm-modal .apm-kakao{background:#FAE100;color:rgba(0,0,0,.85)}
@@ -556,8 +555,6 @@ nav.gnb{background:#fff;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px r
 .apm-naver b{font-family:Arial,sans-serif;font-size:1.05rem}
 .apm-google{background:#fff;color:#3c4043;border:1px solid #dadce0 !important}
 .apm-google b{font-family:Arial,sans-serif;font-size:1.05rem;color:#4285F4}
-.apm-lm button.off{opacity:.45;cursor:not-allowed}
-.apm-lm button small{font-size:.66rem;font-weight:700}
 .apm-div{display:flex;align-items:center;gap:10px;margin:10px 0 8px;color:var(--g4,#8a8f98);font-size:.72rem}
 .apm-div::before,.apm-div::after{content:"";flex:1;height:1px;background:#dfe4ea}
 .apm-lf{text-align:left}
@@ -574,11 +571,10 @@ nav.gnb{background:#fff;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px r
 .apm-sm{flex:none;border:0;border-radius:6px;padding:0 12px;background:var(--navy,#0d1f35);color:#fff;font-size:.78rem;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
 .apm-sm:disabled{opacity:.5;cursor:not-allowed}
 .apm-lf .apm-hint{font-size:.68rem;color:var(--g4,#8a8f98);margin:5px 0 0;line-height:1.4}
-.apm-sec.off{opacity:.55}
-.apm-lf .apm-pri.off{opacity:.55}
 .apm-lm button:focus-visible,.apm-lf button:focus-visible,.apm-lf input:focus-visible{outline:3px solid #c9a84c;outline-offset:2px}
 .apm-err{min-height:1em;margin-top:6px;font-size:.74rem;color:var(--red,#c0392b);line-height:1.5;text-align:left}
-.apm-m-links{margin-top:8px;padding-top:8px;border-top:1px solid #eef0f3;display:flex;justify-content:center;gap:16px;font-size:.74rem}
+.apm-m-links{margin-top:10px;display:flex;justify-content:center;gap:14px;font-size:.76rem;color:var(--g4,#8a8f98)}
+.apm-m-links b{font-weight:800}
 .apm-m-links a{color:var(--navy,#0d1f35);font-weight:700;cursor:pointer;text-decoration:none}
 .sp-page{padding:22px var(--pad)}
 
@@ -959,13 +955,23 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-s
         });
     </script>
 <style>
-/* 타이틀 좌측 로고 (이미지는 CSS 한 곳에만 있어 PC·모바일이 같이 쓴다) */
-.emblem{background:url("data:image/png;base64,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") center/contain no-repeat;aspect-ratio:120/102;flex:none;display:inline-block}
-.hd-title-row{display:inline-flex;align-items:center;justify-content:center;gap:12px}
-.hd-emblem{height:52px;cursor:pointer}
-.mob-emblem{height:34px;margin:0 2px 0 4px;cursor:pointer}
-@media(max-width:360px){.mob-emblem{height:30px;margin-left:2px}}
+/* 타이틀 좌측 로고 (이미지는 CSS 한 곳에만 있어 PC·모바일이 같이 쓴다). 크기는 국민경제㊉ 글자 높이에 맞춤 */
+.emblem{background:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAAB3CAMAAADmS1jWAAABgFBMVEUgNl1JsXbaJCIioFjV593f498loFmZLTDas61YkpWinp2Z0bOIgH0bIydhIVeSRSaw3cUKlEtaXmF9zqBySipkvYnBwL8xX3AA//8tXDdlfIRwwZI/fz8Af389dYYA/wBgsctQwH150/G5v8KS16/edGVvPDiyfHW/wcPlTTf9/v0AAAAnHHLZJR0JBQPn5+cZFRL+/v5KSEbJyMgrKCfX19cHl0Q3NTPkJBmpqKeXlpW2traKiIhqaGdWVVR4dnYHlEPK6NcCkjyR060bHHcXo1JuxpMhHBlHuHa34sk3s2wBhzjPJiMGeDYPl0jqHhxVqlUAqlUlqVt//3+l2rsHVkwmJnAmIB0AVQAWmk8srGJFQT2vJDCw3cPZ7OIPSlVCPTtNVy12xJgAfwA3qWgypmNuIE9FHmNZwYVUvYJhXVskoVmGIUSEzaS0NSUwZyxauIOBfXwBZkICkT4AqgBjYF4OajgAfz83REh/f3+X0rHj3dw2qGhVH1tmvIxJYinJWuhfAAAAgHRSTlP/Vv90IP6g/////yj/////Jv///v84//8B//9EBAL/Af/////////////+AP////7/Bv/+///5///+/v//////z/74/v///v///v/8//+u/wMD/wL+////A5T////+/f///zgCa4b//////43/////Tf//1QP//wT/Aiz/W/9M/6r2WsEAABHdSURBVHjavZyHW9tKtsAFCQmk35vcvm/7viLjURtJVrfluOAGmGJs00JIQgkhPWzqv/7OzEi2XASGmJ0vH5Zjo/np1Cln4BLna9LChzV2ce+n3SvNWjrtlzUfmlbW0ula88rnl/ck+oW1DwvSOW/OnY+Egkg7n5u1N5qWa5WK+Xw2m12Gls0e5fP7xVZO097Ump93KMjaonQ5MIxE2rkCHLlSPju3yQ9tm3PZfCkHRFco0No55DMqzNJbQjLRfKPV97OZsGNDVocT8Znsfl1LNycIydulccL8ZYGS1Hyt2AUhzUM/8/Etky1qWvMl4Vn8y5hgpEX48fEwDST93ZnI4k9vwJM+/EhwpHHAAIr0sqa1jsBGhL6uDGTQV1UhP4WhOts8amk1Ip7F74YhKBMglDnSZcHtY3GQ7GLX0hHSVcEVRX24Cc2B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") center/contain no-repeat;aspect-ratio:1100/938;flex:none;display:inline-block}
+.hd-title-row{display:inline-flex;align-items:flex-end;justify-content:center;gap:10px}
+.hd-emblem{height:34px;margin-bottom:1px;cursor:pointer}
+.mob-hd .mob-title{display:flex;align-items:flex-end;justify-content:center;gap:6px}
+.mob-title-tx{display:block;text-align:center}
+.mob-emblem{height:28px;margin-bottom:1px;cursor:pointer}
+@media(max-width:360px){.mob-emblem{height:26px}}
 </style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AI플랫마켓">
 </head>
 <body>
 <div class="shell">
@@ -993,11 +999,10 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-s
   <!-- 모바일 전용 헤더 -->
   <div class="mob-hd" id="mobHd">
     <button class="mob-ham" onclick="openSide('left')" aria-label="메뉴열기"><span></span><span></span><span></span></button>
-    <span class="emblem mob-emblem" role="img" aria-label="챗도우미 · AI플랫마켓 로고" onclick="showPage('home')"></span>
-<div class="mob-title" onclick="showPage('home')">
+    <div class="mob-title" onclick="showPage('home')"><span class="emblem mob-emblem" role="img" aria-label="챗도우미 · AI플랫마켓 로고"></span><span class="mob-title-tx">
       <span class="eco-pre">사람+AI 성장 플랫폼</span>
       <span class="eco-main">국 민 경 제 <span class="plus-red">㊉</span></span>
-    </div>
+    </span></div>
     <button class="mob-ham" onclick="openSide('right')" aria-label="메뉴닫기"><span></span><span></span><span></span></button>
   </div>
   <!-- 모바일 검색바 (모바일 헤더 바로 아래) -->
@@ -1115,10 +1120,8 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-s
             <a class="gcdi platform" href="https://chatdoumi.com/rd-simul" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🔬</span><span class="gcdi-txt"><b>AI R&amp;D + SIMUL</b><span class="gcdi-desc">연구·개발·시뮬레이션 Platform</span></span></a>
             <a class="gcdi platform" href="https://chatdoumi.com/trading" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">📈</span><span class="gcdi-txt"><b>AI매매추천·검증시스템</b><span class="gcdi-desc">추천 검증 · 투자 참고용</span></span></a>
             <a class="gcdi platform" href="/culture" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎨</span><span class="gcdi-txt"><b>AI문화예술</b><span class="gcdi-desc">독립 Platform</span></span></a>
-            <a class="gcdi platform" href="/gamezone" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎮</span><span class="gcdi-txt"><b>AI게임존</b><span class="gcdi-desc">독립 Platform</span></span></a>            
             <a class="gcdi platform" href="https://chatdoumi.com/lucky" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🍀</span><span class="gcdi-txt"><b>AI럭키존</b><span class="gcdi-desc">종합 경품 이벤트 플랫폼</span><span class="gcdi-desc">추첨식 · 민간복권(준비중)</span></span></a>
             <a class="gcdi platform" href="/promo" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎯</span><span class="gcdi-txt"><b>AI통합홍보센터</b><span class="gcdi-desc">독립 Platform</span></span></a>
-            <a class="gcdi platform" href="/video" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎬</span><span class="gcdi-txt"><b>AI영상생성</b><span class="gcdi-desc">독립 Platform</span></span></a>
           </div>
         </div>
       </div>
@@ -1425,27 +1428,27 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-s
       </div><!-- /bc-grid -->
 
 
-      <!-- ★ 오늘의 주요뉴스: 국내/글로벌 2열 패널 (홈 메인) ★ -->
-      <div style="margin-bottom:16px">
-        <div class="tn-title-row">
-          <div class="tn-title">
-            <span style="display:inline-block;width:3px;height:13px;background:var(--red);border-radius:2px"></span>
-            <b>오늘의 주요뉴스</b>
-            <span id="newsTodayTime" class="tn-time"></span>
-          </div>
-          <span class="sh-m tn-all" onclick="showPage('news')">전체 뉴스 ›</span>
-        </div>
-        <div id="todayNewsWrap" class="tn-wrap">
-          <div id="todayDomPanel" class="tn-panel" onclick="openTodayNews('dom', event)">
-            <div class="tn-hd dom"><span>🇰🇷 국내 주요뉴스</span><span>›</span></div>
-            <ul id="todayDomList" class="tn-list"><li class="tn-empty">불러오는 중...</li></ul>
-          </div>
-          <div id="todayGlobalPanel" class="tn-panel" onclick="openTodayNews('global', event)">
-            <div class="tn-hd glb"><span>🌐 글로벌 주요뉴스</span><span>›</span></div>
-            <ul id="todayGlobalList" class="tn-list"><li class="tn-empty">불러오는 중...</li></ul>
-          </div>
-        </div>
-        <div id="todayRefreshBtn" class="tn-refresh" onclick="refreshTodayNews()">🔄 새로고침</div>
+      <!-- ★ 오늘의 주요뉴스: 국내/글로벌 2열 패널 (홈 메인) ★ -->
+      <div style="margin-bottom:16px">
+        <div class="tn-title-row">
+          <div class="tn-title">
+            <span style="display:inline-block;width:3px;height:13px;background:var(--red);border-radius:2px"></span>
+            <b>오늘의 주요뉴스</b>
+            <span id="newsTodayTime" class="tn-time"></span>
+          </div>
+          <span class="sh-m tn-all" onclick="showPage('news')">전체 뉴스 ›</span>
+        </div>
+        <div id="todayNewsWrap" class="tn-wrap">
+          <div id="todayDomPanel" class="tn-panel" onclick="openTodayNews('dom', event)">
+            <div class="tn-hd dom"><span>🇰🇷 국내 주요뉴스</span><span>›</span></div>
+            <ul id="todayDomList" class="tn-list"><li class="tn-empty">불러오는 중...</li></ul>
+          </div>
+          <div id="todayGlobalPanel" class="tn-panel" onclick="openTodayNews('global', event)">
+            <div class="tn-hd glb"><span>🌐 글로벌 주요뉴스</span><span>›</span></div>
+            <ul id="todayGlobalList" class="tn-list"><li class="tn-empty">불러오는 중...</li></ul>
+          </div>
+        </div>
+        <div id="todayRefreshBtn" class="tn-refresh" onclick="refreshTodayNews()">🔄 새로고침</div>
       </div>
 
 
@@ -2101,25 +2104,25 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:auto;flex-s
 </div>
 
 <!-- ==================== 글로벌 경제 ==================== -->
-<div id="page-global" class="pg">
-  <div class="sp-page" style="max-width:960px;margin:0 auto;padding-bottom:30px">
-    <div class="tn-title-row">
-      <div class="tn-title">
-        <span style="display:inline-block;width:3px;height:13px;background:var(--red);border-radius:2px"></span>
-        <b style="font-size:1rem">🌐 글로벌 경제</b>
-        <span id="glTime" class="tn-time" style="display:none"></span>
-      </div>
-      <span class="sh-m tn-all" onclick="loadGlobalEconomy(_glRegion, true)">🔄 새로고침</span>
-    </div>
-    <p class="gl-intro">해외 주요 언론의 최신 경제 기사를 지역별로 모아 보여드립니다.</p>
-    <div class="gl-tabs" id="glTabs"></div>
-    <div class="gl-note" id="glNote"></div>
-    <div class="gl-list" id="glList"><div class="gl-empty">불러오는 중...</div></div>
-    <div class="gl-foot">
-      · 구글 뉴스(글로벌판)에서 가져온 해외 언론 기사이며, 제목은 원문(영문)입니다. 누르면 해당 언론사 기사로 이동합니다.<br>
-      · 경제 뉴스는 참고용 정보이며 투자 판단의 근거가 될 수 없습니다. 중요한 결정은 직접 확인하고 판단하세요.
-    </div>
-  </div>
+<div id="page-global" class="pg">
+  <div class="sp-page" style="max-width:960px;margin:0 auto;padding-bottom:30px">
+    <div class="tn-title-row">
+      <div class="tn-title">
+        <span style="display:inline-block;width:3px;height:13px;background:var(--red);border-radius:2px"></span>
+        <b style="font-size:1rem">🌐 글로벌 경제</b>
+        <span id="glTime" class="tn-time" style="display:none"></span>
+      </div>
+      <span class="sh-m tn-all" onclick="loadGlobalEconomy(_glRegion, true)">🔄 새로고침</span>
+    </div>
+    <p class="gl-intro">해외 주요 언론의 최신 경제 기사를 지역별로 모아 보여드립니다.</p>
+    <div class="gl-tabs" id="glTabs"></div>
+    <div class="gl-note" id="glNote"></div>
+    <div class="gl-list" id="glList"><div class="gl-empty">불러오는 중...</div></div>
+    <div class="gl-foot">
+      · 구글 뉴스(글로벌판)에서 가져온 해외 언론 기사이며, 제목은 원문(영문)입니다. 누르면 해당 언론사 기사로 이동합니다.<br>
+      · 경제 뉴스는 참고용 정보이며 투자 판단의 근거가 될 수 없습니다. 중요한 결정은 직접 확인하고 판단하세요.
+    </div>
+  </div>
 </div>
 
 <!-- ==================== 사업/창업 ==================== -->
@@ -5102,7 +5105,6 @@ document.addEventListener('click', function(e) {
 /* ══ 업그레이드 중 페이지 폴백 ══ */
 const _UPGRADE_MAP = {
   culture:  ['🎨 AI문화예술', '🎨', 'AI와 함께하는 문화·예술 창작 플랫폼'],
-  gamezone: ['🎮 AI게임존', '🎮', '소상공인·소비자가 함께하는 AI 게임 플랫폼'],
   good:     ['💚 더착한가게', '💚', '착한 소비를 위한 지역 착한가게 정보'],
   recipe:   ['👨‍🍳 뉴레시피', '👨‍🍳', 'AI 추천 트렌드 레시피와 식재료 정보'],
   association: ['🤝 전국소상공인회', '🤝', '전국 소상공인 협회 네트워크 플랫폼'],
@@ -5220,7 +5222,7 @@ function izFallback(n) {
 }
 
 function showPage(id) {
-  if (id === 'privacy') { location.href = '/privacy'; return; }   // 개인정보처리방침은 독립 페이지(/privacy)로
+  if (id === 'privacy') { location.href = '/privacy'; return; }   // 개인정보처리방침은 독립 페이지(/privacy)로
   if (id === 'terms') { location.href = '/terms'; return; }          // 이용약관도 독립 페이지(/terms)로
   // 업그레이드 중 모듈 처리
   if (_UPGRADE_MAP[id]) {
@@ -5432,9 +5434,16 @@ function apmBuildModal() {
   m.innerHTML =
     '<div class="apm-modal-box">' +
       '<span class="apm-x" data-act="close" aria-label="닫기">✕</span>' +
-      '<div class="apm-m-logo">AI<em>PLAT</em>MARKET</div>' +
-      '<div class="apm-m-sub">로그인 방법을 선택하세요</div>' +
+      '<div class="apm-m-ico" aria-hidden="true">🔐</div>' +
+      '<div class="apm-m-ttl">AI플랫마켓 로그인</div>' +
+      '<p class="apm-m-sub">AI플랫마켓 서비스에서 함께 사용하는 회원 로그인입니다.<br>원하는 방법을 선택해 주세요.</p>' +
+      '<div class="apm-lm" id="apmLoginMain">' +
+        '<button type="button" class="apm-kakao" data-m="kakao" data-prov="kakao"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" fill-opacity=".9" d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.69 6.75l-.95 3.46c-.08.3.26.54.52.37l4.08-2.7c.55.07 1.09.12 1.66.12 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg> 카카오로 시작하기</button>' +
+        '<button type="button" class="apm-naver" data-m="naver" data-prov="naver"><b>N</b> 네이버로 시작하기</button>' +
+        '<button type="button" class="apm-google" data-m="google" data-prov="google"><b>G</b> Google로 시작하기</button>' +
+      '</div>' +
       '<div class="apm-sec" data-m="idpw" id="apmIdPwSec">' +
+        '<div class="apm-div"><span>아이디로 로그인</span></div>' +
         '<form class="apm-lf" id="apmIdPwForm" autocomplete="on">' +
           '<label for="apmIdIn">아이디(이메일)</label>' +
           '<input id="apmIdIn" name="username" type="text" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="이메일 주소">' +
@@ -5442,14 +5451,7 @@ function apmBuildModal() {
           '<div class="apm-pwrow"><input id="apmPwIn" name="password" type="password" autocomplete="current-password" maxlength="64" placeholder="비밀번호">' +
           '<button type="button" class="apm-eye" id="apmPwEye" data-act="pweye" aria-label="비밀번호 보기" aria-pressed="false"><svg class="eh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg><svg class="ev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div>' +
           '<button type="submit" class="apm-pri" id="apmIdPwBtn">로그인</button>' +
-          '<p class="apm-hint" id="apmIdHint"></p>' +
         '</form>' +
-      '</div>' +
-      '<div class="apm-div"><span>간편 로그인</span></div>' +
-      '<div class="apm-lm" id="apmLoginMain">' +
-        '<button type="button" class="apm-kakao" data-m="kakao" data-prov="kakao"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" fill-opacity=".9" d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.69 6.75l-.95 3.46c-.08.3.26.54.52.37l4.08-2.7c.55.07 1.09.12 1.66.12 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg> 카카오로 시작하기</button>' +
-        '<button type="button" class="apm-naver" data-m="naver" data-prov="naver"><b>N</b> 네이버로 시작하기</button>' +
-        '<button type="button" class="apm-google" data-m="google" data-prov="google"><b>G</b> Google로 시작하기</button>' +
       '</div>' +
       '<div class="apm-sec" data-m="phone" id="apmPhoneSec">' +
         '<div class="apm-div"><span>휴대폰 번호로 로그인</span></div>' +
@@ -5467,8 +5469,12 @@ function apmBuildModal() {
     '</div>';
   document.body.appendChild(m);
   var box = m.querySelector('#apmLoginLinks'), n = 0;          // 프로젝트 설정에 따라 보이는 링크 (입점 신청은 메인 전용이라 기본은 없음)
-  if (cfg.showRegister) { var a = document.createElement('a'); a.textContent = '무료 입점 신청하기'; a.setAttribute('data-act', 'register'); box.appendChild(a); n++; }
-  if (cfg.adminLink)    { var b = document.createElement('a'); b.textContent = '관리자'; b.setAttribute('data-act', 'admin'); box.appendChild(b); n++; }
+  if (cfg.showRegister) {
+    var s = document.createElement('span'); s.appendChild(document.createTextNode('업체 등록 전이라면 '));
+    var a = document.createElement('a'); a.setAttribute('data-act', 'register'); var bb = document.createElement('b'); bb.textContent = '무료 입점 신청'; a.appendChild(bb);
+    s.appendChild(a); box.appendChild(s); n++;
+  }
+  if (cfg.adminLink) { var b = document.createElement('a'); b.textContent = '관리자'; b.setAttribute('data-act', 'admin'); box.appendChild(b); n++; }
   if (!n) box.style.display = 'none';
   m.addEventListener('click', function (e) {
     if (e.target === m) return apmCloseLogin();
@@ -5494,6 +5500,7 @@ function apmBuildModal() {
     ph.value = d.length > 7 ? d.replace(/(\d{3})(\d{3,4})(\d{0,4})/, '$1-$2-$3') : d.length > 3 ? d.replace(/(\d{3})(\d+)/, '$1-$2') : d;
   });
 }
+
 function apmLoginError(msg) {
   var e = document.getElementById('apmLoginErr'); if (!e) return;
   e.textContent = msg || '';
@@ -5517,34 +5524,8 @@ function apmLoginShow() {                                            // 열 때�
   var pw = document.getElementById('apmPwIn'); if (pw) { pw.value = ''; pw.type = 'password'; }
   var eb = document.getElementById('apmPwEye'); if (eb) { eb.classList.remove('on'); eb.setAttribute('aria-pressed', 'false'); eb.setAttribute('aria-label', '비밀번호 보기'); }
 }
-function apmApplyAvailability() {                                    // 설정이 없는 로그인 방법은 "준비 중"으로 표시
+function apmApplyAvailability() {                                    // 모든 로그인 방법은 항상 켜진 모양으로 두고, 연결이 없으면 눌렀을 때 안내한다 (설정은 미리 받아 두어 클릭 즉시 팝업이 열리게 함)
   apmAuthConfig().then(function (c) {
-    var m = document.getElementById('apmLoginModal'); if (!m) return;
-    var on = {
-      kakao:  apmHook('kakao')  || !!(c && (c.kakao || c.kakaoKey)),
-      naver:  apmHook('naver')  || !!(c && c.naver),
-      google: apmHook('google') || !!(c && c.google),
-      phone:  (apmHook('phoneSend') && apmHook('phoneVerify')) || !!(c && c.phone),
-      idpw:   apmHook('idpw')                                   // 자체 회원 로그인은 서버 연동(APM_AUTH.idpw) 후에만 켜진다
-    };
-    ['kakao', 'naver', 'google'].forEach(function (p) {
-      var b = m.querySelector('[data-prov="' + p + '"]'); if (!b) return;
-      var sm = b.querySelector('small');
-      b.classList.toggle('off', !on[p]);
-      if (!on[p]) { if (!sm) { sm = document.createElement('small'); b.appendChild(sm); } sm.textContent = c ? '(준비 중)' : '(확인 실패)'; }
-      else if (sm) sm.remove();
-    });
-    var isec = document.getElementById('apmIdPwSec'), ihint = document.getElementById('apmIdHint');
-    if (isec) {
-      var ib = document.getElementById('apmIdPwBtn'); if (ib) ib.classList.toggle('off', !on.idpw);     // 버튼은 눌러서 안내를 볼 수 있게 두고, 모양만 흐리게
-      if (ihint) ihint.textContent = on.idpw ? '' : '아이디(이메일) 로그인은 준비 중입니다. 아래 간편 로그인을 이용해 주세요.';
-    }
-    var sec = document.getElementById('apmPhoneSec'), hint = document.getElementById('apmPhoneHint');
-    if (sec) {
-      sec.classList.toggle('off', !on.phone);
-      Array.prototype.forEach.call(sec.querySelectorAll('input,button'), function (el) { el.disabled = !on.phone; });
-      if (hint) hint.textContent = on.phone ? '입력하신 번호는 본인 확인 용도로만 사용합니다.' : (c ? '휴대폰 로그인은 준비 중입니다.' : '휴대폰 로그인 설정을 확인하지 못했습니다.');
-    }
     if (!c) apmLoginError('로그인 설정을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
   });
 }
@@ -5564,8 +5545,7 @@ function apmRun(fn, args, provider) {
   Promise.resolve(r).then(function (u) { if (u) apmSaveUser(u, provider); }, function () { apmLoginError(APM_NAMES[provider] + ' 로그인에 실패했습니다. 정보를 확인하고 다시 시도해 주세요.'); });
 }
 function apmProviderClick(p, btn) {
-  if (btn && btn.classList.contains('off')) { apmToast('준비 중입니다. 곧 이용하실 수 있습니다.'); return; }
-  apmSocialLogin(p);
+  apmSocialLogin(p);            // 연결이 없으면 apmSocialLogin 이 '○○ 로그인은 준비 중입니다. 다른 방법으로 로그인해 주세요.' 를 안내
 }
 function apmSocialLogin(p) {
   apmLoginError('');
@@ -5613,7 +5593,8 @@ function apmKakaoLogin() {
   if (apmHook('kakao')) return apmRun(window.APM_AUTH.kakao, [], 'kakao');
   var go = function (c) {
     if (c && c.kakao) apmOAuthLogin('kakao');                        // 서버가 처리하는 방식 (권장)
-    else apmKakaoSdkLogin();                                         // 서버 설정이 없으면 카카오 JS SDK 방식 (SDK 버전에 따라 지원되지 않을 수 있음)
+    else if (!c || c.kakaoKey) apmKakaoSdkLogin();                   // 서버 설정을 못 받았거나 JS 키만 있으면 카카오 JS SDK 방식
+    else apmLoginError('카카오 로그인은 준비 중입니다. 다른 방법으로 로그인해 주세요.');
   };
   if (_apmCfgVal) go(_apmCfgVal); else apmAuthConfig().then(go);
 }
@@ -5646,7 +5627,7 @@ function apmIdPwLogin(ev) {
   var id = (document.getElementById('apmIdIn').value || '').trim(), pw = document.getElementById('apmPwIn').value || '';
   if (!id || !pw) { apmLoginError('아이디(이메일)와 비밀번호를 입력해 주세요.'); return false; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(id)) { apmLoginError('아이디는 이메일 주소 형식으로 입력해 주세요. (예: name@email.com)'); return false; }
-  if (!apmHook('idpw')) { apmLoginError('아이디(이메일) 로그인은 준비 중입니다. 아래 간편 로그인을 이용해 주세요.'); document.getElementById('apmPwIn').value = ''; return false; }
+  if (!apmHook('idpw')) { apmLoginError('아이디(이메일) 로그인은 준비 중입니다. 위의 간편 로그인을 이용해 주세요.'); document.getElementById('apmPwIn').value = ''; return false; }
   apmRun(window.APM_AUTH.idpw, [id, pw], 'idpw');
   document.getElementById('apmPwIn').value = '';                     // 비밀번호는 전송 직후 입력칸을 비운다
   return false;
@@ -5692,6 +5673,8 @@ function apmPhoneSend() {
   apmLoginError('');
   var v = apmPhoneDigits();
   if (!/^01[016789]\d{7,8}$/.test(v)) { apmLoginError('휴대폰 번호를 정확히 입력해 주세요. (예: 010-1234-5678)'); return; }
+  var _phOn = (apmHook('phoneSend') && apmHook('phoneVerify')) || !!(_apmCfgVal && _apmCfgVal.phone);     // 설정을 이미 받았는데 휴대폰 인증이 꺼져 있으면 시도 대신 바로 안내
+  if (!_phOn && _apmCfgVal) { apmLoginError('휴대폰 로그인은 준비 중입니다. 다른 방법으로 로그인해 주세요.'); return; }
   var btn = document.getElementById('apmPhoneSend');
   if (apmHook('phoneSend') && apmHook('phoneVerify')) {              // 직접 연결한 인증 사용
     Promise.resolve().then(function () { return window.APM_AUTH.phoneSend(v); }).then(apmShowCodeBox, function () { apmLoginError('인증번호를 보내지 못했습니다. 잠시 후 다시 시도해 주세요.'); });

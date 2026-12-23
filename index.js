@@ -1,4 +1,4 @@
-// 최종 수정: 2026.12.04 08:27 (KST)
+// 최종 수정: 2026.12.23 19:13 (KST)
 /** 2026-09-22
  * ============================================================
  * AI PLATMARKET index.js — 통합 완전판 v4
@@ -259,6 +259,8 @@ app.use((req, res, next) => {
 app.get(['/aird', '/aird/'], (req, res) => res.redirect(302, 'https://chatdoumi.com/rd-simul#aird'));     // AIR&D → AI R&D + SIMUL
 app.get(['/simul', '/simul/'], (req, res) => res.redirect(302, 'https://chatdoumi.com/rd-simul#simul'));  // AI시뮬레이션 → AI R&D + SIMUL
 app.get(['/eduzone', '/eduzone/', '/platform/eduzone', '/platform/eduzone/'], (req, res) => res.redirect(302, '/academy/#eduzone'));   // AI교육존 → AI인생성장사관학교 안으로 편입
+app.get(['/gamezone', '/gamezone/', '/platform/gamezone', '/platform/gamezone/'], (req, res) => res.redirect(302, 'https://chatdoumi.com/lucky'));   // AI게임존 → AI럭키존에 병합
+app.get(['/video', '/video/', '/platform/video', '/platform/video/'], (req, res) => res.redirect(302, '/culture'));                                        // AI영상생성 → AI문화예술에 편입
 app.get(['/platform/academy', '/platform/academy/'], (req, res) => res.redirect(302, '/academy/'));                                    // 대표 공개 주소는 /academy
 app.use('/academy', express.static(path.join(__dirname, 'public', 'platform', 'academy'), { index: false, redirect: false }));                         // /academy/assets/… 등 (index.html 은 아래 모듈 라우트가 제공)
 
@@ -272,7 +274,7 @@ app.get('/', (req, res, next) => {
   }
   next();
 });
-app.use('/paper', express.static(path.join(__dirname, 'public', 'newspaper', 'paper'), { index: false, redirect: false }));   // /paper/edition.json 등 상대 경로로 부르는 경우 대비 (/paper 가 /paper/ 로 자동 이동하지 않게 redirect 끔) (index.html 은 /paper 모듈 라우트가 제공)
+app.use('/paper', express.static(path.join(__dirname, 'public', 'newspaper', 'paper'), { index: false, redirect: false, setHeaders: (res, f) => { if (/edition\.json$/i.test(f)) res.set('Cache-Control', 'no-cache'); } }));   // /paper/edition.json 등 상대 경로로 부르는 경우 대비 (/paper 가 /paper/ 로 자동 이동하지 않게 redirect 끔) (index.html 은 /paper 모듈 라우트가 제공)
 
 /* 개인정보처리방침 독립 페이지: public/privacy.html 을 /privacy 로 제공 (구글 로그인 심사 등 외부에서 읽을 수 있게 화면 전환이 아닌 독립 주소로 둔다).
    파일이 없으면 메인 화면 대신 안내를 돌려줘서 설치 누락을 바로 알 수 있게 한다 */
@@ -285,6 +287,49 @@ const PRIVACY_FILE = path.join(__dirname, 'public', 'privacy.html');
 app.get(['/privacy', '/privacy/'], (req, res) => {
   if (!_pfs.existsSync(PRIVACY_FILE)) return res.status(503).type('text/plain; charset=utf-8').send('개인정보처리방침 페이지(public/privacy.html)가 설치되지 않았습니다.');
   res.sendFile(PRIVACY_FILE);
+});
+
+/* ── 국민경제㊉ 신문 서버 연동: 금융 뉴스 · 날씨 · 환율 · 코인 · 주식 (routes/ 폴더의 파일이 없으면 경고만 남기고 건너뛴다) ── */
+const _paperHits = new Map();
+function paperPublicLimiter(req, res, next) {      // 같은 접속자가 1분에 60번을 넘기면 잠시 막는다 (외부 API 호출 한도·메모리 보호)
+  const ip = String(req.headers['x-forwarded-for'] || req.ip || 'x').split(',').pop().trim();
+  const now = Date.now(), arr = (_paperHits.get(ip) || []).filter((t) => now - t < 60000);
+  if (arr.length >= 60) return res.status(429).json({ error: 'too many requests' });
+  arr.push(now); _paperHits.set(ip, arr); next();
+}
+setInterval(() => { const now = Date.now(); for (const [k, v] of _paperHits) if (!v.some((t) => now - t < 60000)) _paperHits.delete(k); }, 300000).unref();
+let _paperMarket = null, _paperWidgets = null;
+try { _paperMarket = require('./routes/paper-market-news'); app.get('/api/paper/market-news', paperPublicLimiter, _paperMarket.handler); }
+catch (e) { console.warn('⚠️ [신문] routes/paper-market-news.js 를 불러오지 못했습니다:', e.message); }
+try {
+  _paperWidgets = require('./routes/paper-widgets');
+  ['weather', 'fx', 'coins', 'stocks'].forEach((n) => { if (typeof _paperWidgets[n] === 'function') app.get('/api/paper/' + n, paperPublicLimiter, _paperWidgets[n]); });
+} catch (e) { console.warn('⚠️ [신문] routes/paper-widgets.js 를 불러오지 못했습니다:', e.message); }
+/* /api/welfare-news (routes/welfare-news-route.js, Express Router). 검색어 형식을 검사하고, 서로 다른 검색어 수에 상한을 둔다(외부 검색 API 호출 한도·메모리 보호). 파일이 없으면 조용히 건너뜀 */
+const _wnKw = new Map();
+function welfareNewsGuard(req, res, next) {
+  const raw = req.query.kw !== undefined ? req.query.kw : req.query.q;
+  if (raw !== undefined) {
+    const k = String(raw);
+    if (k.length > 40 || !/^[0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ\s·\-+]*$/.test(k)) return res.status(400).json({ items: [], error: 'invalid keyword' });
+    const now = Date.now();
+    for (const [kk, t] of _wnKw) if (now - t > 6 * 3600e3) _wnKw.delete(kk);
+    if (!_wnKw.has(k.trim()) && _wnKw.size >= 20) return res.status(429).json({ items: [], error: 'too many keywords' });
+    _wnKw.set(k.trim(), now);
+  }
+  next();
+}
+try { app.use('/api/welfare-news', paperPublicLimiter, welfareNewsGuard, require('./routes/welfare-news-route')); }
+catch (e) { if (!/Cannot find module '\.\/routes\/welfare-news-route'/.test(e.message)) console.warn('⚠️ [신문] routes/welfare-news-route.js 를 불러오지 못했습니다:', e.message); }
+/* edition.json 은 편집본을 바꾸면 바로 보이도록 항상 새로 확인한다 */
+app.use(['/newspaper/paper/edition.json', '/paper/edition.json'], (req, res, next) => { res.set('Cache-Control', 'no-cache'); next(); });
+/* public 안에 잘못 들어간 민감 파일·폴더가 정적 서비스로 내려가지 않게 막는다 (routes, tools, node_modules, .env, .git, 서비스 계정 키) */
+app.use((req, res, next) => {
+  let p; try { p = decodeURIComponent(req.path); } catch (e) { return res.status(400).end(); }
+  p = path.posix.normalize(p.replace(/\\/g, '/')).toLowerCase();
+  if (/^\/(?:routes|tools|node_modules|\.git|\.github)(?:\/|$)/.test(p) || /(?:^|\/)\.env(?:\.|$)/.test(p) ||
+      /(?:serviceaccount|firebase-adminsdk)[^\/]*\.json$/.test(p) || /^\/(?:index\.js|package(?:-lock)?\.json)$/.test(p)) return res.status(404).type('text/plain').send('Not found');
+  next();
 });
 
 app.use(express.static(path.join(__dirname, 'public')));
@@ -346,6 +391,7 @@ function requireDB(res) {
 
 /* ── 환경변수 ── */
 const ADMIN_TOKEN  = process.env.ADMIN_TOKEN    || 'dev-token-change-me';
+if (!process.env.ADMIN_TOKEN) console.warn('🚨 ADMIN_TOKEN 환경변수가 없어 기본값(소스에 공개된 문자열)으로 관리자 API 가 열려 있습니다. Render 환경변수에 ADMIN_TOKEN 을 설정하세요.');
 const NAVER_ID     = process.env.NAVER_CLIENT_ID;
 const NAVER_SECRET = process.env.NAVER_CLIENT_SECRET;
 const GMAIL_USER   = process.env.GMAIL_USER;
@@ -1032,6 +1078,7 @@ app.get('/sitemap.xml', async (req, res) => {
   // (아직 "업그레이드 중" placeholder만 있는 모듈은 검색엔진에 노출하지 않음)
   const moduleUrls = Object.entries(MODULE_MAP)
     .filter(([id, mod]) => {
+      if (id === 'app-install') return false; // 출시 전 비공개(noindex) 화면은 사이트맵에 넣지 않는다
       if (!mod.dir) return false; // community처럼 dir 없는 항목은 별도 정적 페이지로 취급 안 함
       const htmlPath = path.join(__dirname, 'public', mod.group, mod.dir, 'index.html');
       return fs.existsSync(htmlPath);
@@ -1131,15 +1178,13 @@ app.get('/api/sports', async (req, res) => {
 const MODULE_MAP = {
   // platform/
   academy: { group: 'platform', dir: 'academy' },
-  'app-install': { group: 'platform', dir: 'app-install' },
+  'app-install': { group: 'platform', dir: 'app-install' },   // 앱 설치 안내 (출시 전 비공개, noindex)
   itemzone:    { group: 'platform', dir: 'itemzone' },
   culture:     { group: 'platform', dir: 'culture' },
-  gamezone:    { group: 'platform', dir: 'gamezone' },
   metazone:    { group: 'platform', dir: 'metazone' },
   lifemap:     { group: 'platform', dir: 'lifemap' },
   growth: { group: 'platform', dir: 'growth' },
   promo:   { group: 'platform', dir: 'promo' },
-  video: { group: 'platform', dir: 'video' },
   // commerce/
   localfood:   { group: 'commerce', dir: 'localfood' },
   goodstore:   { group: 'commerce', dir: 'goodstore' },
@@ -1180,9 +1225,11 @@ app.use((req, res, next) => {
 });
 
 
-// AI LifeMap 중계 (lifemap-relay.js 를 index.js 와 같은 폴더에 두면 연결됨. 없으면 건너뜀)
-try { require('./lifemap-relay')(app); } catch (e) { console.warn('⚠️ lifemap-relay 를 불러오지 못했습니다:', e.message); }
-
+// AI LifeMap 중계 (lifemap-relay.js 를 index.js 와 같은 폴더에 두면 연결됨. 없으면 건너뜀)
+try { require('./lifemap-relay')(app); } catch (e) { console.warn('⚠️ lifemap-relay 를 불러오지 못했습니다:', e.message); }
+try { require('./promo-relay')(app); } catch (e) { if (!/Cannot find module '\.\/promo-relay'/.test(e.message)) console.warn('⚠️ promo-relay 를 불러오지 못했습니다:', e.message); }   // AI통합홍보센터 중계 (파일이 없으면 조용히 건너뜀)
+try { require('./app/app-router')(app); } catch (e) { if (!/Cannot find module '\.\/app\/app-router'/.test(e.message)) console.warn('⚠️ app-router 를 불러오지 못했습니다:', e.message); }   // 앱 지원: assetlinks · 제휴 추천 API (파일이 없으면 조용히 건너뜀)
+
 /* ═══════════════════════════════════════════════════════
    🔐 공통 로그인 서버 (카카오·네이버·구글: 서버가 처리하는 OAuth 팝업 / 휴대폰: Firebase 인증 확인)
    · 비밀키(client secret)는 서버 환경변수에만 둔다. 화면에는 "설정됨 여부"만 /api/config 로 알려 준다.
@@ -1231,7 +1278,15 @@ const OAUTH = {
 /* 운영자가 원인을 찾을 수 있도록 실패 이유를 서버 로그에 남긴다 (비밀키·토큰·사용자 정보는 남기지 않는다) */
 const _authLog = (name, what, e) => console.warn('[로그인] ' + name + ' ' + what + ':', String((e && e.message) || e || '').replace(/(client_secret|access_token|code|state)=[^&\s]+/gi, '$1=…').slice(0, 200));
 /* 콜백 주소: 각 콘솔에 등록한 값과 글자 그대로 같아야 한다. 환경변수(KAKAO_REDIRECT_URI 등)가 있으면 그 값, 없으면 기본값 */
-const authRedirectUri = (name) => (process.env[name.toUpperCase() + '_REDIRECT_URI'] || '').trim() || (PUBLIC_BASE_URL + '/api/auth/' + name + '/callback');
+/* *_REDIRECT_URI 환경변수는 '전체 콜백 주소'(https://…/…/callback)여야 한다. 도메인만 적는 등 잘못된 값은 무시하고 기본 주소를 쓴다(경고 1회) */
+const _warnedRedirect = new Set();
+function authCustomRedirect(name) {
+  const v = (process.env[name.toUpperCase() + '_REDIRECT_URI'] || '').trim(); if (!v) return '';
+  try { const u = new URL(v); if (u.protocol === 'https:' && /^\/[^\/]+(?:\/[^\/]+)*\/callback\/?$/.test(u.pathname) && !u.search && !u.hash) return v.replace(/\/$/, ''); } catch (e) {}
+  if (!_warnedRedirect.has(name)) { _warnedRedirect.add(name); console.warn('⚠️ [로그인] ' + name.toUpperCase() + '_REDIRECT_URI 는 https 로 시작하고 /callback 으로 끝나는 전체 주소여야 합니다(예: ' + PUBLIC_BASE_URL + '/api/auth/' + name + '/callback). 이 값은 무시하고 기본 주소를 사용합니다.'); }
+  return '';
+}
+const authRedirectUri = (name) => authCustomRedirect(name) || (PUBLIC_BASE_URL + '/api/auth/' + name + '/callback');
 const oauthReady = (n) => _hasOwn(OAUTH, n) && OAUTH[n].enabled() && !!OAUTH[n].id() && (!!OAUTH[n].secretOptional || !!OAUTH[n].secret());
 
 /* Firebase 웹 설정은 공개 값만 골라서 화면에 알려 준다 */
@@ -1346,7 +1401,7 @@ async function authCallback(name, req, res) {
 app.get('/api/auth/:provider/callback', authLimiter, (req, res) => authCallback(req.params.provider, req, res));
 /* 콘솔에 다른 경로(예: /auth/kakao/callback)를 등록해 쓰는 경우: KAKAO_REDIRECT_URI 등에 적힌 주소의 경로에서도 콜백을 받는다 */
 for (const _n of Object.keys(OAUTH)) {
-  const _u = (process.env[_n.toUpperCase() + '_REDIRECT_URI'] || '').trim();
+  const _u = authCustomRedirect(_n);
   if (!_u) continue;
   try {
     const _p = new URL(_u).pathname;
@@ -1762,7 +1817,6 @@ app.patch('/api/feedback/:id', async (req, res) => {
   }
 });
 
-require('./app/app-router')(app);
 app.get('/register', (req,res)=>res.sendFile(path.join(__dirname,'public','index.html')));
 app.use((req,res)=>res.sendFile(path.join(__dirname,'public','index.html')));
 
