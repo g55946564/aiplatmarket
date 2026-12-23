@@ -587,12 +587,6 @@ html.fs-lg{font-size:112.5%}
 .side-item .si{width:1.4em;text-align:center;flex-shrink:0}
 .side-ft{border-top:var(--bd);padding:6px 0;flex-shrink:0}
 .info-list{flex:1;min-height:0;overflow-y:auto}
-.info-item{border-bottom:var(--bd)}
-.info-hd{display:flex;align-items:center;gap:8px;width:100%;padding:11px 14px;font-size:.82rem;font-weight:700;color:var(--navy);text-align:left}
-.info-hd .car{margin-left:auto;color:var(--g4);transition:transform .2s}
-.info-item.open .info-hd{background:var(--g1)}.info-item.open .car{transform:rotate(180deg)}
-.info-cards{display:none;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 12px 12px;scrollbar-width:thin}
-.info-item.open .info-cards{display:flex}
 .info-card{flex:0 0 78%;scroll-snap-align:start;background:var(--g1);border:var(--bd);border-radius:10px;padding:10px;cursor:pointer}
 .info-card b{display:block;font-size:.78rem;color:var(--navy);margin-bottom:3px}
 .info-card span{display:block;font-size:.7rem;color:var(--g4);line-height:1.5}
@@ -668,6 +662,15 @@ html.fs-lg{font-size:112.5%}
 .tb-date{font-size:.74rem;color:rgba(255,255,255,.72);white-space:nowrap}
 .d-s{display:none}
 @media(max-width:480px){.d-l{display:none}.d-s{display:inline}}
+
+/* ═ v1.7 : 우측 패널 — 메뉴는 가로 스크롤, 내용은 세로 ═ */
+.info-list{display:flex;flex-direction:column;overflow:hidden}
+.info-tabs{flex:0 0 auto;display:flex;gap:6px;overflow-x:auto;padding:8px 10px;border-bottom:var(--bd);scrollbar-width:thin;scrollbar-color:rgba(13,31,53,.35) transparent}
+.info-tab{flex:0 0 auto;white-space:nowrap;padding:6px 11px;border-radius:16px;border:var(--bd);background:var(--g1);font-size:.74rem;font-weight:700;color:var(--navy)}
+.info-tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.info-body{flex:1;min-height:0;overflow-y:auto;padding:10px 12px 14px}
+.info-ttl{font-size:.82rem;font-weight:800;color:var(--navy);margin-bottom:8px}
+.info-card{display:block;margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -1944,8 +1947,20 @@ const INFO=[
  ['life','🌤','날씨 · 시세 (연동 예정)',[['오늘의 날씨','기상 정보 연동 예정'],['환율 · 시세','시세 정보 연동 예정']]],
  ['cs','☎','고객센터',[['문의하기','페이지 맨 아래 "이메일 문의"를 이용해 주세요'],['제휴 · 광고 문의','스폰서·광고 문의를 환영합니다'],['자주 묻는 질문','준비 중입니다']]]
 ];
-function renderInfo(){$('infoList').innerHTML=INFO.map((g,i)=>`<div class="info-item${i?'':' open'}" id="in-${g[0]}"><button class="info-hd" onclick="infoOpen('${g[0]}')"><span>${g[1]}</span>${g[2]}<span class="car">▾</span></button><div class="info-cards">${g[3].map(c=>`<div class="info-card" onclick="infoGo('${esc(c[3]||'')}')"><b>${c[0]}</b><span>${c[1]}</span>${c[2]?`<em>${c[2]}</em>`:''}</div>`).join('')}</div></div>`).join('');}
-function infoOpen(id){document.querySelectorAll('.info-item').forEach(e=>e.classList.toggle('open',e.id==='in-'+id&&!e.classList.contains('open')));}
+let infoCur='news';
+function renderInfo(){
+  $('infoList').innerHTML='<div class="info-tabs" id="infoTabs">'+INFO.map(g=>`<button class="info-tab" data-i="${g[0]}" onclick="infoOpen('${g[0]}')">${g[1]} ${g[2]}</button>`).join('')+'</div><div class="info-body" id="infoBody"></div>';
+  infoShow(infoCur);
+}
+function infoShow(id,center){
+  const g=INFO.find(x=>x[0]===id)||INFO[0];infoCur=g[0];
+  document.querySelectorAll('.info-tab').forEach(b=>b.classList.toggle('on',b.dataset.i===g[0]));
+  $('infoBody').innerHTML=`<div class="info-ttl">${g[1]} ${g[2]}</div>`+g[3].map(c=>`<div class="info-card" onclick="infoGo('${esc(c[3]||'')}')"><b>${c[0]}</b><span>${c[1]}</span>${c[2]?`<em>${c[2]}</em>`:''}</div>`).join('');
+  $('infoBody').scrollTop=0;
+  const bar=$('infoTabs'),t=document.querySelector('.info-tab.on');
+  if(center&&bar&&t&&bar.scrollBy){const br=bar.getBoundingClientRect(),tr=t.getBoundingClientRect();bar.scrollBy({left:tr.left-br.left-(br.width-tr.width)/2,behavior:'smooth'});}
+}
+function infoOpen(id){infoShow(id,true);}
 function infoGo(t){if(!t)return;if(/^https?:/.test(t))window.open(t,'_blank','noopener');else if($('v-'+t)){closeSides();showV(t);}else toast('준비 중입니다');}
 
 /* 배송비 정책 — 스폰서 지원 상황에 따라 (데이터 설계)
