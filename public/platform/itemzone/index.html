@@ -213,7 +213,36 @@ textarea.fi{min-height:70px;resize:vertical}
 .hide{display:none}
 @media(max-width:900px){.iz{width:auto;padding:0 12px 24px}.fg{grid-template-columns:1fr}.hero{padding:20px 16px}}
 @media print{.apm-top,nav.gnb,footer,.noprint,.hero,.flow,#s-survey,#s-rec,#plans{display:none!important}body{background:#fff}.iz{width:auto}.sec{border:0;padding:0}}
-</style></head><body>
+
+.v.hide,.hide{display:none}.h2{font-size:1.05rem;color:var(--navy);margin:4px 0 10px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.izbar{position:sticky;top:var(--gh,40px);z-index:190;background:#fff;border-bottom:var(--bd);padding:6px 12px 0}
+.izt{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ttl{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:900;font-size:1.05rem;color:var(--navy)}.ttl svg{width:30px;height:30px;flex:0 0 auto}
+.hb{display:none;width:38px;height:34px;border:var(--bd);border-radius:8px;background:#fff;font-size:1.1rem}
+.izs{display:block;margin:6px auto;width:min(460px,92%);border:1px solid var(--g3);border-radius:20px;padding:7px 14px;font:inherit;font-size:.8rem;color:var(--g4);background:var(--g1);text-align:left}
+.izg{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}.izg button{flex:0 0 auto;background:none;border:0;padding:9px 12px;font:inherit;font-size:.76rem;font-weight:700;color:var(--navy);border-bottom:2px solid transparent}.izg button.on{border-color:var(--gold)}
+.izdd{display:none;position:fixed;z-index:9000;background:#fff;border:1px solid #d0d5dd;border-radius:10px;box-shadow:0 12px 32px rgba(13,31,53,.14);padding:6px;min-width:200px}.izdd.op{display:block}
+.izdd div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 10px;border-radius:7px;font-size:.76rem;cursor:pointer}.izdd div:hover{background:#f0f4ff}.izdd i{font-style:normal}
+.iz{width:80vw!important;max-width:none!important;margin:0 auto;padding:0!important}
+.cols{height:calc(100vh - var(--gh,40px) - var(--ib,120px));height:calc(100svh - var(--gh,40px) - var(--ib,120px));display:grid;grid-template-columns:1fr 2fr 1fr;gap:12px;padding:10px 0}
+.side,.ctr{min-height:0;overflow-y:auto}.ctr{display:flex;flex-direction:column;overflow:hidden}.cm{flex:1;overflow-y:auto;padding-right:4px}
+.ask{display:flex;gap:6px;padding:8px 0 0;border-top:var(--bd);background:#f5f6f8}.ask .fi{flex:1}
+.box{background:#fff;border:var(--bd);border-radius:var(--r);padding:12px;margin-bottom:10px}.box h4{margin:0 0 6px;font-size:.8rem;color:var(--navy)}
+.lk{display:flex;gap:8px;align-items:center;padding:7px 8px;border-radius:7px;font-size:.78rem;cursor:pointer;color:#222}.lk:hover{background:#f0f4ff}.lk.sub2{padding-left:26px;color:#555}
+.mini{font-size:.72rem;line-height:1.6;color:#444}.mini p{margin:3px 0}
+.bub{margin:8px 0;padding:10px 12px;border-radius:10px;font-size:.8rem;line-height:1.6}.bub.q{background:var(--navy);color:#fff;margin-left:18%}.bub.a{background:#fff;border:var(--bd)}
+.apm-lm button.off,.apm-sec.off,.apm-lf .apm-pri.off,.apm-sm:disabled{opacity:1!important}
+@media(min-width:701px){body{--apm-pad:10vw}.apm-top,.gnb-cat-bar,.izbar{padding-left:10vw!important;padding-right:10vw!important}.ft-outer{max-width:none!important;padding-left:10vw!important;padding-right:10vw!important}}
+@media(max-width:700px){.iz{width:auto!important}}
+@media(max-width:900px){.hb{display:block}.cols{grid-template-columns:1fr;padding:8px 12px 0}.side{display:none;position:fixed;left:0;right:0;top:calc(var(--gh,40px) + var(--ib,120px));max-height:calc(100svh - var(--gh,40px) - var(--ib,120px));background:#f5f6f8;z-index:185;padding:10px 14px;box-shadow:0 12px 24px rgba(13,31,53,.2)}.side.open{display:block}}
+@media print{.cols{display:block;height:auto}.side,.izbar,.ask,.izdd,.srch-pop{display:none!important}.ctr,.cm{overflow:visible}}
+</style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2064%2064%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230d1f35%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c9a84c%22%20stroke-width%3D%223.2%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M32%2011%2051%2022v20L32%2053%2013%2042V22z%22/%3E%3Cpath%20d%3D%22M13%2022l19%2011%2019-11M32%2033v20%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="manifest" href="/platform/itemzone/icons/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/platform/itemzone/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0d1f35">
+</head><body>
+<script>(function(){var O="https://aiplatmarket.com";function oa(p){return new Promise(function(res,rej){var w=window.open(O+"/api/auth/"+p+"/start?origin="+encodeURIComponent(location.origin),"apmAuth","width=480,height=680");if(!w)return rej();function h(e){if(e.origin!==O)return;var d=e.data;if(!d||d.type!=="apm-auth")return;removeEventListener("message",h);d.ok&&d.user?res(d.user):rej()}addEventListener("message",h)})}window.APM_AUTH={kakao:function(){return oa("kakao")},naver:function(){return oa("naver")},google:function(){return oa("google")}}})();</script>
 <!-- ══════════ HEADER — 그대로 <body> 최상단에 붙여넣기 ══════════ -->
 <script>
 /* ▼▼▼ APM_PROJECT 설정 — 이 프로젝트에 맞게 여기만 수정하세요 ▼▼▼ */
@@ -222,14 +251,14 @@ window.APM_PROJECT = {
   name: 'AI ItemZone',                    // 프로젝트 이름 (예: 'AI통합홍보센터'). 탭 제목·앱 이름에 사용. 상단 줄에는 기본으로 표시하지 않음(본문 제목과 중복 방지)
   topShowName: false,          // true 로 하면 상단 줄 날짜 앞에 프로젝트 이름도 표시 (기본 false: 날짜만 표시 → 본문 제목과 중복 없음)
   shortName: '아이템존',               // 홈 화면 아이콘 아래 짧은 이름 (예: 'AI홍보센터'). 비우면 name
-  iconBase: '',                // 아이콘 폴더 주소 (예: './icons/'). 비우면 head 에 직접 넣은 아이콘을 그대로 사용
-  icon: '📦',                    // (선택) 이모티콘 파비콘. 예: '🎯'. 값이 있으면 탭 아이콘을 이모티콘으로 바꿈 (로고 아이콘이 없는 프로젝트용)
+  iconBase: '/platform/itemzone/icons/',                // 아이콘 폴더 주소 (예: './icons/'). 비우면 head 에 직접 넣은 아이콘을 그대로 사용
+  icon: '',                    // (선택) 이모티콘 파비콘. 예: '🎯'. 값이 있으면 탭 아이콘을 이모티콘으로 바꿈 (로고 아이콘이 없는 프로젝트용)
   themeColor: '#0d1f35',       // 모바일 브라우저 상단바 색
   introUrl: '',                // 이 프로젝트 자체의 서비스 소개 주소. 예: '#intro'(같은 페이지 안), '/lifemap/about.html'. 비우면 AI플랫마켓 서비스 소개
   introLabel: 'ItemZone 소개',              // 푸터 링크 이름을 바꾸고 싶을 때 (비우면 '서비스 소개')
   communityUrl: '',            // 이 프로젝트 자체의 커뮤니티 주소. 비우면 AI플랫마켓 커뮤니티
   communityLabel: '',          // 푸터 링크 이름을 바꾸고 싶을 때 (비우면 '커뮤니티')
-  footerTitle: 'AI ItemZone · 미래 아이템 발굴',             // 푸터 왼쪽 제목 (비우면 'AI PLATMARKET · 월간 국민경제⊕')
+  footerTitle: 'AI ItemZone · AIPLATMARKET',             // 푸터 왼쪽 제목 (비우면 'AI PLATMARKET · 월간 국민경제⊕')
   footerDesc: 'AI가 함께 발굴하고, 검증하고, 사업화로 연결합니다',              // 푸터 왼쪽 설명 (비우면 '소상공인+소비자 상생 플랫폼')
   showRegister: false,         // 로그인 창에 '입점 신청하기'를 넣을지 (입점 신청은 메인 전용이라 기본 false. 필요한 프로젝트만 true)
   layout80: true,              // PC 에서 헤더·푸터 내용을 브라우저 가운데 80% 폭에 맞춤 (기본 true. 전체 폭으로 쓰려면 false)
@@ -552,13 +581,10 @@ window.APM_PROJECT = {
   </div>
 </div>
 <!-- ══════════ /HEADER ══════════ -->
-<main class="iz">
-<section class="hero noprint">
-  <h1>📦 AI ItemZone <small>미래 아이템 발굴</small></h1>
-  <p>AI가 미래 사회·기술 변화에서 사업 아이템 후보를 제안하면, 당신이 고르고 조합하고 검증합니다. 아이디어 입력에서 끝나지 않고 시장성·사업성 리포트와 R&amp;D 검토까지 이어집니다.</p>
-  <input class="sq" id="sq" placeholder="🔍 미래 아이템 검색 (예: 웨어러블, 소재, 음료)" oninput="search(this.value)">
-</section>
-<div class="flow noprint" id="flow"></div>
+<div class="izbar" id="izbar"><div class="izt"><button class="hb" aria-label="왼쪽 메뉴" onclick="side('L')">☰</button><div class="ttl" onclick="home()"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#0d1f35"/><g fill="none" stroke="#c9a84c" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M32 11 51 22v20L32 53 13 42V22z"/><path d="M13 22l19 11 19-11M32 33v20"/></g></svg><span>AI ItemZone</span></div><button class="hb" aria-label="오른쪽 메뉴" onclick="side('R')">☰</button></div>
+<button class="izs" onclick="srchOpen()">🔍 미래 아이템·분야·기술 검색...</button><div class="izg" id="izg"></div></div><div class="izdd" id="izdd"></div>
+<main class="iz"><div class="cols"><aside class="side" id="sideL"></aside>
+<section class="ctr"><div class="cm" id="cm"><div class="v" id="v-home"><div class="flow noprint" id="flow"></div>
 
 <section class="sec" id="s-survey">
   <h2>선택형 설문</h2><p class="sub">여러 개 선택할 수 있습니다. 선택 결과는 이 브라우저 안에서만 처리되며 서버에 개인정보를 저장하지 않습니다.</p>
@@ -598,8 +624,10 @@ window.APM_PROJECT = {
   </div>
 </section>
 
-<section class="sec" id="plans"><h2>이용료</h2><p class="sub">챗도우미 이용료 정책과 연계됩니다.</p><div class="plans" id="planList"></div></section>
-</main>
+<section class="sec"><h2>ItemZone이란?</h2><p class="sub" style="font-size:.8rem;line-height:1.7;color:#444">AI가 미래 사회·기술 변화에서 사업 아이템 후보를 제안하면, 당신이 고르고 조합하고 검증합니다. 아이디어 입력에서 끝나지 않고 시장성·사업성 리포트와 R&amp;D 검토까지 이어지는 AI 사업 코파일럿입니다.</p></section></div><div class="v hide" id="v-db"></div><div class="v hide" id="v-guide"></div><div class="v hide" id="v-plans"></div><div class="v hide" id="v-c"></div><div class="v hide" id="v-ask"></div></div>
+<div class="ask noprint"><input class="fi" id="askin" placeholder="AI에게 질문하세요 (예: 이 아이템의 규제 위험은?)" onkeydown="if(event.key==='Enter')ask()"><button class="btn" onclick="ask()">질문</button></div></section>
+<aside class="side" id="sideR"></aside></div></main>
+<div class="srch-pop" id="izSrch" onclick="if(event.target===this)srchClose()"><div class="srch-pop-box"><div class="srch-pop-hd"><span style="font-size:1.2rem">🔍</span><input class="srch-pop-inp" id="izSi" placeholder="미래 아이템·분야·기술 검색..." onkeydown="if(event.key==='Enter')srchGo(this.value)"><button class="srch-pop-btn" onclick="srchGo($('izSi').value)">검색</button><button class="srch-pop-close" onclick="srchClose()">✕</button></div><div class="srch-pop-body" id="izSb"></div></div></div>
 <!-- ══════════ FOOTER — 그대로 <body> 최하단(스크립트 앞)에 붙여넣기 ══════════ -->
 <footer>
   <div class="ft-outer">
@@ -1297,10 +1325,10 @@ const val=id=>($(id)||{}).value||'';
 function flow(n){$('flow').innerHTML=['미래 아이템 발굴','선택형 설문','AI 추천','아이템 선택','시장성·사업성 분석','사업화 리포트','R&D 검토'].map((t,i)=>`<span class="${i<=n?'on':''}">${t}</span>`).join('')}
 function go(id){setTimeout(()=>$(id).scrollIntoView({behavior:'smooth',block:'start'}),50)}
 function chips(){$('qs').innerHTML=Object.keys(Q).map(k=>`<div class="q">${QT[k]}</div><div class="chips">${Q[k].map(v=>`<button class="chip ${state.sel[k].includes(v)?'on':''}" onclick="tog('${k}','${v}')">${v}</button>`).join('')}</div>`).join('')}
-function tog(k,v){const a=state.sel[k],i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);chips()}
+function tog(k,v){const a=state.sel[k],i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);chips();updMy()}
 function rank(){const g={q1:'c',q2:'t',q3:'f'},act=Object.keys(g).filter(k=>state.sel[k].length&&!state.sel[k].includes('기타'));
  let r=DB.map(it=>{const h=act.filter(k=>it[g[k]].some(v=>state.sel[k].includes(v))).length,m=act.length?Math.round(h/act.length*100):50;return{it,m,s:m*.6+comp(it.sc)*.4}}).sort((a,b)=>b.s-a.s);
- if(state.q)r=r.filter(x=>(x.it.name+x.it.desc+x.it.t.join()).toLowerCase().includes(state.q.toLowerCase()));return r}
+ if(state.q)r=r.filter(x=>(x.it.name+x.it.desc+x.it.t.join()+x.it.c.join()).toLowerCase().includes(state.q.toLowerCase()));return r}
 function card(x){const it=x.it,s=ST[it.st];return`<div class="it"><span class="st ${s[1]}">${s[0]}</span><h3>${esc(it.name)}</h3><p>${esc(it.desc)}</p><div class="m"><span>설문 일치 ${x.m}%</span><span>종합 ${comp(it.sc)}점 (AI 예측)</span></div><button class="btn" onclick="pick('${it.id}')">이 아이템 선택</button></div>`}
 function showRec(all){const r=rank();$('cards').innerHTML=(all?r:r.slice(0,6)).map(card).join('')||'<p class="sub">검색 결과가 없습니다.</p>';$('s-rec').classList.remove('hide')}
 function recommend(){showRec(false);flow(2);go('s-rec')}
@@ -1308,7 +1336,7 @@ function search(v){state.q=v.trim();if(state.q){showRec(true);flow(2)}else showR
 const prof=()=>({customer:val('f-customer'),region:val('f-region'),budget:val('f-budget'),skills:val('f-skills'),idea:val('f-idea')});
 function itemBody(it){const p=prof();return{name:it.name,ind:(it.c||[]).join('·')||state.sel.q1.join('·'),desc:it.desc,customer:p.customer,region:p.region,budget:p.budget,skills:p.skills}}
 function parseJ(t){if(t&&typeof t==='object')return t;try{const a=t.indexOf('{'),b=t.lastIndexOf('}');return JSON.parse(t.slice(a,b+1))}catch(e){return null}}
-async function ai(step,it,fbObj){const body={step,item:itemBody(it),survey:state.sel,profile:prof()};
+async function ai(step,it,fbObj){const body={step,item:itemBody(it),survey:state.sel,profile:prof(),question:it.q||''};
  try{const r=await fetch('/api/itemzone/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();
   const j=parseJ(d.result!=null?d.result:(d.analysis!=null?d.analysis:d.text!=null?d.text:d));if(j&&typeof j==='object')return{data:j,engine:d.engine||''}}catch(e){}
  return{data:fbObj,fb:1}}
@@ -1348,7 +1376,44 @@ function handoff(){const it=state.item||{};return{module:'itemzone',version:'0.2
 window.AIPM_ITEMZONE={get:handoff};
 function copyHand(){const t=JSON.stringify(handoff(),null,2);try{navigator.clipboard.writeText(t).then(()=>alert('R&D 검토용 요약을 복사했습니다.'))}catch(e){prompt('복사해 사용하세요',t)}}
 window.APM_PROJECT&&0;
-$('planList').innerHTML=PLANS.map(p=>`<div class="plan"><h4>${p[0]}</h4><strong>${p[1]}</strong><span>${p[2]}</span><a href="https://chatdoumi.com" target="_blank" rel="noopener">시작하기</a></div>`).join('');
 chips();flow(1);
+const PL=[['Free','무료','기본 설문·AI 추천','추천 6개, 평가 카드 열람'],['Free+','9,900원','리포트 저장 확대','리포트 PDF 저장, 질문 확대'],['PRO','29,000원','전 단계 AI 분석','5단계 심화 분석, 로드맵'],['Gold','59,000원','심화 분석·우선 처리','신규 아이템 생성 확대, 우선 응답'],['비즈니스&프리미엄','99,000원~','팀·기관용 맞춤','다계정, 맞춤 리포트, 상담']];
+const MENU=[['home','🔭','미래 아이템 발굴'],['db','📚','아이템 DB'],['ana','🧭','9단계 코파일럿'],['cm','💬','커뮤니티'],['plans','💳','이용료'],['guide','📖','이용안내'],['rd','🔬','AIR&D 준비 중']];
+const CM=[['board','📋','게시판'],['meet','🤝','모임'],['meetmake','➕','모임만들기'],['notice','📢','공지사항']];
+const LINKS=[['특허 검색 KIPRIS','https://www.kipris.or.kr'],['창업지원 K-Startup','https://www.k-startup.go.kr'],['통계 KOSIS','https://kosis.kr'],['소상공인시장진흥공단','https://www.semas.or.kr'],['AI플랫마켓 홈','https://aiplatmarket.com'],['🤖 챗도우미','https://chatdoumi.com'],['🔬 AI R&D + SIMUL','https://chatdoumi.com/rd-simul']];
+let cur='home';const T=m=>window.apmToast?apmToast(m):alert(m);
+function vars(){const r=document.documentElement.style,g=document.querySelector('nav.gnb');r.setProperty('--gh',(g?g.offsetHeight:0)+'px');r.setProperty('--ib',$('izbar').offsetHeight+'px')}
+function side(x){const a=$('side'+x),b=$('side'+(x==='L'?'R':'L'));b.classList.remove('open');a.classList.toggle('open')}
+function view(n){document.querySelectorAll('.v').forEach(e=>e.classList.toggle('hide',e.id!=='v-'+n));cur=n;$('sideL').classList.remove('open');$('sideR').classList.remove('open');$('izdd').classList.remove('op');
+ if(n==='db'){state.q='';$('v-db').innerHTML='<h2 class="h2">📚 미래 아이템 DB</h2><div class="cards">'+rank().map(card).join('')+'</div>'}
+ if(n==='plans')$('v-plans').innerHTML='<h2 class="h2">💳 이용료</h2><p class="sub">챗도우미 이용료 정책과 연계됩니다.</p><div class="plans">'+PL.map(p=>`<div class="plan"><h4>${p[0]}</h4><strong>${p[1]}</strong><b>${p[2]}</b><span>${p[3]}</span><a href="https://chatdoumi.com" target="_blank" rel="noopener">시작하기</a></div>`).join('')+'</div>';
+ if(n==='guide')$('v-guide').innerHTML='<h2 class="h2">📖 이용안내</h2>'+['① 선택형 설문에서 관심 분야·기술·사업 형태를 고릅니다.','② AI가 추천한 미래 아이템 중 하나를 선택하거나 새 아이템을 생성합니다.','③ 평가 카드와 9단계 코파일럿으로 시장성·사업성을 검증합니다.','④ 사업화 리포트를 PDF로 저장하고 R&D 검토로 연결합니다.','※ 모든 점수는 AI 예측값이며 전문 검토를 대체하지 않습니다. 선택 데이터는 이 브라우저에서만 처리됩니다.'].map(x=>`<div class="sec mini" style="font-size:.82rem">${x}</div>`).join('');
+ if(n==='ask')drawAsk();
+ document.querySelectorAll('#izg button').forEach(b=>b.classList.toggle('on',b.dataset.k===n||(b.dataset.k==='cm'&&n==='c')));$('cm').scrollTop=0}
+function mnu(k,e){if(e)e.stopPropagation();if(k==='cm')return dd(e.currentTarget);if(k==='rd')return T('AIR&D 준비 중입니다. R&D 검토 연결 예정');if(k==='ana'){view('home');return state.item?go('s-ana'):T('먼저 아이템을 선택하세요')}view(k);if(k==='home')go('s-survey')}
+function dd(btn){const d=$('izdd'),r=btn.getBoundingClientRect();if(d.classList.contains('op')){d.classList.remove('op');return}
+ d.innerHTML=CM.map(c=>`<div onclick="comm('${c[0]}')"><span>${c[1]} ${c[2]}</span><i onclick="event.stopPropagation();comm('${c[0]}',1)" title="글쓰기">✏️</i></div>`).join('');d.style.top=r.bottom+'px';d.style.left=Math.min(r.left,innerWidth-210)+'px';d.classList.add('op')}
+document.addEventListener('click',e=>{if(!e.target.closest('.izdd'))$('izdd').classList.remove('op')});
+const posts=k=>{try{const a=JSON.parse(localStorage.getItem('iz_p_'+k)||'[]');return a.length||k!=='notice'?a:[{t:'AI ItemZone 미래 아이템 발굴 오픈',n:'운영팀',d:'2026.12.22',c:'선택형 설문으로 미래 아이템을 발굴하고 사업화 리포트까지 확인해 보세요.'}]}catch(e){return[]}};
+function comm(k,w){view('c');const kind=k==='meetmake'?'meet':k,b=CM.find(x=>x[0]===k),ps=posts(kind);
+ const f=(w||k==='meetmake')?`<div class="sec"><input class="fi" id="pt" placeholder="${kind==='meet'?'모임 이름':'제목'}"><textarea class="fi" id="pc" style="margin-top:8px" placeholder="${kind==='meet'?'일시·장소·인원·관심 분야를 적어주세요':'내용'}"></textarea><div class="row"><button class="btn" onclick="savePost('${kind}','${k}')">등록</button></div></div>`:'';
+ $('v-c').innerHTML=`<h2 class="h2"><span>${b[1]} ${b[2]}</span><button class="btn gold" onclick="comm('${k}',1)">✏️ 글쓰기</button></h2>`+f+(ps.length?ps.map(p=>`<div class="sec"><b>${esc(p.t)}</b><div class="sub">${esc(p.n)} · ${p.d}</div><div style="font-size:.8rem;line-height:1.6">${esc(p.c).replace(/\n/g,'<br>')}</div></div>`).join(''):'<p class="sub">아직 글이 없습니다. 첫 글을 남겨보세요.</p>')+'<p class="sub">※ MVP: 글은 이 브라우저에 저장됩니다. 서버 연동 시 공용 게시판으로 전환됩니다.</p>'}
+function savePost(kind,k){const t=val('pt').trim(),c=val('pc').trim();if(!t||!c)return T('제목과 내용을 입력해 주세요');let u=null;try{u=JSON.parse(localStorage.getItem('kakao_user')||localStorage.getItem('apm_user')||'null')}catch(e){}
+ const a=posts(kind).filter(x=>x.n!=='운영팀'||kind!=='notice'||localStorage.getItem('iz_p_notice'));a.unshift({t,c,n:(u&&u.name)||'익명',d:new Date().toLocaleDateString('ko-KR')});try{localStorage.setItem('iz_p_'+kind,JSON.stringify(a))}catch(e){}comm(k)}
+const chat=[];function drawAsk(){$('v-ask').innerHTML='<h2 class="h2">🤖 AI 질문·답변</h2>'+(chat.length?chat.map(c=>`<div class="bub q">${esc(c.q)}</div><div class="bub a">${c.a}</div>`).join(''):'<p class="sub">아래 입력창에 사업 아이템에 대해 궁금한 점을 물어보세요.</p>')}
+async function ask(){const q=val('askin').trim();if(!q)return;$('askin').value='';chat.push({q,a:'답변 생성 중...'});view('ask');const n=chat.length-1;
+ const r=await ai('ask',Object.assign({name:'',desc:'',c:[],t:[]},state.item||{},{q}),{answer:'AI 연결이 원활하지 않아 임시 안내를 드립니다. 질문을 구체화해 다시 시도해 주세요. 정확한 판단은 전문가 검토가 필요합니다.'});
+ chat[n].a=R(r.data.answer!=null?r.data.answer:r.data);if(cur==='ask')drawAsk()}
+function srchOpen(){$('izSb').innerHTML=`<div class="srch-sec-ttl">🔭 분야 빠른 검색</div><div class="srch-tags">${Q.q1.filter(x=>x!=='기타').map(x=>`<span class="srch-tag" onclick="srchGo('${x}')">${x}</span>`).join('')}</div><div class="srch-sec-ttl">⚙️ 기술 검색</div><div class="srch-tags">${Q.q2.filter(x=>x!=='기타').map(x=>`<span class="srch-tag" onclick="srchGo('${x}')">${x}</span>`).join('')}</div><div class="srch-sec-ttl">🧭 바로가기</div><div class="srch-tags"><span class="srch-tag" onclick="srchClose();view('db')">아이템 DB</span><span class="srch-tag" onclick="srchClose();mnu('ana')">9단계 코파일럿</span><span class="srch-tag" onclick="srchClose();comm('board')">게시판</span><span class="srch-tag" onclick="srchClose();view('plans')">이용료</span></div><div class="srch-sec-ttl">🌐 사업 정보·AI 서비스</div><div class="srch-tags">${LINKS.map(l=>`<span class="srch-tag" onclick="window.open('${l[1]}','_blank','noopener')">${l[0]}</span>`).join('')}</div>`;$('izSrch').classList.add('op');setTimeout(()=>$('izSi').focus(),50)}
+function srchClose(){$('izSrch').classList.remove('op')}
+function srchGo(v){v=(v||'').trim();srchClose();if(!v)return;view('home');search(v);go('s-rec')}
+function updMy(){const s=state.sel,a=[].concat(s.q1,s.q2,s.q3);$('mySel').innerHTML=(a.length?a.map(x=>`<span class="st ok" style="margin:2px">${esc(x)}</span>`).join(''):'<p>아직 선택한 항목이 없습니다.</p>')+(state.item?`<p><b>선택 아이템</b><br>${esc(state.item.name)}</p>`:'')}
+function home(){state.sel={q1:[],q2:[],q3:[]};state.item=null;state.q='';['f-customer','f-region','f-idea','f-skills'].forEach(i=>$(i).value='');['s-rec','s-ana','s-rep'].forEach(i=>$(i).classList.add('hide'));chips();flow(1);view('home');updMy();window.scrollTo({top:0,behavior:'smooth'})}
+const _pick=pick;pick=function(a,b){_pick(a,b);updMy()};
+$('izg').innerHTML=MENU.map(m=>`<button data-k="${m[0]}" onclick="mnu('${m[0]}',event)">${m[1]} ${m[2]}</button>`).join('');
+$('sideL').innerHTML=`<div class="box"><h4>메뉴</h4>${MENU.map(m=>`<div class="lk" onclick="mnu('${m[0]}',event)">${m[1]} ${m[2]}</div>${m[0]==='cm'?CM.map(c=>`<div class="lk sub2" onclick="comm('${c[0]}')">${c[1]} ${c[2]}</div>`).join(''):''}`).join('')}</div><div class="box"><h4>빠른 바로가기</h4>${LINKS.map(l=>`<a class="lk" href="${l[1]}" target="_blank" rel="noopener">↗ ${l[0]}</a>`).join('')}</div><div class="box"><h4>내 선택</h4><div class="mini" id="mySel"></div></div>`;
+$('sideR').innerHTML=`<div class="box"><h4>이용안내</h4><div class="mini"><p>① 설문 → ② 추천 → ③ 검증 → ④ 리포트</p><p>점수는 AI 예측값이며 전문 검토를 대체하지 않습니다.</p><div class="lk" onclick="view('guide')">자세히 보기 ›</div></div></div><div class="box"><h4>이용료</h4><div class="mini">${PL.map(p=>`<p><b>${p[0]}</b> · ${p[1]}</p>`).join('')}<div class="lk" onclick="view('plans')">요금제 비교 ›</div></div></div><div class="box"><h4>추천 메뉴</h4><div class="chips">${['웨어러블','신소재','스마트안경','AI','바이오'].map(x=>`<button class="chip" onclick="srchGo('${x}')">${x}</button>`).join('')}</div><div class="lk" onclick="comm('meetmake')">🤝 모임 만들기</div><div class="lk" onclick="comm('notice')">📢 공지사항</div><div class="lk" onclick="ask2()">🤖 AI에게 질문하기</div><a class="lk" href="https://aiplatmarket.com/#feedback" target="_blank" rel="noopener">💡 불편사항·개선 제안</a></div>`;
+function ask2(){$('askin').focus()}
+updMy();vars();addEventListener('resize',vars);addEventListener('load',()=>{vars();if(scrollY<5&&innerWidth>900){const a=document.querySelector('.apm-top');if(a)scrollTo(0,a.offsetHeight)}});
 </script>
 </body></html>

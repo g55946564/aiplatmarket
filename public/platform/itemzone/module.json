@@ -3,16 +3,19 @@
   "group": "platform",
   "title": "AI아이템존",
   "icon": "📦",
-  "description": "AI 사업 코파일럿 (9단계)",
-  "version": "0.0.1",
-  "status": "planned",
-  "routes": [
-    "/itemzone",
-    "/platform/itemzone/"
-  ],
+  "description": "AI 사업 코파일럿 — 미래 아이템 발굴·검증·사업화 리포트·R&D 연결",
+  "version": "0.2.0",
+  "status": "dev",
+  "routes": ["/itemzone", "/platform/itemzone/"],
   "subdomain": "itemzone.aiplatmarket.com",
   "framework_version": "1.0.0",
-  "ai_features": [],
+  "ai_core": {
+    "enabled": true,
+    "engines": ["gpt", "claude", "gemini", "rule"],
+    "endpoint": "/api/itemzone/analyze",
+    "steps": ["future_gen", "market", "patent", "competitor", "gov", "codev", "biz", "ask"]
+  },
+  "links": { "airnd": "planned", "lifemap": "planned", "market": "planned", "promotion": "planned" },
   "owner": "형식",
-  "created": "2026-06-18"
+  "updated": "2026-12-23"
 }
