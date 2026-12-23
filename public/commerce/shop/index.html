@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>더착한쇼핑(몰) | AI가 연결하는 대한민국 생활경제 플랫폼</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%20width%3D%22512%22%20height%3D%22512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%230d1f35%22%2F%3E%3Cg%20transform%3D%22translate%28256%20256%29%20scale%281.12%29%20translate%28-256%20-271%29%22%3E%3Cpath%20d%3D%22M150%20196h212l18%20214a22%2022%200%200%201-22%2024H154a22%2022%200%200%201-22-24z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M194%20196v-26a62%2062%200%200%201%20124%200v26%22%20fill%3D%22none%22%20stroke%3D%22%23c9a84c%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M256%20388c-52-36-72-64-72-90%200-22%2017-38%2038-38%2014%200%2027%208%2034%2020%207-12%2020-20%2034-20%2021%200%2038%2016%2038%2038%200%2026-20%2054-72%2090z%22%20fill%3D%22%231a7a4a%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
-<link rel="apple-touch-icon" href="/commerce/shop/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/commerce/shop/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/commerce/shop/icons/apple-touch-icon.png">
 <link rel="manifest" href="/commerce/shop/manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -660,6 +661,13 @@ html.fs-lg{font-size:112.5%}
 .rv-sh b{font-size:.78rem}
 .rv-foot{font-size:.68rem;color:var(--g4);padding:0 var(--pad) 16px;line-height:1.6}
 .ship-row{margin-top:5px}.ship-b{display:inline-block;font-size:.62rem;font-weight:700;padding:2px 7px;border-radius:8px}
+
+/* ═ v1.6 : 패널은 자체 GNB 위치에서 펼침 · 타이틀바 날짜 ═ */
+@media not all and (min-width:1280px){.side-l,.side-r{top:var(--tabs-top,0)}.side-ov{inset:var(--tabs-top,0) 0 0 0}}
+.tb-left{display:flex;align-items:center;gap:10px;min-width:0}
+.tb-date{font-size:.74rem;color:rgba(255,255,255,.72);white-space:nowrap}
+.d-s{display:none}
+@media(max-width:480px){.d-l{display:none}.d-s{display:inline}}
 </style>
 </head>
 <body>
@@ -674,9 +682,8 @@ html.fs-lg{font-size:112.5%}
 
   <!-- ① 타이틀 바 : 로고 + 홈으로 + 로그인(최상단 우측) -->
   <div class="tb-bar">
-    <a href="https://aiplatmarket.com/" class="tb-logo">AI<em>PLAT</em>MARKET</a>
+    <div class="tb-left"><a href="https://aiplatmarket.com/" class="tb-logo">AI<em>PLAT</em>MARKET</a><span class="tb-date" aria-label="오늘 날짜"><span class="d-l" id="tbDateL"></span><span class="d-s" id="tbDateS"></span></span></div>
     <div class="tb-right">
-      <a href="https://aiplatmarket.com/" class="tb-home"><span class="hm-l">← AI플랫마켓 홈으로</span><span class="hm-s">← 홈으로</span></a>
       <span class="tb-user"><button class="tb-login" id="tbLogin" onclick="doLogin()">👤 로그인</button><div class="tb-menu" id="tbMenu"></div></span>
     </div>
   </div>
@@ -729,8 +736,8 @@ html.fs-lg{font-size:112.5%}
         <div class="gcdrop" id="gcdrop-comm">
           <div class="gcdrop-list">
             <a class="gcdi" href="/shop" target="_blank" rel="noopener" onclick="closeCats()">🛍️ AI더착한쇼핑(몰) <span class="gcdi-badge">독립</span></a>
-            <a class="gcdi" href="/shop#reverse" onclick="closeCats();showV('reverse');return false">🔄 거꾸로쇼핑 <span class="gcdi-badge">NEW</span></a>
             <a class="gcdi" href="/shop#share" onclick="closeCats();showV('share');return false">🤝 나눔쇼핑 <span class="gcdi-badge">NEW</span></a>
+            <a class="gcdi" href="/shop#reverse" onclick="closeCats();showV('reverse');return false">🔄 거꾸로쇼핑 <span class="gcdi-badge">NEW</span></a>
             <a class="gcdi" onclick="showPage('local-products');closeCats()">🌾 지역특산품관</a>
             <a class="gcdi" onclick="showPage('good');closeCats()">💚 더착한가게</a>
             <a class="gcdi" onclick="showPage('newprod');closeCats()">🆕 더착한상품</a>
@@ -866,8 +873,8 @@ html.fs-lg{font-size:112.5%}
     <div class="sc-inner" id="shopCats">
       <div class="sctab on"  data-v="home"     onclick="showV('home')">🏠 홈</div>
       <div class="sctab"     data-v="products"  onclick="showV('products')">🛍 더착한상품</div>
-      <div class="sctab"     data-v="reverse"   onclick="showV('reverse')">🔄 거꾸로쇼핑</div>
       <div class="sctab"     data-v="share"     onclick="showV('share')">🤝 나눔쇼핑</div>
+      <div class="sctab"     data-v="reverse"   onclick="showV('reverse')">🔄 거꾸로쇼핑</div>
       <div class="sctab"     data-v="ai"        onclick="showV('ai')">⭐ AI추천</div>
       <div class="sctab"     data-v="stores"    onclick="showV('stores')">🏪 더착한가게</div>
       <div class="sctab"     data-v="stories"   onclick="showV('stories')">📖 더착한스토리</div>
@@ -1857,8 +1864,8 @@ function openPromo(n){showV('promo');renderPromo(n==='답례품'?'기념품':(PR
 const PCARDS=[ // [이동뷰, 아이콘, 태그, 제목, 설명, 버튼, 배경그라데이션]
  ['apply','📢','오픈 기념','더착한쇼핑 오픈 기념 — 입점 셀러 모집 중','생산자·소상공인·창작자 누구나 셀러로 입점하세요. AI 사전검증 후 승인됩니다.','입점신청 →','#0d5c36,#1a7a4a'],
  ['products','🛍','더착한상품','국산 생활상품 · 지역 특산품','생산자 이야기가 담긴 믿을 수 있는 상품을 만나보세요.','상품 보기 →','#1a3556,#0d1f35'],
- ['reverse','🔄','거꾸로쇼핑','사고·배우면 받는 쇼핑','스폰서가 리워드와 배송비를 지원하는 새로운 쇼핑 방식입니다.','거꾸로쇼핑 →','#7a5a10,#1a7a4a'],
  ['share','🤝','나눔쇼핑','나누면 이웃이 웃어요','무료나눔·재고나눔·기부를 스폰서 후원으로 배송까지 연결합니다.','나눔쇼핑 →','#0d5c36,#22a05a'],
+ ['reverse','🔄','거꾸로쇼핑','사고·배우면 받는 쇼핑','스폰서가 리워드와 배송비를 지원하는 새로운 쇼핑 방식입니다.','거꾸로쇼핑 →','#7a5a10,#1a7a4a'],
  ['ai','⭐','AI추천','AI가 골라드리는 오늘의 추천','제철·인증·지역 직거래를 종합해 큐레이션합니다.','추천 보기 →','#7a5a10,#c9a84c'],
  ['stores','🏪','더착한가게','우리 동네 착한가게 찾기','맛집·카페·생활서비스·전통시장까지 한 곳에서 확인하세요.','가게 보기 →','#0d5c36,#15603e'],
  ['stories','📖','더착한스토리','당신의 이야기가 플랫폼의 자산이 됩니다','생산자·가게·소비자 이야기를 남기면 AP가 적립됩니다.','스토리 보기 →','#6b3f1d,#a8703a'],
@@ -1917,13 +1924,13 @@ function closeSettings(){$('st-modal').classList.remove('on');document.body.styl
 ShopSet.load();
 
 /* 사이드바 (PC: 좌우 고정 · 모바일/태블릿: 햄버거로 펼침) */
-const SIDE_MENU=[['home','🏠','홈'],['products','🛍','더착한상품'],['reverse','🔄','거꾸로쇼핑'],['share','🤝','나눔쇼핑'],['ai','⭐','AI추천'],['stores','🏪','더착한가게'],['stories','📖','더착한스토리'],['live','🎥','라이브홈쇼핑'],['promo','🎁','판촉물'],['cat','📂','전체카테고리'],['local','🌾','지역특산품관'],['korea','🇰🇷','국산관'],['global','🌍','글로벌관'],['rental','🚚','렌탈'],['cert','🏅','더착한인증'],['plans','📋','판매자 요금제'],['fcs','💎','AP 시스템'],['seller','🛒','셀러센터'],['apply','📢','입점신청']];
+const SIDE_MENU=[['home','🏠','홈'],['products','🛍','더착한상품'],['share','🤝','나눔쇼핑'],['reverse','🔄','거꾸로쇼핑'],['ai','⭐','AI추천'],['stores','🏪','더착한가게'],['stories','📖','더착한스토리'],['live','🎥','라이브홈쇼핑'],['promo','🎁','판촉물'],['cat','📂','전체카테고리'],['local','🌾','지역특산품관'],['korea','🇰🇷','국산관'],['global','🌍','글로벌관'],['rental','🚚','렌탈'],['cert','🏅','더착한인증'],['plans','📋','판매자 요금제'],['fcs','💎','AP 시스템'],['seller','🛒','셀러센터'],['apply','📢','입점신청']];
 $('sideMenu').innerHTML=SIDE_MENU.map(m=>`<button class="side-item${m[0]==='home'?' on':''}" data-sv="${m[0]}" onclick="showV('${m[0]}')"><span class="si">${m[1]}</span>${m[2]}</button>`).join('');
 function sideSync(id){document.querySelectorAll('.side-item[data-sv]').forEach(b=>b.classList.toggle('on',b.dataset.sv===id));closeSides();}
 function toggleSide(w){const me=$(w==='l'?'sideL':'sideR'),other=$(w==='l'?'sideR':'sideL');other.classList.remove('open');me.classList.toggle('open');const on=me.classList.contains('open');$('sideOv').classList.toggle('on',on);document.body.style.overflow=on?'hidden':'';}
 function closeSides(){['sideL','sideR'].forEach(i=>$(i).classList.remove('open'));$('sideOv').classList.remove('on');document.body.style.overflow='';}
 matchMedia('(min-width:1280px)').addEventListener('change',e=>{if(e.matches)closeSides();});
-function setHdrH(){const h=$('all-hdr');if(h)document.documentElement.style.setProperty('--hdr-h',h.offsetHeight+'px');}
+function setHdrH(){const h=$('all-hdr'),r=document.documentElement.style;if(h){r.setProperty('--hdr-h',h.offsetHeight+'px');const t=document.querySelector('.shop-cats');if(t)r.setProperty('--tabs-top',Math.round(t.getBoundingClientRect().top)+'px');}}
 setHdrH();addEventListener('resize',setHdrH);addEventListener('load',setHdrH);
 if(window.ResizeObserver)new ResizeObserver(setHdrH).observe($('all-hdr'));
 
@@ -2007,6 +2014,8 @@ function doSearch(q){
   showV('search');
   ShopDB.logClick('search',q);
 }
+function paintDate(){const d=new Date(),w='일월화수목금토'[d.getDay()],p=n=>String(n).padStart(2,'0');$('tbDateL').textContent=d.getFullYear()+'.'+p(d.getMonth()+1)+'.'+p(d.getDate())+' ('+w+')';$('tbDateS').textContent=p(d.getMonth()+1)+'.'+p(d.getDate())+'('+w+')';}
+paintDate();setInterval(paintDate,60000);
 renderInfo();renderRvSh();
 </script>
 <script>
