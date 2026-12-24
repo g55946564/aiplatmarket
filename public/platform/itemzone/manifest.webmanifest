@@ -1,0 +1,32 @@
+{
+  "id": "/itemzone",
+  "name": "AI ItemZone",
+  "short_name": "아이템존",
+  "description": "AI 사업 코파일럿 · 미래 아이템 발굴",
+  "lang": "ko",
+  "scope": "/itemzone",
+  "start_url": "/itemzone",
+  "display": "standalone",
+  "background_color": "#0d1f35",
+  "theme_color": "#0d1f35",
+  "icons": [
+    {
+      "src": "/platform/itemzone/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/platform/itemzone/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/platform/itemzone/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
