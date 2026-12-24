@@ -1,15 +1,41 @@
 {
   "id": "shop",
   "group": "commerce",
-  "title": "AI더착한쇼핑(몰)",
+  "title": "더착한쇼핑(몰)",
+  "brand": "더착한쇼핑(몰)",
   "icon": "🛍️",
-  "description": "AI 큐레이션 기반 착한 소비 쇼핑몰",
-  "version": "0.1.0",
-  "status": "planned",
+  "description": "AI가 연결하는 대한민국 생활경제 플랫폼 — 생산자·상품·가게·소비자·AI 연결",
+  "version": "1.1.0",
+  "status": "dev",
   "routes": ["/shop", "/commerce/shop/"],
   "subdomain": "shop.aiplatmarket.com",
-  "framework_version": "2.0.0",
-  "ai_core": { "enabled": true, "engines": ["gemini", "gpt", "claude", "rule"] },
-  "owner": "형식",
-  "updated": "2026-07-18"
+  "assets": { "manifest": "/commerce/shop/manifest.webmanifest", "icons": "/commerce/shop/icons/" },
+  "layout": {
+    "pc_width": "80%",
+    "sidebars": { "left": "바로가기 메뉴 + 설정", "right": "생활·쇼핑 정보 (가로 메뉴 + 세로 내용)", "drawer_below_px": 1280 }
+  },
+  "menu": ["home","products","share","reverse","ai","stores","stories","live","cat","promo","local","korea","global","rental","cert","plans","fcs","seller","apply"],
+  "auth": {
+    "api": "/api/shop/auth",
+    "server_file": "routes/shop-auth.js",
+    "methods": ["email", "kakao", "naver", "google", "phone"],
+    "admin": "환경변수로 자동 인식 (ADMIN_PHONE / ADMIN_KAKAO_ID / ADMIN_NAVER_ID / ADMIN_EMAIL)",
+    "session": "HttpOnly 쿠키 shop_sid",
+    "shared_storage_keys": ["kakao_user", "apm_user", "apm_admin_logged"]
+  },
+  "shipping_policy": ["free", "cod_discount", "pickup_free"],
+  "ai_core": { "enabled": true, "tasks": ["product-recommendation", "product-description-gen", "story-curation", "seo-tag-gen", "sns-content-gen", "seller-verify", "live-support"] },
+  "firebase": {
+    "planned": true,
+    "collections": ["shop_users","shop_products","shop_sellers","shop_stories","shop_stores","shop_lives","shop_applications","shop_interactions","shop_sponsors","shop_rewards","appoint_balances","appoint_transactions"]
+  },
+  "features": {
+    "ui_mvp": true, "login": true, "search_ui": true, "reverse_share_ui": true,
+    "firebase_data": "planned", "seller_center": "planned", "cart_payment": "planned",
+    "admin": "planned", "ai_core": "planned", "settlement_engine": "planned", "ap_point": "ui_only"
+  },
+  "related_modules": ["/lifemap", "/itemzone", "/eduzone", "/promotion", "/community", "/culture", "/gamezone"],
+  "docs": "docs/shop/더착한쇼핑_아키텍처설계서_v1.1.md",
+  "owner": "김형식",
+  "updated": "2026-12-24"
 }
