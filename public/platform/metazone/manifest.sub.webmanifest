@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "AI메타플랫존",
+  "short_name": "AI메타존",
+  "lang": "ko",
+  "description": "AI Digital Twin & Meta Civilization Platform — AI플랫마켓",
+  "scope": "/",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d1f35",
+  "theme_color": "#0e4a30",
+  "icons": [
+    {
+      "src": "/platform/metazone/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/platform/metazone/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/platform/metazone/icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
