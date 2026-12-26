@@ -1,13 +1,13 @@
 {
-  "id": "/promo/",
+  "id": "/promo",
   "name": "AI통합홍보센터",
   "short_name": "AI홍보센터",
   "description": "AI플랫마켓 AI통합홍보센터",
   "lang": "ko",
-  "start_url": "/promo/",
-  "scope": "/promo/",
+  "start_url": "/promo",
+  "scope": "/promo",
   "display": "standalone",
-  "background_color": "#ffffff",
+  "background_color": "#0d1f35",
   "theme_color": "#0d1f35",
   "icons": [
     {

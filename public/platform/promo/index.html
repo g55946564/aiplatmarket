@@ -226,7 +226,7 @@ body{margin:0;font-family:var(--fs);background:#dfe5ee;color:var(--navy)}
 .tab.soon{color:#a9aeb6}
 
 /* 3단: 좌 20% · 중앙 60% · 우 20% */
-.cols{display:grid;grid-template-columns:20% 60% 20%;align-items:start;flex:1}
+.cols{display:grid;grid-template-columns:25% 50% 25%;align-items:start;flex:1}
 .side{position:sticky;top:var(--headH);height:calc(100vh - var(--headH));height:calc(100dvh - var(--headH));overflow-y:auto;background:#fff;padding:14px 12px 24px;scrollbar-width:thin}
 .side-left{border-right:1px solid var(--g2)}
 .side-right{border-left:1px solid var(--g2)}
@@ -1028,6 +1028,14 @@ window.APM_PROJECT = {
         <div class="gc-g"><input id="ga-v" type="number" min="0" placeholder="방문 수" oninput="gcAn()"><input id="ga-c" type="number" min="0" placeholder="관심 클릭 수" oninput="gcAn()">
         <input id="ga-s" type="number" min="0" placeholder="신청·문의 수" oninput="gcAn()"><input id="ga-m" type="number" min="0" placeholder="사용한 광고비(원, 선택)" oninput="gcAn()"></div>
         <div class="gc-out" id="ga-out">방문 수를 입력하면 관심률과 신청 전환율이 계산됩니다. (직접 입력한 값 기준)</div></div>
+
+      <div class="gc-sec" id="gc-join"><h3>🤝 이용자 참여·후원 방식 <span class="bd ok">안내문 작성 작동</span><span class="bd soon">수집·결제 연동 준비 중</span></h3>
+        <p class="gc-s">아이디어에 이용자가 함께하는 여러 방식을 골라 안내문을 만들고 커뮤니티에 올릴 수 있습니다. <b>이 센터는 금전 투자 모집, 수익·원금 보장, 지분·대출 중개를 하지 않습니다.</b> 금전이 오가는 참여는 관련 법령에 따른 등록·인가 사업자를 통해야 하며, 법률 검토 후에 제공 여부를 정합니다.</p>
+        <div class="gc-s"><b>추천 순서</b> ① 관심·응원과 의견 모으기 → ② 재능·멘토 참여로 보완 → ③ 사전구매 의향으로 수요 확인 → ④ 후원형(결제 연동 후). 앞 단계 반응이 쌓인 뒤 다음 단계로 가는 것이 안전합니다.</div>
+        <div class="pf-grid" id="gjModes"></div>
+        <div class="gc-g" style="margin-top:10px"><input id="gj-name" placeholder="아이디어·상품 이름"><input id="gj-need" placeholder="필요한 것 (선택, 예: 디자이너 1명)"></div>
+        <button class="gc-btn" onclick="gjMake()">안내문 만들기</button><button class="gc-btn sub" onclick="gjPost()">커뮤니티에 올리기</button><button class="gc-btn sub" onclick="gcCopy('gj-out')">복사</button>
+        <div class="gc-out" id="gj-out">참여 방식을 고르고 「안내문 만들기」를 누르세요.</div></div>
 
       <div class="gc-sec" id="gc-rel"><h3>📱 앱 출시 준비 체크리스트 <span class="bd ok">작동</span><span class="bd loc">이 브라우저에만 저장</span></h3>
         <p class="gc-s">앱 개발창과 합의한 내용을 정리한 목록입니다. <span class="bd ok">확정</span> 합의된 항목 · <span class="bd soon">미정</span> 결정 대기. 체크 표시는 직접 하는 것이며, 앱·서버의 실제 진행 상태는 자동으로 반영되지 않습니다(<span class="bd soon">연동 준비 중</span>). Play 등록 요건은 공식 문서로 최종 확인하세요.</p>
@@ -2314,9 +2322,9 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   function pfDraw() {
     $('pfGrid').innerHTML = PJ.map(function (p, i) { return '<div class="pf-card"><div class="pf-ico">' + escapeHtml(p[0]) + '</div><b>' + escapeHtml(p[1]) + '</b><span class="d">' + escapeHtml(p[2]) + '</span><div class="pf-act"><a class="gc-btn" href="' + escapeHtml(withCid(p[3])) + '" target="_blank" rel="noopener">바로가기 ↗</a><button class="gc-btn sub" onclick="pfCopy(' + i + ')">안내 복사</button></div></div>'; }).join('');
   }
-  var CATS = [['all', '전체'], ['ads', '광고주'], ['sup', '서포터즈 모임'], ['meet', '모임 만들기'], ['quick', '간편 홍보하기'], ['free', '자유 게시판']];
+  var CATS = [['all', '전체'], ['ads', '광고주'], ['sup', '서포터즈 모임'], ['meet', '모임 만들기'], ['quick', '간편 홍보하기'], ['join', '참여·후원'], ['free', '자유 게시판']];
   var CFG = { ads: ['광고주끼리 홍보 경험과 궁금한 점을 나눕니다.', '업종·지역', '홍보 목표 (선택)'], sup: ['서포터즈 활동 모집과 후기를 나눕니다.', '활동 분야', '모임 일정 (선택)'],
-    meet: ['함께할 모임을 직접 만들고 참여할 분을 모읍니다.', '일시·장소 또는 온라인 *', '모집 인원 (선택)'], quick: ['내 가게·상품 홍보 글과 링크를 간단히 올립니다.', '홍보 링크 (https://…)', '태그 (선택)'], free: ['질문·후기·노하우를 자유롭게 나눕니다.', '', ''] };
+    meet: ['함께할 모임을 직접 만들고 참여할 분을 모읍니다.', '일시·장소 또는 온라인 *', '모집 인원 (선택)'], quick: ['내 가게·상품 홍보 글과 링크를 간단히 올립니다.', '홍보 링크 (https://…)', '태그 (선택)'], join: ['아이디어에 함께할 참여 방식(응원·재능·피드백·멘토링 등)을 제안하거나 모읍니다. 금전 투자 모집과 수익 약속은 올릴 수 없습니다.', '참여 방식 *', '필요한 것 (선택)'], free: ['질문·후기·노하우를 자유롭게 나눕니다.', '', ''] };
   var cur = 'all', label = function (c) { for (var i = 0; i < CATS.length; i++) if (CATS[i][0] === c) return CATS[i][1]; return '자유 게시판'; };
   window.cmtForm = function (c) {                                   /* 게시판에 맞게 입력칸 이름을 바꿈 */
     var f = CFG[c] || CFG.free; $('cmt-cat').value = c; $('cmGuide').textContent = f[0];
@@ -2331,6 +2339,8 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     var c = $('cmt-cat').value, name = $('cmt-name').value.trim(), title = $('cmt-title').value.trim(), body = $('cmt-body').value.trim(), x1 = $('cmt-x1').value.trim(), x2 = $('cmt-x2').value.trim();
     if (!name || !title || !body) { toast('필수 항목(*)을 입력해 주세요'); return; }
     if (c === 'meet' && !x1) { toast('모임의 일시·장소를 입력해 주세요'); return; }
+    if (c === 'join' && !x1) { toast('참여 방식을 입력해 주세요'); return; }
+    if (/(수익|이자|배당|원금).{0,6}(보장|확정|약속)|투자금|투자 ?유치|지분|배당|이자 ?지급/.test((title + ' ' + body + ' ' + x1 + ' ' + x2).split('금전 투자 모집과 수익·원금 보장은 받지 않습니다').join(''))) { toast('금전 투자 모집·수익 약속 표현은 올릴 수 없습니다'); return; }
     if (c === 'quick' && x1 && !/^https?:\/\//i.test(x1)) { toast('홍보 링크는 https:// 로 시작해야 합니다'); return; }
     if (!CFG[c] || !CFG[c][1]) { x1 = ''; x2 = ''; }
     var L = loadList(STORE_KEY_CMT); L.unshift({ id: 'cmt_' + Date.now(), cat: c, author: name, title: title, body: body, x1: x1, x2: x2, createdAt: new Date().toISOString() });
@@ -2382,5 +2392,31 @@ function apmAuthLink(k, t) {
   var m = t + '은(는) 준비 중입니다. 서버 연동 후 제공됩니다.';
   if (typeof apmToast === 'function') apmToast(m); else if (typeof toast === 'function') toast(m);
 }
+
+/* ═══ 이용자 참여·후원 방식: 안내문 만들기 (금전 투자 모집·수익 약속은 제공하지 않음) ═══ */
+(function () {
+  var M = [['cheer', '👏', '관심·응원', '관심 표시, 공유, 응원 댓글로 참여 (금전 없음)', 'ok'], ['feedback', '🗳', '의견·피드백', '설문, 아이디어 투표, 베타 체험 의견 제출', 'ok'],
+    ['talent', '🛠', '재능·시간 참여', '디자인·개발·번역·촬영 등 재능이나 시간을 나눔 (조건은 당사자 간에 결정)', 'ok'], ['supporter', '📣', '서포터즈·홍보', '후기 작성, 공유, 홍보 활동으로 참여', 'ok'],
+    ['mentor', '🧑‍🏫', '멘토·전문가 검토', '경험자·전문가가 사업 계획과 홍보안을 검토', 'ok'], ['preorder', '🛒', '사전구매 의향', '결제 없이 구매 의향만 확인 (수집·결제 연동 준비 중)', 'soon'],
+    ['reward', '🎁', '후원형(리워드형)', '후원 후 제품·서비스로 보답 (결제·환불 정책 필요, 연동 준비 중)', 'soon'], ['group', '👥', '공동구매', '여러 명이 함께 구매해 혜택 (연동 준비 중)', 'soon'],
+    ['equity', '📈', '지분·수익 공유형 투자', '자금 모집과 수익 분배는 관련 법령의 등록·규제 대상일 수 있어 법률 검토 전에는 제공하지 않습니다', 'legal'],
+    ['loan', '💳', '이용자 간 대출·이자형', '관련 법령의 규제 대상일 수 있어 제공하지 않습니다', 'legal']];
+  var T = { ok: '<span class="bd ok">선택 가능</span>', soon: '<span class="bd soon">연동 준비 중</span>', legal: '<span class="bd soon">법률 검토 필요 · 제공 안 함</span>' };
+  document.addEventListener('DOMContentLoaded', function () {
+    $('gjModes').innerHTML = M.map(function (m, i) { return '<label class="pf-card" style="' + (m[4] === 'ok' ? 'cursor:pointer' : 'opacity:.7') + '"><div class="pf-ico">' + m[1] + '</div><b>' + (m[4] === 'ok' ? '<input type="checkbox" class="gjc" data-i="' + i + '" style="width:auto;margin-right:6px">' : '') + m[2] + '</b><span class="d">' + m[3] + '</span><div>' + T[m[4]] + '</div></label>'; }).join('');
+  });
+  function pick() { var s = []; document.querySelectorAll('.gjc:checked').forEach(function (c) { s.push(M[+c.dataset.i]); }); return s; }
+  window.gjMake = function () {
+    var s = pick(), n = ($('gj-name').value || $('gl-name').value || '').trim() || '(아이디어 이름)', need = $('gj-need').value.trim();
+    if (!s.length) { toast('참여 방식을 하나 이상 고르세요'); return; }
+    $('gj-out').textContent = '💡 ' + n + ' — 함께할 수 있는 방법\n' + s.map(function (m) { return '✔ ' + m[2] + ': ' + m[3]; }).join('\n') + (need ? '\n\n필요한 것: ' + need : '') + '\n\n※ 금전 투자 모집과 수익·원금 보장은 받지 않습니다. 참여 조건은 당사자 간에 정합니다. AP 적립은 기준 확정 후 안내되며 현재는 적립되지 않습니다.';
+  };
+  window.gjPost = function () {
+    gjMake(); var s = pick(); if (!s.length) return;
+    switchView('community', false); cmtSet('join');
+    $('cmt-title').value = (($('gj-name').value || $('gl-name').value || '').trim() || '아이디어') + ' — 참여 방식 제안'; $('cmt-body').value = $('gj-out').textContent; $('cmt-x1').value = s.map(function (m) { return m[2]; }).join(', '); $('cmt-x2').value = $('gj-need').value.trim();
+    $('cmt-name').focus(); toast('내용을 확인하고 닉네임을 입력한 뒤 「글 등록」을 누르세요');
+  };
+})();
 </script>
 </body></html>
