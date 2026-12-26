@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI플랫마켓 앱 설치(manifest) 점검</title>
+<style>body{font-family:Pretendard,'Noto Sans KR',sans-serif;margin:0;background:#f7f7f5;color:#2a2f36;line-height:1.6}main{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:1.2rem}.box{background:#fff;border:1px solid #ececea;border-radius:12px;padding:14px;margin:12px 0;font-size:.84rem}
+table{width:100%;border-collapse:collapse;font-size:.76rem}th,td{border-bottom:1px solid #ececea;padding:7px 6px;text-align:left;vertical-align:top;word-break:break-all}th{background:#f0f2f5}
+.bad{background:#fdeceb}.ok{background:#eaf5ef}.w{background:#fbf5e3}button,textarea{font:inherit}button{background:#1a3556;color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer}textarea{width:100%;height:60px;border:1px solid #dcdcd8;border-radius:8px;padding:8px;box-sizing:border-box}
+code{background:#f0f2f5;padding:1px 5px;border-radius:4px}</style></head><body><main>
+<h1>🔧 앱 설치(manifest) 점검</h1>
+<div class="box">이 도메인의 프로젝트별 manifest 를 읽어 <b>id · scope · start_url</b> 충돌을 찾습니다. 이 파일을 사이트 루트(예: <code>public/pwa-check.html</code>)에 올리고 <code>/pwa-check.html</code> 로 여세요. AI플랫마켓과 챗도우미(chatdoumi.com)는 도메인이 달라 각각 따로 실행합니다.<br>
+<b>핵심</b>: manifest 에 <code>scope</code> 가 없으면 <code>start_url</code> 의 폴더가 자동 범위가 됩니다. 예) <code>start_url:"/aird"</code> 이고 scope 가 없으면 범위는 <code>/</code> (사이트 전체) → 그 앱 하나만 설치돼도 나머지가 "이미 설치됨"이 됩니다.</div>
+<div class="box">추가로 점검할 경로(줄바꿈 구분, 선택): <textarea id="ex" placeholder="/aird&#10;/lifemap"></textarea><p><button onclick="run()">점검 시작</button> <button onclick="cp()" style="background:#c9a84c;color:#1a1206">결과 복사</button> <span id="st"></span></p></div>
+<div id="sum" class="box" style="display:none"></div><div class="box" style="overflow-x:auto"><table id="tb"></table></div>
+<script>
+const IDS=['','aird','simul','itemzone','eduzone','culture','gamezone','metazone','lifemap','promotion','market','localfood','goodstore','newproduct','recipe','promo','startup','regionaleconomy','live','tv','music','community','sports','travel','news'];
+let R=[];const $=id=>document.getElementById(id);
+async function chk(p){const r={p:p||'/',issues:[]},path=p||'/';try{const res=await fetch(path);if(!res.ok){r.issues.push('페이지 '+res.status);return r}
+ const d=new DOMParser().parseFromString(await res.text(),'text/html'),l=d.querySelector('link[rel="manifest"]');if(!l){r.issues.push('manifest 링크 없음');return r}
+ const mu=new URL(l.getAttribute('href'),res.url);r.mu=mu.pathname;const mr=await fetch(mu);if(!mr.ok){r.issues.push('manifest '+mr.status+' (파일 없음)');return r}
+ let m;try{m=await mr.json()}catch(e){r.issues.push('manifest 가 JSON 이 아님');return r}
+ const sp=new URL(m.start_url||'/',mu).pathname;r.start=sp;r.scope=m.scope?new URL(m.scope,mu).pathname:sp.replace(/[^/]*$/,'');r.id=m.id?new URL(m.id,location.origin).pathname:sp;
+ if(!m.id)r.issues.push('id 없음');if(!m.scope)r.issues.push('scope 없음 → 자동 범위 "'+r.scope+'"');
+ if(r.scope==='/'&&path!=='/')r.issues.push('⛔ 범위가 "/" : 사이트 전체를 덮음');
+ if(!sp.startsWith(r.scope))r.issues.push('start_url 이 scope 밖');if(!path.startsWith(r.scope))r.issues.push('접속 주소가 scope 밖');
+ if(!(m.icons||[]).some(i=>/192/.test(i.sizes||''))||!(m.icons||[]).some(i=>/512/.test(i.sizes||'')))r.issues.push('192/512 아이콘 없음');
+}catch(e){r.issues.push('접속 실패: 이 도메인에 올린 페이지에서 열어야 합니다 ('+e.message+')')}return r}
+async function run(){if(location.protocol==='file:'){$('st').textContent='⚠️ 파일로 직접 열면 동작하지 않습니다. 서버에 올린 https 주소로 여세요(또는 pwa-check-console.js 사용).';return}$('st').textContent='점검 중...';let ids=IDS.map(x=>x?'/'+x:'');try{const m=await(await fetch('/api/modules')).json();Object.keys(m).forEach(k=>ids.includes('/'+k)||ids.push('/'+k))}catch(e){}
+ const q=new URLSearchParams(location.search).get('paths');if(q)ids=q.split(',');$('ex').value.split('\n').map(x=>x.trim()).filter(Boolean).forEach(x=>ids.includes(x)||ids.push(x));
+ R=[];for(const p of ids)R.push(await chk(p));
+ const ok=R.filter(r=>r.start);R.forEach(a=>{if(!a.start)return;ok.forEach(b=>{if(a!==b&&a.p!==b.p&&b.start.startsWith(a.scope)&&b.p.startsWith(a.scope.replace(/\/$/,'')||'/'))a.issues.push('범위가 '+b.p+' 를 포함 → 이 앱이 설치되면 '+b.p+' 는 "이미 설치됨"');if(a!==b&&a.id===b.id)a.issues.push('id 가 '+b.p+' 와 같음')})});
+ $('tb').innerHTML='<tr><th>경로</th><th>id</th><th>scope</th><th>start_url</th><th>문제</th><th>권장 값</th></tr>'+R.map(r=>{const bad=r.issues.length,rec=r.p==='/'?'(메인은 "/" 가 정상. 다른 프로젝트를 먼저 설치하거나 메인 설치 안내를 따로)':`"id":"${r.p}","scope":"${r.p}","start_url":"${r.p}"`;return`<tr class="${bad?(r.issues.some(x=>/⛔|포함|같음|없음|JSON|확인/.test(x))?'bad':'w'):'ok'}"><td>${r.p}</td><td>${r.id||'-'}</td><td>${r.scope||'-'}</td><td>${r.start||'-'}</td><td>${r.issues.join('<br>')||'✅ 이상 없음'}</td><td>${bad?rec:''}</td></tr>`}).join('');
+ const nb=R.filter(r=>r.issues.length).length;$('sum').style.display='block';$('sum').innerHTML=`점검 ${R.length}개 중 문제 있는 곳 <b>${nb}개</b>. 빨간 줄부터 수정하세요. "범위가 / " 이거나 "id 같음"이 하나라도 있으면 그 앱이 설치된 뒤 다른 앱 설치가 막힙니다.`;$('st').textContent='완료'}
+function cp(){const t=JSON.stringify(R.map(r=>({p:r.p,id:r.id,scope:r.scope,start:r.start,issues:r.issues})),null,1);navigator.clipboard?navigator.clipboard.writeText(t).then(()=>alert('복사했습니다')):prompt('복사',t)}
+</script></main></body></html>
