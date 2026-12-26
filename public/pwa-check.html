@@ -11,7 +11,7 @@ code{background:#f0f2f5;padding:1px 5px;border-radius:4px}</style></head><body><
 <div class="box">추가로 점검할 경로(줄바꿈 구분, 선택): <textarea id="ex" placeholder="/aird&#10;/lifemap"></textarea><p><button onclick="run()">점검 시작</button> <button onclick="cp()" style="background:#c9a84c;color:#1a1206">결과 복사</button> <span id="st"></span></p></div>
 <div id="sum" class="box" style="display:none"></div><div class="box" style="overflow-x:auto"><table id="tb"></table></div>
 <script>
-const IDS=['','aird','simul','itemzone','eduzone','culture','gamezone','metazone','lifemap','promotion','market','localfood','goodstore','newproduct','recipe','promo','startup','regionaleconomy','live','tv','music','community','sports','travel','news'];
+const IDS=location.hostname.includes('chatdoumi')?['','rd-simul','trading','lucky']:['','lifemap','metazone','growth','academy','itemzone','culture','promo','shop','newspaper','paper'];
 let R=[];const $=id=>document.getElementById(id);
 async function chk(p){const r={p:p||'/',issues:[]},path=p||'/';try{const res=await fetch(path);if(!res.ok){r.issues.push('페이지 '+res.status);return r}
  const d=new DOMParser().parseFromString(await res.text(),'text/html'),l=d.querySelector('link[rel="manifest"]');if(!l){r.issues.push('manifest 링크 없음');return r}
@@ -23,7 +23,7 @@ async function chk(p){const r={p:p||'/',issues:[]},path=p||'/';try{const res=awa
  if(!sp.startsWith(r.scope))r.issues.push('start_url 이 scope 밖');if(!path.startsWith(r.scope))r.issues.push('접속 주소가 scope 밖');
  if(!(m.icons||[]).some(i=>/192/.test(i.sizes||''))||!(m.icons||[]).some(i=>/512/.test(i.sizes||'')))r.issues.push('192/512 아이콘 없음');
 }catch(e){r.issues.push('접속 실패: 이 도메인에 올린 페이지에서 열어야 합니다 ('+e.message+')')}return r}
-async function run(){if(location.protocol==='file:'){$('st').textContent='⚠️ 파일로 직접 열면 동작하지 않습니다. 서버에 올린 https 주소로 여세요(또는 pwa-check-console.js 사용).';return}$('st').textContent='점검 중...';let ids=IDS.map(x=>x?'/'+x:'');try{const m=await(await fetch('/api/modules')).json();Object.keys(m).forEach(k=>ids.includes('/'+k)||ids.push('/'+k))}catch(e){}
+async function run(){if(location.protocol==='file:'){$('st').textContent='⚠️ 파일로 직접 열면 동작하지 않습니다. 서버에 올린 https 주소로 여세요(또는 pwa-check-console.js 사용).';return}$('st').textContent='점검 중...';let ids=IDS.map(x=>x?'/'+x:'');
  const q=new URLSearchParams(location.search).get('paths');if(q)ids=q.split(',');$('ex').value.split('\n').map(x=>x.trim()).filter(Boolean).forEach(x=>ids.includes(x)||ids.push(x));
  R=[];for(const p of ids)R.push(await chk(p));
  const ok=R.filter(r=>r.start);R.forEach(a=>{if(!a.start)return;ok.forEach(b=>{if(a!==b&&a.p!==b.p&&b.start.startsWith(a.scope)&&b.p.startsWith(a.scope.replace(/\/$/,'')||'/'))a.issues.push('범위가 '+b.p+' 를 포함 → 이 앱이 설치되면 '+b.p+' 는 "이미 설치됨"');if(a!==b&&a.id===b.id)a.issues.push('id 가 '+b.p+' 와 같음')})});
