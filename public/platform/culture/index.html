@@ -307,6 +307,13 @@ footer{background:linear-gradient(135deg,#2b1a45,#1a1238)!important}.ft-intro{fo
 /* 로그인 창: 아이디 찾기 | 비밀번호 찾기 | 회원가입하기 */
 .cl-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.78rem;margin:12px 0 2px;color:#b3b9c2}
 .cl-links a{color:#4a5565;text-decoration:none;padding:3px 2px}.cl-links a:hover{text-decoration:underline}.cl-links a.su{color:#0d1f35;font-weight:800}
+
+/* 비디오 스튜디오 엔진 */
+.c-eng{background:#fff;border:1px solid #e3e0ef;border-radius:14px;padding:14px;margin:12px 0}
+.c-chipst{display:inline-block;font-size:.68rem;padding:2px 9px;border-radius:99px;background:#eceaf8;color:#4a3f9a;white-space:nowrap}.c-chipst.run{background:#fdf0d5;color:#8a5a00}.c-chipst.ok{background:#d9f2ea;color:#14664f}
+.c-sc{border:1px solid #e3e0ef;border-radius:11px;padding:9px 10px;margin-bottom:8px;background:#fbfafe}.c-sc .h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:.8rem}
+.c-two2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:900px){.c-two2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1521,6 +1528,61 @@ function cAuthLink(k){var u=CULTURE_AUTH_URL[k],msg={findId:'아이디 찾기는
 var _bm=apmBuildModal;apmBuildModal=function(){var had=!!document.getElementById('apmLoginModal');_bm();if(had)return;var b=document.getElementById('apmIdPwBtn');if(!b||document.getElementById('clLinks'))return;
  var d=document.createElement('div');d.id='clLinks';d.className='cl-links';d.innerHTML='<a href="#" onclick="cAuthLink(\'findId\');return false">아이디 찾기</a><span aria-hidden="true">|</span><a href="#" onclick="cAuthLink(\'findPw\');return false">비밀번호 찾기</a><span aria-hidden="true">|</span><a class="su" href="#" onclick="cAuthLink(\'signup\');return false">회원가입하기</a>';
  b.parentNode.insertBefore(d,b.nextSibling)};
+
+/* ── 비디오 스튜디오 엔진: 제작 영역 · 모델 어댑터 · 장면/캐릭터 관리 · 테스트/실제 모드 · 사용량 ──
+   외부 영상 AI 호출과 API 키는 서버에서만 처리합니다. 서버가 window.CULTURE_VIDEO.request(job) 를 제공하면 '실제 API 모드'가 열립니다.
+   job = {project, scene, model, prompt, ratio} → Promise<{status}> */
+var AREAS=['AI 광고·홍보 영상','숏폼·SNS 영상','유튜브 콘텐츠','교육·설명 영상','문화예술 영상·뮤직비디오','애니메이션','영화·드라마','SF·미래문명·우주 영상','자유 창작 영상'];
+var VM=[['runway','Runway'],['kling','Kling AI'],['veo','Google Veo'],['seedance','Seedance'],['own','자체 모델 (향후)']];
+/* 모델 추천 기준표: 임시 값입니다. 모델별 공식 API·가격·상업 이용 조건을 확인한 뒤 서버/관리자 설정으로 교체하세요. */
+var REC={quality:['veo','kling','runway','seedance'],speed:['seedance','runway','kling','veo'],cost:['seedance','kling','runway','veo']};
+function vmName(id){var m=VM.filter(function(x){return x[0]===id})[0];return m?m[1]:id}
+function engReady(){return !!(window.CULTURE_VIDEO&&window.CULTURE_VIDEO.request)}
+function pp(){var p=find(cur);if(p){p.scenes=p.scenes||[];p.sheet=p.sheet||[];p.log=p.log||[];p.model=p.model||'runway';p.mode=p.mode||'test'}return p}
+function vKeep(){vSave(1)}
+function scAdd(t){var p=pp();vKeep();p.scenes.push({id:'s'+Date.now()+p.scenes.length,t:t||'',prompt:'',st:'대기',nar:'',sub:''});store();render()}
+function scDel(i){var p=pp();vKeep();p.scenes.splice(i,1);store();render()}
+function scSet(i,k,v){var p=pp();p.scenes[i][k]=v;store()}
+function scFromText(){var p=pp();vKeep();var s=(p.data[2]||'').split('\n').map(function(x){return x.trim()}).filter(function(x){return x&&x.charAt(0)!=='['&&x.length>2});if(!s.length){toast('스토리보드 글을 먼저 작성하거나 장면을 직접 추가해 주세요.');return}s.slice(0,12).forEach(function(x){p.scenes.push({id:'s'+Date.now()+p.scenes.length,t:x.slice(0,120),prompt:'',st:'대기',nar:'',sub:''})});store();render()}
+function shAdd(){var p=pp();vKeep();p.sheet.push({n:'',d:''});store();render()}
+function shDel(i){var p=pp();vKeep();p.sheet.splice(i,1);store();render()}
+function shSet(i,k,v){var p=pp();p.sheet[i][k]=v;store()}
+function engSet(k,v){var p=pp();vKeep();p[k]=v;store();render()}
+function sheetText(p){return p.sheet.filter(function(x){return x.n||x.d}).map(function(x){return (x.n||'대상')+': '+(x.d||'')}).join('; ')}
+/* 모델별 프롬프트 최적화 — 예시 템플릿입니다. 모델별 공식 가이드 확인 후 서버 규칙으로 교체하세요. */
+function buildPrompt(p,s,m){var sh=sheetText(p),d=s.t||p.name,r=p.ratio;
+ var T={runway:d+'. Cinematic lighting, smooth camera motion. '+(sh?'Keep consistent: '+sh+'. ':'')+'Aspect '+r+'.',
+  kling:'장면: '+d+'. 카메라: 천천히 다가가는 샷. '+(sh?'일관성 유지 — '+sh+'. ':'')+'화면비 '+r+', 자연스러운 움직임.',
+  veo:'Shot: '+d+'\nSubject/Action: from storyboard\nStyle: cinematic, '+(p.area||'free')+'\n'+(sh?'Consistency: '+sh+'\n':'')+'Aspect: '+r,
+  seedance:d+' | '+(sh?sh+' | ':'')+'multi-shot, natural motion | '+r,
+  own:d+(sh?' | '+sh:'')+' | '+r}; return T[m]||T.runway}
+function scPrompt(i){var p=pp();vKeep();var s=p.scenes[i];s.prompt=buildPrompt(p,s,p.model);store();render()}
+function logUse(p,s){p.log.unshift({at:now(),scene:s.t.slice(0,20),model:p.model,mode:p.mode});p.log=p.log.slice(0,30);store()}
+function scSt(pid,i,st){var p=find(pid);if(!p||!p.scenes[i])return;p.scenes[i].st=st;store();if(view==='video'&&cur===pid)render()}
+function scReq(i){var p=pp();vKeep();var s=p.scenes[i];if(!s.prompt)s.prompt=buildPrompt(p,s,p.model);
+ if(p.model==='own'){toast('자체 영상 생성 모델은 향후 연결 예정입니다.');return}
+ if(p.mode==='real'){if(!engReady()){toast('실제 API 모드는 서버 연동 후 사용할 수 있어요.');return}
+  s.st='요청됨';logUse(p,s);store();render();window.CULTURE_VIDEO.request({project:p.id,scene:s.id,model:p.model,prompt:s.prompt,ratio:p.ratio}).then(function(r){scSt(p.id,i,(r&&r.status)||'완료')}).catch(function(){scSt(p.id,i,'실패');toast('생성 요청에 실패했어요.')});return}
+ s.st='요청됨';logUse(p,s);store();render();var id=p.id;setTimeout(function(){scSt(id,i,'생성 중')},1200);setTimeout(function(){scSt(id,i,'완료(테스트)')},3200)}
+function scReqAll(){var p=pp();p.scenes.forEach(function(s,i){if(s.st==='대기'||s.st==='실패')scReq(i)})}
+function recShow(){var p=pp(),q=($('engQ')||{}).value||'quality',o=REC[q].map(vmName);var e=$('engRec');if(e)e.innerHTML='<b>'+esc(p.area||'선택한 영역')+'</b> · 우선순위 '+({quality:'품질',speed:'속도',cost:'비용'}[q])+' → 비교 후보: <b>'+o.slice(0,3).join(' → ')+'</b><br><small>임시 기준표입니다. 모델별 공식 API·가격·상업 이용 조건 확인 전에는 참고만 하세요.</small>'}
+function chip(st){return '<span class="c-chipst '+(st==='완료(테스트)'||st==='완료'?'ok':(st==='요청됨'||st==='생성 중'?'run':''))+'">'+esc(st)+'</span>'}
+function scenePanel(p){return '<div class="c-eng"><div class="c-vh" style="margin-top:0"><h3>🎞 장면 관리</h3><span>'+p.scenes.length+'개</span></div>'+(p.scenes.length?p.scenes.map(function(s,i){return '<div class="c-sc"><div class="h"><b>장면 '+(i+1)+'</b><button class="c-btn alt" style="padding:2px 10px;font-size:.72rem" onclick="scDel('+i+')">삭제</button></div><input class="c-in" value="'+esc(s.t)+'" placeholder="장면 설명" onchange="scSet('+i+',\'t\',this.value)"></div>'}).join(''):'<p class="c-help">아직 장면이 없어요. 아래 버튼으로 추가하세요.</p>')+'<div class="c-bar" style="justify-content:flex-start"><button class="c-btn alt" onclick="scAdd()">+ 장면 추가</button><button class="c-btn alt" onclick="scFromText()">스토리보드 글에서 장면 만들기</button></div>'+
+ '<div class="c-vh"><h3>👤 캐릭터·상품 시트</h3><span>모든 장면 프롬프트에 포함</span></div>'+p.sheet.map(function(x,i){return '<div class="c-two2" style="margin-bottom:6px"><input class="c-in" value="'+esc(x.n)+'" placeholder="이름 (예: 지우)" onchange="shSet('+i+',\'n\',this.value)"><div style="display:flex;gap:6px"><input class="c-in" value="'+esc(x.d)+'" placeholder="외형·특징" onchange="shSet('+i+',\'d\',this.value)"><button class="c-btn alt" style="padding:0 10px" onclick="shDel('+i+')">✕</button></div></div>'}).join('')+'<button class="c-btn alt" onclick="shAdd()">+ 캐릭터·상품 추가</button></div>'}
+function enginePanel(p){var q=function(v,l,cur2,dis){return '<option value="'+v+'"'+(v===cur2?' selected':'')+(dis?' disabled':'')+'>'+l+'</option>'};
+ return '<div class="c-eng"><div class="c-vh" style="margin-top:0"><h3>⚙️ 영상 AI 엔진</h3><span>어댑터 방식 · 모델 교체 가능</span></div><div class="c-two2"><div><label class="c-l" for="engM">실행 모드</label><select class="c-sel" id="engM" onchange="engSet(\'mode\',this.value)">'+q('test','테스트 모드 (실제 생성 아님)',p.mode)+q('real','실제 API 모드'+(engReady()?'':' — 서버 연동 준비 중'),p.mode,!engReady())+'</select></div><div><label class="c-l" for="engModel">영상 AI</label><select class="c-sel" id="engModel" onchange="engSet(\'model\',this.value)">'+VM.map(function(m){return q(m[0],m[1],p.model,m[0]==='own')}).join('')+'</select></div></div>'+
+ '<div class="c-note">'+(p.mode==='real'?'실제 API 모드: 서버를 통해 영상 AI에 요청하며 비용이 발생할 수 있어요.':'테스트 모드: 진행 상태만 흉내 내며 영상은 만들어지지 않고 비용도 들지 않습니다.')+' 각 모델의 공식 API 제공 여부·가격·상업 이용 조건 확인 후 연결합니다.</div>'+
+ '<div class="c-vh"><h3>모델 추천</h3><span>용도·우선순위 기준</span></div><div class="c-two2"><div><label class="c-l" for="engA">제작 영역</label><select class="c-sel" id="engA" onchange="engSet(\'area\',this.value)"><option value="">선택 안 함</option>'+AREAS.map(function(a){return q(a,a,p.area||'')}).join('')+'</select></div><div><label class="c-l" for="engQ">우선순위</label><select class="c-sel" id="engQ"><option value="quality">품질</option><option value="speed">속도</option><option value="cost">비용</option></select></div></div><div class="c-bar" style="justify-content:flex-start"><button class="c-btn alt" onclick="recShow()">추천 보기</button></div><div class="c-help" id="engRec">추천 보기를 누르면 비교할 후보가 나와요.</div>'+
+ '<div class="c-vh"><h3>장면별 생성</h3><span>모델: '+esc(vmName(p.model))+'</span></div>'+(p.scenes.length?p.scenes.map(function(s,i){return '<div class="c-sc"><div class="h"><b>장면 '+(i+1)+' '+chip(s.st)+'</b><span><button class="c-btn alt" style="padding:2px 9px;font-size:.72rem" onclick="scPrompt('+i+')">프롬프트 만들기</button> <button class="c-btn go" style="padding:2px 9px;font-size:.72rem" onclick="scReq('+i+')">생성 요청</button></span></div><div style="font-size:.78rem;color:#4a4566">'+esc(s.t||'(설명 없음)')+'</div>'+(s.prompt?'<textarea class="c-ta" style="min-height:70px;margin-top:6px;font-size:.76rem" onchange="scSet('+i+',\'prompt\',this.value)">'+esc(s.prompt)+'</textarea>':'')+'</div>'}).join('')+'<div class="c-bar" style="justify-content:flex-start"><button class="c-btn go" onclick="scReqAll()">대기 중인 장면 모두 요청</button></div>':'<p class="c-help">먼저 스토리보드 단계에서 장면을 만들어 주세요.</p>')+
+ '<div class="c-vh"><h3>사용량·비용</h3><span>이 프로젝트</span></div><div class="c-help">예상 비용: 조회 준비 중 (공통 요금제·AI Point 정책 연동 후 표시) · 요청 기록 '+p.log.length+'건</div>'+(p.log.length?'<div style="font-size:.72rem;color:#6b6786;margin-top:6px">'+p.log.slice(0,5).map(function(l){return esc(l.at)+' · '+esc(vmName(l.model))+' · '+(l.mode==='real'?'실제':'테스트')+' · '+esc(l.scene||'장면')}).join('<br>')+'</div>':'')+
+ '<div class="c-note">자체 영상 생성 모델은 향후 연결할 수 있도록 모델 목록에 자리만 마련해 두었어요.</div></div>'}
+function editPanel(p){return '<div class="c-eng"><div class="c-vh" style="margin-top:0"><h3>🎬 편집 · 음성 · 자막</h3><span>장면별 입력</span></div>'+(p.scenes.length?p.scenes.map(function(s,i){return '<div class="c-sc"><div class="h"><b>장면 '+(i+1)+' '+chip(s.st)+'</b></div><div style="font-size:.76rem;color:#6b6786;margin-bottom:5px">'+esc(s.t)+'</div><input class="c-in" value="'+esc(s.nar)+'" placeholder="나레이션" onchange="scSet('+i+',\'nar\',this.value)" style="margin-bottom:5px"><input class="c-in" value="'+esc(s.sub)+'" placeholder="자막" onchange="scSet('+i+',\'sub\',this.value)"></div>'}).join(''):'<p class="c-help">장면이 없어요. 스토리보드 단계에서 만들어 주세요.</p>')+'<div class="c-note">영상 이어 붙이기·음성 합성·최종 출력은 편집 엔진 연동 준비 중입니다. 지금은 나레이션·자막 원고를 저장해 둘 수 있어요.</div></div>'}
+var _vv2=V.video;V.video=function(){var p=pp(),h=_vv2();
+ if(!p){return h.replace('<label class="c-l" for="vTopic">','<label class="c-l" for="vArea">제작 영역</label><select class="c-sel" id="vArea"><option value="">선택 안 함</option>'+AREAS.map(function(a){return '<option>'+a+'</option>'}).join('')+'</select><label class="c-l" for="vTopic">')}
+ var k=p.si===2?scenePanel(p)+'':p.si===3?enginePanel(p):p.si===4?editPanel(p):'';
+ return k?h.replace('<label class="c-l" for="vRatio">',function(m){return k+m}):h};
+var _vb=vBegin;vBegin=function(){var a=$('vArea'),av=a?a.value:'';_vb();var p=find(cur);if(p&&av){p.area=av;store()}};
+var _tc=toolCards;toolCards=function(){return '<div class="c-tools">'+TOOLS.concat([['🎬','Seedance','공식 API 제공 여부·가격 확인 후 연결','확인 중','','linear-gradient(135deg,#0f766e,#14b8a6)']]).map(function(t){var b='<div class="th" style="background:'+t[5]+'"><span>'+t[0]+' '+t[1]+'</span></div><div class="tb">'+t[2]+'</div><div class="tl">'+(t[4]?t[3]+' →':'공식 주소 확인 후 연결')+'</div>';return t[4]?'<a class="c-tool" href="'+t[4]+'" target="_blank" rel="noopener">'+b+'</a>':'<div class="c-tool" style="cursor:default">'+b+'</div>'}).join('')+'</div>'};
 wLoad();load();importLegacy();gLoad();if(HM[location.hash])view=HM[location.hash];drawGnb();drawPanels();render();fit();
 addEventListener('resize',function(){fit();if(!matchMedia('(max-width:900px)').matches)side()});addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 </script>

@@ -2,13 +2,13 @@
  "id": "/culture",
  "name": "AI문화예술",
  "short_name": "AI문화예술",
+ "lang": "ko",
  "description": "창작·제작·전시·출판·유통을 잇는 문화예술 플랫폼",
+ "scope": "/culture",
  "start_url": "/culture",
- "scope": "/",
  "display": "standalone",
  "background_color": "#1a1238",
  "theme_color": "#231a4a",
- "lang": "ko",
  "icons": [
   {
    "src": "/platform/culture/icons/icon-72.png",
