@@ -736,7 +736,8 @@ window.APM_PROJECT = {
     <button class="tab" data-tab="platform" onclick="switchView('platform')">🏢 플랫폼 자체 홍보</button>
     <button class="tab" data-tab="promo" onclick="switchView('promo')">🎁 판촉물</button>
     <button class="tab" data-tab="community" onclick="switchView('community')">💬 커뮤니티</button>
-    <button class="tab" data-tab="strategy" onclick="switchView('strategy')">🚀 성장 운영센터</button>
+    <button class="tab" data-tab="strategy" onclick="switchView('strategy')">🚀 성장참여센터</button>
+      <button class="tab" data-tab="influencer" onclick="switchView('influencer')">🌟 AI인플루언서</button>
   </div>
 
 </div>
@@ -996,9 +997,17 @@ window.APM_PROJECT = {
     <!-- 🚀 통합 마케팅 전략본부 (로드맵) -->
     <section class="panel" id="panel-strategy">
       <span class="tone-strip volunteer">🚀 아이디어 → 랜딩 → 홍보 → 반응 확인 · 서버 없이 쓰는 1단계</span>
-      <h2>성장 운영센터</h2>
+      <h2>성장참여센터</h2>
       <p class="lead">내 아이디어를 소개하고 홍보하고 반응을 확인하는 순서를 한 곳에서 따라 할 수 있습니다. 작성한 내용은 <b>이 브라우저에만 저장</b>됩니다. <span class="bd ok">작동</span> 지금 쓸 수 있음 · <span class="bd loc">이 브라우저에만 저장</span> · <span class="bd soon">연동 준비 중</span> 서버 연결 후 사용</p>
       <div class="gc-flow" id="gcFlow"></div>
+
+      <div class="gc-sec" id="gc-join"><h3>🤝 이용자 참여·후원 방식 <span class="bd ok">안내문 작성 작동</span><span class="bd soon">수집·결제 연동 준비 중</span></h3>
+        <p class="gc-s">아이디어에 이용자가 함께하는 여러 방식을 골라 안내문을 만들고 커뮤니티에 올릴 수 있습니다. <b>이 센터는 금전 투자 모집, 수익·원금 보장, 지분·대출 중개를 하지 않습니다.</b> 금전이 오가는 참여는 관련 법령에 따른 등록·인가 사업자를 통해야 하며, 법률 검토 후에 제공 여부를 정합니다.</p>
+        <div class="gc-s"><b>추천 순서</b> ① 관심·응원과 의견 모으기 → ② 재능·멘토 참여로 보완 → ③ 사전구매 의향으로 수요 확인 → ④ 후원형(결제 연동 후). 앞 단계 반응이 쌓인 뒤 다음 단계로 가는 것이 안전합니다.</div>
+        <div class="pf-grid" id="gjModes"></div>
+        <div class="gc-g" style="margin-top:10px"><input id="gj-name" placeholder="아이디어·상품 이름"><input id="gj-need" placeholder="필요한 것 (선택, 예: 디자이너 1명)"></div>
+        <button class="gc-btn" onclick="gjMake()">안내문 만들기</button><button class="gc-btn sub" onclick="gjPost()">커뮤니티에 올리기</button><button class="gc-btn sub" onclick="gcCopy('gj-out')">복사</button>
+        <div class="gc-out" id="gj-out">참여 방식을 고르고 「안내문 만들기」를 누르세요.</div></div>
 
       <div class="gc-sec" id="gc-land"><h3>💡 아이디어 소개 랜딩페이지 초안 <span class="bd ok">작동</span><span class="bd loc">이 브라우저에만 저장</span></h3>
         <p class="gc-s">입력하면 소개 페이지 초안이 만들어집니다. 게시와 고객 신청 수집은 <span class="bd soon">연동 준비 중</span>이며, 지금은 HTML로 내려받아 직접 올릴 수 있습니다.</p>
@@ -1029,14 +1038,6 @@ window.APM_PROJECT = {
         <input id="ga-s" type="number" min="0" placeholder="신청·문의 수" oninput="gcAn()"><input id="ga-m" type="number" min="0" placeholder="사용한 광고비(원, 선택)" oninput="gcAn()"></div>
         <div class="gc-out" id="ga-out">방문 수를 입력하면 관심률과 신청 전환율이 계산됩니다. (직접 입력한 값 기준)</div></div>
 
-      <div class="gc-sec" id="gc-join"><h3>🤝 이용자 참여·후원 방식 <span class="bd ok">안내문 작성 작동</span><span class="bd soon">수집·결제 연동 준비 중</span></h3>
-        <p class="gc-s">아이디어에 이용자가 함께하는 여러 방식을 골라 안내문을 만들고 커뮤니티에 올릴 수 있습니다. <b>이 센터는 금전 투자 모집, 수익·원금 보장, 지분·대출 중개를 하지 않습니다.</b> 금전이 오가는 참여는 관련 법령에 따른 등록·인가 사업자를 통해야 하며, 법률 검토 후에 제공 여부를 정합니다.</p>
-        <div class="gc-s"><b>추천 순서</b> ① 관심·응원과 의견 모으기 → ② 재능·멘토 참여로 보완 → ③ 사전구매 의향으로 수요 확인 → ④ 후원형(결제 연동 후). 앞 단계 반응이 쌓인 뒤 다음 단계로 가는 것이 안전합니다.</div>
-        <div class="pf-grid" id="gjModes"></div>
-        <div class="gc-g" style="margin-top:10px"><input id="gj-name" placeholder="아이디어·상품 이름"><input id="gj-need" placeholder="필요한 것 (선택, 예: 디자이너 1명)"></div>
-        <button class="gc-btn" onclick="gjMake()">안내문 만들기</button><button class="gc-btn sub" onclick="gjPost()">커뮤니티에 올리기</button><button class="gc-btn sub" onclick="gcCopy('gj-out')">복사</button>
-        <div class="gc-out" id="gj-out">참여 방식을 고르고 「안내문 만들기」를 누르세요.</div></div>
-
       <div class="gc-sec" id="gc-rel"><h3>📱 앱 출시 준비 체크리스트 <span class="bd ok">작동</span><span class="bd loc">이 브라우저에만 저장</span></h3>
         <p class="gc-s">앱 개발창과 합의한 내용을 정리한 목록입니다. <span class="bd ok">확정</span> 합의된 항목 · <span class="bd soon">미정</span> 결정 대기. 체크 표시는 직접 하는 것이며, 앱·서버의 실제 진행 상태는 자동으로 반영되지 않습니다(<span class="bd soon">연동 준비 중</span>). Play 등록 요건은 공식 문서로 최종 확인하세요.</p>
         <div class="gc-s" id="grProg"></div><div id="grList"></div>
@@ -1056,6 +1057,38 @@ window.APM_PROJECT = {
         AI Core 공통 엔진(Fair Contribution Engine)으로 두는 방안은 메인 개발창에서 검토해 주세요.
       </div>
     </section>
+
+    <!-- 🌟 AI인플루언서 플랫존 (준독립 메뉴 · P0) -->
+    <section class="panel" id="panel-influencer">
+      <span class="tone-strip volunteer">🌟 기존 활동은 그대로 · AI 협업팀은 새롭게</span>
+      <h2>AI인플루언서 플랫존</h2>
+      <p class="lead">기존 채널과 브랜드는 그대로 두고, AI 인플루언서와 전문 AI 에이전트를 나의 협업팀으로 추가합니다. AI 인플루언서는 <b>AI 생성 가상 인물</b>이며 아래 목록은 운영자 확정 전 <b>시안</b>입니다. 외부 게시는 사람이 확인·승인한 뒤에만 합니다. <span class="bd loc">이 브라우저에만 저장</span> <span class="bd soon">신청 접수·AI 자동 생성·정산은 연동 준비 중</span></p>
+      <div class="pf-grid" id="ifEntry"></div>
+
+      <div class="gc-sec" id="if-cat"><h3>🧑‍🎤 AI 인플루언서·전문 에이전트 카탈로그 <span class="bd soon">시안</span></h3>
+        <p class="gc-s">AI 인플루언서 직접 제작과 관리자 편집은 <span class="bd soon">연동 준비 중</span>입니다. 에이전트는 별도 AI 모델이 아니라 역할 단위이며, AI 호출은 챗도우미 AI Core로 통합됩니다.</p>
+        <div class="pf-grid" id="ifPersonas"></div><div class="gc-chn" id="ifAgents"></div></div>
+
+      <div class="gc-sec" id="if-team"><h3>🤝 나의 AI 협업팀 구성 <span class="bd ok">작동</span><span class="bd loc">이 브라우저에만 저장</span></h3>
+        <div class="gc-g"><select id="if-field"></select><input id="if-tname" placeholder="팀 이름 (예: 우리동네 홍보팀)"></div>
+        <div class="gc-s">AI 인플루언서 (최대 3명)</div><div id="ifPick"></div><div class="gc-s">전문 에이전트</div><div id="ifAgPick"></div>
+        <button class="gc-btn sub" onclick="ifRec()">분야에 맞게 추천 구성</button><button class="gc-btn" onclick="ifSave()">팀 저장</button>
+        <div id="ifTeams" class="gc-s"></div></div>
+
+      <div class="gc-sec" id="if-rec"><h3>📣 모집 안내문·SNS 문안·이미지 브리프 <span class="bd ok">규칙 기반 작동</span></h3>
+        <p class="gc-s">AI 자동 생성은 <span class="bd soon">연동 준비 중</span>이며, 아래는 정해진 틀로 만든 초안입니다. 수익은 약속하지 않으며 보상은 임시 조건으로 계약 시 확정됩니다.</p>
+        <div class="gc-g"><select id="ir-type"><option value="basic">기본 모집 (기존 활동 유지 + AI 협업팀)</option><option value="pro">전문 인플루언서 과정 안내 (선택)</option><option value="adv">광고 캠페인 참여 모집</option></select><input id="ir-name" placeholder="프로젝트·캠페인 이름 (선택)"></div>
+        <button class="gc-btn" onclick="ifMake()">초안 만들기</button><button class="gc-btn sub" onclick="gcCopy('ir-out')">복사</button>
+        <div class="gc-out" id="ir-out">유형을 고르고 「초안 만들기」를 누르세요.</div>
+        <div class="gc-s"><b>수동 게시 바로가기</b> (공식 서비스로 이동 · 로그인과 게시 권한 필요 · 게시 전 반드시 직접 확인·승인)</div><div id="ifLinks" class="pf-act"></div></div>
+
+      <div class="gc-sec" id="if-board"><h3>🗂 캠페인 진행 보드 <span class="bd ok">작동</span><span class="bd loc">이 브라우저에만 저장</span></h3>
+        <div class="gc-g"><input id="ib-name" placeholder="캠페인 이름"><select id="ib-type"><option>AI플랫마켓 홍보</option><option>프로젝트 홍보</option><option>소상공인 입점 모집</option><option>상품·지역특산품</option><option>인플루언서 모집</option><option>행사·체험</option></select></div>
+        <button class="gc-btn" onclick="ibAdd()">캠페인 추가</button><div id="ibList" class="gc-s"></div></div>
+
+      <div class="note-box"><b>이용료·보상 안내</b> 기본 이용료는 처음에는 AP(AI Point)로 결제하는 방식으로 준비 중입니다(<span class="bd soon">연동 준비 중</span>). 보상 방식은 <b>임시 조건 · 인간 인플루언서별 계약 시 확정</b>이며 수익을 보장하지 않습니다. AI 인플루언서 활용 양성 과정은 <b>선택</b>이며 <a href="https://aiplatmarket.com/academy" target="_blank" rel="noopener">aiplatmarket.com/academy ↗</a>에서 안내합니다.</div>
+    </section>
+
   </main>
 
   <!-- ═════ 우측 20%: 추천 메뉴 (칩 가로 스크롤) ═════ -->
@@ -2224,7 +2257,7 @@ function initPromoPage() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPromoPage); else initPromoPage();
 
 
-/* ═══ 성장 운영센터 P0 — 서버 없이 작동하는 도구 (저장은 이 브라우저에만) ═══ */
+/* ═══ 성장참여센터 P0 — 서버 없이 작동하는 도구 (저장은 이 브라우저에만) ═══ */
 (function () {
   var LS = function (k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
   var SV = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { toast('이 브라우저에 저장하지 못했습니다'); } };
@@ -2417,6 +2450,62 @@ function apmAuthLink(k, t) {
     $('cmt-title').value = (($('gj-name').value || $('gl-name').value || '').trim() || '아이디어') + ' — 참여 방식 제안'; $('cmt-body').value = $('gj-out').textContent; $('cmt-x1').value = s.map(function (m) { return m[2]; }).join(', '); $('cmt-x2').value = $('gj-need').value.trim();
     $('cmt-name').focus(); toast('내용을 확인하고 닉네임을 입력한 뒤 「글 등록」을 누르세요');
   };
+})();
+
+/* ═══ AI인플루언서 플랫존 P0 — 서버 없이 작동하는 부분 (저장은 이 브라우저에만) ═══ */
+(function () {
+  var LS = function (k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }, SV = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { toast('이 브라우저에 저장하지 못했습니다'); } }, V = function (i) { return ($(i).value || '').trim(); };
+  var F = ['생활경제·지역경제', '소상공인·창업', '음식·맛집', '여행·지역체험', '교육·진로', '문화예술', '쇼핑·상품', '기술·AI', '농수산·지역특산품', '취미·레저', '웰니스', '사회공헌·지역'];
+  var PS = [['하나', '🧑‍💼', '생활경제·지역경제', '차분하고 쉬운 설명형'], ['미소', '🧑‍🍳', '음식·맛집', '친근한 먹거리 소개형'], ['도윤', '🧑‍🎓', '교육·진로', '격려하는 멘토형'], ['라온', '🎨', '문화예술', '감성적인 큐레이터형'], ['넥스', '🤖', '기술·AI', '간결한 정보 전달형'], ['바다', '🧳', '여행·지역체험', '활기찬 탐방형']];
+  var AG = [['기획', ['홍보 총괄', '프로젝트 분석', '홍보 전략', '시장·타깃 조사', '광고주 발굴 지원']], ['제작', ['SNS 콘텐츠', '홍보문구', '이미지·카드뉴스', '영상 시나리오·프롬프트']], ['운영', ['인플루언서 모집', '홍보단·파트너 모집', '채널별 게시 관리', '캠페인 운영', '성과 분석·최적화']]];
+  var ST = ['기획 대기', '전략 수립 중', '콘텐츠 제작 중', '사람 검토 대기', '게시 승인', '게시 예약', '게시 완료', '게시 실패', '모집 진행', '성과 분석', '개선·재실행'];
+  var LK = [['네이버 블로그', 'https://blog.naver.com'], ['네이버 카페', 'https://section.cafe.naver.com'], ['카카오톡 채널', 'https://center-pf.kakao.com'], ['유튜브 스튜디오', 'https://studio.youtube.com'], ['인스타그램', 'https://www.instagram.com'], ['메타 비즈니스', 'https://business.facebook.com'], ['틱톡', 'https://www.tiktok.com'], ['X', 'https://x.com'], ['스레드', 'https://www.threads.net'], ['링크드인', 'https://www.linkedin.com']];
+  var allAg = []; AG.forEach(function (g) { g[1].forEach(function (a) { allAg.push(a); }); });
+  window.ifGo = function (id) { var e = $(id); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  function draw() {
+    var E = [['🧑‍🎤', 'AI 인플루언서 만들고 운영하기', '카탈로그에서 시안을 보고 고릅니다. 직접 제작은 연동 준비 중', 'if-cat'], ['🤝', '나만의 AI 홍보 협업팀 구성하기', '인플루언서와 에이전트를 골라 팀으로 저장', 'if-team'], ['🙋', '인간 인플루언서로 참여하기', '모집 안내문·SNS 문안 초안 만들기 (신청 접수는 연동 준비 중)', 'if-rec'], ['📣', '광고 캠페인 의뢰하고 참여하기', '캠페인 진행 상태를 보드로 관리', 'if-board']];
+    $('ifEntry').innerHTML = E.map(function (x) { return '<div class="pf-card"><div class="pf-ico">' + x[0] + '</div><b>' + x[1] + '</b><span class="d">' + x[2] + '</span><div class="pf-act"><button class="gc-btn" onclick="ifGo(\'' + x[3] + '\')">바로 가기</button></div></div>'; }).join('');
+    $('ifPersonas').innerHTML = PS.map(function (p) { return '<div class="pf-card"><div class="pf-ico">' + p[1] + '</div><b>' + p[0] + ' <span class="bd soon">시안</span></b><span class="d">' + p[2] + ' · ' + p[3] + '<br>AI 생성 가상 인물</span></div>'; }).join('');
+    $('ifAgents').innerHTML = AG.map(function (g) { return '<b>' + g[0] + '</b>: ' + g[1].join(' · '); }).join('<br>');
+    $('if-field').innerHTML = F.map(function (f) { return '<option>' + f + '</option>'; }).join('');
+    $('ifPick').innerHTML = PS.map(function (p, i) { return '<label style="margin-right:12px"><input type="checkbox" class="ifp" data-i="' + i + '" style="width:auto"> ' + p[0] + ' (' + p[2] + ')</label>'; }).join('');
+    $('ifAgPick').innerHTML = allAg.map(function (a, i) { return '<label style="margin-right:12px"><input type="checkbox" class="ifa" data-i="' + i + '" style="width:auto"> ' + a + '</label>'; }).join('');
+    $('ifLinks').innerHTML = LK.map(function (l) { return '<a class="gc-btn sub" style="text-decoration:none" href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + ' ↗</a>'; }).join('');
+    teams(); board();
+  }
+  window.ifRec = function () {
+    var f = V('if-field'); document.querySelectorAll('.ifp').forEach(function (c) { c.checked = false; }); document.querySelectorAll('.ifa').forEach(function (c) { c.checked = false; });
+    var m = PS.map(function (p, i) { return [i, p[2] === f ? 2 : 0]; }); m.sort(function (a, b) { return b[1] - a[1]; });
+    document.querySelectorAll('.ifp')[m[0][0]].checked = true;
+    ['홍보 총괄', 'SNS 콘텐츠', '홍보문구', '채널별 게시 관리', '성과 분석·최적화'].forEach(function (a) { document.querySelectorAll('.ifa')[allAg.indexOf(a)].checked = true; });
+    toast('추천 구성을 선택했습니다. 필요에 맞게 바꿔 저장하세요');
+  };
+  function sel(c, arr) { var o = []; document.querySelectorAll(c + ':checked').forEach(function (x) { o.push(arr[+x.dataset.i]); }); return o; }
+  window.ifSave = function () {
+    var n = V('if-tname'), p = sel('.ifp', PS).map(function (x) { return x[0]; }), a = sel('.ifa', allAg.map(function (x) { return x; }).map(function (x) { return [x]; })).map(function (x) { return x[0]; });
+    if (!n) { toast('팀 이름을 입력하세요'); return; } if (p.length > 3) { toast('AI 인플루언서는 최대 3명입니다'); return; } if (!p.length && !a.length) { toast('팀원을 선택하세요'); return; }
+    var L = LS('inflTeams', []).filter(function (t) { return t.n !== n; }); L.unshift({ n: n, f: V('if-field'), p: p, a: a }); SV('inflTeams', L.slice(0, 5)); teams(); toast('팀을 저장했습니다');
+  };
+  window.ifLoad = function (i, copy) { var t = LS('inflTeams', [])[i]; if (!t) return; $('if-tname').value = t.n + (copy ? ' (복제)' : ''); $('if-field').value = t.f; document.querySelectorAll('.ifp').forEach(function (c) { c.checked = t.p.indexOf(PS[+c.dataset.i][0]) >= 0; }); document.querySelectorAll('.ifa').forEach(function (c) { c.checked = t.a.indexOf(allAg[+c.dataset.i]) >= 0; }); };
+  window.ifDel = function (i) { var L = LS('inflTeams', []); L.splice(i, 1); SV('inflTeams', L); teams(); };
+  function teams() { var L = LS('inflTeams', []); $('ifTeams').innerHTML = L.length ? '<b>저장된 팀</b> (최대 5개)<br>' + L.map(function (t, i) { return escapeHtml(t.n) + ' — ' + escapeHtml(t.p.join(', ') || '인플루언서 없음') + ' / 에이전트 ' + t.a.length + '명 <a href="#" onclick="ifLoad(' + i + ');return false">불러오기</a> · <a href="#" onclick="ifLoad(' + i + ',1);return false">복제</a> · <a href="#" onclick="ifDel(' + i + ');return false">삭제</a>'; }).join('<br>') : '저장된 팀이 없습니다.'; }
+  window.ifMake = function () {
+    var t = $('ir-type').value, n = V('ir-name') || 'AI플랫마켓', T = { basic: '인간 인플루언서 1기 모집', pro: 'AI 인플루언서 활용 전문 인플루언서 과정 안내 (선택)', adv: n + ' 광고 캠페인 참여 모집' }[t];
+    var core = '기존 활동은 그대로! AI 협업팀은 새롭게!\n기존 채널과 브랜드는 유지하면서 AI 인플루언서와 전문 AI 에이전트를 나의 협업팀으로 활용해 보세요.';
+    var extra = t === 'pro' ? '\n전문 활동을 원하는 분을 위한 선택 과정입니다(필수 아님). 안내: https://aiplatmarket.com/academy' : t === 'adv' ? '\n캠페인 조건은 계약 시 안내되며, 광고·협찬은 표시하고 게시 전 확인합니다.' : '\n원하는 경우 이후 전문 인플루언서로 활동을 넓힐 수 있습니다(선택).';
+    var tail = '\n※ 보상은 임시 조건이며 계약 시 확정됩니다. 수익은 보장되지 않습니다.\n※ 이미지의 AI 인물은 AI 생성 가상 인물입니다.\n신청 안내: aiplatmarket.com (신청 접수 준비 중)';
+    var sh = '[30초 쇼츠 구성]\n0~5초 새로운 기회: 혼자 홍보하고 콘텐츠를 만드는 시대는 지나가고 있습니다.\n5~12초 AI 협업팀: 나만의 AI 인플루언서와 전문 AI 에이전트를 팀으로 구성하세요.\n12~20초 실제 활동: 기업·소상공인·상품·서비스 홍보로 활동 무대를 넓히세요.\n20~26초 참여 조건: 성과와 계약 조건에 따라 정산됩니다(임시 조건).\n26~30초 모집 안내: ' + T + ' — aiplatmarket.com';
+    var im = '[이미지 브리프]\n비율: 포스터 9:16, 배너 16:9, 카드뉴스 1:1\n제목: ' + T + '\n필수 표기: AI 생성 가상 인물 · 광고 · 보상은 임시 조건·계약 시 확정\n금지 표현: 수익 보장·고수익 약속, 억만장자 등 과장 표현';
+    $('ir-out').textContent = '■ ' + T + '\n' + core + extra + tail + '\n\n' + sh + '\n\n' + im;
+  };
+  window.ibAdd = function () { var n = V('ib-name'); if (!n) { toast('캠페인 이름을 입력하세요'); return; } var L = LS('inflBoard', []); L.unshift({ n: n, t: $('ib-type').value, s: 0 }); SV('inflBoard', L.slice(0, 30)); $('ib-name').value = ''; board(); };
+  window.ibSt = function (i, v) { var L = LS('inflBoard', []); L[i].s = +v; SV('inflBoard', L); board(); };
+  window.ibDel = function (i) { var L = LS('inflBoard', []); L.splice(i, 1); SV('inflBoard', L); board(); };
+  function board() {
+    var L = LS('inflBoard', []);
+    $('ibList').innerHTML = L.length ? L.map(function (c, i) { return '<div class="gc-chn"><b>' + escapeHtml(c.n) + '</b> <span class="bd soon">' + escapeHtml(c.t) + '</span><br><select onchange="ibSt(' + i + ',this.value)" style="width:auto">' + ST.map(function (s, k) { return '<option value="' + k + '"' + (k === c.s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select> <a href="#" onclick="ibDel(' + i + ');return false">삭제</a>' + (c.s === 4 || c.s === 5 || c.s === 6 ? '<br><span class="gc-s">외부 게시는 직접 게시합니다. 자동 게시는 연동 준비 중입니다.</span>' : '') + '</div>'; }).join('') : '등록된 캠페인이 없습니다.';
+  }
+  document.addEventListener('DOMContentLoaded', draw);
 })();
 </script>
 </body></html>
