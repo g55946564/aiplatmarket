@@ -1,0 +1,38 @@
+{
+  "id": "/growth",
+  "name": "AI상생성장플랫존",
+  "short_name": "AI상생",
+  "description": "AI플랫마켓의 상생성장·실행 허브 (AI Co-Growth PlatZone)",
+  "lang": "ko",
+  "scope": "/growth",
+  "start_url": "/growth",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#15603e",
+  "icons": [
+    {
+      "src": "/platform/growth/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/platform/growth/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/platform/growth/icons/icon-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/platform/growth/icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

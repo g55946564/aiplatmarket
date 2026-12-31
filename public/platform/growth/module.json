@@ -1,10 +1,10 @@
 {
   "id": "growth",
   "group": "commerce",
-  "title": "AI성장플랫존",
+  "title": "AI상생성장플랫존",
   "icon": "🌱",
-  "description": "AI LifeMap 이후 성장·배움·교류·협업·실행을 잇는 통합 성장·실행 허브",
-  "version": "0.1.0",
+  "description": "기존 성장 서비스 + 준독립 AI상생성장플랫존(상생경제·공동사업·일자리) 통합 허브",
+  "version": "0.2.0",
   "status": "mvp",
   "path": "public/platform/growth/index.html",
   "routes": [
