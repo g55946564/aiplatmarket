@@ -389,6 +389,9 @@ body.is-admin .locked-view{display:none}
 @media(max-width:700px){.qpop{left:8px;right:8px;min-width:0;bottom:calc(100% + 4px)}}
 .qchip{display:inline-flex;align-items:center;gap:6px;background:#0d1f35;color:#fff;border-radius:999px;padding:4px 6px 4px 12px;font-size:.76rem;font-weight:800;margin:0 0 6px 14px}.qchip button{border:0;background:rgba(255,255,255,.25);color:#fff;border-radius:50%;width:20px;height:20px;cursor:pointer}
 .ph-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:9000;align-items:center;justify-content:center;padding:14px}.ph-ov.on{display:flex}#phBox{background:#fff;border-radius:14px;padding:14px;max-width:min(94vw,560px);max-height:92vh;overflow:auto;text-align:center}#phBox img,#phBox canvas{max-width:100%;max-height:62vh;border-radius:10px}
+.qmic{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--g3);background:#fff;font-size:1.05rem;cursor:pointer}.qmic.on{background:#c0392b;border-color:#c0392b;animation:qpulse 1.2s infinite}@keyframes qpulse{50%{box-shadow:0 0 0 6px rgba(192,57,43,.25)}}.qmic:focus-visible{outline:2px solid var(--gnb-grn)}
+.qatt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px 14px}.qatt span{background:#eef2f6;border-radius:999px;padding:3px 6px 3px 10px;font-size:.74rem}.qatt button{border:0;background:rgba(0,0,0,.12);border-radius:50%;width:18px;height:18px;cursor:pointer;margin-left:4px}.qatt:empty{display:none}
+#phBox canvas.qv{touch-action:none;cursor:crosshair;background:#fff;border:1px solid #d8dde3;width:100%;max-width:520px}
 </style></head><body>
 
 <div id="frame">
@@ -1252,11 +1255,13 @@ window.APM_PROJECT = {
 
 <!-- 중앙 하단 질문 입력바 (고정) — 위치/너비는 스크립트가 중앙 60% 컬럼에 맞춥니다 -->
 <div class="qbar" id="qbar">
-  <div class="qchip" id="qChip" hidden></div>
+  <div class="qchip" id="qChip" hidden></div><div class="qatt" id="qAtt"></div>
+  <input type="file" id="qFile" accept="image/png,image/jpeg,image/webp,image/gif,.txt,text/plain" multiple hidden onchange="qfAdd(this)"><input type="file" id="qCam" accept="image/*" capture="environment" hidden onchange="qfAdd(this)">
   <div class="qpop" id="qPop" role="menu" aria-label="도구 선택" hidden></div>
   <div class="qbar-in">
     <button type="button" class="qplus" id="qPlus" aria-haspopup="menu" aria-expanded="false" aria-label="도구 메뉴 열기" onclick="qpToggle()">＋</button>
     <input id="qInput" type="text" autocomplete="off" placeholder="궁금한 점을 물어보세요 (예: 전단지 가격, 서포터즈 보상, 신청 방법)" onkeydown="if(event.key==='Enter')askQuestion()">
+    <button type="button" class="qmic" id="qMic" aria-pressed="false" aria-label="음성으로 입력" title="음성으로 입력" onclick="qmToggle()">🎤</button>
     <button type="button" class="btn btn-primary" onclick="askQuestion()">질문</button>
   </div>
 </div>
@@ -2570,11 +2575,11 @@ function apmAuthLink(k, t) {
   window.phDl = function () { if (!lastJson) phExport(); var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lastJson], { type: 'application/json' })); a.download = 'notices.json'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000); };
 
   /* ── 입력바 + 도구 메뉴 ── */
-  var TOOLS = [{ id: 'card', label: '🎴 카드 만들기 (무료 · 외부 AI 호출 없음)', ph: '예: 2027 신년인사 — 새해 복 많이 받으세요 (9:16 세로)' }, { id: 'ad', label: '✍️ 광고 문안', go: ['strategy', 'gc-ad'] }, { id: 'land', label: '💡 랜딩페이지 초안', go: ['strategy', 'gc-land'] }, { id: 'link', label: '🔗 추적 링크', go: ['strategy', 'gc-link'] }, { id: 'pub', label: '📢 팝업·공지 등록', go: ['pubhub', 'ph-form'] }];
+  var TOOLS = [{ id: 'card', label: '🎴 카드 만들기 (무료 · 외부 AI 호출 없음)', ph: '예: 2027 신년인사 — 새해 복 많이 받으세요 (9:16 세로)' }, { id: 'ad', label: '✍️ 광고 문안', go: ['strategy', 'gc-ad'] }, { id: 'land', label: '💡 랜딩페이지 초안', go: ['strategy', 'gc-land'] }, { id: 'link', label: '🔗 추적 링크', go: ['strategy', 'gc-link'] }, { id: 'pub', label: '📢 팝업·공지 등록', go: ['pubhub', 'ph-form'] }, { id: 'file', label: '📎 파일 첨부 (이미지·텍스트)', act: 'qfOpen' }, { id: 'cam', label: '📷 카메라로 촬영해 첨부', act: 'qcOpen' }, { id: 'canvas', label: '🖼 캔버스 (그리기·글자·PNG 저장)', act: 'qvOpen' }];
   var active = null, DEF = '';
   window.qpToggle = function (force) { var p = $('qPop'), open = force === undefined ? p.hidden : force; p.hidden = !open; $('qPlus').setAttribute('aria-expanded', String(open)); if (open) { p.querySelector('button').focus(); } else $('qPlus').focus(); };
   function qpDraw() { $('qPop').innerHTML = TOOLS.map(function (t) { return '<button type="button" role="menuitem" onclick="qpPick(\'' + t.id + '\')">' + t.label + '</button>'; }).join(''); }
-  window.qpPick = function (id) { var t = TOOLS.filter(function (x) { return x.id === id; })[0]; qpToggle(false); if (t.go) { switchView(t.go[0], false); setTimeout(function () { var e = $(t.go[1]); if (e) e.scrollIntoView({ behavior: 'smooth' }); }, 120); return; } active = t; $('qChip').hidden = false; $('qChip').innerHTML = E(t.label.split(' (')[0]) + ' <button type="button" aria-label="도구 해제" onclick="qpClear()">×</button>'; $('qInput').placeholder = t.ph; $('qInput').focus(); };
+  window.qpPick = function (id) { var t = TOOLS.filter(function (x) { return x.id === id; })[0]; qpToggle(false); if (t.act) { window[t.act](); return; } if (t.go) { switchView(t.go[0], false); setTimeout(function () { var e = $(t.go[1]); if (e) e.scrollIntoView({ behavior: 'smooth' }); }, 120); return; } active = t; $('qChip').hidden = false; $('qChip').innerHTML = E(t.label.split(' (')[0]) + ' <button type="button" aria-label="도구 해제" onclick="qpClear()">×</button>'; $('qInput').placeholder = t.ph; $('qInput').focus(); };
   window.qpClear = function () { active = null; $('qChip').hidden = true; $('qInput').placeholder = DEF; };
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (!$('qPop').hidden) qpToggle(false); phClose(); } });
   document.addEventListener('click', function (e) { if (!$('qPop').hidden && !e.target.closest('#qPop') && !e.target.closest('#qPlus')) qpToggle(false); });
@@ -2589,9 +2594,11 @@ function apmAuthLink(k, t) {
     return { hit: hit, name: th[1], c1: th[2], c2: th[3], emoji: th[4], w: r[0], h: r[1], title: (p[0] || t).slice(0, 40), sub: (p[1] || '').slice(0, 60) };
   }
   function wrap(ctx, s, max) { var out = [], cur = ''; for (var i = 0; i < s.length; i++) { if (ctx.measureText(cur + s[i]).width > max && cur) { out.push(cur); cur = s[i]; } else cur += s[i]; } if (cur) out.push(cur); return out; }
-  function makeCard(q) {
+  function makeCard(q) { var a = ATT.filter(function (f) { return f.img; })[0]; if (!a) { draw(q, null); return; } var im = new Image(); im.onload = function () { draw(q, im); }; im.onerror = function () { toast('첨부 이미지를 불러오지 못했습니다'); draw(q, null); }; im.src = a.url; }
+  function draw(q, bg) {
     var p = resolvePreset(q), c = document.createElement('canvas'); c.width = p.w; c.height = p.h; var x = c.getContext('2d'), f = '"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif', u = p.w / 1080;
     var g = x.createLinearGradient(0, 0, p.w, p.h); g.addColorStop(0, p.c1); g.addColorStop(1, '#000000'); x.fillStyle = g; x.fillRect(0, 0, p.w, p.h);
+    if (bg) { var s = Math.max(p.w / bg.width, p.h / bg.height); x.drawImage(bg, (p.w - bg.width * s) / 2, (p.h - bg.height * s) / 2, bg.width * s, bg.height * s); x.fillStyle = 'rgba(0,0,0,.5)'; x.fillRect(0, 0, p.w, p.h); }
     x.globalAlpha = .16; x.fillStyle = p.c2; x.beginPath(); x.arc(p.w * .85, p.h * .15, p.h * .28, 0, 7); x.fill(); x.beginPath(); x.arc(p.w * .1, p.h * .9, p.h * .22, 0, 7); x.fill(); x.globalAlpha = 1;
     x.textAlign = 'center'; x.font = Math.round(190 * u) + 'px ' + f; x.fillStyle = '#fff'; x.fillText(p.emoji, p.w / 2, p.h * .3);
     x.font = '800 ' + Math.round(92 * u) + 'px ' + f; x.fillStyle = p.c2; var L = wrap(x, p.title, p.w * .8), y = p.h * .5; L.forEach(function (l) { x.fillText(l, p.w / 2, y); y += 112 * u; });
@@ -2603,6 +2610,51 @@ function apmAuthLink(k, t) {
   document.addEventListener('DOMContentLoaded', function () {
     DEF = $('qInput').placeholder; qpDraw(); $('phTargets').innerHTML = PR.map(function (p) { return '<label style="margin-right:12px"><input type="checkbox" class="pht" value="' + p[0] + '" style="width:auto" disabled> ' + p[1] + '</label>'; }).join(''); phList();
   });
+})();
+
+/* ═══ 입력바: 파일 첨부 · 카메라 · 캔버스 · 음성 입력 (모두 브라우저 안에서 처리, 서버로 보내지 않음) ═══ */
+var ATT = [];
+(function () {
+  var E = escapeHtml, MAX = 3;
+  window.qfOpen = function () { $('qFile').click(); };
+  window.qcOpen = function () { $('qCam').click(); };
+  function chips() { $('qAtt').innerHTML = ATT.map(function (f, i) { return '<span>' + (f.img ? '🖼 ' : '📄 ') + E(f.name) + ' (' + Math.round(f.size / 1024) + 'KB)<button type="button" aria-label="첨부 삭제" onclick="qfDel(' + i + ')">×</button></span>'; }).join(''); }
+  window.qfDel = function (i) { var f = ATT.splice(i, 1)[0]; if (f && f.url) URL.revokeObjectURL(f.url); chips(); };
+  window.qfAdd = function (inp) {
+    Array.prototype.forEach.call(inp.files, function (f) {
+      if (ATT.length >= MAX) { toast('첨부는 최대 ' + MAX + '개입니다'); return; }
+      var img = /^image\/(png|jpe?g|webp|gif)$/.test(f.type), txt = f.type === 'text/plain' || /\.txt$/i.test(f.name);
+      if (!img && !txt) { toast('이미지(png·jpg·webp·gif)와 텍스트(.txt)만 첨부할 수 있습니다'); return; }
+      if (f.size > (img ? 5 * 1048576 : 102400)) { toast(img ? '이미지는 5MB 이하만 가능합니다' : '텍스트는 100KB 이하만 가능합니다'); return; }
+      if (img) { ATT.push({ name: f.name, size: f.size, img: true, url: URL.createObjectURL(f) }); chips(); toast('이미지를 첨부했습니다. 카드 만들기에서 배경으로 쓰입니다'); }
+      else { var r = new FileReader(); r.onload = function () { var q = $('qInput'); q.value = (q.value ? q.value + '\n' : '') + String(r.result).slice(0, 2000); ATT.push({ name: f.name, size: f.size, img: false }); chips(); toast('텍스트 내용을 입력창에 넣었습니다'); }; r.readAsText(f); }
+    }); inp.value = '';
+  };
+  /* 음성 입력: 브라우저 내장 음성 인식(Web Speech API) */
+  var rec = null, on = false;
+  window.qmToggle = function () {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { toast('이 브라우저는 음성 입력을 지원하지 않습니다(크롬·삼성 인터넷·사파리 최신 버전 권장)'); return; }
+    if (on) { rec.stop(); return; }
+    try { if (!localStorage.getItem('qmNote')) { toast('음성은 브라우저 제공사의 음성 인식 서비스로 전송되어 처리될 수 있습니다'); localStorage.setItem('qmNote', '1'); } } catch (e) {}
+    rec = new SR(); rec.lang = 'ko-KR'; rec.interimResults = true; rec.continuous = false; var base = $('qInput').value;
+    rec.onresult = function (e) { var t = ''; for (var i = e.resultIndex; i < e.results.length; i++) t += e.results[i][0].transcript; $('qInput').value = (base ? base + ' ' : '') + t; };
+    rec.onend = function () { on = false; $('qMic').classList.remove('on'); $('qMic').setAttribute('aria-pressed', 'false'); $('qInput').focus(); };
+    rec.onerror = function (e) { toast(e.error === 'not-allowed' || e.error === 'service-not-allowed' ? '마이크 권한을 허용해 주세요' : e.error === 'no-speech' ? '음성이 들리지 않았습니다' : '음성 인식 오류: ' + e.error); };
+    try { rec.start(); on = true; $('qMic').classList.add('on'); $('qMic').setAttribute('aria-pressed', 'true'); } catch (e) { toast('음성 입력을 시작하지 못했습니다'); }
+  };
+  /* 캔버스: 그리기 · 글자 · PNG 저장 */
+  window.qvOpen = function () {
+    $('phBox').innerHTML = '<b>🖼 캔버스</b> <span class="bd ok">브라우저에서만 작동</span><br><canvas class="qv" id="qvC" width="1080" height="1080"></canvas><div class="gc-s"><input type="color" id="qvCol" value="#0d1f35" style="width:44px;height:32px;padding:0"> 굵기 <input type="range" id="qvSz" min="2" max="40" value="10" style="width:120px"></div><button class="gc-btn sub" onclick="qvText()">글자 넣기</button><button class="gc-btn sub" onclick="qvBg()">첨부 이미지 배경</button><button class="gc-btn sub" onclick="qvClear()">지우기</button><a class="gc-btn" id="qvSave" style="text-decoration:none;display:inline-block" download="canvas.png" href="#" onclick="this.href=$(\'qvC\').toDataURL(\'image/png\')">PNG 저장</a><button class="gc-btn sub" onclick="phClose()">닫기</button>';
+    $('phOv').classList.add('on'); var c = $('qvC'), x = c.getContext('2d'), d = false; qvClear();
+    function pt(e) { var r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; }
+    c.onpointerdown = function (e) { d = true; c.setPointerCapture(e.pointerId); var p = pt(e); x.beginPath(); x.moveTo(p[0], p[1]); x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = $('qvCol').value; x.lineWidth = +$('qvSz').value * 2; };
+    c.onpointermove = function (e) { if (!d) return; var p = pt(e); x.lineTo(p[0], p[1]); x.stroke(); };
+    c.onpointerup = c.onpointercancel = function () { d = false; };
+  };
+  window.qvClear = function () { var c = $('qvC'), x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); };
+  window.qvText = function () { var t = prompt('넣을 글자를 입력하세요'); if (!t) return; var c = $('qvC'), x = c.getContext('2d'); x.font = '700 ' + (+$('qvSz').value * 6) + 'px "Noto Sans KR","Malgun Gothic",sans-serif'; x.fillStyle = $('qvCol').value; x.textAlign = 'center'; x.fillText(t.slice(0, 40), c.width / 2, c.height / 2); };
+  window.qvBg = function () { var a = ATT.filter(function (f) { return f.img; })[0]; if (!a) { toast('먼저 이미지를 첨부하세요'); return; } var im = new Image(), c = $('qvC'), x = c.getContext('2d'); im.onload = function () { var s = Math.max(c.width / im.width, c.height / im.height); x.drawImage(im, (c.width - im.width * s) / 2, (c.height - im.height * s) / 2, im.width * s, im.height * s); }; im.src = a.url; };
 })();
 </script>
 </body></html>
