@@ -384,6 +384,11 @@ body.is-admin .locked-view{display:none}
 .pf-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.pf-card{border:1px solid #e3e7ec;border-radius:12px;padding:12px;background:#fafbfc;display:flex;flex-direction:column;gap:4px}.pf-ico{font-size:1.5rem}.pf-card b{font-size:.9rem}.pf-card span.d{font-size:.76rem;color:#555;line-height:1.5;flex:1}.pf-act{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.pf-act .gc-btn{margin:0;padding:6px 10px;font-size:.74rem;text-decoration:none;display:inline-block}
 .cm-tabs{display:flex;gap:6px;overflow-x:auto;margin:10px 0}.cm-t{border:1px solid #d8dde3;background:#fff;border-radius:999px;padding:6px 12px;font-size:.78rem;font-weight:800;cursor:pointer;white-space:nowrap;font-family:inherit}.cm-t.on{background:#0d1f35;color:#fff;border-color:#0d1f35}.cm-b{font-size:.62rem;font-weight:800;padding:2px 7px;border-radius:999px;background:#eef2f7;color:#0d1f35;margin-right:6px}.cm-guide{font-size:.8rem;color:#555;margin:2px 0 8px}.cm-x{font-size:.76rem;color:#555;margin:2px 0}
 .ap-note{background:#fff8e1;border:1px solid #f0d48a;border-radius:10px;padding:9px 12px;font-size:.82rem;margin:8px 0;line-height:1.6}.ap-note b{color:#8a5a00}.ap-note small{display:block;color:#69707a;font-size:.72rem}
+.qbar{position:fixed}.qplus{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--g3);background:#fff;font-size:1.3rem;cursor:pointer;line-height:1}.qplus:focus-visible{outline:2px solid var(--gnb-grn)}
+.qpop{position:absolute;bottom:calc(100% + 6px);left:14px;min-width:250px;background:#fff;border:1px solid var(--g2);border-radius:14px;box-shadow:0 10px 28px rgba(13,31,53,.22);padding:6px;z-index:5}.qpop button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:10px;font:inherit;font-size:.84rem;cursor:pointer}.qpop button:hover,.qpop button:focus{background:#eef3f8;outline:none}
+@media(max-width:700px){.qpop{left:8px;right:8px;min-width:0;bottom:calc(100% + 4px)}}
+.qchip{display:inline-flex;align-items:center;gap:6px;background:#0d1f35;color:#fff;border-radius:999px;padding:4px 6px 4px 12px;font-size:.76rem;font-weight:800;margin:0 0 6px 14px}.qchip button{border:0;background:rgba(255,255,255,.25);color:#fff;border-radius:50%;width:20px;height:20px;cursor:pointer}
+.ph-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:9000;align-items:center;justify-content:center;padding:14px}.ph-ov.on{display:flex}#phBox{background:#fff;border-radius:14px;padding:14px;max-width:min(94vw,560px);max-height:92vh;overflow:auto;text-align:center}#phBox img,#phBox canvas{max-width:100%;max-height:62vh;border-radius:10px}
 </style></head><body>
 
 <div id="frame">
@@ -433,7 +438,7 @@ window.APM_PROJECT = {
           <div class="gcdrop-grid">
             <a class="gcdi platform" href="https://aiplatmarket.com/lifemap" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🔮</span><span class="gcdi-txt"><b>AI인생·진로 탐색존 <span class="gcdi-badge" style="background:var(--red);color:#fff">인기</span></b><span class="gcdi-desc">독립 Platform</span></span></a>
             <a class="gcdi platform" href="https://aiplatmarket.com/metazone" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🌐</span><span class="gcdi-txt"><b>AI메타플랫존</b><span class="gcdi-desc">독립 Platform</span></span></a>
-            <a class="gcdi platform" href="https://aiplatmarket.com/growth" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🌱</span><span class="gcdi-txt"><b>AI성장플랫존</b><span class="gcdi-desc">독립 Platform</span></span></a>
+            <a class="gcdi platform" href="https://aiplatmarket.com/growth" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🌱</span><span class="gcdi-txt"><b>AI상생성장플랫존</b><span class="gcdi-desc">독립 Platform</span></span></a>
             <a class="gcdi platform" href="https://aiplatmarket.com/academy" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🎓</span><span class="gcdi-txt"><b>AI인생성장사관학교</b><span class="gcdi-desc">AI교육존 편입 · 독립 Platform</span></span></a>
             <a class="gcdi platform" href="https://aiplatmarket.com/itemzone" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">📦</span><span class="gcdi-txt"><b>AI아이템존</b><span class="gcdi-desc">사업 코파일럿</span></span></a>
             <a class="gcdi platform" href="https://chatdoumi.com/rd-simul" target="_blank" rel="noopener" onclick="closeCats()"><span class="gcdi-ico">🔬</span><span class="gcdi-txt"><b>AI R&amp;D + SIMUL</b><span class="gcdi-desc">연구·개발·시뮬레이션 Platform</span></span></a>
@@ -552,7 +557,7 @@ window.APM_PROJECT = {
         <div class="gcdrop" id="gcdrop-paper">
           <div class="gcdrop-list">
             <a class="gcdi" href="https://aiplatmarket.com/newspaper" target="_blank" rel="noopener" onclick="closeCats()">🗞️ 국민경제㊉ 신문</a>
-            <a class="gcdi" href="https://aiplatmarket.com/newspaper#welfare" target="_blank" rel="noopener" onclick="closeCats()">🤝 복지신문</a>
+            <a class="gcdi" href="https://aiplatmarket.com/welfare" target="_blank" rel="noopener" onclick="closeCats()">🤝 한국복지신문㊉</a>
             <a class="gcdi" href="https://aiplatmarket.com/newspaper#local" target="_blank" rel="noopener" onclick="closeCats()">🏘️ 내고장뉴스</a>
             <div class="gcdi-sep"></div>
             <a class="gcdi" href="https://aiplatmarket.com/paper" target="_blank" rel="noopener" onclick="closeCats()">📄 종이신문 그대로 보기</a>
@@ -738,6 +743,7 @@ window.APM_PROJECT = {
     <button class="tab" data-tab="community" onclick="switchView('community')">💬 커뮤니티</button>
     <button class="tab" data-tab="strategy" onclick="switchView('strategy')">🚀 성장참여센터</button>
       <button class="tab" data-tab="influencer" onclick="switchView('influencer')">🌟 AI인플루언서</button>
+      <button class="tab" data-tab="pubhub" onclick="switchView('pubhub')">📢 통합 홍보 운영센터</button>
   </div>
 
 </div>
@@ -1089,6 +1095,31 @@ window.APM_PROJECT = {
       <div class="note-box"><b>이용료·보상 안내</b> 기본 이용료는 처음에는 AP(AI Point)로 결제하는 방식으로 준비 중입니다(<span class="bd soon">연동 준비 중</span>). 보상 방식은 <b>임시 조건 · 인간 인플루언서별 계약 시 확정</b>이며 수익을 보장하지 않습니다. AI 인플루언서 활용 양성 과정은 <b>선택</b>이며 <a href="https://aiplatmarket.com/academy" target="_blank" rel="noopener">aiplatmarket.com/academy ↗</a>에서 안내합니다.</div>
     </section>
 
+    <!-- 📢 통합 홍보 운영센터 (P0: 정적 발행) -->
+    <section class="panel" id="panel-pubhub">
+      <span class="tone-strip admin">📢 홍보센터가 등록·승인·배포를 총괄 · 각 프로젝트는 표시만</span>
+      <h2>통합 홍보 운영센터</h2>
+      <p class="lead">팝업·공지·인사 카드·이벤트·배너를 한 번 등록하면 연동한 모든 프로젝트에 표시됩니다. 이번 단계는 <b>배포 파일(JSON) 방식</b>으로, 만든 파일을 저장소에 올리면 각 프로젝트의 공통 노출 모듈이 읽어 표시합니다. <span class="bd loc">이 브라우저에만 저장</span> <span class="bd soon">서버 승인·즉시 중지·통계 수집은 연동 준비 중</span></p>
+      <div class="gc-sec" id="ph-form"><h3>➕ 콘텐츠 등록 <span class="bd ok">작동</span></h3>
+        <div class="gc-g"><select id="ph-type"><option value="popup">이미지 팝업</option><option value="notice">공지사항</option><option value="card">인사·기념일 카드</option><option value="event">이벤트·행사</option><option value="banner">배너</option></select><input id="ph-title" placeholder="제목 *">
+        <input id="ph-img" placeholder="이미지 주소 (https://…, 이미지 저장 위치에 올린 뒤 입력)"><input id="ph-alt" placeholder="이미지 설명(대체 텍스트)">
+        <input id="ph-link" placeholder="클릭 시 이동 주소 (https://…)"><select id="ph-freq"><option value="once">한 번만</option><option value="daily" selected>하루 1회</option><option value="visit">접속할 때마다</option><option value="3d">3일에 1회</option><option value="7d">7일에 1회</option></select>
+        <label class="gc-s">게시 시작<input id="ph-start" type="datetime-local"></label><label class="gc-s">게시 종료<input id="ph-end" type="datetime-local"></label>
+        <input id="ph-pri" type="number" placeholder="우선순위(클수록 먼저, 기본 0)"><select id="ph-ad"><option value="own">자체 홍보</option><option value="ext">외부 광고성 (법률 검토 후 게시)</option></select></div>
+        <div class="gc-s"><b>배포 대상</b> <label><input type="checkbox" id="ph-all" style="width:auto" checked onchange="phAll()"> 전체 프로젝트</label><div id="phTargets"></div></div>
+        <button class="gc-btn" onclick="phSave()">저장(초안)</button><button class="gc-btn sub" onclick="phPreview()">미리보기</button></div>
+      <div class="gc-sec"><h3>📋 등록 목록</h3><div id="phList" class="gc-s"></div></div>
+      <div class="gc-sec"><h3>📤 배포 파일 만들기</h3><p class="gc-s">승인한 콘텐츠 중 게시 기간이 끝나지 않은 것만 담습니다. 파일은 각 저장소(AI플랫마켓, 챗도우미)의 프로젝트가 읽을 수 있는 위치에 올리세요. 권장 위치: <code>public/platform/promo/notices.json</code></p>
+        <button class="gc-btn" onclick="phExport()">배포 JSON 만들기</button><button class="gc-btn sub" onclick="gcCopy('ph-out')">복사</button><button class="gc-btn sub" onclick="phDl()">파일로 내려받기</button>
+        <div class="gc-out" id="ph-out">「배포 JSON 만들기」를 누르세요.</div>
+        <p class="gc-s"><b>프로젝트에 넣는 한 줄</b> (공통 노출 모듈 <code>promo-display.js</code>를 같은 저장소에 두고, 프로젝트 id만 바꿉니다)</p>
+        <div class="gc-out" id="ph-tag">&lt;script src="/platform/promo/promo-display.js" data-project="main" data-src="/platform/promo/notices.json" defer&gt;&lt;/script&gt;</div><button class="gc-btn sub" onclick="gcCopy('ph-tag')">복사</button></div>
+      <div class="gc-sec"><h3>📊 노출·클릭 통계 <span class="bd soon">연동 준비 중</span></h3><p class="gc-s">서버 수집이 연결되기 전에는 숫자를 만들어 보여주지 않습니다. 공통 모듈은 노출·클릭·닫기 이벤트를 브라우저 이벤트(promo:event)로 내보내도록 준비되어 있습니다.</p></div>
+      <div class="note-box"><b>운영 원칙</b> 외부 광고성 콘텐츠는 자체 홍보를 제외하고 광고별 법률 검토 후에만 게시합니다(승인되지 않음). 승인자와 등록자 분리, 즉시 중지, 이력은 서버 연동 후 적용됩니다.</div>
+    </section>
+    <div class="ph-ov" id="phOv" onclick="if(event.target===this)phClose()"><div id="phBox"></div></div>
+
+
   </main>
 
   <!-- ═════ 우측 20%: 추천 메뉴 (칩 가로 스크롤) ═════ -->
@@ -1221,7 +1252,10 @@ window.APM_PROJECT = {
 
 <!-- 중앙 하단 질문 입력바 (고정) — 위치/너비는 스크립트가 중앙 60% 컬럼에 맞춥니다 -->
 <div class="qbar" id="qbar">
+  <div class="qchip" id="qChip" hidden></div>
+  <div class="qpop" id="qPop" role="menu" aria-label="도구 선택" hidden></div>
   <div class="qbar-in">
+    <button type="button" class="qplus" id="qPlus" aria-haspopup="menu" aria-expanded="false" aria-label="도구 메뉴 열기" onclick="qpToggle()">＋</button>
     <input id="qInput" type="text" autocomplete="off" placeholder="궁금한 점을 물어보세요 (예: 전단지 가격, 서포터즈 보상, 신청 방법)" onkeydown="if(event.key==='Enter')askQuestion()">
     <button type="button" class="btn btn-primary" onclick="askQuestion()">질문</button>
   </div>
@@ -2346,7 +2380,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 
 /* ═══ 플랫폼 자체 홍보: 서비스 카드 / 커뮤니티: 하위 메뉴별 글쓰기 (저장은 이 브라우저에만) ═══ */
 (function () {
-  var PJ = [["🔮", "AI인생·진로 탐색존", "독립 Platform", "https://aiplatmarket.com/lifemap"], ["🌐", "AI메타플랫존", "독립 Platform", "https://aiplatmarket.com/metazone"], ["🌱", "AI성장플랫존", "독립 Platform", "https://aiplatmarket.com/growth"], ["🎓", "AI인생성장사관학교", "AI교육존 편입 · 독립 Platform", "https://aiplatmarket.com/academy"], ["📦", "AI아이템존", "사업 코파일럿", "https://aiplatmarket.com/itemzone"], ["🔬", "AI R&D + SIMUL", "연구·개발·시뮬레이션 Platform", "https://chatdoumi.com/rd-simul"], ["📈", "AI매매추천·검증시스템", "추천 검증 · 투자 참고용", "https://chatdoumi.com/trading"], ["🎨", "AI문화예술", "영상 생성 포함 · 독립 Platform", "https://aiplatmarket.com/culture"], ["🍀", "AI럭키존", "종합 경품 이벤트 플랫폼", "https://chatdoumi.com/lucky"], ["🎯", "AI통합홍보센터", "독립 Platform", "https://aiplatmarket.com/promo"]];
+  var PJ = [["🔮", "AI인생·진로 탐색존", "독립 Platform", "https://aiplatmarket.com/lifemap"], ["🌐", "AI메타플랫존", "독립 Platform", "https://aiplatmarket.com/metazone"], ["🌱", "AI상생성장플랫존", "독립 Platform", "https://aiplatmarket.com/growth"], ["🎓", "AI인생성장사관학교", "AI교육존 편입 · 독립 Platform", "https://aiplatmarket.com/academy"], ["📦", "AI아이템존", "사업 코파일럿", "https://aiplatmarket.com/itemzone"], ["🔬", "AI R&D + SIMUL", "연구·개발·시뮬레이션 Platform", "https://chatdoumi.com/rd-simul"], ["📈", "AI매매추천·검증시스템", "추천 검증 · 투자 참고용", "https://chatdoumi.com/trading"], ["🎨", "AI문화예술", "영상 생성 포함 · 독립 Platform", "https://aiplatmarket.com/culture"], ["🍀", "AI럭키존", "종합 경품 이벤트 플랫폼", "https://chatdoumi.com/lucky"], ["🎯", "AI통합홍보센터", "독립 Platform", "https://aiplatmarket.com/promo"]];
   function withCid(u) { try { var x = new URL(u); x.searchParams.set('cid', 'promo-platform'); return x.href; } catch (e) { return u; } }
   window.pfCopy = function (i) {
     var p = PJ[i], t = p[0] + ' ' + p[1] + '\n' + p[2] + '\n👉 ' + withCid(p[3]);
@@ -2506,6 +2540,69 @@ function apmAuthLink(k, t) {
     $('ibList').innerHTML = L.length ? L.map(function (c, i) { return '<div class="gc-chn"><b>' + escapeHtml(c.n) + '</b> <span class="bd soon">' + escapeHtml(c.t) + '</span><br><select onchange="ibSt(' + i + ',this.value)" style="width:auto">' + ST.map(function (s, k) { return '<option value="' + k + '"' + (k === c.s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select> <a href="#" onclick="ibDel(' + i + ');return false">삭제</a>' + (c.s === 4 || c.s === 5 || c.s === 6 ? '<br><span class="gc-s">외부 게시는 직접 게시합니다. 자동 게시는 연동 준비 중입니다.</span>' : '') + '</div>'; }).join('') : '등록된 캠페인이 없습니다.';
   }
   document.addEventListener('DOMContentLoaded', draw);
+})();
+
+/* ═══ 통합 홍보 운영센터 P0 + 입력바 도구 메뉴 + Zero-API 카드 (외부 AI·이미지 API 호출 없음) ═══ */
+(function () {
+  var LS = function (k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }, SV = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { toast('이 브라우저에 저장하지 못했습니다'); } }, V = function (i) { return ($(i).value || '').trim(); }, E = escapeHtml;
+  var PR = [['main', 'AI플랫마켓 메인'], ['chatdoumi', '챗도우미'], ['growth', 'AI상생성장플랫존'], ['culture', 'AI문화예술'], ['lifemap', 'AI LifeMap'], ['itemzone', 'AI ItemZone'], ['promo', 'AI통합홍보센터'], ['other', '기타 하위 프로젝트']];
+  var TY = { popup: '팝업', notice: '공지', card: '인사·기념일 카드', event: '이벤트·행사', banner: '배너' }, FQ = { once: '한 번만', daily: '하루 1회', visit: '매 접속', '3d': '3일 1회', '7d': '7일 1회' }, ST = { draft: '초안', approved: '승인', paused: '중지' };
+  var editing = null, lastJson = '';
+  function okUrl(u) { return !u || /^https:\/\//i.test(u); }
+  function state(x) { var n = Date.now(); if (x.s !== 'approved') return ST[x.s]; if (x.end && Date.parse(x.end) < n) return '종료'; if (x.start && Date.parse(x.start) > n) return '예약'; return '게시 중'; }
+  window.phAll = function () { var a = $('ph-all').checked; document.querySelectorAll('.pht').forEach(function (c) { c.disabled = a; if (a) c.checked = false; }); };
+  function get() { var t = []; document.querySelectorAll('.pht:checked').forEach(function (c) { t.push(c.value); }); return { id: editing || ('n' + Date.now().toString(36)), type: $('ph-type').value, title: V('ph-title'), img: V('ph-img'), alt: V('ph-alt'), link: V('ph-link'), freq: $('ph-freq').value, start: $('ph-start').value, end: $('ph-end').value, pri: parseInt($('ph-pri').value, 10) || 0, ad: $('ph-ad').value, targets: $('ph-all').checked ? ['all'] : t }; }
+  window.phSave = function () {
+    var d = get(); if (!d.title) { toast('제목을 입력하세요'); return; } if (!okUrl(d.img) || !okUrl(d.link)) { toast('주소는 https:// 로 시작해야 합니다'); return; }
+    if (!d.targets.length) { toast('배포 대상을 선택하세요'); return; } if (d.start && d.end && Date.parse(d.end) <= Date.parse(d.start)) { toast('종료 시각이 시작보다 늦어야 합니다'); return; }
+    var L = LS('phItems', []), old = L.filter(function (x) { return x.id === d.id; })[0]; d.s = 'draft'; L = L.filter(function (x) { return x.id !== d.id; }); L.unshift(d); SV('phItems', L.slice(0, 50)); editing = null; toast('초안으로 저장했습니다'); phList();
+  };
+  window.phSet = function (id, s) { var L = LS('phItems', []); L.forEach(function (x) { if (x.id === id) { if (s === 'approved' && x.ad === 'ext') { toast('외부 광고성은 법률 검토 후에만 게시할 수 있어 승인되지 않습니다'); return; } x.s = s; } }); SV('phItems', L); phList(); };
+  window.phDel = function (id) { SV('phItems', LS('phItems', []).filter(function (x) { return x.id !== id; })); phList(); };
+  window.phEdit = function (id) { var x = LS('phItems', []).filter(function (y) { return y.id === id; })[0]; if (!x) return; editing = id; ['title', 'img', 'alt', 'link', 'start', 'end'].forEach(function (k) { $('ph-' + k).value = x[k] || ''; }); $('ph-type').value = x.type; $('ph-freq').value = x.freq; $('ph-pri').value = x.pri; $('ph-ad').value = x.ad; $('ph-all').checked = x.targets[0] === 'all'; phAll(); document.querySelectorAll('.pht').forEach(function (c) { c.checked = x.targets.indexOf(c.value) >= 0; }); $('ph-form').scrollIntoView({ behavior: 'smooth' }); };
+  function phList() { var L = LS('phItems', []); $('phList').innerHTML = L.length ? L.map(function (x) { var tg = x.targets[0] === 'all' ? '전체' : x.targets.map(function (t) { return (PR.filter(function (p) { return p[0] === t; })[0] || [0, t])[1]; }).join(', '); return '<div class="gc-chn"><b>' + E(x.title) + '</b> <span class="bd soon">' + TY[x.type] + '</span> <span class="bd ' + (state(x) === '게시 중' ? 'ok' : 'loc') + '">' + state(x) + '</span>' + (x.ad === 'ext' ? ' <span class="bd soon">외부 광고성</span>' : '') + '<br>대상: ' + E(tg) + ' · ' + FQ[x.freq] + ' · 우선순위 ' + x.pri + (x.start || x.end ? '<br>기간: ' + E(x.start || '즉시') + ' ~ ' + E(x.end || '종료 없음') : '') + '<br><a href="#" onclick="phSet(\'' + x.id + '\',\'approved\');return false">승인</a> · <a href="#" onclick="phSet(\'' + x.id + '\',\'paused\');return false">중지</a> · <a href="#" onclick="phEdit(\'' + x.id + '\');return false">수정</a> · <a href="#" onclick="phDel(\'' + x.id + '\');return false">삭제</a></div>'; }).join('') : '등록된 콘텐츠가 없습니다.'; }
+  window.phClose = function () { $('phOv').classList.remove('on'); $('phBox').innerHTML = ''; };
+  window.phPreview = function () { var d = get(); $('phBox').innerHTML = '<b>' + E(d.title || '(제목)') + '</b> <span class="bd soon">미리보기</span><br>' + (d.img && okUrl(d.img) ? '<img src="' + E(d.img) + '" alt="' + E(d.alt) + '">' : '<p class="gc-s">이미지 주소를 입력하면 여기에 표시됩니다.</p>') + '<p class="gc-s">' + (d.link ? '클릭 시 이동: ' + E(d.link) : '') + (d.ad === 'ext' ? '<br>외부 광고성은 게시되지 않습니다.' : '') + '</p><button class="gc-btn sub" onclick="phClose()">닫기</button>'; $('phOv').classList.add('on'); };
+  window.phExport = function () {
+    var n = Date.now(), it = LS('phItems', []).filter(function (x) { return x.s === 'approved' && x.ad !== 'ext' && (!x.end || Date.parse(x.end) >= n); }).map(function (x) { return { id: x.id, type: x.type, title: x.title, img: x.img, alt: x.alt, link: x.link, targets: x.targets, start: x.start || null, end: x.end || null, freq: x.freq, pri: x.pri }; });
+    lastJson = JSON.stringify({ schema: 1, generatedAt: new Date().toISOString(), items: it }, null, 2); $('ph-out').textContent = lastJson; if (!it.length) toast('승인된 콘텐츠가 없어 빈 목록입니다');
+  };
+  window.phDl = function () { if (!lastJson) phExport(); var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lastJson], { type: 'application/json' })); a.download = 'notices.json'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000); };
+
+  /* ── 입력바 + 도구 메뉴 ── */
+  var TOOLS = [{ id: 'card', label: '🎴 카드 만들기 (무료 · 외부 AI 호출 없음)', ph: '예: 2027 신년인사 — 새해 복 많이 받으세요 (9:16 세로)' }, { id: 'ad', label: '✍️ 광고 문안', go: ['strategy', 'gc-ad'] }, { id: 'land', label: '💡 랜딩페이지 초안', go: ['strategy', 'gc-land'] }, { id: 'link', label: '🔗 추적 링크', go: ['strategy', 'gc-link'] }, { id: 'pub', label: '📢 팝업·공지 등록', go: ['pubhub', 'ph-form'] }];
+  var active = null, DEF = '';
+  window.qpToggle = function (force) { var p = $('qPop'), open = force === undefined ? p.hidden : force; p.hidden = !open; $('qPlus').setAttribute('aria-expanded', String(open)); if (open) { p.querySelector('button').focus(); } else $('qPlus').focus(); };
+  function qpDraw() { $('qPop').innerHTML = TOOLS.map(function (t) { return '<button type="button" role="menuitem" onclick="qpPick(\'' + t.id + '\')">' + t.label + '</button>'; }).join(''); }
+  window.qpPick = function (id) { var t = TOOLS.filter(function (x) { return x.id === id; })[0]; qpToggle(false); if (t.go) { switchView(t.go[0], false); setTimeout(function () { var e = $(t.go[1]); if (e) e.scrollIntoView({ behavior: 'smooth' }); }, 120); return; } active = t; $('qChip').hidden = false; $('qChip').innerHTML = E(t.label.split(' (')[0]) + ' <button type="button" aria-label="도구 해제" onclick="qpClear()">×</button>'; $('qInput').placeholder = t.ph; $('qInput').focus(); };
+  window.qpClear = function () { active = null; $('qChip').hidden = true; $('qInput').placeholder = DEF; };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (!$('qPop').hidden) qpToggle(false); phClose(); } });
+  document.addEventListener('click', function (e) { if (!$('qPop').hidden && !e.target.closest('#qPop') && !e.target.closest('#qPlus')) qpToggle(false); });
+  var _ask = window.askQuestion; window.askQuestion = function () { if (active && active.id === 'card') { var q = V('qInput'); if (!q) { toast('카드에 넣을 문구를 입력하세요'); return; } makeCard(q); return; } _ask(); };
+
+  /* ── Zero-API 카드: 규칙 기반 프리셋 + 브라우저 Canvas 합성 ── */
+  var TH = [[/신년|새해/, '신년', '#0d1f35', '#c9a84c', '🎍'], [/설날|설 |구정/, '설날', '#7a1f2b', '#f2c14e', '🧧'], [/추석|한가위/, '추석', '#2b4a1f', '#f4d35e', '🌕'], [/생일/, '생일', '#c2396b', '#fff3b0', '🎂'], [/감사|고맙/, '감사', '#1d6f5b', '#ffe8a3', '🙏'], [/축하|합격|개업/, '축하', '#3b2a8c', '#ffd166', '🎉'], [/행사|이벤트|체험/, '행사', '#0b4f8a', '#ffb703', '📣'], [/모집|참여/, '모집', '#15603e', '#ffd166', '🙌']];
+  function resolvePreset(q) {
+    var th = TH.filter(function (t) { return t[0].test(q); })[0], hit = !!th; th = th || [0, '일반', '#0d1f35', '#4aa3ff', '✨'];
+    var r = /9:16|세로|스토리/.test(q) ? [1080, 1920] : /4:5/.test(q) ? [1080, 1350] : /16:9|가로/.test(q) ? [1920, 1080] : [1080, 1080];
+    var t = q.replace(/\(?\s*(9:16|4:5|16:9|1:1|세로|가로|스토리)\s*\)?/g, '').trim(), p = t.split(/\s[—\-]\s|\n/);
+    return { hit: hit, name: th[1], c1: th[2], c2: th[3], emoji: th[4], w: r[0], h: r[1], title: (p[0] || t).slice(0, 40), sub: (p[1] || '').slice(0, 60) };
+  }
+  function wrap(ctx, s, max) { var out = [], cur = ''; for (var i = 0; i < s.length; i++) { if (ctx.measureText(cur + s[i]).width > max && cur) { out.push(cur); cur = s[i]; } else cur += s[i]; } if (cur) out.push(cur); return out; }
+  function makeCard(q) {
+    var p = resolvePreset(q), c = document.createElement('canvas'); c.width = p.w; c.height = p.h; var x = c.getContext('2d'), f = '"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif', u = p.w / 1080;
+    var g = x.createLinearGradient(0, 0, p.w, p.h); g.addColorStop(0, p.c1); g.addColorStop(1, '#000000'); x.fillStyle = g; x.fillRect(0, 0, p.w, p.h);
+    x.globalAlpha = .16; x.fillStyle = p.c2; x.beginPath(); x.arc(p.w * .85, p.h * .15, p.h * .28, 0, 7); x.fill(); x.beginPath(); x.arc(p.w * .1, p.h * .9, p.h * .22, 0, 7); x.fill(); x.globalAlpha = 1;
+    x.textAlign = 'center'; x.font = Math.round(190 * u) + 'px ' + f; x.fillStyle = '#fff'; x.fillText(p.emoji, p.w / 2, p.h * .3);
+    x.font = '800 ' + Math.round(92 * u) + 'px ' + f; x.fillStyle = p.c2; var L = wrap(x, p.title, p.w * .8), y = p.h * .5; L.forEach(function (l) { x.fillText(l, p.w / 2, y); y += 112 * u; });
+    if (p.sub) { x.font = '500 ' + Math.round(50 * u) + 'px ' + f; x.fillStyle = '#ffffff'; wrap(x, p.sub, p.w * .8).forEach(function (l) { y += 10 * u; x.fillText(l, p.w / 2, y + 40 * u); y += 64 * u; }); }
+    x.font = '500 ' + Math.round(34 * u) + 'px ' + f; x.fillStyle = 'rgba(255,255,255,.8)'; x.fillText('카드 제작 : AI플랫마켓', p.w / 2, p.h - 60 * u);
+    var url = c.toDataURL('image/png'); if (!p.hit) toast('일치하는 템플릿이 없어 기본 카드로 만들었습니다');
+    $('phBox').innerHTML = '<b>🎴 ' + E(p.name) + ' 카드</b> <span class="bd ok">외부 AI 호출 없음</span><br><img src="' + url + '" alt="' + E(p.title) + '"><br><a class="gc-btn" style="text-decoration:none;display:inline-block" href="' + url + '" download="card.png">PNG 내려받기</a><button class="gc-btn sub" onclick="phClose()">닫기</button><p class="gc-s">내려받은 이미지를 이미지 저장 위치에 올린 뒤, 「통합 홍보 운영센터」에서 인사·기념일 카드로 등록하세요.</p>'; $('phOv').classList.add('on');
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    DEF = $('qInput').placeholder; qpDraw(); $('phTargets').innerHTML = PR.map(function (p) { return '<label style="margin-right:12px"><input type="checkbox" class="pht" value="' + p[0] + '" style="width:auto" disabled> ' + p[1] + '</label>'; }).join(''); phList();
+  });
 })();
 </script>
 </body></html>
