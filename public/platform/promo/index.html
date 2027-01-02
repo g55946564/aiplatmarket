@@ -392,6 +392,9 @@ body.is-admin .locked-view{display:none}
 .qmic{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--g3);background:#fff;font-size:1.05rem;cursor:pointer}.qmic.on{background:#c0392b;border-color:#c0392b;animation:qpulse 1.2s infinite}@keyframes qpulse{50%{box-shadow:0 0 0 6px rgba(192,57,43,.25)}}.qmic:focus-visible{outline:2px solid var(--gnb-grn)}
 .qatt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px 14px}.qatt span{background:#eef2f6;border-radius:999px;padding:3px 6px 3px 10px;font-size:.74rem}.qatt button{border:0;background:rgba(0,0,0,.12);border-radius:50%;width:18px;height:18px;cursor:pointer;margin-left:4px}.qatt:empty{display:none}
 #phBox canvas.qv{touch-action:none;cursor:crosshair;background:#fff;border:1px solid #d8dde3;width:100%;max-width:520px}
+.qbeta{font-size:.68rem;color:#8a6200;text-align:center;margin:0 0 4px;padding:0 14px}.beta-note{background:#fff8e1;border:1px solid #f0d48a;border-radius:8px;padding:8px 10px;font-size:.78rem;line-height:1.6;white-space:pre-line;margin:8px 0}
+#answerBox.open::after{content:"AI플랫마켓 & 챗도우미는 현재 베타 버전입니다.\A이용자 참여 데이터가 충분히 쌓이기 전까지는 답변이 부족할 수 있으니, 일반 범용 AI와 함께 이용해 주세요.";display:block;white-space:pre-line;margin-top:10px;padding:8px 10px;background:#fff8e1;border-radius:8px;font-size:.74rem;color:#69707a}
+.ft-pad{height:100px !important}
 </style></head><body>
 
 <div id="frame">
@@ -1103,6 +1106,8 @@ window.APM_PROJECT = {
       <span class="tone-strip admin">📢 홍보센터가 등록·승인·배포를 총괄 · 각 프로젝트는 표시만</span>
       <h2>통합 홍보 운영센터</h2>
       <p class="lead">팝업·공지·인사 카드·이벤트·배너를 한 번 등록하면 연동한 모든 프로젝트에 표시됩니다. 이번 단계는 <b>배포 파일(JSON) 방식</b>으로, 만든 파일을 저장소에 올리면 각 프로젝트의 공통 노출 모듈이 읽어 표시합니다. <span class="bd loc">이 브라우저에만 저장</span> <span class="bd soon">서버 승인·즉시 중지·통계 수집은 연동 준비 중</span></p>
+      <div class="note-box" id="phLock" hidden></div>
+      <div id="phBody">
       <div class="gc-sec" id="ph-form"><h3>➕ 콘텐츠 등록 <span class="bd ok">작동</span></h3>
         <div class="gc-g"><select id="ph-type"><option value="popup">이미지 팝업</option><option value="notice">공지사항</option><option value="card">인사·기념일 카드</option><option value="event">이벤트·행사</option><option value="banner">배너</option></select><input id="ph-title" placeholder="제목 *">
         <input id="ph-img" placeholder="이미지 주소 (https://…, 이미지 저장 위치에 올린 뒤 입력)"><input id="ph-alt" placeholder="이미지 설명(대체 텍스트)">
@@ -1119,6 +1124,7 @@ window.APM_PROJECT = {
         <div class="gc-out" id="ph-tag">&lt;script src="/platform/promo/promo-display.js" data-project="main" data-src="/platform/promo/notices.json" defer&gt;&lt;/script&gt;</div><button class="gc-btn sub" onclick="gcCopy('ph-tag')">복사</button></div>
       <div class="gc-sec"><h3>📊 노출·클릭 통계 <span class="bd soon">연동 준비 중</span></h3><p class="gc-s">서버 수집이 연결되기 전에는 숫자를 만들어 보여주지 않습니다. 공통 모듈은 노출·클릭·닫기 이벤트를 브라우저 이벤트(promo:event)로 내보내도록 준비되어 있습니다.</p></div>
       <div class="note-box"><b>운영 원칙</b> 외부 광고성 콘텐츠는 자체 홍보를 제외하고 광고별 법률 검토 후에만 게시합니다(승인되지 않음). 승인자와 등록자 분리, 즉시 중지, 이력은 서버 연동 후 적용됩니다.</div>
+    </div>
     </section>
     <div class="ph-ov" id="phOv" onclick="if(event.target===this)phClose()"><div id="phBox"></div></div>
 
@@ -1151,6 +1157,8 @@ window.APM_PROJECT = {
     <!-- 이용안내 (타이틀 박스에서 옮겨온 소개 글 포함) -->
     <div class="chip-panel" id="chip-guide">
       <h4>🎯 AI통합홍보센터 이용안내</h4>
+      <p class="beta-note">AI플랫마켓 &amp; 챗도우미는 현재 베타 버전입니다.
+이용자 참여 데이터가 충분히 쌓이기 전까지는 답변이 부족할 수 있으니, 일반 범용 AI와 함께 이용해 주세요.</p>
       <p>광고주 홍보 신청, 서포터즈 참여형 홍보, 플랫폼 자체 마케팅을 한 공간에서 관리합니다.</p>
       <p>AI 호출이 필요한 기능은 AI플랫마켓 공통 AI Core(ChatDoumi)를 통해서만 처리하며, 이 프로젝트가 직접 AI 모델을 호출하지 않습니다.</p>
       <p><b>AP(AI Point)</b> — AP는 AI Point의 약칭이며 1 AP = 1원입니다. AI 서비스 이용과 플랫폼 활동 보상(광고 시청·구매·광고 등록 등)에 쓰이며 현금 환급·교환·양도는 되지 않습니다. 적립 기준은 확정 전입니다.</p>
@@ -1255,12 +1263,13 @@ window.APM_PROJECT = {
 
 <!-- 중앙 하단 질문 입력바 (고정) — 위치/너비는 스크립트가 중앙 60% 컬럼에 맞춥니다 -->
 <div class="qbar" id="qbar">
-  <div class="qchip" id="qChip" hidden></div><div class="qatt" id="qAtt"></div>
+  <div class="qbeta" id="qBeta">베타 운영 중입니다. 데이터가 쌓이는 동안 범용 AI와 함께 이용해 주세요.</div><div class="qchip" id="qChip" hidden></div><div class="qatt" id="qAtt"></div>
   <input type="file" id="qFile" accept="image/png,image/jpeg,image/webp,image/gif,.txt,text/plain" multiple hidden onchange="qfAdd(this)"><input type="file" id="qCam" accept="image/*" capture="environment" hidden onchange="qfAdd(this)">
   <div class="qpop" id="qPop" role="menu" aria-label="도구 선택" hidden></div>
   <div class="qbar-in">
     <button type="button" class="qplus" id="qPlus" aria-haspopup="menu" aria-expanded="false" aria-label="도구 메뉴 열기" onclick="qpToggle()">＋</button>
     <input id="qInput" type="text" autocomplete="off" placeholder="궁금한 점을 물어보세요 (예: 전단지 가격, 서포터즈 보상, 신청 방법)" onkeydown="if(event.key==='Enter')askQuestion()">
+    <button type="button" class="qmic" id="qVc" hidden aria-label="영상 생성 캔버스 열기" title="영상 생성 캔버스" onclick="qvOpen()">🎞</button>
     <button type="button" class="qmic" id="qMic" aria-pressed="false" aria-label="음성으로 입력" title="음성으로 입력" onclick="qmToggle()">🎤</button>
     <button type="button" class="btn btn-primary" onclick="askQuestion()">질문</button>
   </div>
@@ -1271,6 +1280,8 @@ window.APM_PROJECT = {
   <div class="modal-box">
     <button class="close" onclick="hideAbout()" aria-label="닫기">✕</button>
     <h2>🎯 AI통합홍보센터 소개</h2>
+    <p class="beta-note">AI플랫마켓 &amp; 챗도우미는 현재 베타 버전입니다.
+이용자 참여 데이터가 충분히 쌓이기 전까지는 답변이 부족할 수 있으니, 일반 범용 AI와 함께 이용해 주세요.</p>
     <p style="font-size:.83rem;color:var(--navy2);line-height:1.6">
       AI플랫마켓 전체의 홍보·마케팅을 한 곳에서 관리하는 모듈입니다. 성격이 다른 영역을
       명확히 구분해서 운영합니다.
@@ -2575,15 +2586,15 @@ function apmAuthLink(k, t) {
   window.phDl = function () { if (!lastJson) phExport(); var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lastJson], { type: 'application/json' })); a.download = 'notices.json'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000); };
 
   /* ── 입력바 + 도구 메뉴 ── */
-  var TOOLS = [{ id: 'card', label: '🎴 카드 만들기 (무료 · 외부 AI 호출 없음)', ph: '예: 2027 신년인사 — 새해 복 많이 받으세요 (9:16 세로)' }, { id: 'ad', label: '✍️ 광고 문안', go: ['strategy', 'gc-ad'] }, { id: 'land', label: '💡 랜딩페이지 초안', go: ['strategy', 'gc-land'] }, { id: 'link', label: '🔗 추적 링크', go: ['strategy', 'gc-link'] }, { id: 'pub', label: '📢 팝업·공지 등록', go: ['pubhub', 'ph-form'] }, { id: 'file', label: '📎 파일 첨부 (이미지·텍스트)', act: 'qfOpen' }, { id: 'cam', label: '📷 카메라로 촬영해 첨부', act: 'qcOpen' }, { id: 'canvas', label: '🖼 캔버스 (그리기·글자·PNG 저장)', act: 'qvOpen' }];
+  var TOOLS = [{ id: 'card', label: '🎴 카드 만들기 (무료 · 외부 AI 호출 없음)', ph: '예: 2027 신년인사 — 새해 복 많이 받으세요 (9:16 세로)' }, { id: 'ad', label: '✍️ 광고 문안', go: ['strategy', 'gc-ad'] }, { id: 'land', label: '💡 랜딩페이지 초안', go: ['strategy', 'gc-land'] }, { id: 'link', label: '🔗 추적 링크', go: ['strategy', 'gc-link'] }, { id: 'file', label: '📎 파일 첨부 (이미지·텍스트)', act: 'qfOpen' }, { id: 'cam', label: '📷 카메라로 촬영해 첨부', act: 'qcOpen' }, { id: 'vcanvas', label: '🎬 영상 생성 캔버스 (AI 영상 요청서)', act: 'qvOpen', mode: true, ph: '예: 신메뉴 홍보 쇼츠, 30초, 9:16, 자막 한국어' }];
   var active = null, DEF = '';
   window.qpToggle = function (force) { var p = $('qPop'), open = force === undefined ? p.hidden : force; p.hidden = !open; $('qPlus').setAttribute('aria-expanded', String(open)); if (open) { p.querySelector('button').focus(); } else $('qPlus').focus(); };
   function qpDraw() { $('qPop').innerHTML = TOOLS.map(function (t) { return '<button type="button" role="menuitem" onclick="qpPick(\'' + t.id + '\')">' + t.label + '</button>'; }).join(''); }
-  window.qpPick = function (id) { var t = TOOLS.filter(function (x) { return x.id === id; })[0]; qpToggle(false); if (t.act) { window[t.act](); return; } if (t.go) { switchView(t.go[0], false); setTimeout(function () { var e = $(t.go[1]); if (e) e.scrollIntoView({ behavior: 'smooth' }); }, 120); return; } active = t; $('qChip').hidden = false; $('qChip').innerHTML = E(t.label.split(' (')[0]) + ' <button type="button" aria-label="도구 해제" onclick="qpClear()">×</button>'; $('qInput').placeholder = t.ph; $('qInput').focus(); };
-  window.qpClear = function () { active = null; $('qChip').hidden = true; $('qInput').placeholder = DEF; };
+  window.qpPick = function (id) { var t = TOOLS.filter(function (x) { return x.id === id; })[0]; qpToggle(false); if (t.act) { if (t.mode) { active = t; $('qChip').hidden = false; $('qChip').innerHTML = E(t.label.split(' (')[0]) + ' <button type="button" aria-label="도구 해제" onclick="qpClear()">×</button>'; $('qVc').hidden = false; $('qInput').placeholder = t.ph; } window[t.act](); return; } if (t.go) { switchView(t.go[0], false); setTimeout(function () { var e = $(t.go[1]); if (e) e.scrollIntoView({ behavior: 'smooth' }); }, 120); return; } active = t; $('qChip').hidden = false; $('qChip').innerHTML = E(t.label.split(' (')[0]) + ' <button type="button" aria-label="도구 해제" onclick="qpClear()">×</button>'; $('qInput').placeholder = t.ph; $('qInput').focus(); };
+  window.qpClear = function () { active = null; $('qVc').hidden = true; $('qChip').hidden = true; $('qInput').placeholder = DEF; };
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (!$('qPop').hidden) qpToggle(false); phClose(); } });
   document.addEventListener('click', function (e) { if (!$('qPop').hidden && !e.target.closest('#qPop') && !e.target.closest('#qPlus')) qpToggle(false); });
-  var _ask = window.askQuestion; window.askQuestion = function () { if (active && active.id === 'card') { var q = V('qInput'); if (!q) { toast('카드에 넣을 문구를 입력하세요'); return; } makeCard(q); return; } _ask(); };
+  var _ask = window.askQuestion; window.askQuestion = function () { if (active && active.id === 'vcanvas') { qvOpen(); return; } if (active && active.id === 'card') { var q = V('qInput'); if (!q) { toast('카드에 넣을 문구를 입력하세요'); return; } makeCard(q); return; } _ask(); };
 
   /* ── Zero-API 카드: 규칙 기반 프리셋 + 브라우저 Canvas 합성 ── */
   var TH = [[/신년|새해/, '신년', '#0d1f35', '#c9a84c', '🎍'], [/설날|설 |구정/, '설날', '#7a1f2b', '#f2c14e', '🧧'], [/추석|한가위/, '추석', '#2b4a1f', '#f4d35e', '🌕'], [/생일/, '생일', '#c2396b', '#fff3b0', '🎂'], [/감사|고맙/, '감사', '#1d6f5b', '#ffe8a3', '🙏'], [/축하|합격|개업/, '축하', '#3b2a8c', '#ffd166', '🎉'], [/행사|이벤트|체험/, '행사', '#0b4f8a', '#ffb703', '📣'], [/모집|참여/, '모집', '#15603e', '#ffd166', '🙌']];
@@ -2655,6 +2666,35 @@ var ATT = [];
   window.qvClear = function () { var c = $('qvC'), x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); };
   window.qvText = function () { var t = prompt('넣을 글자를 입력하세요'); if (!t) return; var c = $('qvC'), x = c.getContext('2d'); x.font = '700 ' + (+$('qvSz').value * 6) + 'px "Noto Sans KR","Malgun Gothic",sans-serif'; x.fillStyle = $('qvCol').value; x.textAlign = 'center'; x.fillText(t.slice(0, 40), c.width / 2, c.height / 2); };
   window.qvBg = function () { var a = ATT.filter(function (f) { return f.img; })[0]; if (!a) { toast('먼저 이미지를 첨부하세요'); return; } var im = new Image(), c = $('qvC'), x = c.getContext('2d'); im.onload = function () { var s = Math.max(c.width / im.width, c.height / im.height); x.drawImage(im, (c.width - im.width * s) / 2, (c.height - im.height * s) / 2, im.width * s, im.height * s); }; im.src = a.url; };
+})();
+
+/* ═══ 운영자 전용 잠금(P0: 브라우저 기준 확인) · 영상 생성 캔버스 모드 ═══ */
+window.PROMO_OPERATORS = window.PROMO_OPERATORS || [];   /* 운영자 계정 ID 또는 이메일 목록. 예: ['kakao:123456', 'me@example.com'] — 실제 보안은 서버 운영자 권한(P1)에서 적용 */
+(function () {
+  var E = escapeHtml, V = function (i) { return ($(i).value || '').trim(); };
+  function op() { var u = window.FWAuth && FWAuth.user(), k = u ? [u.id, u.email].filter(Boolean) : []; return { u: u, ok: !!u && window.PROMO_OPERATORS.some(function (o) { return k.indexOf(o) >= 0; }) }; }
+  function gate() {
+    var g = op(), t = document.querySelector('.tab[data-tab="pubhub"]'); $('phBody').hidden = !g.ok; $('phLock').hidden = g.ok;
+    if (t) t.textContent = g.ok ? '📢 통합 홍보 운영센터' : '📢 통합 홍보 운영센터 🔒';
+    $('phLock').innerHTML = g.ok ? '' : g.u ? '🔒 <b>운영자 전용</b>입니다. 현재 로그인: <b>' + E(g.u.name || '') + '</b> (계정 ID: <code>' + E(g.u.id) + '</code>)<br>이 계정은 운영자 목록(<code>PROMO_OPERATORS</code>)에 없습니다. 운영자로 쓰려면 위 계정 ID를 목록에 추가하세요.<br><span class="gc-s">P0에서는 브라우저 기준으로 확인하며, 실제 보안은 서버의 운영자 권한(P1)에서 적용됩니다.</span>' : '🔒 <b>운영자 전용</b>입니다. 상단의 「로그인」 후 이용하세요(운영자 목록에 등록된 계정만 사용할 수 있습니다).';
+  }
+  ['phSave', 'phSet', 'phDel', 'phEdit', 'phExport', 'phDl'].forEach(function (n) { var f = window[n]; window[n] = function () { if (!op().ok) { toast('운영자만 사용할 수 있습니다'); return; } return f.apply(this, arguments); }; });
+  document.addEventListener('DOMContentLoaded', function () { gate(); if (window.FWAuth) FWAuth.onChange(gate); });
+  /* 영상 생성 캔버스: 영상 요청서(YouTube 기본 규격)와 장면 구성을 만든다. 영상 생성 자체는 비디오스튜디오 연동 후 */
+  window.qvOpen = function () {
+    var topic = ($('qInput').value || '').trim(), imgs = ATT.filter(function (f) { return f.img; }).length;
+    $('phBox').innerHTML = '<div style="text-align:left"><b>🎬 영상 생성 캔버스</b> <span class="bd soon">영상 생성은 연동 준비 중</span><div class="gc-g" style="margin-top:8px"><input id="vc-topic" value="' + E(topic) + '" placeholder="영상 주제 *"><select id="vc-ar"><option value="9:16">9:16 세로 (쇼츠·릴스)</option><option value="16:9">16:9 가로 (일반 영상)</option><option value="1:1">1:1 정사각</option></select><input id="vc-sec" type="number" min="15" max="60" value="30" placeholder="길이(초, 15~60)"><select id="vc-lang"><option value="ko">한국어</option><option value="en">English</option></select></div>'
+      + '<label class="gc-s"><input type="checkbox" id="vc-sub" checked style="width:auto"> 자막</label> <label class="gc-s"><input type="checkbox" id="vc-ad" checked style="width:auto"> 광고 표시</label> <label class="gc-s"><input type="checkbox" id="vc-ai" checked style="width:auto"> AI 생성 가상 인물 표시</label><div class="gc-s">참조 이미지: ' + imgs + '개 (입력바에 첨부한 이미지)</div>'
+      + '<button class="gc-btn" onclick="vcMake()">요청서·장면 구성 만들기</button><button class="gc-btn sub" disabled title="비디오스튜디오 연동 후 사용">영상 생성 요청 (연동 준비 중)</button><button class="gc-btn sub" onclick="phClose()">닫기</button><div class="gc-out" id="vc-out">주제를 입력하고 「요청서·장면 구성 만들기」를 누르세요.</div><button class="gc-btn sub" onclick="gcCopy(\'vc-out\')">복사</button><div class="beta-note">' + '베타 운영 중입니다. 데이터가 쌓이는 동안 범용 AI와 함께 이용해 주세요.' + '</div></div>';
+    $('phOv').classList.add('on');
+  };
+  window.vcMake = function () {
+    var t = V('vc-topic'); if (!t) { toast('영상 주제를 입력하세요'); return; }
+    var s = Math.min(60, Math.max(15, parseInt($('vc-sec').value, 10) || 30)); $('vc-sec').value = s;
+    var seg = [['훅(시선 끌기)', 0, .17], ['소개', .17, .4], ['혜택·특징', .4, .67], ['참여 방법', .67, .87], ['마무리·행동 유도', .87, 1]].map(function (x) { return Math.round(x[1] * s) + '~' + Math.round(x[2] * s) + '초  ' + x[0]; }).join('\n');
+    var d = []; if ($('vc-ad').checked) d.push('광고 표시'); if ($('vc-ai').checked) d.push('AI 생성 가상 인물'); var spec = { specVersion: 'draft-1', topic: t, aspectRatio: $('vc-ar').value, resolution: '1080p', durationSec: s, language: $('vc-lang').value, subtitles: $('vc-sub').checked, referenceImages: ATT.filter(function (f) { return f.img; }).length, disclosures: d, format: 'MP4' };
+    $('vc-out').textContent = '[영상 요청서(초안)]\n' + JSON.stringify(spec, null, 2) + '\n\n[장면 구성]\n' + seg + '\n\n※ YouTube 기본 규격 기준 초안이며 세부 규격은 공식 확인이 필요합니다. 영상 생성은 비디오스튜디오 연동 후 이 요청서로 전달합니다.';
+  };
 })();
 </script>
 </body></html>
